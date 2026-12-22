@@ -1,0 +1,23 @@
+# Holt die runden Porträts aus dem Spiel, damit die App die Champions im Tab-Foto erkennt.
+name: Porträts
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install --quiet pillow
+      - run: python werkzeug/portraits_holen.py roh
+      - name: Auf den Zweig „portraits-roh“ legen
+        run: |
+          cd roh
+          git init -q -b portraits-roh
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Porträts aus dem Spiel"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" portraits-roh
