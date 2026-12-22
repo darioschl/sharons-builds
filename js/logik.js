@@ -139,6 +139,22 @@ export function erzeugeLogik(D) {
     return { ...e, ich: { ...e.ich, champion: ich }, team: tausch ? e.gegner : e.team, gegner: tausch ? e.team : e.gegner };
   }
 
+  // Namen, die die App selbst an den Porträts erkannt hat (portraits.js), in die gelesenen Zeilen eintragen.
+  // Beide Listen gehen von oben nach unten. Die Porträts sind genauer als das Ablesen und gehen vor.
+  function verbinde(roh, gesehen) {
+    if (roh?.bild !== "tab" || !gesehen) return roh;
+    const zeilen = (l) => (Array.isArray(l) ? l : []).slice(0, 5), gleichName = (s, n) => !!n && norm(s?.champion) === norm(n);
+    const treffer = (l, namen) => l.filter((s) => namen.some((n) => gleichName(s, n))).length;
+    let team = zeilen(roh.team), gegner = zeilen(roh.gegner);
+    if (treffer(team, gesehen.gegner) + treffer(gegner, gesehen.team) > treffer(team, gesehen.team) + treffer(gegner, gesehen.gegner)) [team, gegner] = [gegner, team];
+    const setze = (l, namen) => {
+      const verrutscht = l.some((s, k) => namen.some((n, i) => i !== k && gleichName(s, n)));
+      if (l.length !== 5 || verrutscht) return l;
+      return l.map((s, k) => (namen[k] && !gleichName(s, namen[k]) ? { ...s, champion: namen[k], schaden: "" } : s));
+    };
+    return { ...roh, team: setze(team, gesehen.team), gegner: setze(gegner, gesehen.gegner) };
+  }
+
   // Tab-Foto mit dem verbinden, was aus derselben Runde schon bekannt ist. Gibt die Zeilen der Gegner
   // zurück und dazu alle Gegner, deren Namen feststehen.
   function ergaenze(e, bekannt) {
@@ -163,5 +179,5 @@ export function erzeugeLogik(D) {
   const kurzItem = (n) => norm(n).replace("oflucidity", "").replace("oftheironsolari", "");
   const gleich = (a, b) => kurzItem(a) === kurzItem(b) || norm(D.namen[a]) === norm(b);
 
-  return { schuhe, weg, naechstes, istQuest, gegenueber, duell, gefahr, helfen, kda, hinweiseAuswahl, hinweiseSpiel, pruefe, spielerin, ergaenze, name, setupFuer, gleich };
+  return { schuhe, weg, naechstes, istQuest, gegenueber, duell, gefahr, helfen, kda, hinweiseAuswahl, hinweiseSpiel, pruefe, verbinde, spielerin, ergaenze, name, setupFuer, gleich };
 }

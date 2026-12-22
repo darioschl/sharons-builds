@@ -2,6 +2,7 @@
 import { erzeugeLogik, SCHUHE } from "./logik.js";
 import { bilder } from "./bilder.js";
 import { verkleinere, werteAus, FEHLER } from "./foto.js";
+import { liesPortraits } from "./portraits.js";
 import { starteLive } from "./live.js";
 import { starteWoche } from "./woche.js";
 import { stand } from "./runden.js";
@@ -110,13 +111,18 @@ async function bleibWach() {
 document.addEventListener("visibilitychange", bleibWach);
 
 // ---------- Foto ----------
-function verarbeite(roh) {
-  const e = logik.spielerin(logik.pruefe(roh), setup().champion), sage = (titel, text) => { meldung = [{ titel, text }]; };
+// Die Champions im Tab erkennt die App selbst an den Porträts. Das läuft auf dem Gerät, während Claude die Zahlen
+// liest, und bekommt danach höchstens acht Sekunden extra.
+const hoechstens = (p) => Promise.race([p.catch(() => null), new Promise((ok) => setTimeout(ok, 8000, null))]);
+
+function verarbeite(roh, gesehen) {
+  const e = logik.spielerin(logik.pruefe(logik.verbinde(roh, gesehen)), setup().champion), sage = (titel, text) => { meldung = [{ titel, text }]; };
   if (e.bild === "anderes") return sage("Das konnte ich nicht lesen", "Ich brauche Champ Select, Ladebildschirm oder Tab, gerade und nah am Monitor.");
   const neu = e.ich.champion ? logik.setupFuer(e.ich, z.setup) : z.setup;
   if (!neu) return sage(`Du spielst ${e.ich.champion}?`, "Ich habe nur Builds für Neeko, Vex und Amumu.");
   if (!e.ich.champion && e.team.length === 5) return sage("Dein Champion ist nicht dabei", "Ich habe nur Builds für Neeko, Vex und Amumu.");
-  const imSpiel = e.bild === "tab", vorher = z.bekannt;
+  const imSpiel = e.bild === "tab", voll = (l) => l.filter(Boolean).map((champion) => ({ champion }));
+  const vorher = gesehen && voll(gesehen.gegner).length > 2 ? { team: voll(gesehen.team), gegner: voll(gesehen.gegner) } : z.bekannt;
   if (e.gegner.length < 3 && !(imSpiel && e.team.length > 2)) return e.art === "champselect"
     ? sage(e.gegner.length ? `Ich sehe erst ${e.gegner.length} Gegner` : "Ich sehe noch keine Gegner", "Mach das Foto nochmal, wenn alle gewählt haben, oder im Ladebildschirm.")
     : sage("Ich erkenne zu wenige Gegner", "Alle zehn Champions müssen mit aufs Foto.");
@@ -144,11 +150,20 @@ async function foto(datei) {
   $("app").classList.add("sucht");
   zeige();
   try {
-    const antwort = await werteAus(await verkleinere(datei), z.setup, setup(), mein.signal, z.bekannt);
-    if (!mein.signal.aborted) { verarbeite(antwort); merke(); }
+    const { blob, leinwand } = await verkleinere(datei);
+    const suche = (namen) => liesPortraits(leinwand, namen, mein.signal).catch(() => null), sehen = suche(CHAMPIONS);
+    const antwort = await werteAus(blob, z.setup, setup(), mein.signal, z.bekannt);
+    let gesehen = null;
+    if (antwort?.bild === "tab") {
+      gesehen = await hoechstens(sehen);
+      // Ihr eigenes Porträt nicht gefunden? Dann von den Mitspielern aus suchen, die Claude gelesen hat
+      if (!gesehen && Array.isArray(antwort.team)) gesehen = await hoechstens(suche(antwort.team.map((s) => String(s?.champion || "")).filter((n) => n && !CHAMPIONS.includes(n))));
+    }
+    if (!mein.signal.aborted) { verarbeite(antwort, gesehen); merke(); }
   } catch (f) {
     if (!mein.signal.aborted && f?.code !== "cancelled") { const [titel, text] = FEHLER[f?.code] || FEHLER.sonst; meldung = [{ titel, text }]; }
   } finally {
+    mein.abort(); // beendet auch die Suche nach den Porträts
     stopper = null;
     const fertig = () => {
       $("scan").hidden = $("stopp").hidden = true; $("fotoknopf").hidden = false;

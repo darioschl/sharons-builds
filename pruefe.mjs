@@ -114,6 +114,17 @@ assert.equal(namen(L.ergaenze(tab(reihe([]), "Neeko Teemo Lux Vi Jhin"), vorher)
 assert.equal(namen(L.ergaenze(tab(reihe(["Garen"])), leer).alle), "Garen");
 const [achtung] = L.hinweiseSpiel(D.setups["Neeko Support"], fotoTeam(B5), tab(reihe([]).map((s) => ({ ...s, k: s.rolle === "adc" ? 7 : 1 }))).gegner, false);
 assert.equal(achtung.titel, "Achtung, der ADC"); assert.equal(achtung.wert, "7/0/0");
+// Was die App selbst an den Porträts erkennt, kommt in die Zeilen
+const gesehen = { team: B5.split(" "), gegner: ["Ahri", null, "Jinx", "Lulu", "Elise"] };
+const roh = { bild: "tab", team: fotoTeam("Neeko Draven Zed Darius Sejuani"), gegner: reihe([]) };
+let vb = L.verbinde(roh, gesehen);
+assert.equal(namen(vb.team), B5, "falsch gelesene Namen werden berichtigt");
+assert.equal(vb.gegner.map((s) => s.champion || "?").join(" "), "Ahri ? Jinx Lulu Elise");
+assert.equal(vb.gegner[2].k, 2, "die Zahlen bleiben in ihrer Zeile");
+vb = L.verbinde({ bild: "tab", team: reihe([]), gegner: fotoTeam(B5) }, gesehen);
+assert.equal(namen(vb.team), B5, "Seiten verwechselt");
+assert.equal(namen(L.verbinde({ bild: "tab", team: fotoTeam("Draven Neeko Zed Ornn Sejuani"), gegner: [] }, gesehen).team), "Draven Neeko Zed Ornn Sejuani", "andere Reihenfolge, dann nichts eintragen");
+assert.equal(L.verbinde({ bild: "laden" }, gesehen).team, undefined);
 assert(!auftrag("Neeko", ["X"]).includes("schon bekannt") && auftrag("Neeko", ["X"], { team: ["Neeko"], gegner: ["Ahri", "Garen", "Jinx"] }).includes("Die Gegner sind Ahri, Garen, Jinx."));
 
 assert(dienst.includes(auftrag.toString()), "Auftrag im Dienst weicht ab");

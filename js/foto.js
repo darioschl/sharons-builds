@@ -32,7 +32,7 @@ export async function verkleinere(datei) {
     c.getContext("2d").drawImage(bild, 0, 0, c.width, c.height);
     const blob = await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.88));
     if (!blob) throw { code: "image_rejected" };
-    return blob;
+    return { blob, leinwand: c };
   } finally { URL.revokeObjectURL(url); }
 }
 
