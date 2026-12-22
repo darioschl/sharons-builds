@@ -19,6 +19,10 @@ for (const id of ["Neeko", "Vex", "Amumu"]) {
   await lade(`${DD}/cdn/${version}/img/passive/${c.passive.image.full}`, `faehigkeiten/${id}-P.png`);
   for (const [i, s] of c.spells.entries()) await lade(`${DD}/cdn/${version}/img/spell/${s.image.full}`, `faehigkeiten/${id}-${"QWER"[i]}.png`);
 }
+// Porträts in 120 Pixeln für Quiz und Gegner-Check
+mkdirSync(`${ziel}/portraets`, { recursive: true });
+const ids = Object.entries(voll.data);
+for (let i = 0; i < ids.length; i += 10) await Promise.all(ids.slice(i, i + 10).map(([id, c]) => lade(`${DD}/cdn/${version}/img/champion/${c.image.full}`, `portraets/${vollEn.data[id].name.replace(/[^A-Za-z]/g, "")}.png`)));
 // Alle Items der Karte 11 mit Preis, Bauteilen und Kurztext
 const items = {};
 for (const [id, i] of Object.entries(itemsDe.data)) if (i.maps?.["11"] && i.gold) items[id] = { n: i.name, en: itemsEn.data[id]?.name, k: rein(i.plaintext), t: rein(i.description), g: i.gold.total, z: i.gold.base, v: i.from || [], kaufbar: i.gold.purchasable, st: i.stats };
