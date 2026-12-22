@@ -4,7 +4,7 @@
 // Der Zähler-Speicher ZAEHLER kommt aus wrangler.jsonc.
 // Aufrufen dürfen ihn nur Seiten auf github.io, bei eigener Domain zusätzlich die Variable SEITE.
 const LIMIT = 60;          // Fotos pro Tag
-const VERSUCHE = 20;       // falsche Codes pro Tag
+const VERSUCHE = 20;       // falsche Codes pro Tag und Anschluss, danach ist dort Schluss
 const MAX_BYTES = 4000000; // größtes Foto
 const SETUPS = {
   "Neeko Support": ["Neeko", ["Hextech Rocketbelt", "Stormsurge", "Shadowflame", "Rabadon's Deathcap"]],
@@ -44,9 +44,10 @@ function base64(buf) {
   for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192));
   return btoa(s);
 }
+const summe = async (x) => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(x)));
+const kurz = async (x) => [...(await summe(x)).subarray(0, 8)].map((v) => v.toString(16).padStart(2, "0")).join("");
 async function gleich(a, b) {
-  const h = async (x) => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(x)));
-  const [x, y] = await Promise.all([h(a), h(b)]);
+  const [x, y] = await Promise.all([summe(a), summe(b)]);
   return x.reduce((d, v, i) => d | (v ^ y[i]), 0) === 0;
 }
 const entschluessle = (x) => { try { return decodeURIComponent(x || ""); } catch { return ""; } };
@@ -123,14 +124,20 @@ export default {
     if (!env.ZUGANGSCODE || !env.ZAEHLER) return antwort(500, { fehler: "nicht eingerichtet" });
 
     const tag = new Date().toISOString().slice(0, 10);
+    const stand = async (art) => Number(await env.ZAEHLER.get(`${art}-${tag}`)) || 0;
     const zaehle = async (art, max) => {
-      const k = `${art}-${tag}`, n = Number(await env.ZAEHLER.get(k)) || 0;
+      const n = await stand(art);
       if (n >= max) return false;
-      await env.ZAEHLER.put(k, String(n + 1), { expirationTtl: 172800 });
+      await env.ZAEHLER.put(`${art}-${tag}`, String(n + 1), { expirationTtl: 172800 });
       return true;
     };
-    if (!(await gleich(entschluessle(req.headers.get("x-code")), env.ZUGANGSCODE)))
-      return (await zaehle("falsch", VERSUCHE)) ? antwort(401, { fehler: "Code" }) : antwort(429, { fehler: "Limit" });
+    // Erst zählen, dann vergleichen: Nach zu vielen Fehlversuchen hilft auch der richtige Code nicht mehr
+    const falsch = `falsch-${await kurz(`${req.headers.get("cf-connecting-ip")} ${tag}`)}`;
+    if ((await stand(falsch)) >= VERSUCHE) return antwort(429, { fehler: "Versuche" });
+    if (!(await gleich(entschluessle(req.headers.get("x-code")), env.ZUGANGSCODE.trim()))) {
+      await zaehle(falsch, VERSUCHE);
+      return antwort(401, { fehler: "Code" });
+    }
     const url = new URL(req.url);
     if (url.pathname === "/live") {
       if (!env.RIOT_KEY || !env.RIOT_ID?.includes("#")) return antwort(501, { fehler: "Live-Daten nicht eingerichtet" });
@@ -146,7 +153,7 @@ export default {
 
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
-      headers: { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
+      headers: { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY.trim(), "anthropic-version": "2023-06-01" },
       body: JSON.stringify({
         model: "claude-sonnet-5-6", max_tokens: 4000,
         messages: [{ role: "user", content: [
@@ -155,7 +162,10 @@ export default {
         ] }]
       })
     });
-    if (!r.ok) return antwort(502, { fehler: "Auswertung" });
+    if (!r.ok) {
+      const grund = await r.text();
+      return antwort(502, { fehler: r.status === 401 || r.status === 403 ? "Schluessel" : r.status === 402 || /credit balance/i.test(grund) ? "Guthaben" : "Auswertung" });
+    }
     const text = ((await r.json()).content || []).filter((c) => c.type === "text").map((c) => c.text).join("");
     try { return antwort(200, JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1))); }
     catch { return antwort(502, { fehler: "Antwort" }); }

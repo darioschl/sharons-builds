@@ -49,10 +49,10 @@ Nur nötig für die Foto-Auswertung und das Erkennen laufender Runden. Der Diens
    - `ZUGANGSCODE`: ein selbst gewählter, langer Code für Sharons Handy
    - `ANTHROPIC_API_KEY`: für die Fotos, aus der Claude Console (platform.claude.com). Dort auch ein Ausgabenlimit setzen.
    - `RIOT_KEY` und `RIOT_ID`: wie bei GitHub, für laufende Runden
-4. Die Adresse des Workers in `konfig.js` bei `DIENST` eintragen.
+4. Die Adresse des Workers in `konfig.js` bei `DIENST` eintragen (seit dem 22.12.2026 erledigt).
 5. Beim ersten Öffnen fragt die App nach dem Zugangscode und merkt ihn sich.
 
-Der Dienst nimmt höchstens 60 Fotos am Tag an und speichert keine. Ändert sich etwas im Ordner `dienst`, spielt Cloudflare es von selbst ein.
+Der Dienst nimmt höchstens 60 Fotos am Tag an und speichert keine. Nach 20 falschen Codes ist für den Anschluss bis zum nächsten Tag Schluss. Ändert sich etwas im Ordner `dienst`, spielt Cloudflare es von selbst ein.
 
 ## Was die App im Spiel macht
 

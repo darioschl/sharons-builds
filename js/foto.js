@@ -11,6 +11,10 @@ export const FEHLER = {
   image_rejected: ["Das Bild geht nicht auf", "Mach bitte ein neues Foto."],
   falscher_code: ["Der Code stimmt nicht", "Mach nochmal ein Foto, dann frage ich neu danach."],
   kein_code: ["Ohne Zugangscode geht es nicht", "Mach nochmal ein Foto und gib ihn ein."],
+  zu_oft: ["Der Code war zu oft falsch", "Versuch es morgen nochmal."],
+  nicht_da: ["Fotos sind noch nicht eingerichtet", "Bei Cloudflare fehlt ANTHROPIC_API_KEY."],
+  schluessel: ["Der Claude-Schlüssel geht nicht", "Er muss bei Cloudflare neu eingetragen werden."],
+  guthaben: ["Das Guthaben ist leer", "Es lässt sich auf platform.claude.com aufladen."],
   offline: ["Kein Internet", "Der Build geht trotzdem. Tipp gekaufte Items einfach an."],
   sonst: ["Das hat nicht geklappt", "Mach bitte nochmal ein Foto."]
 };

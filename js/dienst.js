@@ -26,8 +26,10 @@ export async function rufe(pfad, { headers, ...rest } = {}) {
   if (!code && !(await frageCode())) throw { code: "kein_code" };
   const r = await fetch(new URL(pfad, DIENST), { method: "POST", ...rest, headers: { ...headers, "x-code": encodeURIComponent(code) } });
   if (r.status === 401) { code = ""; merker.setze(""); throw { code: "falscher_code" }; }
-  if (r.status === 429) throw { code: "rate_limited" };
   if (r.status === 501) throw { code: "nicht_da" };
-  if (!r.ok) throw { code: "sonst" };
+  if (!r.ok) {
+    const { fehler } = await r.json().catch(() => ({}));
+    throw { code: { Versuche: "zu_oft", Limit: "rate_limited", Schluessel: "schluessel", Guthaben: "guthaben" }[fehler] || "sonst" };
+  }
   return r.json();
 }

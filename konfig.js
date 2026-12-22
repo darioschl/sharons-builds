@@ -1,3 +1,2 @@
-// Adresse des Dienstes bei Cloudflare, z. B. "https://sharon-dienst.DEINNAME.workers.dev".
-// Leer lassen, solange die App als Seite in Claude läuft.
-export const DIENST = "";
+// Adresse des Dienstes bei Cloudflare für Fotos und laufende Runden. Sie ist nicht geheim, der Zugangscode schon.
+export const DIENST = "https://sharon-dienst.dario-2e5.workers.dev";
