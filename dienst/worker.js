@@ -87,7 +87,7 @@ function ausRunde(g, ich) {
 }
 
 async function live(env, alles) {
-  const riot = (host, pfad) => fetch(`https://${host}.api.riotgames.com${pfad}`, { headers: { "x-riot-token": env.RIOT_KEY } });
+  const riot = (host, pfad) => fetch(`https://${host}.api.riotgames.com${pfad}`, { headers: { "x-riot-token": env.RIOT_KEY.trim() } });
   const hole = async (host, pfad) => { const r = await riot(host, pfad); if (!r.ok) throw new Error(`Riot ${r.status}`); return r.json(); };
   const wer = `${env.RIOT_KEY} ${env.RIOT_ID}`;
   if (konto.wer !== wer) {

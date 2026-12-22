@@ -8,7 +8,9 @@ import { fasseZusammen } from "./woche.mjs";
 
 const ort = (f) => new URL(`../${f}`, import.meta.url);
 const VERLAUF = 40; // so viele Runden zeigt die Match History
-const { RIOT_KEY, RIOT_ID, SEITE } = process.env;
+const { SEITE } = process.env;
+// Beim Kopieren rutscht leicht ein Leerzeichen oder Zeilenumbruch mit
+const [RIOT_KEY, RIOT_ID] = [process.env.RIOT_KEY, process.env.RIOT_ID].map((x) => (x || "").trim());
 const STUFEN = { IRON: "Eisen", BRONZE: "Bronze", SILVER: "Silber", GOLD: "Gold", PLATINUM: "Platin", EMERALD: "Smaragd", DIAMOND: "Diamant", MASTER: "Meister", GRANDMASTER: "Großmeister", CHALLENGER: "Herausforderer" };
 const STUFE = { I: 1, II: 2, III: 3, IV: 4 };
 const klein = (n) => String(n).toLowerCase().replace(/[^a-z]/g, "");
@@ -21,6 +23,8 @@ const MODUS = { 420: "Rangliste", 440: "Flex", 400: "Normal", 430: "Normal", 480
 async function riot(host, pfad, versuch = 0) {
   const r = await fetch(`https://${host}.api.riotgames.com${pfad}`, { headers: { "x-riot-token": RIOT_KEY } });
   if (r.status === 429 && versuch < 5) { await warte((Number(r.headers.get("retry-after")) || 10) * 1000); return riot(host, pfad, versuch + 1); }
+  if (r.status === 401 || r.status === 403) throw new Error(`Riot kennt den Schlüssel nicht oder er ist abgelaufen (${r.status}). Neu erzeugen und bei RIOT_KEY eintragen.`);
+  if (r.status === 404 && pfad.includes("by-riot-id")) throw new Error("Riot findet den Account nicht. Stimmt RIOT_ID in der Form Name#Kürzel?");
   if (!r.ok) throw new Error(`Riot antwortet mit ${r.status}`);
   return r.json();
 }
@@ -69,7 +73,7 @@ export async function holeBilder(runden) {
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split(/[\\/]/).pop())) {
   try {
-    if (!RIOT_KEY || !RIOT_ID?.includes("#")) throw new Error("RIOT_KEY oder RIOT_ID fehlt");
+    if (!RIOT_KEY || !RIOT_ID.includes("#")) throw new Error("RIOT_KEY oder RIOT_ID fehlt");
     const { woche: w, runden } = await hole();
     schreibe("woche.json", w);
     schreibe("runden.json", runden);
