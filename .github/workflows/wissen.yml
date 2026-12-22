@@ -1,4 +1,5 @@
-# Holt Fähigkeiten und Items auf Deutsch aus Riots Data Dragon und legt sie auf den Zweig „wissen-roh“.
+# Holt Fähigkeiten und Items auf Deutsch aus Riots Data Dragon und dazu den Stand der Statistik, der gerade online ist.
+# Alles landet auf dem Zweig „wissen-roh“.
 name: Wissen
 
 on:
@@ -13,6 +14,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: node werkzeug/wissen_holen.mjs roh
+      - name: Stand der Statistik dazulegen
+        run: |
+          mkdir -p roh/online/items
+          SEITE="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+          for f in runden.json woche.json; do curl -fsS "$SEITE/$f?$RANDOM" -o "roh/online/$f"; done
+          for i in $(jq -r '[.runden[:200][].items // [] | .[]] | unique | .[]' roh/online/runden.json); do
+            [ -f "bilder/items/$i.png" ] || curl -fsS "$SEITE/bilder/items/$i.png" -o "roh/online/items/$i.png" || true
+          done
       - run: |
           cd roh
           git init -q -b wissen-roh
