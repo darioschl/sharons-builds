@@ -1,0 +1,282 @@
+{
+ "version": "16.24.1",
+ "builds": {
+  "Celestial Opposition": "3869",
+  "Hextech Rocketbelt": "3152",
+  "Ionian Boots of Lucidity": "3158",
+  "Knight's Vow": "3109",
+  "Locket of the Iron Solari": "3190",
+  "Luden's Echo": "6655",
+  "Mercury's Treads": "3111",
+  "Plated Steelcaps": "3047",
+  "Rabadon's Deathcap": "3089",
+  "Shadowflame": "4645",
+  "Sorcerer's Shoes": "3020",
+  "Stormsurge": "4646",
+  "Thornmail": "3075",
+  "Void Staff": "3135",
+  "Zaz'Zak's Realmspike": "3871",
+  "Zeke's Convergence": "3050"
+ },
+ "teile": {
+  "3869": [
+   "Himmlischer Widerstand",
+   400,
+   [
+    "3867"
+   ]
+  ],
+  "3867": [
+   "Schatz der Welten",
+   400,
+   []
+  ],
+  "3152": [
+   "Hextech-Raketengürtel",
+   2650,
+   [
+    "3145",
+    "3067",
+    "1028"
+   ]
+  ],
+  "3145": [
+   "Hextech-Generator",
+   1100,
+   [
+    "1052",
+    "1052"
+   ]
+  ],
+  "1052": [
+   "Verstärkender Wälzer",
+   400,
+   []
+  ],
+  "3067": [
+   "Zündjuwel",
+   800,
+   [
+    "1028",
+    "2022"
+   ]
+  ],
+  "1028": [
+   "Rubinkristall",
+   400,
+   []
+  ],
+  "2022": [
+   "Glühendes Partikel",
+   250,
+   []
+  ],
+  "3158": [
+   "Ionische Stiefel der Deutlichkeit",
+   900,
+   [
+    "1001",
+    "2022"
+   ]
+  ],
+  "1001": [
+   "Stiefel",
+   300,
+   []
+  ],
+  "3109": [
+   "Ritterschwur",
+   2300,
+   [
+    "3067",
+    "1031",
+    "1006"
+   ]
+  ],
+  "1031": [
+   "Kettenweste",
+   800,
+   [
+    "1029"
+   ]
+  ],
+  "1029": [
+   "Stoffrüstung",
+   300,
+   []
+  ],
+  "1006": [
+   "Perle der Verjüngung",
+   300,
+   []
+  ],
+  "3190": [
+   "Amulett der eisernen Solari",
+   2200,
+   [
+    "3067",
+    "1029",
+    "1033"
+   ]
+  ],
+  "1033": [
+   "Nullmagie-Mantel",
+   400,
+   []
+  ],
+  "6655": [
+   "Ludens Echo",
+   2750,
+   [
+    "3802",
+    "3145"
+   ]
+  ],
+  "3802": [
+   "Verlorenes Kapitel",
+   1200,
+   [
+    "1052",
+    "1027",
+    "2022"
+   ]
+  ],
+  "1027": [
+   "Saphirkristall",
+   300,
+   []
+  ],
+  "3111": [
+   "Merkurs Schuhe",
+   1250,
+   [
+    "1001",
+    "1033"
+   ]
+  ],
+  "3047": [
+   "Beschichtete Stahlkappen",
+   1200,
+   [
+    "1001",
+    "1029"
+   ]
+  ],
+  "3089": [
+   "Rabadons Todeshaube",
+   3500,
+   [
+    "1058",
+    "1058"
+   ]
+  ],
+  "1058": [
+   "Übergroßer Stab",
+   1200,
+   []
+  ],
+  "4645": [
+   "Schattenflamme",
+   3200,
+   [
+    "3145",
+    "1058"
+   ]
+  ],
+  "3020": [
+   "Zaubererschuhe",
+   1100,
+   [
+    "1001"
+   ]
+  ],
+  "4646": [
+   "Sturmblitz",
+   2800,
+   [
+    "3145",
+    "3113"
+   ]
+  ],
+  "3113": [
+   "Ätherhauch",
+   900,
+   [
+    "1052"
+   ]
+  ],
+  "3075": [
+   "Dornenpanzer",
+   2450,
+   [
+    "3076",
+    "1031",
+    "1028"
+   ]
+  ],
+  "3076": [
+   "Dornenweste",
+   800,
+   [
+    "1029",
+    "1029"
+   ]
+  ],
+  "3135": [
+   "Leerenstab",
+   3000,
+   [
+    "4630",
+    "1026"
+   ]
+  ],
+  "4630": [
+   "Pestjuwel",
+   1100,
+   [
+    "1052"
+   ]
+  ],
+  "1026": [
+   "Zauberstab",
+   850,
+   []
+  ],
+  "3871": [
+   "Zaz'Zaks Weltenstachel",
+   400,
+   [
+    "3867"
+   ]
+  ],
+  "3050": [
+   "Zekes Konvergenz",
+   2200,
+   [
+    "3067",
+    "1029",
+    "1033"
+   ]
+  ],
+  "2055": [
+   "Kontroll-Auge",
+   75,
+   []
+  ],
+  "2003": [
+   "Heiltrank",
+   50,
+   []
+  ],
+  "1056": [
+   "Dorans Ring",
+   400,
+   []
+  ],
+  "3865": [
+   "Weltatlas",
+   400,
+   []
+  ]
+ }
+}

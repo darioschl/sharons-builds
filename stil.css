@@ -1,9 +1,15 @@
 @font-face{font-family:Gabarito;src:url(schrift/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
 
-/* Jeder Champion hat seine Farbwelt: h = Grund am Tag, t = Tinte, n = Grund bei Nacht, k = Knopf */
-:root{color-scheme:light dark;--h:#86e3b5;--t:#06291e;--n:#0b2f25;--k:#ff6f9c}
-:root[data-champion=Vex]{--h:#b0a3f5;--t:#1b1145;--n:#1f1746;--k:#4fe6d2}
-:root[data-champion=Amumu]{--h:#a3d6f0;--t:#0a2a3d;--n:#0f2b3e;--k:#ffd25e}
+/* h = Grund am Tag, t = Tinte, n = Grund bei Nacht, k = Knopf.
+   Die Champions haben die Farben aus ihren Bildern: Neeko ihr Lila mit goldenen Augen,
+   Vex ihr türkises Haar mit violetten Augen, Amumu seine grünen Bandagen mit gelben Augen. */
+:root{color-scheme:light dark;--h:#e7a6ec;--t:#2b0b45;--n:#2c1044;--k:#ffcb52}
+:root[data-champion=Vex]{--h:#82d9e6;--t:#0b1a45;--n:#122249;--k:#cba4ff}
+:root[data-champion=Amumu]{--h:#a4db92;--t:#16281a;--n:#1c3223;--k:#ffe374}
+/* Die anderen Bereiche haben ihre eigene Farbe */
+:root[data-bereich=schule]{--h:#ffd2a0;--t:#43200a;--n:#38200f;--k:#ff93b8}
+:root[data-bereich=zuhause]{--h:#ffc4d6;--t:#4a0a2b;--n:#3a1226;--k:#ff79a5}
+:root[data-bereich=stats]{--h:#c3ccff;--t:#1b2054;--n:#1b2047;--k:#ffb0cb}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 :root{
@@ -35,26 +41,28 @@ h2,h3,p,ul{margin:0;padding:0}
 #champions button{min-height:52px;font-size:clamp(30px,10.4vw,46px);line-height:1;font-weight:800;letter-spacing:-.025em;color:light-dark(color-mix(in oklab,var(--t) 58%,var(--h)),color-mix(in oklab,var(--h) 58%,var(--n)));transition:color .25s}
 #champions button[aria-pressed=true]{color:var(--tinte)}
 .zeile{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin-top:2px}
-#neu,#patch{white-space:nowrap;font-weight:600;color:var(--leise)}
-#neu{min-height:44px}
 
 /* Schalter mit Marke, die zum gewählten Knopf gleitet */
 .schalter{--i:0;--n:3;position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));background:var(--fach);border-radius:99px;padding:4px}
 .schalter::before{content:"";position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/var(--n));border-radius:99px;background:var(--tinte);transform:translateX(calc(var(--i)*100%));transition:transform .35s var(--zug)}
-.schalter button{position:relative;min-height:36px;padding:0 16px;border-radius:99px;font-weight:600;text-align:center;color:var(--tinte);transition:color .2s}
+.schalter button{position:relative;min-height:36px;padding:0 clamp(8px,3.200vw,16px);border-radius:99px;font-weight:600;text-align:center;color:var(--tinte);transition:color .2s}
 .schalter button[aria-pressed=true]{color:var(--grund)}
 #rollen button{min-height:36px}
 
 /* ---------- Bühne ---------- */
 #buehne{position:relative;display:grid;grid-template-columns:minmax(0,1fr);margin:14px 0 10px}
+#imspiel{display:flex;justify-content:space-between;gap:8px;width:100%}
+#imspiel button{flex:1 1 auto;text-align:center}
+#imspiel button,.pille{min-height:44px;padding:0 clamp(10px,3.700vw,16px);border-radius:99px;background:var(--fach);font-weight:700;white-space:nowrap}
+#imspiel .pille,.pille{background:var(--k);color:var(--t);font-weight:800}
 .tafel{display:none;grid-template-rows:minmax(0,1fr)}
 .tafel>h2{display:none;font-size:26px;font-weight:800;line-height:1.1}
-[data-ansicht=build] #build,[data-ansicht=runen] #runen,[data-ansicht=stats] #stats{display:grid}
+[data-ansicht=build][data-teil=build] #build,[data-ansicht=build][data-teil=runen] #runen,[data-ansicht=schule] #schule,[data-ansicht=zuhause] #zuhause,[data-ansicht=stats] #stats{display:grid}
 .platz{container-type:inline-size;display:grid;place-content:center}
-#build .platz{container-type:size;min-height:300px}
+#build .platz{container-type:size;min-height:clamp(250px,42svh,300px)}
 
 /* Items: sechs Fächer. Läuft das Spiel, wächst das nächste auf vier Felder. */
-.weg{--l:12px;display:grid;gap:var(--l);width:100cqw;height:min(100cqh,calc(100cqw*.9));grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
+.weg{--l:12px;display:grid;gap:var(--l);width:100cqw;height:min(100cqh,calc(100cqw*1.06));grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
 .spiel{--s:min(100cqw,100cqh);width:var(--s);height:var(--s)}
 .fach{container-type:size;position:relative;display:block;border-radius:24px;background:var(--fach);transition:scale .15s}
 button.fach:active{scale:.96}
@@ -62,7 +70,7 @@ button.fach:active{scale:.96}
 @container (max-width:92px){.fach:not(.held)>span{font-size:12px;letter-spacing:-.02em;gap:4px}.fach:not(.held) .bild{width:min(42cqh,60cqw)}}
 /* Platz für zwei Zeilen, damit alle Symbole auf einer Höhe sitzen */
 .fach:not(.held)>span>span:last-child{min-height:2.16em}
-.bild{display:block;position:relative;flex:none;width:min(46cqh,60cqw);aspect-ratio:1;border-radius:26%;overflow:hidden;background:linear-gradient(160deg,var(--a,#777),var(--b,#333))}
+.bild{display:block;position:relative;flex:none;width:min(46cqh,64cqw);aspect-ratio:1;border-radius:26%;overflow:hidden;background:linear-gradient(160deg,var(--a,#777),var(--b,#333))}
 .bild svg,.bild img{position:absolute;display:block}
 .bild svg{inset:17%;width:66%;height:66%;fill:#ffffff38;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .bild img{inset:0;width:100%;height:100%;object-fit:cover}
@@ -95,7 +103,7 @@ svg.strich{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;s
 @container (max-width:330px){.runen{gap:0 8px;font-size:15px}.runen li{gap:7px}.runen .bild{width:36px}.runen li.kern{font-size:16px;gap:7px}.runen li.kern .bild{width:50px}}
 
 /* Stats */
-#statstitel,#stand{display:none}
+#titel,#stand{display:none}
 .stats{width:100cqw;display:grid;gap:clamp(22px,3.4svh,34px)}
 .ueberblick{display:grid;gap:clamp(18px,2.6svh,26px);align-content:start}
 .rang{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px 12px}
@@ -107,12 +115,14 @@ svg.strich{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;s
 .leiste i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:var(--tinte)}
 .stats ul{list-style:none}
 .champs{display:grid;gap:8px}
-.champs button{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:5px 12px;align-items:center;padding:10px 14px 11px 10px;border-radius:22px;color:var(--leise);background:color-mix(in oklab,var(--fach) 50%,transparent);transition:background-color .2s}
-.champs button[aria-pressed=true]{background:var(--fach);box-shadow:inset 0 0 0 3px var(--tinte)}
+.champs [data-champ]{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:5px 12px;align-items:center;padding:10px 14px 11px 10px;border-radius:22px;color:var(--leise);background:color-mix(in oklab,var(--fach) 50%,transparent);transition:background-color .2s}
+.champs [data-champ][aria-pressed=true]{background:var(--fach);box-shadow:inset 0 0 0 3px var(--tinte)}
+.champs .leiste i{background:light-dark(color-mix(in oklab,var(--c) 72%,var(--ct)),var(--c))}
 .champs .portraet{--p:52px;grid-row:1/4;border-radius:15px}
 .champs b,.champs strong{font-size:20px;line-height:1.1;font-weight:700;color:var(--tinte)}
-.champs strong,.champs button>:last-child{text-align:right}
+.champs strong,.champs [data-champ]>:last-child{text-align:right}
 .champs .leiste{grid-column:2/-1;height:8px}
+.champs [data-champ]>span:nth-of-type(n+2){font-size:15px}
 .tipp{margin-top:10px;font-size:15px;color:var(--leise)}
 .verlauf{display:grid;gap:18px;align-content:start;scroll-margin-top:16px}
 .v-kopf{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
@@ -124,8 +134,9 @@ svg.strich{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;s
 .kacheln dt{font-size:15px;line-height:1.2;color:var(--leise);margin-top:3px}
 .verlauf h4{margin:6px 0 8px;font-size:16px;font-weight:500;color:var(--leise)}
 .runden-liste{display:grid;gap:8px}
-.runde{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:10px 14px 10px 10px;border-radius:22px;background:var(--fach)}
+.runde{width:100%;transition:scale .15s;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:10px 14px 10px 10px;border-radius:22px;background:var(--fach)}
 /* Siege sind gefüllt, Niederlagen nur umrandet: Der Unterschied steckt nicht allein in der Farbe */
+.runde:active{scale:.98}
 .runde.nieder,.runde.ab{background:none;box-shadow:inset 0 0 0 2px var(--fach)}
 .runde.ab{opacity:.75}
 .runde .portraet{--p:48px;border-radius:14px}
@@ -138,18 +149,19 @@ svg.strich{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;s
 .r-items img{width:26px;height:26px;border-radius:7px;background:#15122b}
 .leer{color:var(--leise)}
 .quelle{font-size:14px;line-height:1.35;color:var(--leise)}
-@media(max-width:350px){#coach #wochenknopf{padding:0 14px;font-size:14px}}
 @container (max-width:330px){.r-kda span{font-size:13px}.runde{gap:8px}.r-items img{width:23px;height:23px}.v-kopf h3{font-size:22px}}
 
-/* Am Handy sind die Stats eine eigene Seite: Titel statt Champion-Wahl, Polina zuerst, dann scrollen */
+/* Schule, Zuhause und Stats sind eigene Seiten: Titel statt Champion-Wahl, dann scrollen */
+#app:not([data-ansicht=build]) :is(#champions,#rollen,#teile){display:none}
+#app:not([data-ansicht=build]) #titel{display:block;min-height:52px;font-size:clamp(30px,10.4vw,46px);line-height:52px;font-weight:800;letter-spacing:-.025em}
+#app:not([data-ansicht=build],[data-ansicht=stats]) .zeile{display:none}
+[data-ansicht=stats] #stand{display:block;color:var(--leise);font-weight:600}
+[data-ansicht=zuhause] #coach{display:none}
 @media(max-width:899.9px){
-  [data-ansicht=stats] #champions,[data-ansicht=stats] #rollen,[data-ansicht=stats] #patch,[data-ansicht=stats] #neu{display:none!important}
-  [data-ansicht=stats] #statstitel{display:block;min-height:52px;font-size:clamp(30px,10.4vw,46px);line-height:52px;font-weight:800;letter-spacing:-.025em}
-  [data-ansicht=stats] #stand{display:block;color:var(--leise);font-weight:600}
-  [data-ansicht=stats]{grid-template-rows:auto auto 1fr auto!important}
-  [data-ansicht=stats] #coach{order:1;margin-top:8px}
-  [data-ansicht=stats] #buehne{order:2;margin:6px 0 26px}
-  [data-ansicht=stats] #dock{order:3}
+  #app:not([data-ansicht=build]){grid-template-rows:auto auto 1fr auto}
+  #app:not([data-ansicht=build]) #coach{order:1;margin-top:8px}
+  #app:not([data-ansicht=build]) #buehne{order:2;margin:6px 0 34px}
+  #app:not([data-ansicht=build]) #dock{order:3}
 }
 
 /* Foto wird angeschaut */
@@ -159,11 +171,16 @@ svg.strich{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;s
 @keyframes suche{from{transform:translateY(-100%)}to{transform:translateY(194%)}}
 
 /* ---------- Berni, Twi und die Leiste ---------- */
+.figur{position:relative;display:block;flex:none}
+.figur img,.figur svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.figur svg{overflow:visible;fill:none}
 #coach{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:10px;pointer-events:none}
-#figur{height:106px;width:auto;margin:0 0 -4px 2px;transform-origin:50% 100%}
+#figur{margin:0 0 -4px 2px;transform-origin:50% 100%}
+#figur .figur{height:106px}
 /* Berni ist unten gerade abgeschnitten und sitzt deshalb hinter der Leiste */
-#figur[alt=Berni]{height:118px;margin:0 -8px -20px -6px}
-.blase{pointer-events:auto;justify-self:start;margin-bottom:14px;padding:11px 16px 12px;background:var(--blase);border-radius:22px 22px 22px 6px;line-height:1.25}
+#figur.berni{margin:0 -8px -24px -6px}
+#figur.berni .figur{height:118px}
+.blase{pointer-events:auto;justify-self:start;margin-bottom:30px;padding:11px 16px 12px;background:var(--blase);border-radius:22px 22px 22px 6px;line-height:1.25}
 .blase p{text-wrap:pretty}
 .blase p+p{margin-top:7px}
 .blase b{font-weight:800}
@@ -177,21 +194,27 @@ svg.strich{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;s
 .portraet{--p:36px;--f:calc(var(--p)*48/44);flex:none;display:block;width:var(--p);height:var(--p);border-radius:11px;background:#15122b url(bilder/riot/champions.webp) calc(var(--x)*var(--f)*-1 - var(--f)/24) calc(var(--y)*var(--f)*-1 - var(--f)/24)/calc(var(--f)*10) calc(var(--f)*18)}
 .portraet.leer{display:grid;place-items:center;background:#15122b;color:#ffd257;font-style:normal;font-weight:800;font-size:18px}
 .wert span{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-#erkanntknopf{display:block;min-height:32px;margin:4px 0 -6px;color:var(--leise);text-decoration:underline;text-underline-offset:3px}
+.knoepfe{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin:4px 0 -6px}
+.knoepfe:not(:has(>:not([hidden]))){display:none}
+.knoepfe button{min-height:36px;color:var(--leise);text-decoration:underline;text-underline-offset:3px}
+.knoepfe .pille{min-height:40px;margin:4px 0;padding:0 16px;color:var(--t);text-decoration:none}
 .sucht #figur{animation:wippen .9s ease-in-out infinite}
 @keyframes wippen{50%{rotate:-6deg}}
-#dock{position:sticky;bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+#dock{position:sticky;bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:3}
 /* Beim Scrollen läuft der Inhalt hinter der Leiste weich aus */
-[data-ansicht=stats] #dock::before{content:"";position:absolute;z-index:-1;inset:-30px -18px calc(-1*max(14px,env(safe-area-inset-bottom,0px)));background:linear-gradient(transparent,var(--grund) 42%);pointer-events:none}
-#ansichten{padding:5px}
-#ansichten::before{inset:5px auto 5px 5px;width:calc((100% - 10px)/3)}
-#ansichten button{min-height:50px;padding:0;font-size:17px}
-.foto{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;min-width:clamp(98px,31vw,124px);min-height:60px;padding:0 18px;border-radius:99px;background:var(--k);color:var(--t);font-weight:800;font-size:19px;transition:scale .15s}
-label.foto,button.foto{color:var(--t);font-weight:800;font-size:19px}
+#app:not([data-ansicht=build]) #dock::before{content:"";position:absolute;z-index:-1;inset:-34px -18px calc(-1*max(14px,env(safe-area-inset-bottom,0px)));background:linear-gradient(transparent,var(--grund) 46%);pointer-events:none}
+#ansichten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) clamp(76px,22.400vw,84px) repeat(2,minmax(0,1fr));padding:5px;border-radius:26px;background:var(--fach)}
+#ansichten button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:54px;border-radius:21px;font-size:clamp(12px,3.700vw,14px);line-height:1;font-weight:600;color:var(--leise);transition:background-color .2s,color .2s}
+#ansichten button:nth-child(3){grid-column:4}
+#ansichten button[aria-current]{background:var(--tinte);color:var(--grund);font-weight:700}
+#ansichten svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.foto{position:relative;display:grid;place-items:center;align-content:center;gap:1px;width:78px;height:78px;border-radius:50%;background:var(--k);font-weight:800;font-size:15px;line-height:1;transition:scale .15s}
+#dock .foto{position:absolute;left:50%;top:-20px;margin-left:-39px;box-shadow:0 0 0 6px var(--grund)}
+label.foto,button.foto{color:var(--t)}
 .foto:active{scale:.95}
 .foto input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
-.foto svg{width:25px;height:25px;flex:none;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linejoin:round}
-#stopp{background:var(--held);color:var(--heldtext)}
+.foto svg{width:30px;height:30px;flex:none;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linejoin:round}
+button#stopp{background:var(--held);color:var(--heldtext)}
 #pcTipp{display:none}
 
 /* ---------- Blätter von unten ---------- */
@@ -214,7 +237,6 @@ label.foto,button.foto{color:var(--t);font-weight:800;font-size:19px}
 .teams li span{font-weight:500;color:var(--leise);font-variant-numeric:tabular-nums}
 .teams mark{background:var(--k);color:var(--t);border-radius:7px;padding:0 6px;margin-left:-4px}
 
-#wochenknopf{display:block;min-height:44px;margin:10px 0 2px;padding:0 18px;border-radius:99px;background:var(--k);color:var(--t);font-weight:800}
 
 /* ---------- Deine Woche ---------- */
 #woche{--w:#86e3b5;--i:#06291e;--z:#3fb884;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;overflow:hidden;background:var(--w);color:var(--i);transition:background-color .3s;color-scheme:light}
@@ -258,30 +280,47 @@ label.foto,button.foto{color:var(--t);font-weight:800;font-size:19px}
 @media(min-width:600px) and (min-height:600px){#woche{inset:auto;left:50%;top:50%;translate:-50% -50%;width:430px;height:min(800px,92vh);border-radius:34px}.riesig{font-size:190px}.wort,.kopf .kda{font-size:84px}.held-bild,.held-bild .portraet{width:150px;--p:150px}}
 @media(max-height:480px){.blattinhalt{grid-template:1fr/minmax(0,1.2fr) minmax(0,1fr);gap:20px;padding:44px 68px 0 24px}.riesig{font-size:110px}.wort,.kopf .kda{font-size:58px}.unten{margin:0}}
 
-/* ---------- Großer Bildschirm: alles nebeneinander ---------- */
+@media(max-width:350px){
+  #figur .figur,#figur.berni .figur{height:88px}
+  .blase{padding:9px 12px 10px}.blase p{font-size:15px}.blase p.wert,.blase p.mit{gap:7px}.blase .portraet{--p:30px}
+}
+
+/* ---------- Großer Bildschirm: links die Bereiche, rechts der Inhalt ---------- */
 @media(min-width:900px){
-  #app{height:100%;max-width:1480px;grid-template-columns:280px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto;column-gap:40px;padding:28px 36px}
+  #app{height:100%;max-width:1380px;grid-template-columns:270px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto;column-gap:44px;padding:28px 36px}
+  #dock{display:contents}
+  #dock::before{content:none!important}
+  #ansichten{grid-column:1;grid-row:1;grid-template-columns:1fr;gap:2px;padding:6px;border-radius:28px}
+  #ansichten button{grid-template-columns:auto 1fr;justify-items:start;align-items:center;gap:12px;min-height:46px;padding:0 16px;border-radius:22px;font-size:17px}
+  #ansichten button:nth-child(3){grid-column:auto}
+  header{grid-column:1;grid-row:2;margin-top:22px}
   #champions{flex-direction:column;gap:0}
-  #champions button{font-size:clamp(48px,8.4vh,68px);min-height:1.08em}
-  .zeile{margin-top:14px;gap:8px}
-  #buehne{grid-column:2;grid-row:1/-1;margin:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--leise) transparent;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));grid-auto-rows:max-content;gap:32px 28px}
-  #buehne .tafel{display:grid;grid-template-rows:auto auto;gap:16px;align-content:start}
-  #buehne #stats{grid-column:1/-1;margin-top:14px}
-  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px}
-  .stats .quelle{grid-column:1/-1}
-  .rang b{font-size:60px}.kacheln dd{font-size:40px}
+  #champions button{font-size:clamp(38px,6.400vh,56px);min-height:1.1em}
+  .zeile{margin-top:12px}
+  #teile{display:none}
+  #app:not([data-ansicht=build]) #titel{font-size:38px}
+  #buehne{grid-column:2;grid-row:1/-1;margin:0!important;overflow-y:auto;overflow-x:clip;scrollbar-width:thin;scrollbar-color:var(--leise) transparent}
+  [data-ansicht=build] #buehne{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-content:start}
+  [data-ansicht=build]:is([data-teil=build],[data-teil=runen]) :is(#build,#runen){display:grid;grid-template-rows:auto auto;gap:16px;align-content:start}
   .tafel>h2{display:block}
   .platz{place-content:start}
   #build .platz{height:auto;aspect-ratio:1;max-height:calc(100vh - 120px)}
-  #coach{grid-row:3;grid-template-columns:1fr;gap:12px}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px}
+  .stats .quelle{grid-column:1/-1}
+  .rang b{font-size:60px}.kacheln dd{font-size:36px}
+  #coach{grid-column:1;grid-row:3;align-self:end;grid-template-columns:1fr;gap:12px}
   .blase{order:-1;margin:0}
-  #figur,#figur[alt=Berni]{height:clamp(90px,17vh,150px);margin:0 0 -6px 4px}
-  #figur[alt=Berni]{margin-bottom:-26px}
-  [data-ansicht=stats] #dock::before{content:none}
-  #dock{position:static;grid-row:4;grid-template-columns:1fr}
-  #ansichten{display:none}
+  #figur,#figur.berni{margin:0 0 -6px 4px}
+  #figur.berni{margin-bottom:-26px}
+  #figur .figur,#figur.berni .figur{height:clamp(84px,16vh,140px)}
+  #dock .foto{position:relative;left:auto;top:auto;margin:0;grid-column:1;grid-row:4;width:100%;height:60px;border-radius:99px;box-shadow:none;grid-auto-flow:column;grid-auto-columns:max-content;justify-content:center;gap:10px;font-size:19px;z-index:2}
 }
-@media(min-width:900px) and (hover:hover){#pcTipp{display:block;grid-row:5;margin-top:12px;color:var(--leise)}}
+@media(min-width:900px) and (max-height:820px){
+  #champions{flex-direction:row;gap:12px}
+  #champions button{font-size:31px;min-height:44px}
+  header{margin-top:14px}.zeile{margin-top:4px}
+}
+@media(min-width:900px) and (min-height:821px) and (hover:hover){#pcTipp{display:block;grid-column:1;grid-row:5;margin-top:12px;color:var(--leise)}}
 body.zieht::after{content:"Loslassen zum Auswerten";position:fixed;inset:16px;z-index:9;display:grid;place-items:center;border:4px dashed var(--tinte);border-radius:32px;background:color-mix(in oklab,var(--grund) 88%,transparent);font-size:32px;font-weight:800;pointer-events:none}
 
 /* ---------- Übergänge ---------- */

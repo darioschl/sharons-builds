@@ -4,11 +4,15 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { erzeugeLogik, SCHUHE } from "./js/logik.js";
 import { SYMBOLE, BAEUME } from "./js/symbole.js";
-import { auftrag } from "./js/auftrag.js";
+import { auftrag, rolle } from "./js/auftrag.js";
 import { bilder, portraet } from "./js/bilder.js";
 import { CHAMPIONS } from "./js/champions.js";
 import { seiten, titel } from "./js/woche.js";
-import { verlauf } from "./js/runden.js";
+import { verlauf, rundenSeite } from "./js/runden.js";
+import * as Z from "./js/ziele.js";
+import { SACHEN, FIGUREN, figur, zeichnung } from "./js/figuren.js";
+import { heft, planbild, sticker as zeichneSticker } from "./js/zeichen.js";
+import { kaufe, nachKauf } from "./js/einkauf.js";
 
 const lies = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url), "utf8"));
 const D = lies("daten.json"), P = lies("spieler.json"), L = erzeugeLogik(D);
@@ -80,8 +84,9 @@ V.runden = V.runden.filter((r) => !r.weg);
 V.runden.forEach((r, i) => {
   assert(portraet(r.champion) && r.modus && r.dauer > 0 && [r.k, r.d, r.a].every(Number.isInteger), `Runde ${i} unvollständig`);
   assert(!i || r.zeit <= V.runden[i - 1].zeit, "Runden falsch sortiert");
-  for (const id of r.items || []) if (!da(`bilder/items/${id}.png`)) console.log(`Hinweis: Bild zu Item ${id} fehlt, die App lässt es weg.`);
 });
+const ohne = new Set(V.runden.flatMap((r) => r.items || []).filter((id) => !da(`bilder/items/${id}.png`)));
+if (ohne.size) console.log(`Hinweis: Diese Item-Bilder fehlen, die App lässt sie weg: ${[...ohne].join(", ")}`);
 for (const n of [null, ...Object.keys(P.champions)]) assert(!/undefined|NaN/.test(verlauf(V, n)), String(n));
 const voll = { spiele: 1, siege: 0, k: 1, a: 1, meisteKills: 1, meisteAssists: 1, cc: 60, wards: 3, gerettet: 1, mehrfach: 1, von: "1. Mai", bis: "7. Mai", beste: { champion: "Lux", sieg: false, k: 1, d: 0, a: 1 } };
 for (const w of [voll, { ...voll, k: 0, a: 0, cc: null, wards: null, gerettet: null, mehrfach: null }]) for (const s of seiten(w)) assert(s.text && !/undefined|NaN|null/.test(JSON.stringify(s)), JSON.stringify(s));
@@ -129,6 +134,58 @@ assert.equal(L.verbinde({ bild: "laden" }, gesehen).team, undefined);
 assert(!auftrag("Neeko", ["X"]).includes("schon bekannt") && auftrag("Neeko", ["X"], { team: ["Neeko"], gegner: ["Ahri", "Garen", "Jinx"] }).includes("Die Gegner sind Ahri, Garen, Jinx."));
 
 assert(dienst.includes(auftrag.toString()), "Auftrag im Dienst weicht ab");
+assert(dienst.includes(rolle.toString()), "Twis Rolle im Dienst weicht ab");
+// Uhr und Gold aus dem Foto
+assert.equal(L.pruefe({ bild: "tab", uhr: "14:32", gold: "1250" }).uhr, 872);
+assert.equal(L.pruefe({ bild: "tab", gold: "1250" }).gold, 1250);
+for (const u of ["", "abc", "1:75", null, 14]) assert.equal(L.pruefe({ bild: "tab", uhr: u, gold: u }).uhr, null);
+
+// ---------- Schule ----------
+const S = lies("schule.json"), K = lies("champions.json"), X = lies("laden.json"), sw2 = readFileSync(new URL("sw.js", import.meta.url), "utf8");
+for (const f of ["bereiche.css", "schule.json", "champions.json", "laden.json", "post.json"]) assert(da(f) && sw2.includes(`"${f}"`), f);
+for (const [k, s] of Object.entries(D.setups)) {
+  const g = S.guides[k];
+  assert(g && g.aufgabe && g.trick && g.lane.length && g.kampf.length, `Heft fehlt: ${k}`);
+  assert.equal([...g.start].sort().join(""), "EQW", k); assert.equal([...g.voll].sort().join(""), "EQW", k);
+  for (const [z] of g.kombos) assert(/^[QWER]( [QWER])+$/.test(z), `${k}: ${z}`);
+  assert.equal(S.champions[s.champion].map((x) => x[0]).join(""), "PQWER");
+  S.champions[s.champion].forEach(([t, n], i) => { assert(da(`bilder/faehigkeiten/${s.champion.toLowerCase()}-${t.toLowerCase()}.webp`), `${s.champion} ${t}`); assert.equal(n, K[s.champion][1][i][0], `${s.champion} ${t} heißt anders`); });
+}
+const sek = (t) => t.split(":").reduce((m, x) => m * 60 + Number(x), 0);
+S.plan.forEach(([t, n, , z], i) => { assert(!i || sek(t) > sek(S.plan[i - 1][0]), n); assert(!planbild(z).includes("undefined"), n); });
+for (const [f, a] of S.fragen) assert(a.length === 3 && new Set(a).size === 3, f);
+assert.equal(new Set(S.woerter.map((x) => x[0])).size, S.woerter.length);
+for (const n of CHAMPIONS) {
+  assert(K[n]?.[1].length === 5, `Fähigkeiten fehlen: ${n}`); assert(D.tipps[n], `Tipp fehlt: ${n}`);
+  assert(da(`bilder/champions/${n.toLowerCase().replace(/[^a-z]/g, "")}.webp`), `Großes Porträt fehlt: ${n}`);
+}
+assert(!/Zhonya/i.test(JSON.stringify([S, X])));
+
+// ---------- Einkaufen ----------
+for (const [n, id] of Object.entries(X.builds)) {
+  assert(D.namen[n], n);
+  if (D.setups["Neeko Support"].weg[0] === n || D.setups["Amumu Support"].weg[0] === n) continue;
+  assert.equal(X.teile[id][0].toLowerCase(), D.namen[n].toLowerCase(), `${n} heißt im Laden anders`);
+  for (let gold = 0; gold <= 4000; gold += 50) {
+    const e = kaufe(X, n, gold), preis = e.kauf.reduce((s, x) => s + X.teile[x][1], 0);
+    assert(preis + e.uebrig === gold && e.uebrig >= 0 && e.fertig === (gold >= X.teile[id][1]), `${n} für ${gold}`);
+    // Wer immer alles kauft, was geht, bezahlt am Ende genau den Preis
+    if (gold && !e.fertig && e.kauf.length) assert.equal(kaufe(X, n, 0, nachKauf(X, e, [])).rest, X.teile[id][1] - preis, `${n} nach ${gold}`);
+  }
+}
+for (const id of Object.keys(X.teile)) assert(da(`bilder/teile/${id}.webp`) && sw2.includes(`bilder/teile/${id}.webp`), `Bild fehlt: Teil ${id}`);
+
+// ---------- Zuhause ----------
+const R = V.runden, echt = Z.echte(R), h = Z.herzen(R);
+assert(h.level >= 1 && h.rest > 0 && h.rest <= Z.PRO_LEVEL && Number.isInteger(h.herzen));
+for (let n = 40; n < 80; n++) { const z = Z.wochenziele(R, n); assert(z.length === 3 && z.every((x) => x.text && x.wert <= x.ziel && x.fertig === (x.wert === x.ziel)), `Woche ${n}`); }
+for (const s of [...Z.sticker(R), ...Z.sticker([])]) { assert(s.wert <= s.ziel && !/undefined|NaN/.test(zeichneSticker(s)), s.id); assert(Number.isFinite(s.wert), s.id); }
+for (const id of Object.keys(Z.FEHLT)) assert(Z.STICKER.some((s) => s.id === id), id);
+for (const x of SACHEN) for (const f of Object.keys(FIGUREN)) assert(!/undefined|NaN/.test(figur(f, [x.id]) + zeichnung(x.id)), x.id);
+assert(!/undefined/.test(heft({ id: "x", titel: "x", farbe: "rosa" })));
+for (const r of echt.slice(0, 120)) { const m = Z.schnitt(R, r); for (const t of [Z.lob(r, m), Z.tipp(r, m)]) assert(t && !/undefined|NaN|null/.test(t), t); assert(!/undefined|NaN/.test(rundenSeite(r, R).male())); }
+rundenSeite({ zeit: 1, champion: "Lux", modus: "Normal", dauer: 1500, k: 1, d: 2, a: 3, sieg: true }, []).male();
+Z.fortschritt(R); Z.fortschritt([]);
 for (const [n, c] of Object.entries(P.champions)) assert(c.siege <= c.spiele && c.schnitt.length === 3, n);
 assert(P.lp >= 0 && P.zuletzt.siege <= P.zuletzt.spiele);
 console.log("Alles in Ordnung.");

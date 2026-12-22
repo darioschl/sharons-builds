@@ -8,7 +8,7 @@ import { CHAMPIONS } from "../js/champions.js";
 import { fasseZusammen } from "./woche.mjs";
 
 const ort = (f) => new URL(`../${f}`, import.meta.url);
-const HOECHSTENS = 600; // so viele Runden bleiben gespeichert
+const HOECHSTENS = 1500; // so viele Runden bleiben gespeichert
 const SAISON = Math.floor(Date.UTC(2026, 0, 8) / 1000); // Beginn der Saison 2026
 const { SEITE } = process.env;
 // Beim Kopieren rutscht leicht ein Leerzeichen oder Zeilenumbruch mit
@@ -85,7 +85,9 @@ export async function hole(alt = [], jetzt = Date.now()) {
 
 // Bilder zu Items, die noch nicht dabei sind, kommen aus Riots Data Dragon
 export async function holeBilder(runden) {
-  const fehlt = [...new Set(runden.slice(0, 200).flatMap((r) => r.items || []))].filter((i) => !existsSync(ort(`bilder/items/${i}.png`)));
+  // Die App zeigt höchstens 40 Runden, auch wenn nur ein Champion gewählt ist
+  const je = {}, gezeigt = runden.filter((r) => !r.weg && (je[r.champion] = (je[r.champion] || 0) + 1) <= 40);
+  const fehlt = [...new Set(gezeigt.flatMap((r) => r.items || []))].filter((i) => !existsSync(ort(`bilder/items/${i}.png`)));
   if (!fehlt.length) return 0;
   const dd = "https://ddragon.leagueoflegends.com", version = (await (await fetch(`${dd}/api/versions.json`)).json())[0];
   let n = 0;

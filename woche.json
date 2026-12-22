@@ -1,22 +1,28 @@
 {
   "von": "16. Dezember",
   "bis": "22. Dezember",
-  "spiele": 17,
-  "siege": 9,
-  "k": 42,
-  "a": 192,
+  "spiele": 19,
+  "siege": 10,
+  "k": 45,
+  "a": 202,
   "meisteKills": 7,
   "meisteAssists": 19,
-  "beteiligung": 41,
-  "cc": null,
-  "wards": null,
-  "gerettet": null,
-  "mehrfach": null,
+  "beteiligung": 39,
+  "cc": 749,
+  "wards": 362,
+  "gerettet": 1,
+  "mehrfach": 3,
   "beste": {
     "champion": "Neeko",
     "sieg": true,
     "k": 2,
     "d": 0,
     "a": 14
+  },
+  "rang": {
+    "rang": "Silber 3",
+    "lp": 33,
+    "siege": 52,
+    "niederlagen": 59
   }
 }

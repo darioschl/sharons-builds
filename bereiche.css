@@ -1,0 +1,322 @@
+/* Schule, Zuhause, Einkaufen und die Blätter dazu */
+
+/* Feste Farben für Hefte, Sticker und alles, was zu einem Champion gehört. c = Fläche, ct = Schrift darauf */
+[data-c]{--c:#ffe08a;--ct:#2f1433}
+[data-c=Neeko]{--c:#e7a6ec;--ct:#2b0b45}
+[data-c=Vex]{--c:#82d9e6;--ct:#0b1a45}
+[data-c=Amumu]{--c:#a4db92;--ct:#16281a}
+[data-c=rosa]{--c:#ffb3cc}
+[data-c=beere]{--c:#ff8bb2}
+[data-c=lila]{--c:#cbb9ff}
+[data-c=eis]{--c:#a8daf7}
+[data-c=minze]{--c:#9fe6c5}
+[data-c=pfirsich]{--c:#ffc19b}
+
+/* ---------- Hefte ---------- */
+.hefte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hefte.drei{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.heft{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;min-height:138px;padding:12px 12px 12px 26px;border-radius:8px 20px 20px 8px;background:linear-gradient(90deg,color-mix(in oklab,var(--c) 72%,var(--ct)) 0 14px,transparent 14px),var(--c);color:var(--ct);transition:scale .15s,rotate .2s var(--zug)}
+.heft:active{scale:.96;rotate:-1deg}
+.h-bild{display:grid;place-items:center;min-height:0}
+.h-bild>*{width:58px;height:58px}
+.h-bild .zeichen{fill:#fff;stroke:var(--ct);stroke-width:1.600;stroke-linejoin:round;stroke-linecap:round}
+.h-bild .sticker{width:70px;height:70px}
+.h-bild svg:not(.zeichen,.sticker){width:92px;height:70px}
+.h-bild img{border-radius:16px;object-fit:cover}
+.h-schild{display:grid;gap:1px;padding:7px 9px 8px;border-radius:10px;background:#fffdf8;color:#2f1433;line-height:1.12}
+.h-schild b{font-size:clamp(15px,4.300vw,17px);font-weight:800;letter-spacing:-.01em}
+.h-schild small{font-size:14px;color:#5d4560}
+.drei .heft{min-height:124px;padding:10px 8px 10px 20px;background:linear-gradient(90deg,color-mix(in oklab,var(--c) 72%,var(--ct)) 0 11px,transparent 11px),var(--c)}
+.drei .h-schild{padding:6px 4px 7px;text-align:center}
+.zeichen{width:24px;height:24px;display:block;fill:currentColor}
+.zeichen .l{fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}
+.zeichen .k{fill:var(--c,#ffe08a)}
+.h-bild .zeichen .l{stroke:var(--ct)}
+
+/* ---------- Schule ---------- */
+.schule,.zuhause{width:100cqw;display:grid;gap:14px;align-content:start}
+.schule>h3{margin-top:6px;font-size:20px;font-weight:800}
+.fragfeld label{display:block;margin-bottom:6px;font-weight:700}
+.fragfeld>div{display:grid;grid-template-columns:minmax(0,1fr) 56px;background:var(--blase);border-radius:99px;padding:4px}
+.fragfeld input,.suche{width:100%;min-height:50px;padding:0 18px;border:0;border-radius:99px;background:none;color:inherit;font:600 17px Gabarito,sans-serif}
+.fragfeld input::placeholder,.suche::placeholder{color:var(--leise);font-weight:500;opacity:1}
+.fragfeld input{outline-offset:2px}
+.fragfeld button{display:grid;place-items:center;border-radius:50%;background:var(--k);color:var(--t)}
+.fragfeld button:disabled{opacity:.5}
+
+/* ---------- Zuhause ---------- */
+.szene{position:relative;container-type:size;height:clamp(280px,43svh,370px);margin:0 calc(-1*max(18px,env(safe-area-inset-left,0px)));overflow:hidden;-webkit-mask:radial-gradient(12px at 12px 0,#000 98%,transparent) 0 100%/24px 12px repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 11px) no-repeat;mask:radial-gradient(12px at 12px 0,#000 98%,transparent) 0 100%/24px 12px repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 11px) no-repeat}
+.zimmer{position:absolute;inset:0;width:100%;height:100%}
+.zimmer .wand{fill:light-dark(#ffdbe6,#552039)}
+.zimmer .t-herz{fill:light-dark(#ffcbdb,#602743)}
+.himmel{fill:#aee3ff}.himmel.nacht{fill:#2f2a6b}
+.zimmer .mond{fill:#ffe9a8}.sonne{fill:#ffd257}.wolke{fill:#fff}
+.huegel{fill:#fff}.himmel.nacht~.huegel{fill:#d9dcff}.huegel.gruen{fill:#9fdc9a}
+.flocke{fill:#fff;animation:schnee 5s linear infinite;animation-delay:calc(var(--v)*-1)}
+@keyframes schnee{from{transform:translate(0,-60px)}to{transform:translate(9px,90px)}}
+.rahmen{fill:none;stroke:light-dark(#fff,#ffd3e1);stroke-width:7;stroke-linejoin:round}
+.brett{fill:light-dark(#fff,#ffd3e1)}
+.schnur{fill:none;stroke:light-dark(#b8527c,#ff9fc0);stroke-width:2}
+.w0{fill:#ff8bb2}.w1{fill:#ffe08a}.w2{fill:#9fe6c5}.w3{fill:#cbb9ff}
+.boden{fill:light-dark(#ffb3cb,#451730)}
+.teppich{fill:light-dark(#fff3f7,#7a3355)}
+.sprech{position:absolute;z-index:2;right:14px;top:44px;width:min(56%,300px);padding:10px 14px 11px 16px;border-radius:22px;background:var(--blase);line-height:1.22}
+.sprech b{display:block}
+.sprech::after{content:"";position:absolute;left:34px;top:calc(100% - 1px);width:22px;height:12px;background:inherit;clip-path:polygon(0 0,100% 0,42% 100%)}
+.trio{position:absolute;inset:auto 0 12px;display:flex;justify-content:center;align-items:flex-end;height:62%}
+.kuschel{position:relative;flex:none}
+.kuschel .figur{height:min(40cqh,32.500cqw);transform-origin:50% 100%}
+.kuschel[data-figur=berni]{margin:0 -6% -14px;z-index:1}
+.kuschel[data-figur=berni] .figur{height:min(57cqh,46cqw)}
+.kuschel[data-figur=twi]{margin-bottom:6px}
+.kuschel[data-figur=polina]{margin-bottom:6px}
+.flugherz{position:absolute;top:18%;z-index:3;color:#ff5d8f;pointer-events:none}
+.flugherz .zeichen{width:26px;height:26px}
+.brief{position:absolute;z-index:2;right:16px;top:108px;display:grid;justify-items:center;gap:2px;font-size:14px;font-weight:700;rotate:4deg}
+.brief svg{width:58px;height:44px;fill:#fffdf8;stroke:#4a0a2b;stroke-width:1.500;stroke-linejoin:round}
+.brief .siegel{fill:#ff5d8f}
+.brief.neu svg{animation:wippen 1.6s ease-in-out infinite}
+.herzkonto{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.level{position:relative;display:grid;place-items:center;color:var(--k)}
+.level .zeichen{width:74px;height:74px}
+.level b{position:absolute;top:19px;font-size:24px;line-height:1;font-weight:900;color:var(--t)}
+.herzkonto p{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600}
+.herzkonto p b{font-size:21px;font-weight:800}
+.herzkonto .leiste{display:block;height:12px;border-radius:6px;margin:5px 0 6px}
+.herzkonto .leiste i{background:var(--k)}
+.herzkonto .klein{display:block;font-size:15px;line-height:1.25;font-weight:500;color:var(--leise)}
+.wochenziele{padding:16px 18px 18px;border-radius:26px;background:var(--fach)}
+.wochenziele h3{font-size:20px;font-weight:800}
+.wochenziele ul{list-style:none;display:grid;gap:12px;margin-top:10px}
+.wochenziele li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;line-height:1.2}
+.wochenziele li b{font-weight:700}
+.wochenziele li div span{display:block;font-size:15px;color:var(--leise)}
+.kreis{--p:0;position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--fach) 72%,transparent 74%),conic-gradient(var(--k) calc(var(--p)*360deg),color-mix(in oklab,var(--tinte) 16%,transparent) 0)}
+.kreis b{font-variant-numeric:tabular-nums}
+.fertig .kreis{background:var(--k);color:var(--t)}
+
+/* ---------- Sticker ---------- */
+.sticker{display:block;overflow:visible;stroke-linejoin:round;stroke-linecap:round}
+.sticker .rand{fill:#fffdf8;stroke:#fffdf8;stroke-width:9}
+.sticker .grund{fill:var(--c)}
+.sticker g{fill:#fffdf8;stroke:var(--ct);stroke-width:1.500}
+.sticker .l{fill:none}
+.sticker .k{fill:var(--ct);stroke:none}
+.sticker text{font:900 32px Gabarito,sans-serif;fill:var(--ct);text-anchor:middle;letter-spacing:-.03em}
+.sticker.zu .rand{fill:none;stroke:color-mix(in oklab,var(--tinte) 38%,transparent);stroke-width:2.500;stroke-dasharray:6 6}
+.sticker.zu .grund{fill:color-mix(in oklab,var(--tinte) 7%,transparent)}
+.sticker.zu g,.sticker.zu text{opacity:.38;fill:var(--tinte);stroke:none}
+.sticker.zu .l{fill:none;stroke:var(--blase)}
+.sticker.zu .k{fill:var(--blase)}
+.sticker.zu image{opacity:.38;filter:grayscale(1)}
+
+/* ---------- Das große Blatt ---------- */
+#seite{padding-top:0;max-height:none;height:min(94%,94svh);overscroll-behavior:contain;scroll-padding-top:80px}
+.s-kopf{position:sticky;top:0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 -20px 18px;padding:16px 12px 14px 20px;background:var(--c);color:var(--ct);box-shadow:0 0 0 1px var(--c)}
+.schliessen{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.schliessen svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.schliessen:focus-visible{outline-color:var(--ct);outline-offset:-3px}
+#seiteInhalt{display:grid;gap:12px;padding-bottom:16px}
+#seiteInhalt>*{min-width:0}
+#seiteInhalt p{margin:0}
+#seiteInhalt h3{margin-top:12px;font-size:20px;font-weight:800;line-height:1.15}
+#seiteInhalt .aufgabe{font-size:20px;line-height:1.3;font-weight:600;color:var(--tinte)}
+#seite .schalter{background:var(--flaeche)}
+#seite .schalter button[aria-pressed=true]{color:var(--blase)}
+#seite{--flaeche:color-mix(in oklab,var(--tinte) 8%,var(--blase))}
+kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:8px;background:var(--c,var(--held));color:var(--ct,var(--heldtext));font:800 15px/1 Gabarito,sans-serif;vertical-align:baseline}
+.koennen,.punkte,.liste,.album,.wochenziele ul{list-style:none;margin:0;padding:0}
+.koennen{display:grid;gap:16px}
+.koennen li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;line-height:1.3}
+.koennen img{width:52px;height:52px;border-radius:15px}
+.koennen b{display:block;font-size:17px;font-weight:800;line-height:1.35}
+.koennen p{margin-top:3px!important}
+.koennen .trick{margin-top:3px!important;color:var(--tinte)}
+.koennen kbd,.g-kopf kbd{margin-right:3px}
+.koennen.kurz li{grid-template-columns:1fr}
+.reihe{display:flex;align-items:center;gap:6px}
+.reihe i{width:14px;height:3px;border-radius:2px;background:var(--leise);opacity:.6}
+.zug{position:relative;display:block}
+.zug img{display:block;width:52px;height:52px;border-radius:15px}
+kbd.klein{position:absolute;right:-5px;bottom:-5px;min-width:24px;height:24px;font-size:15px;box-shadow:0 0 0 3px var(--blase)}
+.kombo{display:grid;gap:10px;padding:14px;border-radius:22px;background:var(--flaeche)}
+.kombo kbd.klein{box-shadow:0 0 0 3px color-mix(in oklab,var(--tinte) 8%,var(--blase))}
+.punkte{display:grid;gap:9px}
+.punkte li{position:relative;padding-left:26px;line-height:1.3}
+.punkte li::before{content:"";position:absolute;left:0;top:.28em;width:15px;height:14px;background:var(--c);clip-path:path("M7.500 13C2 9 0 6.500 0 4a3.800 3.800 0 0 1 7.500-1A3.800 3.800 0 0 1 15 4c0 2.500-2 5-7.500 9z");filter:saturate(1.300)}
+.merke{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:12px 16px 12px 12px;border-radius:24px;background:color-mix(in oklab,var(--c) 34%,var(--blase))}
+.merke .figur{height:74px}
+.merke p{color:var(--tinte)!important;line-height:1.3}
+.merke p b{display:block;font-weight:800}
+
+/* Das Heft eines Champions ist ganz in seinen Farben */
+#seite:is([data-c=Neeko],[data-c=Vex],[data-c=Amumu]){--tinte:light-dark(var(--ct),color-mix(in oklab,var(--c) 22%,#fff));--leise:light-dark(color-mix(in oklab,var(--ct) 80%,var(--c)),color-mix(in oklab,var(--c) 80%,#fff));--blase:light-dark(#fff,color-mix(in oklab,var(--ct) 82%,#fff))}
+
+/* Rundenplan */
+.uhrknoepfe button{background:var(--blase)!important}
+.uhr{display:grid;gap:10px;justify-items:center;text-align:center;padding:16px;border-radius:26px;background:var(--flaeche)}
+.uhrzeit{font-size:64px;line-height:.95;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.gleich{font-size:18px;font-weight:700;color:var(--tinte)!important}
+.uhrknoepfe{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.uhrknoepfe button,.ideen button,.leise{min-height:44px;padding:0 16px;border-radius:99px;background:color-mix(in oklab,var(--tinte) 9%,var(--blase));font-weight:700}
+.plan{list-style:none;margin:6px 0 0;padding:0;display:grid}
+.plan li{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding-bottom:20px;line-height:1.3}
+.plan li:not(:last-child)::before{content:"";position:absolute;left:23px;top:46px;bottom:0;width:4px;background:var(--flaeche)}
+.p-bild{position:relative;z-index:1;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--c);color:var(--ct)}
+.p-bild .zeichen{width:30px;height:30px;fill:#fffdf8;stroke:var(--ct);stroke-width:1.700;stroke-linejoin:round}
+.p-bild .zeichen .l{stroke:var(--ct)}
+.p-bild .zeichen .k{fill:var(--ct);stroke:none}
+.plan b{font-size:18px;font-weight:800}
+.plan time{font-variant-numeric:tabular-nums;padding:2px 8px;margin-right:4px;border-radius:99px;background:var(--flaeche)}
+.plan .vorbei{opacity:.5}
+.plan .jetzt .p-bild{box-shadow:0 0 0 4px var(--blase),0 0 0 7px var(--tinte)}
+
+/* Gegner-Check */
+.suche{background:var(--flaeche);display:block}
+.blatt .suche{margin:0;border:0;background:var(--flaeche)}
+.c-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:12px 6px}
+.c-raster button{display:grid;justify-items:center;align-content:start;gap:4px;text-align:center;font-size:13px;line-height:1.1;font-weight:600;hyphens:auto}
+.c-raster .portraet{--p:56px;border-radius:17px}
+.g-kopf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.c-bild{width:104px;height:104px;border-radius:28px;background:#15122b}
+#seiteInhalt .g-kopf h3{margin:0;font-size:28px}
+.marken{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px!important}
+.marken span{padding:4px 10px;border-radius:99px;background:var(--flaeche);color:var(--tinte);font-size:14px;font-weight:700}
+.marken .gut{background:#9fe6c5;color:#0c3322}
+.marken .schwer{background:#ffc19b;color:#4a1f05}
+.gegner{display:grid;gap:14px}
+summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+details .koennen{padding-top:8px}
+
+/* Wörterbuch */
+.woerter{margin:0;display:grid;gap:12px}
+.woerter+h3{margin-top:22px!important}
+.woerter div{line-height:1.3}
+.woerter dt{font-size:18px;font-weight:800}
+.woerter dd{margin:1px 0 0;color:var(--leise)}
+#wliste{display:grid;gap:12px}
+
+/* Frag Twi */
+#seiteInhalt:has(.chat){min-height:calc(100% - 94px);align-content:space-between}
+.chat{display:grid;gap:14px;align-content:start}
+.chat .ich{justify-self:end;max-width:84%;padding:11px 16px;border-radius:22px 22px 6px 22px;background:var(--c);color:var(--ct);font-weight:600}
+.chat .twi{display:grid}
+.chat>.twi{grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:end}
+.chat>.twi>.figur{height:62px}
+.chat>.twi>div{justify-self:start;display:grid;gap:7px;padding:12px 16px;border-radius:22px 22px 22px 6px;background:var(--flaeche);line-height:1.35}
+.chat>.twi p{color:var(--tinte)}
+.denkt{display:flex;gap:6px;padding:7px 2px}
+.denkt i{width:9px;height:9px;border-radius:50%;background:var(--tinte);animation:denkt 1s ease-in-out infinite alternate}
+.denkt i:nth-child(2){animation-delay:.2s}.denkt i:nth-child(3){animation-delay:.4s}
+@keyframes denkt{from{opacity:.25}to{opacity:1;translate:0 -4px}}
+.ideen{display:grid;gap:8px;justify-items:start}
+.ideen button{text-align:left;padding:9px 16px;line-height:1.2}
+.fragfeld.unten{position:sticky;bottom:0;margin:0 -8px;padding:8px 0 4px;background:var(--blase)}
+.fragfeld.unten>div{background:var(--flaeche)}
+.blatt .fragfeld input{margin:0;border:0}
+
+/* Quiz */
+.q-stand{display:flex;gap:6px}
+.q-stand i{flex:1;height:10px;border-radius:5px;background:var(--flaeche)}
+.q-stand .da{background:var(--leise)}
+.q-stand .ok{background:var(--c)}
+.q-stand .ne{background:#ffb08a}
+.q-bild{display:grid;place-items:center;padding-top:8px}
+.q-bild img{width:112px;height:112px;border-radius:28px}
+.q-champion{width:148px!important;height:148px!important}
+#seiteInhalt .q-frage{margin:6px 0 4px;font-size:24px;text-align:center;text-wrap:balance}
+.q-wahl{display:grid;gap:10px}
+.q-wahl button{min-height:58px;padding:10px 20px;border-radius:20px;background:var(--flaeche);font-size:18px;font-weight:700;line-height:1.15;text-align:center;color:var(--tinte)}
+.q-wahl.tasten{grid-template-columns:repeat(4,1fr)}
+.q-wahl .ok{background:var(--c);color:var(--ct)}
+.q-wahl .ok::before{content:"✓ "}
+.q-wahl .ne{background:#ffb08a;color:#4a1f05}
+.q-danach{display:grid;gap:14px;margin-top:4px}
+.q-danach p{color:var(--tinte)!important;text-align:center;line-height:1.35}
+.q-ende{display:grid;gap:10px;justify-items:center;text-align:center;padding-top:10px}
+.q-ende .figur{height:180px}
+.q-ende>b{font-size:52px;line-height:1;font-weight:900;letter-spacing:-.03em}
+.q-ende p{font-size:19px}
+.plus{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--tinte)!important}
+.plus .zeichen{color:#ff5d8f}
+.leise{width:100%;text-align:center;background:none}
+
+/* Stickeralbum und Kleiderschrank */
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:20px 10px}
+.album li{position:relative;display:grid;justify-items:center;align-content:start;gap:2px;text-align:center;line-height:1.15;font-size:14px;color:var(--leise)}
+.album .sticker{width:94px;height:94px;margin-bottom:6px}
+.album li:nth-child(3n+1) .sticker:not(.zu){rotate:-6deg}.album li:nth-child(3n) .sticker:not(.zu){rotate:5deg}
+.album b{font-size:16px;font-weight:800;color:var(--tinte)}
+.album .leiste{display:block;width:80%;height:7px;margin:5px 0 2px;background:var(--flaeche)}
+.album .leiste i{background:light-dark(color-mix(in oklab,var(--c) 70%,var(--ct)),var(--c))}
+.album .wert{font-variant-numeric:tabular-nums;font-weight:600}
+mark{background:var(--k);color:var(--t)}
+.album mark,.sachen mark{position:absolute;top:0;right:4px;z-index:1;padding:3px 9px;border-radius:99px;font-size:13px;font-weight:800;rotate:8deg}
+.probe{position:sticky;top:75px;z-index:3;display:grid;gap:12px;margin:-18px -20px 0;padding:18px 20px 12px;background:var(--blase)}
+.spiegel{display:grid;place-items:end center;height:clamp(200px,31svh,290px);border-radius:28px;background:color-mix(in oklab,var(--c) 36%,var(--blase));overflow:hidden}
+.spiegel .figur{height:calc(clamp(200px,31svh,290px)*.68)}
+.spiegel .figur.berni{height:calc(clamp(200px,31svh,290px)*.74)}
+.spiegel .figur.twi,.spiegel .figur.polina{margin-bottom:16px}
+.sachen{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}
+.sachen button,.sachen .zu{position:relative;inset:auto;width:auto;height:auto;display:grid;justify-items:center;gap:4px;padding:10px 4px 11px;border-radius:20px;background:var(--flaeche);text-align:center;font-size:14px;font-weight:700;line-height:1.1}
+.sachen svg{width:78px;height:62px;overflow:visible;fill:none}
+.sachen button[aria-pressed=true]{background:var(--c);color:var(--ct);box-shadow:0 0 0 3px var(--tinte)}
+.sachen .zu{color:var(--leise)}
+.sachen .zu svg{opacity:.25;filter:grayscale(1)}
+.briefpapier{display:grid;gap:12px;padding:26px 24px;border-radius:8px;background:#fffdf8;color:#4a0a2b;font-size:20px;line-height:1.45}
+.briefpapier p{color:inherit!important}
+
+/* Einkaufen */
+.gold{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 10px;padding:14px 18px 10px;border-radius:24px;background:var(--flaeche)}
+.gold output{font-size:40px;line-height:1;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.gold input{--p:25%;grid-column:1/-1;-webkit-appearance:none;appearance:none;min-height:44px;margin:0;padding:0;border:0;background:none;cursor:pointer}
+.gold input::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#ffc94d var(--p),color-mix(in oklab,var(--tinte) 18%,var(--blase)) 0)}
+.gold input::-moz-range-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#ffc94d var(--p),color-mix(in oklab,var(--tinte) 18%,var(--blase)) 0)}
+.gold input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-10px;border-radius:50%;border:5px solid #fff8e2;background:#ffb300;box-shadow:0 0 0 2px var(--tinte)}
+.gold input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;border:5px solid #fff8e2;background:#ffb300;box-shadow:0 0 0 2px var(--tinte)}
+#ergebnis{display:grid;gap:12px}
+.ergebnis{display:grid;gap:12px}
+#seiteInhalt .ergebnis h3{margin:6px 0 0;font-size:23px}
+.liste{display:grid;gap:10px}
+.liste li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;line-height:1.15}
+.liste img,.hab img{width:48px;height:48px;border-radius:14px}
+.liste b{font-size:18px;font-weight:700}
+.liste span{font-weight:700;color:var(--leise);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hab{display:flex;flex-wrap:wrap;gap:8px}
+.hab button{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 5px;border-radius:15px;background:var(--flaeche);font-weight:600;color:var(--tinte)}
+.hab img{width:36px;height:36px;border-radius:11px}
+
+/* Eine einzelne Runde und „Du wirst besser“ */
+.einzeln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+.einzeln>b{font-size:46px;line-height:1;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.einzeln p{grid-column:1/-1;line-height:1.3}
+.einzeln .plus{font-size:20px}
+.r-items.gross{display:flex;gap:7px}
+.r-items.gross img{width:44px;height:44px;border-radius:12px}
+.stand b{color:var(--tinte);font-size:18px}
+#seiteInhalt .teams{margin:4px 0}
+#seiteInhalt .teams h3{margin:0 0 6px;font-size:16px;font-weight:500}
+.kacheln.klein{gap:16px 12px}
+.kacheln.klein dd{font-size:32px}
+.besser{padding:14px 18px 15px;border-radius:26px;background:var(--k);color:var(--t);line-height:1.25}
+.besser>b{font-size:22px;font-weight:800}
+.besser p{font-size:17px}
+.besser strong{font-size:22px;font-weight:900}
+.besser s{opacity:.7}
+.besser small{font-size:14px}
+
+/* ---------- Großer Bildschirm ---------- */
+@media(min-width:900px){
+  .schule{max-width:760px}
+  .schule .hefte:not(.drei){grid-template-columns:repeat(4,minmax(0,1fr))}
+  .heft{min-height:170px}
+  .zuhause{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:20px 30px;max-width:1040px}
+  .szene{grid-column:1;grid-row:1/3;margin:0;height:auto;aspect-ratio:4/3;border-radius:34px 34px 0 0}
+  .herzkonto{grid-column:2;align-self:start}
+  .wochenziele{grid-column:2;align-self:start}
+  .zuhause .hefte{grid-column:1/-1}
+  .zuhause .quelle{grid-column:1/-1}
+  #seite{width:600px;height:min(860px,92vh);inset:auto 0 0}
+}
+@media(max-width:350px){.szene{height:310px}.sprech{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.flocke{transform:translateY(10px)}}

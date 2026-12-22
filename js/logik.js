@@ -120,6 +120,9 @@ export function erzeugeLogik(D) {
       // Vom Ladebildschirm kommt dasselbe wie aus der Champ Select: wer gegen wen spielt
       art: roh?.bild,
       bild: roh?.bild === "laden" ? "champselect" : ["champselect", "tab"].includes(roh?.bild) ? roh.bild : "anderes",
+      // Spielzeit in Sekunden und das Gold, das sie gerade hat. null und 0 heißen: nicht zu lesen
+      uhr: /^\d{1,2}:[0-5]\d$/.test(roh?.uhr) ? roh.uhr.split(":").reduce((m, x) => m * 60 + Number(x), 0) : null,
+      gold: Math.max(0, Math.min(9999, Math.round(Number(roh?.gold)) || 0)),
       ich: { champion: wort(roh?.ich?.champion), rolle: rollen.includes(roh?.ich?.rolle) ? roh.ich.rolle : "" },
       items: (Array.isArray(roh?.ich?.items) ? roh.ich.items : []).slice(0, 8).map(wort).filter(Boolean),
       team: liste(roh?.team), gegner: liste(roh?.gegner, roh?.bild === "tab")

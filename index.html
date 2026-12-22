@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="de" data-champion="Neeko">
+<html lang="de" data-champion="Neeko" data-bereich="zuhause">
 <head>
 <meta charset="utf-8">
 <title>Sharons Builds</title>
-<meta name="claude:search" content="Begleit-App für League of Legends auf dem Handy: Build, Runen und Ranglisten-Statistik für Neeko, Vex und Amumu. Aus einem Foto der Champion-Auswahl oder der Tab-Übersicht macht sie Hinweise zu Schuhen, Gegnern und dem nächsten Item. Kräftige Farbflächen je Champion, dazu die gezeichneten Kuscheltiere Berni, Twi und Polina als Begleiter.">
+<meta name="claude:search" content="Begleit-App für League of Legends auf dem Handy, freundlich für Anfängerinnen. Build, Runen und Einkaufshilfe für Neeko, Vex und Amumu, Hinweise aus einem Foto der Champion-Auswahl oder der Tab-Übersicht. Dazu Twis Schule mit Champion-Guides, Rundenplan, Gegner-Check, Quiz und Wörterbuch, ein Zuhause mit Herzen, Wochenzielen, Stickeralbum und Kleiderschrank für die gezeichneten Kuscheltiere Berni, Twi und Polina, und die Statistik der Saison.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#86e3b5">
+<meta name="theme-color" content="#ffc4d6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Builds">
@@ -14,49 +14,70 @@
 <link rel="apple-touch-icon" href="bilder/icon-180.png">
 <link rel="preload" href="schrift/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="bereiche.css">
 </head>
 <body>
-<div id="app">
+<div id="app" data-ansicht="zuhause">
   <header>
     <h1 class="nurleser">Sharons Builds</h1>
     <div id="champions" role="group" aria-label="Champion"></div>
-    <h2 id="statstitel">Deine Stats</h2>
+    <h2 id="titel"></h2>
     <div class="zeile">
       <span id="stand"></span>
       <div id="rollen" class="schalter" role="group" aria-label="Rolle"></div>
-      <span id="patch"></span>
-      <button type="button" id="neu" hidden>Neues Spiel</button>
+      <div id="teile" class="schalter" role="group" aria-label="Items oder Runen" style="--n:2">
+        <button type="button" data-teil="build">Items</button>
+        <button type="button" data-teil="runen">Runen</button>
+      </div>
+      <div id="imspiel" hidden>
+        <button type="button" id="kaufknopf" class="pille">Einkaufen</button>
+        <button type="button" data-erkannt>Teams</button>
+        <button type="button" data-neu>Neues Spiel</button>
+      </div>
     </div>
   </header>
 
   <main id="buehne">
-    <section class="tafel" id="build"><h2>Build</h2><div class="platz"></div></section>
+    <section class="tafel" id="build"><h2>Items</h2><div class="platz"></div></section>
     <section class="tafel" id="runen"><h2>Runen</h2><div class="platz"></div></section>
-    <section class="tafel" id="stats"><h2>Stats</h2><div class="platz"></div></section>
+    <section class="tafel" id="schule"><div class="platz"></div></section>
+    <section class="tafel" id="zuhause"><div class="platz"></div></section>
+    <section class="tafel" id="stats"><div class="platz"></div></section>
     <div id="scan" hidden><img alt="Dein Foto"></div>
   </main>
 
   <aside id="coach">
-    <img id="figur" src="bilder/berni.webp" alt="Berni" width="90" height="96">
-    <div class="blase"><div id="text" role="status"></div><button type="button" id="erkanntknopf" hidden>Was ich erkannt habe</button><button type="button" id="wochenknopf" hidden>Deine Woche ansehen</button></div>
+    <div id="figur"></div>
+    <div class="blase"><div id="text" role="status"></div>
+      <div class="knoepfe">
+        <button type="button" id="wochenknopf" class="pille" hidden>Deine Woche ansehen</button>
+        <button type="button" id="erkanntknopf" data-erkannt hidden>Teams ansehen</button>
+      </div>
+    </div>
   </aside>
 
   <div id="dock">
-    <nav class="schalter" id="ansichten" aria-label="Ansicht">
-      <button type="button" data-ansicht="build">Build</button>
-      <button type="button" data-ansicht="runen">Runen</button>
-      <button type="button" data-ansicht="stats">Stats</button>
+    <nav id="ansichten" aria-label="Bereiche">
+      <button type="button" data-ansicht="build"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L13.500 10.500"/><path d="M16.500 2.500l1.500 3.700 3.800 1.500-3.800 1.500-1.500 3.800L15 9.200l-3.800-1.500L15 6.200z"/><path d="M6.500 5.500v3M5 7h3M19.500 15.500v3M18 17h3"/></svg>Build</button>
+      <button type="button" data-ansicht="schule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.500L1.800 9.500 12 14.500l10.200-5z"/><path d="M6 11.800V17c3.300 2.700 8.700 2.700 12 0v-5.200M22.200 9.500V15"/></svg>Schule</button>
+      <button type="button" data-ansicht="zuhause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 10.800L12 3.500l8.500 7.300V20a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/><path d="M12 17.200c-2.700-2-3.700-3.200-3.700-4.500a1.900 1.900 0 0 1 3.700-.5 1.900 1.900 0 0 1 3.700.5c0 1.300-1 2.500-3.700 4.500z"/></svg>Zuhause</button>
+      <button type="button" data-ansicht="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20.500v-7M12 20.500V4M19 20.500V9"/></svg>Stats</button>
     </nav>
-    <label class="foto" id="fotoknopf"><input type="file" id="foto" accept="image/*" capture="environment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.2l1.6-2.5h6.4L16.800 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.200" r="3.400"/></svg>Foto</label>
-    <button type="button" class="foto" id="stopp" hidden>Stopp</button>
+    <label class="foto" id="fotoknopf"><input type="file" id="foto" accept="image/*" capture="environment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.200l1.600-2.500h6.400L16.800 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.200" r="3.400"/></svg><span>Foto</span></label>
+    <button type="button" class="foto" id="stopp" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Stopp</span></button>
   </div>
   <p id="pcTipp">Am PC geht auch ein Screenshot: mit Strg + V einfügen oder hier reinziehen.</p>
 </div>
 
+<dialog id="seite" class="blatt" aria-labelledby="seiteTitel">
+  <div class="s-kopf"><h2 id="seiteTitel"></h2><button type="button" class="schliessen" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div id="seiteInhalt"></div>
+</dialog>
+
 <dialog id="erkannt" class="blatt" aria-labelledby="erkanntTitel"><div>
   <h2 id="erkanntTitel">Was ich erkannt habe</h2>
   <div id="erkanntInhalt"></div>
-  <form method="dialog"><button class="haupt">Passt</button></form>
+  <form method="dialog"><button class="haupt">Passt</button><button class="leise" value="neu">Neues Spiel anfangen</button></form>
 </div></dialog>
 
 <dialog id="woche" aria-label="Deine Woche">

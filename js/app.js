@@ -5,7 +5,12 @@ import { verkleinere, werteAus, FEHLER } from "./foto.js";
 import { liesPortraits } from "./portraits.js";
 import { starteLive } from "./live.js";
 import { starteWoche } from "./woche.js";
-import { stand } from "./runden.js";
+import { stand, rundenSeite } from "./runden.js";
+import { figur } from "./figuren.js";
+import { oeffne } from "./blatt.js";
+import { einkaufSeite } from "./einkauf.js";
+import { alsNaechstes, laeuftSeit, lade, schlageAuf, stelleUhr, tafelSchule, tagestipp } from "./schule.js";
+import { oeffneZuhause, streichle, tafelZuhause } from "./zuhause.js";
 import * as A from "./ansicht.js";
 
 const $ = (id) => document.getElementById(id);
@@ -15,18 +20,21 @@ const [daten, spieler] = await Promise.all([hole("daten.json"), hole("spieler.js
   throw f;
 });
 // Fehlt eine davon, gibt es nur keinen Rückblick oder keine Match History
-const [woche, runden] = await Promise.all(["woche.json", "runden.json"].map((f) => hole(f).catch(() => null)));
+const [woche, runden, laden, post] = await Promise.all(["woche.json", "runden.json", "laden.json", "post.json"].map((f) => hole(f).catch(() => null)));
 // weg: Runden auf anderen Karten. Sie stehen nur drin, damit sie nicht noch einmal geholt werden.
-if (runden) runden.runden = runden.runden.filter((r) => !r.weg);
+// Was nach weniger als fünf Minuten vorbei ist, war ein Remake und zählt wie abgebrochen.
+if (runden) { runden.runden = runden.runden.filter((r) => !r.weg); for (const r of runden.runden) r.abgebrochen ||= r.dauer < 300; }
+let S = null; // Inhalte der Schule, kommen gleich nach
+lade("schule.json").then((x) => { S = x; male(); }, () => {});
 const logik = erzeugeLogik(daten);
 const SETUPS = daten.setups, CHAMPIONS = [...new Set(Object.values(SETUPS).map((s) => s.champion))];
-const ANSICHTEN = ["build", "runen", "stats"];
+const TITEL = { schule: "Twis Schule", zuhause: "Hallo Sharon!", stats: "Deine Stats" };
 const ruhig = matchMedia("(prefers-reduced-motion: reduce)"), breit = matchMedia("(min-width: 900px)");
 
 // ---------- Zustand, gemerkt auf diesem Gerät ----------
 // phase: 0 = vor dem Spiel, 1 = Champ Select fotografiert, 2 = im Spiel
-const neuerStand = (setup) => ({ setup, phase: 0, schuh: SETUPS[setup].schuhe, hat: [], foto: null, bekannt: { team: [], gegner: [] } });
-let z = neuerStand("Neeko Support"), ansicht = "build", stopper = null, meldung = null;
+const neuerStand = (setup) => ({ setup, phase: 0, schuh: SETUPS[setup].schuhe, hat: [], teile: [], gold: 1000, foto: null, bekannt: { team: [], gegner: [] } });
+let z = neuerStand("Neeko Support"), ansicht = "zuhause", teil = "build", stopper = null, meldung = null;
 // runde: Nummer der laufenden Runde. Bleibt, auch wenn Sharon zwischendurch woanders hinschaut.
 let runde = null, live = {};
 let nur = null; // Champion, nach dem die Match History gefiltert ist
@@ -37,6 +45,8 @@ try {
     if (SCHUHE.includes(alt.schuh)) neu.schuh = alt.schuh;
     if ([1, 2].includes(alt.phase)) neu.phase = alt.phase;
     if (Array.isArray(alt.hat)) neu.hat = alt.hat.filter((n) => weg.includes(n));
+    if (laden && Array.isArray(alt.teile)) neu.teile = alt.teile.filter((n) => laden.teile[n]);
+    if (Number.isInteger(alt.gold)) neu.gold = Math.max(0, Math.min(4000, alt.gold));
     if (alt.foto) { const f = logik.pruefe({ ...alt.foto }); if (f.bild !== "anderes") neu.foto = { bild: f.bild, team: f.team, gegner: f.gegner, live: !!alt.foto.live }; }
     if (alt.bekannt) { const { team, gegner } = logik.pruefe({ ...alt.bekannt, bild: "laden" }); neu.bekannt = { team, gegner }; }
     z = neu;
@@ -48,48 +58,68 @@ const merke = () => { try { localStorage.setItem("sharon-builds", JSON.stringify
 const setup = () => SETUPS[z.setup];
 const liste = () => logik.weg(setup(), z.schuh);
 const laeuft = () => z.phase === 2 || z.hat.length > 0;
+// Läuft schon etwas, geht es gleich beim Build weiter. Sonst sagen die drei erst mal Hallo.
+if (z.phase || z.hat.length) ansicht = "build";
 
 // ---------- Was Berni und Twi sagen ----------
 function hinweise() {
   if (meldung) return meldung;
-  if (ansicht === "stats" && !breit.matches) return A.hinweisStats({ spieler, live, woche });
+  if (ansicht === "stats") return A.hinweisStats({ spieler, live, woche });
+  if (ansicht === "schule") return S ? [{ titel: "Mein Tipp für heute", text: tagestipp(S) }] : [{ titel: "Hallo!", text: "Ich hole schnell meine Hefte." }];
   const l = liste(), dran = logik.naechstes(setup(), l, z.hat);
   if (laeuft() && !dran) return [{ titel: "Dein Build ist fertig", text: "Jetzt nur noch gewinnen!" }];
-  if (z.foto?.bild === "tab") return logik.hinweiseSpiel(setup(), z.foto.team, z.foto.gegner, dran === z.schuh, z.bekannt.gegner);
+  if (z.foto?.bild === "tab") {
+    const h = logik.hinweiseSpiel(setup(), z.foto.team, z.foto.gegner, dran === z.schuh, z.bekannt.gegner), gleich = alsNaechstes(S);
+    return gleich && h.length < 3 ? [...h, gleich] : h;
+  }
   if (laeuft()) return [{ titel: "Halte Tab und mach ein Foto", text: "Dann sag ich dir, wer gefährlich ist und wem du hilfst." }];
   if (z.foto) return logik.hinweiseAuswahl(setup(), z.foto.gegner);
-  return [{ titel: "Das ist dein Build", text: "Mach ein Foto der Champ Select oder vom Ladebildschirm." }];
+  return [{ titel: `Dein Build für Patch ${daten.patch}`, text: "Mach ein Foto der Champ Select oder vom Ladebildschirm." }];
 }
 
 // ---------- Anzeige ----------
 function male() {
+  if (laeuft()) teil = "build";
   const s = setup(), fokus = document.activeElement?.dataset?.item;
   const p = { setup: s, liste: liste(), hat: z.hat, laeuft: laeuft(), logik, namen: daten.namen, spieler, daten, live, woche, runden, nur };
   document.documentElement.dataset.champion = s.champion;
+  document.documentElement.dataset.bereich = ansicht;
   $("app").dataset.ansicht = ansicht;
+  $("app").dataset.teil = teil;
+  $("titel").textContent = TITEL[ansicht] || "";
   document.querySelectorAll("#champions button").forEach((b) => b.setAttribute("aria-pressed", b.textContent === s.champion));
 
   const rollen = Object.keys(SETUPS).filter((k) => SETUPS[k].champion === s.champion);
   $("rollen").style.cssText = `--n:${rollen.length};--i:${rollen.indexOf(z.setup)}`;
   $("rollen").innerHTML = rollen.map((k) => `<button type="button" data-setup="${A.esc(k)}" aria-pressed="${k === z.setup}">${A.esc(k.slice(s.champion.length + 1))}</button>`).join("");
-  $("ansichten").style.setProperty("--i", ANSICHTEN.indexOf(ansicht));
-  document.querySelectorAll("#ansichten button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.ansicht === ansicht));
-  $("neu").hidden = !z.phase && !z.hat.length;
-  $("patch").hidden = !$("neu").hidden;
+  $("teile").style.setProperty("--i", teil === "runen" ? 1 : 0);
+  document.querySelectorAll("#teile button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.teil === teil));
+  document.querySelectorAll("#ansichten button").forEach((b) => (b.dataset.ansicht === ansicht ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
 
-  $("build").lastElementChild.innerHTML = A.tafelBuild(p);
-  $("runen").lastElementChild.innerHTML = A.tafelRunen(p);
-  $("stats").lastElementChild.innerHTML = A.tafelStats(p);
+  // Gebaut wird nur, was gerade zu sehen ist
+  const tafel = (id, html) => { $(id).lastElementChild.innerHTML = ansicht === id || (id === "runen" && ansicht === "build") ? html() : ""; };
+  tafel("build", () => A.tafelBuild(p));
+  tafel("runen", () => A.tafelRunen(p));
+  if (ansicht !== "schule" || !$("fragtext")) tafel("schule", () => tafelSchule({ champions: CHAMPIONS }));
+  tafel("zuhause", () => tafelZuhause({ runden, post, meldung: meldung?.[0] }));
+  tafel("stats", () => A.tafelStats(p));
 
-  // Twi hilft vor dem Spiel, Polina kennt die Zahlen, sonst ist Berni da
-  const polina = meldung ? !!meldung[0].ergebnis : ansicht === "stats" && !breit.matches;
-  const wer = polina ? "Polina" : !meldung && z.foto?.bild === "champselect" && !laeuft() ? "Twi" : "Berni";
-  if ($("figur").alt !== wer) { $("figur").src = `bilder/${wer.toLowerCase()}.webp`; $("figur").alt = wer; }
+  // Twi hilft vor dem Spiel und in der Schule, Polina kennt die Zahlen, sonst ist Berni da
+  const polina = meldung ? !!meldung[0].ergebnis : ansicht === "stats";
+  const wer = polina ? "polina" : !meldung && (ansicht === "schule" || (z.foto?.bild === "champselect" && !laeuft())) ? "twi" : "berni";
+  const bild = figur(wer, undefined, wer[0].toUpperCase() + wer.slice(1));
+  if ($("figur").innerHTML !== bild) { $("figur").className = wer; $("figur").innerHTML = bild; }
   const text = A.blase(stopper ? [{ titel: "Ich schau mir dein Foto an", text: "Das kann einen Moment dauern." }] : hinweise());
   if ($("text").innerHTML !== text) $("text").innerHTML = text;
-  $("wochenknopf").hidden = !woche?.spiele || !!stopper || !!meldung || (!breit.matches && ansicht !== "stats");
-  $("erkanntknopf").textContent = z.foto?.live ? "Live aus deiner Runde" : "Was ich erkannt habe";
-  $("erkanntknopf").hidden = !z.foto || !!stopper || !!meldung || (ansicht === "stats" && !breit.matches);
+  // Im Spiel braucht sie weder Rolle noch Runen, dafür Einkaufen, Teams und Neues Spiel
+  const imBuild = ansicht === "build" && !stopper, spielt = ansicht === "build" && laeuft();
+  $("imspiel").hidden = !spielt;
+  $("rollen").hidden = $("teile").hidden = spielt;
+  $("kaufknopf").hidden = !laden;
+  document.querySelector("#imspiel [data-erkannt]").hidden = !z.foto;
+  $("wochenknopf").hidden = !woche?.spiele || !!stopper || !!meldung || ansicht !== "stats";
+  $("erkanntknopf").textContent = z.foto?.live ? "Live-Runde ansehen" : "Teams ansehen";
+  $("erkanntknopf").hidden = !imBuild || spielt || !z.foto || !!meldung;
   $("fotoknopf").querySelector("input").setAttribute("aria-label", laeuft() || z.phase ? "Spielstand fotografieren" : "Champ Select oder Ladebildschirm fotografieren");
   document.querySelector("meta[name=theme-color]").content = getComputedStyle(document.body).backgroundColor;
   if (fokus) document.querySelector(`[data-item="${CSS.escape(fokus)}"]`)?.focus({ preventScroll: true });
@@ -130,12 +160,17 @@ function verarbeite(roh, gesehen) {
     : sage("Ich erkenne zu wenige Gegner", "Alle zehn Champions müssen mit aufs Foto.");
   if (neu !== z.setup) z = neuerStand(neu);
   const s = setup(), { gegner, alle } = imSpiel ? logik.ergaenze(e, vorher) : { gegner: e.gegner, alle: e.gegner };
+  const vorherHat = z.hat.length;
   if (imSpiel) for (const x of e.items) {
     const n = [...s.weg.filter((w) => w !== "@"), ...SCHUHE].find((w) => logik.gleich(w, x));
     if (!n || z.hat.includes(n) || logik.istQuest(s, n)) continue;
     if (SCHUHE.includes(n)) z.hat = z.hat.filter((h) => !SCHUHE.includes(h));
     z.hat.push(n);
   }
+  // Uhr und Gold aus dem Bild, wenn sie zu lesen waren
+  if (imSpiel && e.uhr !== null) stelleUhr(e.uhr);
+  if (imSpiel && e.gold) z.gold = Math.min(4000, Math.round(e.gold / 50) * 50);
+  if (vorherHat !== z.hat.length) z.teile = [];
   // Gekaufte Schuhe bleiben, sonst entscheidet das Gegnerteam
   z.schuh = z.hat.find((h) => SCHUHE.includes(h)) || logik.schuhe(s, alle).item;
   z.phase = imSpiel ? 2 : 1;
@@ -146,7 +181,8 @@ function verarbeite(roh, gesehen) {
 async function foto(datei) {
   if (!datei || stopper) return;
   const mein = (stopper = new AbortController()), url = URL.createObjectURL(datei);
-  meldung = null; ansicht = "build";
+  meldung = null; ansicht = teil = "build";
+  scrollTo(0, 0);
   $("scan").firstElementChild.src = url;
   $("scan").hidden = $("stopp").hidden = false; $("fotoknopf").hidden = true;
   $("app").classList.add("sucht");
@@ -187,9 +223,10 @@ function beginne(r) {
   if (bekannt) return;
   const hat = mitten ? z.hat : [];
   z = neuerStand(neu);
+  if (r.dauer) stelleUhr(r.dauer);
   z.hat = hat; z.phase = 1; z.foto = { bild: "champselect", team: e.team, gegner: e.gegner, live: true }; z.bekannt = { team: e.team, gegner: e.gegner };
   z.schuh = hat.find((h) => SCHUHE.includes(h)) || logik.schuhe(setup(), e.gegner).item;
-  if (ansicht === "stats") ansicht = "build";
+  ansicht = "build";
 }
 function liveDaten(a) {
   if (a.falscherCode) { const [titel, text] = FEHLER.falscher_code; meldung = [{ titel, text }]; zeige(); return true; }
@@ -211,9 +248,8 @@ function liveDaten(a) {
 }
 
 // ---------- Bedienung ----------
-$("patch").textContent = `Patch ${daten.patch}`;
 $("stand").textContent = runden?.stand ? `Stand ${stand(runden.stand)}` : "";
-$("champions").innerHTML = CHAMPIONS.map((c) => `<button type="button">${A.esc(c)}</button>`).join("");
+$("champions").innerHTML = CHAMPIONS.map((c) => `<button type="button" data-c="${A.esc(c)}">${A.esc(c)}</button>`).join("");
 function waehle(name) {
   if (name === z.setup || !SETUPS[name]) return;
   stopper?.abort();
@@ -226,14 +262,36 @@ function waehleChampion(c) {
 }
 $("champions").onclick = (e) => { const b = e.target.closest("button"); if (b) waehleChampion(b.textContent); };
 $("rollen").onclick = (e) => { const b = e.target.closest("[data-setup]"); if (b) waehle(b.dataset.setup); };
+const gehZu = (neu) => { ansicht = neu; meldung = null; nur = null; uebergang(() => { male(); scrollTo(0, 0); $("buehne").scrollTop = 0; }); };
 $("ansichten").onclick = (e) => {
   const b = e.target.closest("button");
   if (!b) return;
-  if (b.dataset.ansicht !== ansicht) { ansicht = b.dataset.ansicht; meldung = null; nur = null; uebergang(() => { male(); scrollTo(0, 0); }); }
+  if (b.dataset.ansicht !== ansicht) gehZu(b.dataset.ansicht);
   else scrollTo({ top: 0, behavior: ruhig.matches ? "auto" : "smooth" });
 };
+$("teile").onclick = (e) => { const b = e.target.closest("[data-teil]"); if (b && b.dataset.teil !== teil) { teil = b.dataset.teil; zeige(); } };
+
+// ---------- Schule und Zuhause ----------
+const fuerSchule = () => ({ S, setup: setup(), name: z.setup, daten, logik, foto: z.foto, rang: (live.rang || woche?.rang || spieler).rang, runden: runden?.runden, fertig: male });
+$("schule").onclick = (e) => { const b = e.target.closest("[data-seite]"); if (b) schlageAuf(b.dataset.seite, fuerSchule()); };
+$("schule").onsubmit = (e) => { e.preventDefault(); const f = $("fragtext"), t = f.value.trim(); f.value = ""; f.blur(); schlageAuf("frage", fuerSchule(), t); };
+$("zuhause").onclick = (e) => {
+  const f = e.target.closest("[data-figur]"), b = e.target.closest("[data-seite]");
+  if (f) return streichle(f, ruhig);
+  if (b) oeffneZuhause(b.dataset.seite, { runden, post, fertig: male });
+};
+
+// ---------- Einkaufshilfe ----------
+$("kaufknopf").onclick = () => oeffne(einkaufSeite({
+  figur: figur("berni"),
+  lies: () => { const ziel = logik.naechstes(setup(), liste(), z.hat); return { laden, setup: setup(), ziel, zielName: ziel && daten.namen[ziel], gold: z.gold, hab: z.teile, anfang: !z.hat.length && (laeuftSeit() ?? 0) < 120 }; },
+  aendere: ({ gold = z.gold, hab = z.teile, fertig = null }) => { z.gold = gold; z.teile = hab; if (fertig) { z.hat.push(fertig); z.phase ||= 2; } merke(); male(); }
+}));
+
 // Tipp auf einen Champion filtert seine Runden, nochmal tippen zeigt wieder alle
 $("stats").onclick = (e) => {
+  const einzeln = e.target.closest("[data-runde]");
+  if (einzeln) { const r = runden.runden.find((x) => x.zeit === Number(einzeln.dataset.runde)); return r && oeffne(rundenSeite(r, runden.runden)); }
   const b = e.target.closest("[data-champ]");
   if (!b) return;
   const c = b.dataset.champ;
@@ -242,13 +300,14 @@ $("stats").onclick = (e) => {
   document.querySelector(`#stats [data-champ="${CSS.escape(c || "Neeko")}"]`)?.focus({ preventScroll: true });
   if (nur) document.querySelector("#stats .verlauf")?.scrollIntoView({ block: "start", behavior: ruhig.matches ? "auto" : "smooth" });
 };
-$("neu").onclick = () => { stopper?.abort(); ansicht = "build"; aendere(() => { z = neuerStand(z.setup); }); };
+const neuesSpiel = () => { stopper?.abort(); stelleUhr(null); aendere(() => { z = neuerStand(z.setup); }); };
+document.querySelector("[data-neu]").onclick = neuesSpiel;
 $("stopp").onclick = () => stopper?.abort();
 $("foto").onchange = (e) => { const d = e.target.files[0]; e.target.value = ""; foto(d); };
 $("build").onclick = (e) => {
   const n = e.target.closest("[data-item]")?.dataset.item;
   if (!n || stopper) return;
-  aendere(() => { z.hat = z.hat.includes(n) ? z.hat.filter((x) => x !== n) : [...z.hat, n]; });
+  aendere(() => { z.hat = z.hat.includes(n) ? z.hat.filter((x) => x !== n) : [...z.hat, n]; z.teile = []; });
   bleibWach();
 };
 
@@ -256,7 +315,7 @@ $("build").onclick = (e) => {
 let start = null;
 $("buehne").addEventListener("touchstart", (e) => { start = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
 $("buehne").addEventListener("touchend", (e) => {
-  if (!start || breit.matches || stopper || ansicht === "stats") { start = null; return; }
+  if (!start || breit.matches || stopper || ansicht !== "build") { start = null; return; }
   const dx = e.changedTouches[0].clientX - start.clientX, dy = e.changedTouches[0].clientY - start.clientY;
   start = null;
   const i = CHAMPIONS.indexOf(setup().champion) + (dx < 0 ? 1 : -1);
@@ -273,12 +332,12 @@ addEventListener("drop", (e) => { e.preventDefault(); document.body.classList.re
 $("wochenknopf").onclick = () => starteWoche(woche, ruhig);
 
 // Blatt mit den erkannten Teams
-$("erkanntknopf").onclick = () => { $("erkanntTitel").textContent = $("erkanntknopf").textContent; $("erkanntInhalt").innerHTML = A.erkannt({ foto: z.foto, setup: setup(), hat: z.hat, namen: daten.namen, logik }); $("erkannt").showModal(); };
+$("erkannt").addEventListener("close", (e) => { if (e.target.returnValue === "neu") { e.target.returnValue = ""; neuesSpiel(); } });
+document.querySelectorAll("[data-erkannt]").forEach((b) => { b.onclick = () => { $("erkanntTitel").textContent = z.foto?.live ? "Live aus deiner Runde" : "Was ich erkannt habe"; $("erkanntInhalt").innerHTML = A.erkannt({ foto: z.foto, setup: setup(), hat: z.hat, namen: daten.namen, logik }); $("erkannt").showModal(); }; });
 document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) { const r = d.getBoundingClientRect(); if (e.clientY < r.top || e.clientX < r.left || e.clientX > r.right) d.close(); } }));
 
 // Fehlt ein kleines Item-Bild in der Match History, bleibt der Platz leer. Fehlt ein Originalbild, kommt das gezeichnete Symbol zurück
 document.addEventListener("error", (e) => { if (e.target?.dataset && "klein" in e.target.dataset) return e.target.remove(); const n = e.target?.dataset?.bild; if (n && bilder[n]) { delete bilder[n]; male(); } }, true);
-breit.addEventListener("change", male);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => male());
 
 male();

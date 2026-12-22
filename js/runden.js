@@ -1,6 +1,9 @@
 // Match History und die Zahlen daraus. Ist ein Champion gewählt, zählt nur er.
 import { esc } from "./ansicht.js";
 import { portraet } from "./bilder.js";
+import { herzenFuer, lob, schnitt, tipp } from "./ziele.js";
+import { zeichen } from "./zeichen.js";
+import { figur } from "./figuren.js";
 
 const ZONE = { timeZone: "Europe/Berlin" };
 const tag = (ms) => new Intl.DateTimeFormat("de-DE", { ...ZONE, weekday: "long", day: "numeric", month: "long" }).format(ms);
@@ -21,27 +24,41 @@ export function zahlen(l) {
     [String(beste), beste === 1 ? "Sieg am Stück" : "Siege am Stück"],
     [String(Math.max(...g.map((r) => r.a))), "Assists in einer Runde"],
     [String(Math.max(...g.map((r) => r.k))), "Kills in einer Runde"],
-    std >= 1 ? [komma(std), "Stunden gespielt"] : [String(Math.round(std * 60)), "Minuten gespielt"]
+    std >= 1 ? [std < 20 ? komma(std) : String(Math.round(std)), "Stunden gespielt"] : [String(Math.round(std * 60)), "Minuten gespielt"]
   ].filter(Boolean);
 }
 
+const items = (r) => (r.items || []).filter((i) => i > 0).map((i) => `<img src="bilder/items/${Number(i)}.png" alt="" width="26" height="26" loading="lazy" data-klein>`).join("");
+const wort = (r) => (r.abgebrochen ? "Abgebrochen" : r.sieg ? "Sieg" : "Niederlage");
+const auszeichnung = (r) => (r.abgebrochen ? "" : r.mehr >= 3 ? MEHR[r.mehr] : !r.d ? "Kein Tod" : r.mehr === 2 ? MEHR[2] : "");
 function karte(r) {
-  const art = r.abgebrochen ? "ab" : r.sieg ? "sieg" : "nieder", wort = r.abgebrochen ? "Abgebrochen" : r.sieg ? "Sieg" : "Niederlage";
-  const lob = r.abgebrochen ? "" : r.mehr >= 3 ? MEHR[r.mehr] : !r.d ? "Kein Tod" : r.mehr === 2 ? MEHR[2] : "";
-  const items = (r.items || []).filter((i) => i > 0).map((i) => `<img src="bilder/items/${Number(i)}.png" alt="" width="26" height="26" loading="lazy" data-klein>`).join("");
-  return `<li class="runde ${art}">${portraet(r.champion)}
-    <span class="r-was"><span><b>${wort}</b>${lob ? `<em>${lob}</em>` : ""}</span><span>${esc(r.modus)}, ${Math.max(1, Math.round(r.dauer / 60))} Min.</span></span>
+  const art = r.abgebrochen ? "ab" : r.sieg ? "sieg" : "nieder", stolz = auszeichnung(r), bilder = items(r);
+  return `<li><button type="button" class="runde ${art}" data-runde="${Number(r.zeit)}">${portraet(r.champion)}
+    <span class="r-was"><span><b>${wort(r)}</b>${stolz ? `<em>${stolz}</em>` : ""}</span><span>${esc(r.modus)}, ${Math.max(1, Math.round(r.dauer / 60))} Min.</span></span>
     <span class="r-kda"><b>${r.k}/${r.d}/${r.a}</b>${typeof r.beteiligung === "number" && !r.abgebrochen ? `<span>${Math.round(r.beteiligung * 100)} % Beteiligung</span>` : ""}</span>
-    ${items ? `<span class="r-items">${items}</span>` : ""}</li>`;
+    ${bilder ? `<span class="r-items">${bilder}</span>` : ""}</button></li>`;
+}
+
+// Eine Runde im Einzelnen: Lob, ein Tipp, beide Teams und ein paar Zahlen
+export function rundenSeite(r, alle) {
+  const m = schnitt(alle, r), n = herzenFuer(r), ort = { top: "Oben", jungle: "Jungle", mid: "Mitte", adc: "ADC", support: "Support" };
+  const team = (titel, l, eigene) => (l?.length ? `<div><h3>${titel}</h3><ul>${l.map((c) => `<li>${portraet(c)}${eigene && c === r.champion ? `<mark>${esc(c)}</mark>` : `<b>${esc(c)}</b>`}</li>`).join("")}</ul></div>` : "");
+  const werte = [[r.wards, "Augen gestellt"], [r.kontroll, r.kontroll === 1 ? "Kontroll-Auge" : "Kontroll-Augen"], [r.ausgewichen, "Mal ausgewichen"], [r.cc, "Sek. Gegner gestoppt"], [r.drachen, r.drachen === 1 ? "Drache" : "Drachen"], [r.cs, "Minions und Monster"]].filter(([x]) => typeof x === "number");
+  return { titel: r.sieg && !r.abgebrochen ? `Sieg mit ${r.champion}!` : `Runde mit ${r.champion}`, farbe: ["Neeko", "Vex", "Amumu"].includes(r.champion) ? r.champion : "eis", male: () => `<div class="einzeln"><b>${r.k}/${r.d}/${r.a}</b>${n ? `<span class="plus" aria-label="${n} Herzen">${zeichen("herz")} ${n}</span>` : ""}<p>${r.sieg ? "" : `${wort(r)}, `}${esc(r.modus)}${ort[r.rolle] ? `, ${ort[r.rolle]}` : ""}, ${Math.max(1, Math.round(r.dauer / 60))} Min.<br>${esc(tag(r.zeit))}</p></div>
+    ${r.abgebrochen ? "<p>Die Runde wurde gleich am Anfang abgebrochen. Sie zählt nirgends mit.</p>" : `<div class="merke gutgemacht">${figur("polina")}<p><b>Das war stark</b>${esc(lob(r, m))}</p></div><div class="merke">${figur("twi")}<p><b>Für nächstes Mal</b>${esc(tipp(r, m))}</p></div>`}
+    ${items(r) ? `<p class="r-items gross">${items(r)}</p>` : ""}
+    ${r.stand ? `<p class="stand"><b>${r.stand[0]}</b> Kills für euch, <b>${r.stand[1]}</b> für die anderen</p>` : ""}
+    <div class="teams">${team("Dein Team", r.team, true)}${team("Gegner", r.gegner)}</div>
+    ${werte.length && !r.abgebrochen ? `<dl class="kacheln klein">${werte.map(([x, t]) => `<div><dt>${esc(t)}</dt><dd>${x}</dd></div>`).join("")}</dl>` : ""}` };
 }
 
 export function verlauf(daten, nur, jetzt = Date.now()) {
   if (!daten?.runden?.length) return "";
-  const l = daten.runden.filter((r) => !nur || r.champion === nur).slice(0, 40), z = zahlen(l);
+  const passend = daten.runden.filter((r) => !nur || r.champion === nur), l = passend.slice(0, 40), z = zahlen(passend);
   const heute = tag(jetzt), gestern = tag(jetzt - 864e5), tage = new Map();
   for (const r of l) { const t = tag(r.zeit); tage.set(t, [...(tage.get(t) || []), r]); }
   const name = (t) => (t === heute ? "Heute" : t === gestern ? "Gestern" : t);
-  return `<div class="verlauf"><div class="v-kopf"><h3>${nur ? `Runden mit ${esc(nur)}` : "Deine letzten Runden"}</h3>${nur ? '<button type="button" data-champ="">Alle zeigen</button>' : ""}</div>
+  return `<div class="verlauf"><div class="v-kopf"><h3>${nur ? `Runden mit ${esc(nur)}` : "Deine Saison"}</h3>${nur ? '<button type="button" data-champ="">Alle zeigen</button>' : ""}</div>
     ${l.length ? `<dl class="kacheln">${z.map(([w, t]) => `<div><dt>${esc(t)}</dt><dd>${esc(w)}</dd></div>`).join("")}</dl>
     ${[...tage].map(([t, rs]) => `<section><h4>${esc(name(t))}</h4><ul class="runden-liste">${rs.map(karte).join("")}</ul></section>`).join("")}` : `<p class="leer">In dieser Saison war ${esc(nur)} nicht dabei.</p>`}</div>`;
 }

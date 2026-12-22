@@ -2,7 +2,9 @@
 
 Build-App für League of Legends mit Berni, Twi und Polina. Champions: Neeko (Mid, Support), Vex (Mid, Support), Amumu (Support).
 
-Reine Webseite ohne Bauschritt: ES-Module, CSS und vier JSON-Dateien mit den Daten.
+Vier Bereiche: **Build** (Items, Runen, Fotos, Einkaufen) mit Berni, **Schule** mit Twi, **Zuhause** mit allen dreien und **Stats** mit Polina.
+
+Reine Webseite ohne Bauschritt: ES-Module, CSS und JSON-Dateien mit den Daten.
 
 ## Dateien
 
@@ -14,8 +16,16 @@ Reine Webseite ohne Bauschritt: ES-Module, CSS und vier JSON-Dateien mit den Dat
 | `konfig.js` | Adresse des Dienstes für Fotos und laufende Runden |
 | `js/logik.js` | Regeln für Schuhe, nächstes Item und Hinweise |
 | `js/woche.js`, `js/runden.js` | Wochenrückblick und Match History |
-| `js/ansicht.js`, `js/app.js`, `stil.css`, `index.html` | Oberfläche und Bedienung |
-| `js/foto.js`, `js/auftrag.js` | Foto verkleinern und auswerten |
+| `js/ansicht.js`, `js/app.js`, `js/blatt.js`, `stil.css`, `bereiche.css`, `index.html` | Oberfläche und Bedienung |
+| `schule.json`, `js/schule.js`, `js/quiz.js` | Twis Schule: Hefte je Champion, Rundenplan, Gegner-Check, Quiz, Wörterbuch |
+| `champions.json`, `bilder/champions/`, `bilder/faehigkeiten/` | Fähigkeiten aller Champions auf Deutsch, Porträts und Symbole |
+| `js/frage.js` | „Frag Twi“ über den Dienst |
+| `laden.json`, `js/einkauf.js`, `bilder/teile/` | Einkaufshilfe: Preise und Bauteile der Items |
+| `js/ziele.js` | Herzen, Level, Wochenziele, Sticker, Lob und Tipps, alles ausgerechnet aus `runden.json` |
+| `js/zuhause.js`, `js/figuren.js`, `js/zeichen.js` | Zimmer, Album, Kleiderschrank und alle Zeichnungen |
+| `post.json` | Eine Nachricht an Sharon. Steht bei `text` etwas, liegt Zuhause ein Brief. Achtung: Das Repository ist öffentlich, jeder kann sie lesen. |
+| `werkzeug/wissen_*`, `.github/workflows/wissen.yml` | Holt Fähigkeiten, Items und Preise nach einem Patch neu und baut sie ein |
+| `js/foto.js`, `js/auftrag.js` | Foto verkleinern und auswerten, Aufträge an Claude |
 | `js/portraits.js`, `bilder/portraits.json` | Erkennt die Champions im Tab-Foto direkt auf dem Gerät, mit den geschulten Daten |
 | `werkzeug/portraits_*.py`, `.github/workflows/portraits.yml` | Holt die Porträts aus dem Spiel und schult die Erkennung neu, zum Beispiel nach neuen Champions oder Skins: Actions > Porträts > „Run workflow“ |
 | `js/live.js`, `js/dienst.js` | Laufende Runde abfragen, Verbindung mit Zugangscode |
@@ -24,7 +34,7 @@ Reine Webseite ohne Bauschritt: ES-Module, CSS und vier JSON-Dateien mit den Dat
 | `bilder/` | Berni, Twi und Polina, App-Icons, kleine Item-Bilder in `items/` |
 | `sw.js`, `manifest.json` | Installation und Offline-Betrieb |
 | `werkzeug/`, `.github/workflows/seite.yml` | Holt die Statistik und stellt die App online |
-| `dienst/` | Dienst für Cloudflare: Fotos und laufende Runden |
+| `dienst/` | Dienst für Cloudflare: Fotos, Fragen an Twi und laufende Runden |
 | `pruefe.mjs` | Prüft Daten und Regeln: `node pruefe.mjs` |
 
 ## Teil 1: GitHub
@@ -43,23 +53,23 @@ GitHub holt die Zahlen jetzt jede halbe Stunde zwischen 7 und 1 Uhr nachts und s
 
 ## Teil 2: Cloudflare
 
-Nur nötig für die Foto-Auswertung und das Erkennen laufender Runden. Der Dienst läuft auf den Servern von Cloudflare, nicht auf dem eigenen PC, und braucht keinen Tunnel.
+Nur nötig für die Foto-Auswertung, „Frag Twi“ und das Erkennen laufender Runden. Der Dienst läuft auf den Servern von Cloudflare, nicht auf dem eigenen PC, und braucht keinen Tunnel.
 
 1. Bei Cloudflare unter Workers & Pages > Create application > „Import a repository“ das Repository `sharons-builds` auswählen.
 2. Name: `sharon-dienst`. Root directory (Path): `dienst`. Dann Deploy. Den Zähler-Speicher legt Cloudflare selbst an.
 3. Im Worker unter Settings > Variables and Secrets als Secret eintragen:
    - `ZUGANGSCODE`: ein selbst gewählter, langer Code für Sharons Handy
-   - `ANTHROPIC_API_KEY`: für die Fotos, aus der Claude Console (platform.claude.com). Dort auch ein Ausgabenlimit setzen.
+   - `ANTHROPIC_API_KEY`: für Fotos und Fragen, aus der Claude Console (platform.claude.com). Dort auch ein Ausgabenlimit setzen.
    - `RIOT_KEY` und `RIOT_ID`: wie bei GitHub, für laufende Runden
 4. Die Adresse des Workers in `konfig.js` bei `DIENST` eintragen (seit dem 22.12.2026 erledigt).
 5. Beim ersten Öffnen fragt die App nach dem Zugangscode und merkt ihn sich.
 
-Der Dienst nimmt höchstens 60 Fotos am Tag an und speichert keine. Nach 20 falschen Codes ist für den Anschluss bis zum nächsten Tag Schluss. Ändert sich etwas im Ordner `dienst`, spielt Cloudflare es von selbst ein.
+Der Dienst nimmt höchstens 60 Fotos und 60 Fragen am Tag an und speichert nichts davon. Nach 20 falschen Codes ist für den Anschluss bis zum nächsten Tag Schluss. Ändert sich etwas im Ordner `dienst`, spielt Cloudflare es von selbst ein.
 
 ## Was die App im Spiel macht
 
 - **Foto vor dem Spiel:** Champ Select oder Ladebildschirm. Im Ladebildschirm stehen alle zehn Champions fest.
-- **Foto vom Tab:** nächstes Item, größte Gefahr und wem Sharon hilft. Gegner, die gerade nicht zu sehen sind, haben dort ein Fragezeichen. Darunter ist das Porträt nur abgedunkelt, deshalb erkennt die App den Champion auf dem Handy am Porträt. Geschult ist das mit den Porträts aus dem Spiel, alle Champions mit allen Skins. Ist ein Porträt nicht klar genug, nennt sie die Rolle, zum Beispiel „Achtung, der Jungler“.
+- **Foto vom Tab:** nächstes Item, größte Gefahr und wem Sharon hilft. Sind Uhr und Gold im Bild, stellt sich der Rundenplan danach, und die Einkaufshilfe kennt das Gold. Gegner, die gerade nicht zu sehen sind, haben dort ein Fragezeichen. Darunter ist das Porträt nur abgedunkelt, deshalb erkennt die App den Champion auf dem Handy am Porträt. Geschult ist das mit den Porträts aus dem Spiel, alle Champions mit allen Skins. Ist ein Porträt nicht klar genug, nennt sie die Rolle, zum Beispiel „Achtung, der Jungler“.
 - **Schuhe:** Sie wechseln nur, wenn mindestens vier von fünf Gegnern dieselbe Schadensart haben und mindestens drei davon viel aushalten. Gegen Squishies bleiben Zauberschuhe besser. Amumu wechselt schon bei vier Magiern.
 - **Laufende Runde:** Ist die App offen, fragt sie alle 30 Sekunden nach. Startet eine Runde, stellen sich Champion, Schuhe und Matchup selbst ein, danach kommt das Ergebnis. Riot hat angekündigt, diese Abfrage abzuschalten. Antwortet sie nicht mehr, steht das unter „Stats“, und alles andere läuft weiter.
 
@@ -76,7 +86,8 @@ Seite in Safari öffnen, Teilen antippen, dann „Zum Home-Bildschirm“.
 | Matchups Neeko Mid | OP.GG, Emerald und höher, nur fünf Gegner |
 | Zweite Meinung Neeko Support (`gegenprobe`) | U.GG, Emerald und höher |
 | Sharons Stats | OP.GG |
-| Deine Woche, Match History | Riot (die letzten 40 Runden), bis dahin OP.GG vom 22.12.2026 (19 Runden) |
+| Deine Woche, Match History, Herzen, Sticker | Riot, alle Runden seit dem 8. Januar 2026 |
+| Fähigkeiten, Items, Preise | Riot Data Dragon |
 | Wer viel aushält (`zaeh`) | Riots Klassen Tank und Kämpfer, ohne Yasuo, Yone, Master Yi, Nilah und Jayce |
 
 Für Vex Support gibt es keine Matchups, weil dort zu wenige Spiele zusammenkommen.
