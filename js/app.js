@@ -16,6 +16,8 @@ const [daten, spieler] = await Promise.all([hole("daten.json"), hole("spieler.js
 });
 // Fehlt eine davon, gibt es nur keinen Rückblick oder keine Match History
 const [woche, runden] = await Promise.all(["woche.json", "runden.json"].map((f) => hole(f).catch(() => null)));
+// weg: Runden auf anderen Karten. Sie stehen nur drin, damit sie nicht noch einmal geholt werden.
+if (runden) runden.runden = runden.runden.filter((r) => !r.weg);
 const logik = erzeugeLogik(daten);
 const SETUPS = daten.setups, CHAMPIONS = [...new Set(Object.values(SETUPS).map((s) => s.champion))];
 const ANSICHTEN = ["build", "runen", "stats"];

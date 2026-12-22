@@ -1,13 +1,15 @@
-// Holt Sharons letzte Runden und ihren Rang von Riot. Schreibt woche.json (Rückblick) und
+// Holt Sharons Runden dieser Saison und ihren Rang von Riot. Schreibt woche.json (Rückblick) und
 // runden.json (Match History) und lädt fehlende Item-Bilder nach bilder/items.
 // Läuft automatisch über GitHub. Braucht RIOT_KEY und RIOT_ID (Name#Kürzel) als Geheimnisse.
 // Klappt der Abruf nicht, bleibt der Stand, der schon online ist.
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { CHAMPIONS } from "../js/champions.js";
 import { fasseZusammen } from "./woche.mjs";
 
 const ort = (f) => new URL(`../${f}`, import.meta.url);
-const VERLAUF = 40; // so viele Runden zeigt die Match History
+const HOECHSTENS = 600; // so viele Runden bleiben gespeichert
+const SAISON = Math.floor(Date.UTC(2026, 0, 8) / 1000); // Beginn der Saison 2026
 const { SEITE } = process.env;
 // Beim Kopieren rutscht leicht ein Leerzeichen oder Zeilenumbruch mit
 const [RIOT_KEY, RIOT_ID] = [process.env.RIOT_KEY, process.env.RIOT_ID].map((x) => (x || "").trim());
@@ -17,7 +19,7 @@ const klein = (n) => String(n).toLowerCase().replace(/[^a-z]/g, "");
 const ANDERS = { monkeyking: "Wukong", nunu: "Nunu & Willump", renata: "Renata Glasc" };
 const champion = (n) => ANDERS[klein(n)] || CHAMPIONS.find((c) => klein(c) === klein(n)) || n;
 const warte = (ms) => new Promise((ok) => setTimeout(ok, ms));
-const schreibe = (f, w) => writeFileSync(ort(f), `${JSON.stringify(w, null, 2)}\n`);
+const schreibe = (f, w) => writeFileSync(ort(f), f === "runden.json" ? `{"stand":${JSON.stringify(w.stand)},"runden":[\n${w.runden.map((r) => JSON.stringify(r)).join(",\n")}\n]}\n` : `${JSON.stringify(w, null, 2)}\n`);
 const MODUS = { 420: "Rangliste", 440: "Flex", 400: "Normal", 430: "Normal", 480: "Normal", 490: "Normal", 700: "Clash" };
 
 async function riot(host, pfad, versuch = 0) {
@@ -29,37 +31,61 @@ async function riot(host, pfad, versuch = 0) {
   return r.json();
 }
 
-export async function hole(jetzt = Date.now()) {
+// Kurze Kennung statt der echten Spielnummer. Sie reicht, um eine Runde nicht doppelt zu holen.
+const kennung = (id) => createHash("sha256").update(id).digest("hex").slice(0, 10);
+const ROLLE = { TOP: "top", JUNGLE: "jungle", MIDDLE: "mid", BOTTOM: "adc", UTILITY: "support" }, REIHE = Object.values(ROLLE);
+const rund = (x, stellen = 0) => (typeof x === "number" && Number.isFinite(x) ? Math.round(x * 10 ** stellen) / 10 ** stellen : undefined);
+
+// Alles, was die App über eine Runde wissen will. Von anderen Spielern kommen nur die Champions mit, keine Namen.
+export function kurz(nr, info, puuid) {
+  const s = info.participants.find((p) => p.puuid === puuid);
+  // Nur Runden auf der Kluft der Beschwörer (Karte 11). Eigene Spiele (Modus 0) darf man laut Riot nicht öffentlich zeigen
+  if (!s || info.mapId !== 11 || info.queueId === 0) return { nr, weg: true };
+  const c = s.challenges || {}, mein = info.participants.filter((p) => p.teamId === s.teamId), andere = info.participants.filter((p) => p.teamId !== s.teamId);
+  const liste = (l) => [...l].sort((x, y) => REIHE.indexOf(ROLLE[x.teamPosition]) - REIHE.indexOf(ROLLE[y.teamPosition])).map((p) => champion(p.championName));
+  const kills = (l) => l.reduce((n, p) => n + p.kills, 0);
+  return {
+    nr, zeit: info.gameStartTimestamp, modus: MODUS[info.queueId] || "Andere", champion: champion(s.championName), rolle: ROLLE[s.teamPosition] || "", sieg: s.win, abgebrochen: !!s.gameEndedInEarlySurrender, dauer: info.gameDuration,
+    k: s.kills, d: s.deaths, a: s.assists, beteiligung: rund(c.killParticipation, 2), mehr: s.largestMultiKill, mehrfach: s.doubleKills + s.tripleKills + s.quadraKills + s.pentaKills,
+    items: [s.item0, s.item1, s.item2, s.item3, s.item4, s.item5].filter((i) => i > 0), stand: [kills(mein), kills(andere)],
+    team: liste(mein), gegner: liste(andere),
+    cs: s.totalMinionsKilled + s.neutralMinionsKilled, sicht: s.visionScore, wards: s.wardsPlaced, kontroll: s.detectorWardsPlaced, wardsWeg: s.wardsKilled,
+    schaden: rund(c.teamDamagePercentage, 2), cc: s.timeCCingOthers, fest: rund(c.enemyChampionImmobilizations), schutz: rund((s.totalDamageShieldedOnTeammates || 0) + (s.totalHealsOnTeammates || 0)),
+    gerettet: rund(c.saveAllyFromDeath), ausgewichen: rund(c.skillshotsDodged), getroffen: rund(c.skillshotsHit), drachen: rund(c.dragonTakedowns), tuerme: rund(c.turretTakedowns), lebt: s.longestTimeSpentLiving, knapp: rund(c.survivedSingleDigitHpCount)
+  };
+}
+
+// alt: Runden, die schon da sind. Geholt werden nur neue, beim ersten Mal die ganze Saison.
+export async function hole(alt = [], jetzt = Date.now()) {
   const [name, kuerzel] = RIOT_ID.split("#").map((t) => encodeURIComponent(t.trim()));
   const { puuid } = await riot("europe", `/riot/account/v1/accounts/by-riot-id/${name}/${kuerzel}`);
-  const seit = Math.floor((jetzt - 7 * 864e5) / 1000), liste = `/lol/match/v5/matches/by-puuid/${puuid}/ids`;
-  // Alles aus der letzten Woche und mindestens die letzten Runden für die Match History
-  const ids = new Set([...(await riot("europe", `${liste}?startTime=${seit}&count=100`)), ...(await riot("europe", `${liste}?count=${VERLAUF}`))]);
-  const runden = [];
-  for (const id of ids) {
-    const { info } = await riot("europe", `/lol/match/v5/matches/${id}`);
-    const s = info.participants.find((p) => p.puuid === puuid), c = s?.challenges || {};
-    // Nur Runden auf der Kluft der Beschwörer (Karte 11). Eigene Spiele (Modus 0) darf man laut Riot nicht öffentlich zeigen
-    if (s && info.mapId === 11 && info.queueId !== 0) runden.push({
-      zeit: info.gameStartTimestamp, champion: champion(s.championName), sieg: s.win, abgebrochen: !!s.gameEndedInEarlySurrender,
-      k: s.kills, d: s.deaths, a: s.assists, beteiligung: c.killParticipation, cc: s.timeCCingOthers, wards: s.wardsPlaced,
-      gerettet: c.saveAllyFromDeath, mehrfach: s.doubleKills + s.tripleKills + s.quadraKills + s.pentaKills,
-      modus: MODUS[info.queueId] || "Andere", dauer: info.gameDuration, mehr: s.largestMultiKill,
-      items: [s.item0, s.item1, s.item2, s.item3, s.item4, s.item5].filter((i) => i > 0)
-    });
+  const da = new Map(alt.filter((r) => r.nr).map((r) => [r.nr, r])), neu = [];
+  for (let start = 0; start < HOECHSTENS; start += 100) {
+    const ids = await riot("europe", `/lol/match/v5/matches/by-puuid/${puuid}/ids?startTime=${SAISON}&start=${start}&count=100`);
+    neu.push(...ids.filter((id) => !da.has(kennung(id))));
+    if (ids.length < 100) break;
+  }
+  for (const [i, id] of neu.entries()) {
+    try {
+      const { info } = await riot("europe", `/lol/match/v5/matches/${id}`);
+      da.set(kennung(id), kurz(kennung(id), info, puuid));
+    } catch (f) {
+      if (!i) throw f;
+      console.log(`::warning::Nach ${i} von ${neu.length} neuen Runden abgebrochen, der Rest kommt beim nächsten Mal: ${f.message}`);
+      break;
+    }
     await warte(60);
   }
   const e = (await riot("euw1", `/lol/league/v4/entries/by-puuid/${puuid}`)).find((x) => x.queueType === "RANKED_SOLO_5x5");
   const hoch = e && ["MASTER", "GRANDMASTER", "CHALLENGER"].includes(e.tier);
-  runden.sort((x, y) => y.zeit - x.zeit);
-  const rang = e ? { rang: { rang: hoch ? STUFEN[e.tier] : `${STUFEN[e.tier]} ${STUFE[e.rank]}`, lp: e.leaguePoints, siege: e.wins } } : {};
-  const kurz = ({ zeit, modus, champion: c, sieg, abgebrochen, dauer, k, d, a, beteiligung, mehr, items }) => ({ zeit, modus, champion: c, sieg, abgebrochen, dauer, k, d, a, beteiligung: beteiligung === undefined ? undefined : Math.round(beteiligung * 100) / 100, mehr, items });
-  return { woche: { ...fasseZusammen(runden, jetzt), ...rang }, runden: { stand: new Date(jetzt).toISOString(), runden: runden.slice(0, VERLAUF).map(kurz) } };
+  const rang = e ? { rang: { rang: hoch ? STUFEN[e.tier] : `${STUFEN[e.tier]} ${STUFE[e.rank]}`, lp: e.leaguePoints, siege: e.wins, niederlagen: e.losses } } : {};
+  const runden = [...da.values()].sort((x, y) => (y.zeit || 0) - (x.zeit || 0)).slice(0, HOECHSTENS), echte = runden.filter((r) => !r.weg);
+  return { neu: neu.length, woche: { ...fasseZusammen(echte, jetzt), ...rang }, runden: { stand: new Date(jetzt).toISOString(), runden } };
 }
 
 // Bilder zu Items, die noch nicht dabei sind, kommen aus Riots Data Dragon
 export async function holeBilder(runden) {
-  const fehlt = [...new Set(runden.flatMap((r) => r.items))].filter((i) => !existsSync(ort(`bilder/items/${i}.png`)));
+  const fehlt = [...new Set(runden.slice(0, 200).flatMap((r) => r.items || []))].filter((i) => !existsSync(ort(`bilder/items/${i}.png`)));
   if (!fehlt.length) return 0;
   const dd = "https://ddragon.leagueoflegends.com", version = (await (await fetch(`${dd}/api/versions.json`)).json())[0];
   let n = 0;
@@ -71,24 +97,26 @@ export async function holeBilder(runden) {
   return n;
 }
 
+// Der Stand, der schon online ist. Er ist das Gedächtnis: Was dort steht, muss nicht noch einmal geholt werden.
+async function online() {
+  const holeDatei = async (f) => { const r = await fetch(`${SEITE.replace(/\/$/, "")}/${f}?${Date.now()}`); if (!r.ok) throw new Error(f); return r.json(); };
+  try { const [woche, runden] = await Promise.all([holeDatei("woche.json"), holeDatei("runden.json")]); return { woche, runden }; } catch { return null; }
+}
+
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split(/[\\/]/).pop())) {
+  const alt = (SEITE && (await online())) || { woche: JSON.parse(readFileSync(ort("woche.json"), "utf8")), runden: JSON.parse(readFileSync(ort("runden.json"), "utf8")) };
   try {
     if (!RIOT_KEY || !RIOT_ID.includes("#")) throw new Error("RIOT_KEY oder RIOT_ID fehlt");
-    const { woche: w, runden } = await hole();
+    const { woche: w, runden, neu } = await hole(alt.runden.runden);
     schreibe("woche.json", w);
     schreibe("runden.json", runden);
-    console.log(`Neu: ${w.spiele} Runden vom ${w.von} bis ${w.bis}, ${runden.runden.length} in der Match History.`);
+    console.log(`Neu: ${neu} Runden. Diese Woche ${w.spiele}, insgesamt ${runden.runden.filter((r) => !r.weg).length}.`);
     console.log(`Item-Bilder nachgeladen: ${await holeBilder(runden.runden).catch(() => 0)}`);
   } catch (f) {
     console.log(`::warning::Statistik nicht neu geholt: ${f.message}`);
-    // Beides muss zusammenpassen, deshalb nur gemeinsam übernehmen
-    try {
-      const alt = SEITE && (await Promise.all(["woche.json", "runden.json"].map(async (f) => { const r = await fetch(`${SEITE.replace(/\/$/, "")}/${f}`); if (!r.ok) throw new Error(f); return r.json(); })));
-      if (alt) {
-        schreibe("woche.json", alt[0]); schreibe("runden.json", alt[1]);
-        console.log("Der Stand, der schon online ist, bleibt.");
-        await holeBilder(alt[1].runden);
-      }
-    } catch {}
+    // Dann bleibt der Stand, der schon online ist. Beides muss zusammenpassen, deshalb nur gemeinsam
+    schreibe("woche.json", alt.woche); schreibe("runden.json", alt.runden);
+    console.log("Der bisherige Stand bleibt.");
+    await holeBilder(alt.runden.runden).catch(() => 0);
   }
 }

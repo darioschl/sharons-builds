@@ -76,6 +76,7 @@ if (W.spiele) {
 }
 // Match History: jede Runde vollständig, Champion mit Porträt, neueste zuerst
 const V = lies("runden.json");
+V.runden = V.runden.filter((r) => !r.weg);
 V.runden.forEach((r, i) => {
   assert(portraet(r.champion) && r.modus && r.dauer > 0 && [r.k, r.d, r.a].every(Number.isInteger), `Runde ${i} unvollständig`);
   assert(!i || r.zeit <= V.runden[i - 1].zeit, "Runden falsch sortiert");
