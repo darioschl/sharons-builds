@@ -38,10 +38,11 @@ export async function verkleinere(datei) {
 
 const sampleBereit = window.claude?.use ? window.claude.use("sample").catch(() => null) : Promise.resolve(null);
 
-export async function werteAus(blob, name, setup, signal) {
-  if (AN) return rufe("foto", { signal, headers: { "content-type": "image/jpeg", "x-setup": encodeURIComponent(name) }, body: blob });
+export async function werteAus(blob, name, setup, signal, bekannt) {
+  const namen = { team: bekannt.team.map((s) => s.champion), gegner: bekannt.gegner.map((s) => s.champion) };
+  if (AN) return rufe("foto", { signal, headers: { "content-type": "image/jpeg", "x-setup": encodeURIComponent(name), "x-bekannt": encodeURIComponent(JSON.stringify(namen)) }, body: blob });
   const sample = await sampleBereit;
   if (!sample) throw { code: "not_granted" };
   if (!(await sample.limits().catch(() => null))?.images) throw { code: "images_unavailable" };
-  return sample.json(auftrag(setup.champion, [...setup.weg.filter((n) => n !== "@"), ...SCHUHE]), { images: blob, signal, cache: false });
+  return sample.json(auftrag(setup.champion, [...setup.weg.filter((n) => n !== "@"), ...SCHUHE], namen), { images: blob, signal, cache: false });
 }

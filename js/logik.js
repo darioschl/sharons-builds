@@ -89,10 +89,16 @@ export function erzeugeLogik(D) {
     return h.length ? h : [{ titel: "Bau ganz normal", text: "Bei den Gegnern ist nichts Besonderes dabei." }];
   }
 
-  function hinweiseSpiel(setup, team, gegner, schuheDran) {
-    const g = gefahr(gegner), hilf = helfen(team, setup.champion), sch = schuhe(setup, gegner);
+  // Wer gerade nicht zu sehen ist, hat im Tab ein Fragezeichen. Dann nennt die App die Rolle.
+  const ROLLEN = { top: "der Toplaner", jungle: "der Jungler", mid: "der Midlaner", adc: "der ADC", support: "der Support" };
+  const name = (s) => s.champion || ROLLEN[s.rolle] || "ein Gegner";
+
+  // alle: die Gegner mit Namen, auch die aus einem früheren Foto. Danach richten sich die Schuhe.
+  function hinweiseSpiel(setup, team, gegner, schuheDran, alle = gegner) {
+    const g = gefahr(gegner), hilf = helfen(team, setup.champion), sch = schuhe(setup, alle);
     const h = [
-      g ? { wer: g.champion, titel: `Achtung, ${g.champion}`, wert: kda(g) } : { titel: "Alles offen", text: "Noch ist kein Gegner weit vorn." },
+      g ? { wer: g.champion, titel: `Achtung, ${name(g)}`, wert: kda(g) }
+        : gegner.length < 3 ? { titel: "Gegner nicht erkannt", text: "Mach nochmal ein Foto." } : { titel: "Alles offen", text: "Noch ist keiner weit vorn." },
       hilf ? { wer: hilf.champion, titel: `Halt dich an ${hilf.champion}`, wert: kda(hilf) } : { titel: "Bleibt als Team zusammen", text: "" }
     ];
     if (schuheDran && sch.grund) h.push({ item: sch.item, titel: D.namen[sch.item], text: sch.grund });
@@ -108,14 +114,15 @@ export function erzeugeLogik(D) {
       schaden: ["physisch", "magisch", "gemischt"].includes(s?.schaden) ? s.schaden : "",
       k: zahl(s?.k), d: zahl(s?.d), a: zahl(s?.a)
     });
-    const liste = (l) => (Array.isArray(l) ? l : []).slice(0, 5).map(spieler).filter((s) => s.champion && !/^(unbekannt|unknown|null)$/i.test(s.champion));
+    const liste = (l, ohneNamen) => (Array.isArray(l) ? l : []).slice(0, 5).map(spieler)
+      .map((s) => (/^(unbekannt|unknown|null|undefined)$/i.test(s.champion) ? { ...s, champion: "" } : s)).filter((s) => s.champion || ohneNamen);
     return {
       // Vom Ladebildschirm kommt dasselbe wie aus der Champ Select: wer gegen wen spielt
       art: roh?.bild,
       bild: roh?.bild === "laden" ? "champselect" : ["champselect", "tab"].includes(roh?.bild) ? roh.bild : "anderes",
       ich: { champion: wort(roh?.ich?.champion), rolle: rollen.includes(roh?.ich?.rolle) ? roh.ich.rolle : "" },
       items: (Array.isArray(roh?.ich?.items) ? roh.ich.items : []).slice(0, 8).map(wort).filter(Boolean),
-      team: liste(roh?.team), gegner: liste(roh?.gegner)
+      team: liste(roh?.team), gegner: liste(roh?.gegner, roh?.bild === "tab")
     };
   }
 
@@ -132,6 +139,20 @@ export function erzeugeLogik(D) {
     return { ...e, ich: { ...e.ich, champion: ich }, team: tausch ? e.gegner : e.team, gegner: tausch ? e.team : e.gegner };
   }
 
+  // Tab-Foto mit dem verbinden, was aus derselben Runde schon bekannt ist. Gibt die Zeilen der Gegner
+  // zurück und dazu alle Gegner, deren Namen feststehen.
+  function ergaenze(e, bekannt) {
+    const benannt = e.gegner.filter((s) => s.champion);
+    const treffer = (a, b) => a.filter((s) => b.some((x) => norm(x.champion) === norm(s.champion))).length;
+    const passt = bekannt.gegner.length >= 3 && (e.team.length < 3 || bekannt.team.length < 3 || treffer(e.team, bekannt.team) >= 3)
+      && treffer(benannt, bekannt.gegner) >= 2 * (benannt.length - treffer(benannt, bekannt.gegner));
+    if (!passt) return { gegner: e.gegner, alle: benannt };
+    const rest = bekannt.gegner.filter((x) => !treffer([x], benannt)), offen = e.gegner.length - benannt.length;
+    // Bleibt genau eine Zeile und genau ein Name übrig, gehören sie zusammen
+    const gegner = offen === 1 && rest.length === 1 && benannt.length === 4 ? e.gegner.map((s) => (s.champion ? s : { ...s, champion: rest[0].champion })) : e.gegner;
+    return { gegner, alle: [...benannt, ...rest].slice(0, 5) };
+  }
+
   // Passendes Setup zum erkannten Champion, sonst null
   function setupFuer(ich, aktuell) {
     const treffer = Object.keys(D.setups).filter((k) => norm(D.setups[k].champion) === norm(ich.champion));
@@ -142,5 +163,5 @@ export function erzeugeLogik(D) {
   const kurzItem = (n) => norm(n).replace("oflucidity", "").replace("oftheironsolari", "");
   const gleich = (a, b) => kurzItem(a) === kurzItem(b) || norm(D.namen[a]) === norm(b);
 
-  return { schuhe, weg, naechstes, istQuest, gegenueber, duell, gefahr, helfen, kda, hinweiseAuswahl, hinweiseSpiel, pruefe, spielerin, setupFuer, gleich };
+  return { schuhe, weg, naechstes, istQuest, gegenueber, duell, gefahr, helfen, kda, hinweiseAuswahl, hinweiseSpiel, pruefe, spielerin, ergaenze, name, setupFuer, gleich };
 }

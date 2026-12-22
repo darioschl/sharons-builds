@@ -98,6 +98,24 @@ assert.deepEqual(wer("tab", "Ahri", A5, B5), ["Ahri", "Neeko"], "die hervorgehob
 assert.deepEqual(wer("champselect", "", A5, B5), ["", "Neeko"], "in der Champ Select ist ihr Team links");
 assert.deepEqual(wer("tab", "Neeko", "Jinx", "Draven Ahri Lulu"), ["Neeko", "Draven"], "unvollständig gelesen");
 
+// Tab: Über Gegnern, die nicht zu sehen sind, liegt ein Fragezeichen
+const reihe = (namen) => ["top", "jungle", "mid", "adc", "support"].map((rolle, i) => ({ champion: namen[i] || "", rolle, k: i, d: 0, a: 0 }));
+const tab = (gegner, team = B5) => L.pruefe({ bild: "tab", team: fotoTeam(team), gegner });
+const vorher = { team: fotoTeam(B5), gegner: fotoTeam(A5) }, leer = { team: [], gegner: [] };
+const namen = (l) => l.map((s) => s.champion).join(" ").trim();
+assert.equal(tab(reihe([])).gegner.length, 5, "Zeilen ohne Namen bleiben im Tab");
+assert.equal(L.pruefe({ bild: "laden", gegner: reihe([]) }).gegner.length, 0);
+let erg = L.ergaenze(tab(reihe([])), vorher);
+assert.equal(namen(erg.gegner), ""); assert.equal(namen(erg.alle), A5);
+erg = L.ergaenze(tab(reihe(["Garen", "Elise", "Ahri", "", "Lulu"])), vorher);
+assert.equal(erg.gegner[3].champion, "Jinx", "der letzte freie Name gehört zur letzten freien Zeile");
+assert.equal(namen(L.ergaenze(tab(reihe(["Teemo"])), vorher).alle), "Teemo", "andere Gegner, also neue Runde");
+assert.equal(namen(L.ergaenze(tab(reihe([]), "Neeko Teemo Lux Vi Jhin"), vorher).alle), "", "anderes Team, also neue Runde");
+assert.equal(namen(L.ergaenze(tab(reihe(["Garen"])), leer).alle), "Garen");
+const [achtung] = L.hinweiseSpiel(D.setups["Neeko Support"], fotoTeam(B5), tab(reihe([]).map((s) => ({ ...s, k: s.rolle === "adc" ? 7 : 1 }))).gegner, false);
+assert.equal(achtung.titel, "Achtung, der ADC"); assert.equal(achtung.wert, "7/0/0");
+assert(!auftrag("Neeko", ["X"]).includes("schon bekannt") && auftrag("Neeko", ["X"], { team: ["Neeko"], gegner: ["Ahri", "Garen", "Jinx"] }).includes("Die Gegner sind Ahri, Garen, Jinx."));
+
 assert(dienst.includes(auftrag.toString()), "Auftrag im Dienst weicht ab");
 for (const [n, c] of Object.entries(P.champions)) assert(c.siege <= c.spiele && c.schnitt.length === 3, n);
 assert(P.lp >= 0 && P.zuletzt.siege <= P.zuletzt.spiele);

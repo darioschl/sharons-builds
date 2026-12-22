@@ -86,7 +86,7 @@ export const blase = (hinweise) => hinweise.map((h) => {
 export function erkannt({ foto, setup, hat, namen, logik }) {
   const imSpiel = foto.bild === "tab";
   const ich = setup.champion.toLowerCase();
-  const team = (titel, l) => `<div><h3>${titel}</h3><ul>${l.map((s) => `<li>${portraet(s.champion)}${s.champion.toLowerCase() === ich && titel === "Dein Team" ? `<mark>${esc(s.champion)}</mark>` : `<b>${esc(s.champion)}</b>`}${imSpiel ? `<span>${logik.kda(s)}</span>` : ""}</li>`).join("") || "<li>Nichts erkannt</li>"}</ul></div>`;
+  const team = (titel, l) => `<div><h3>${titel}</h3><ul>${l.map((s) => `<li>${s.champion ? portraet(s.champion) : '<i class="portraet leer" aria-hidden="true">?</i>'}${s.champion.toLowerCase() === ich && titel === "Dein Team" ? `<mark>${esc(s.champion)}</mark>` : `<b>${esc(s.champion || logik.name(s).replace(/^(der|ein) /, ""))}</b>`}${imSpiel ? `<span>${logik.kda(s)}</span>` : ""}</li>`).join("") || "<li>Nichts erkannt</li>"}</ul></div>`;
   const items = imSpiel ? `<p>${hat.length ? `Deine Items: ${hat.map((n) => esc(KURZ[n] || namen[n] || n)).join(", ")}.` : "Bei dir habe ich noch kein fertiges Item erkannt."} Fehlt eins, tipp es im Build an.</p>` : "";
   return `<div class="teams">${team("Dein Team", foto.team)}${team("Gegner", foto.gegner)}</div>${items}`;
 }

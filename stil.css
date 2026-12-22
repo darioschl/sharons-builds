@@ -175,6 +175,7 @@ svg.strich{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;s
 .blase .bild{width:36px;border-radius:11px}
 /* Porträt aus dem Bogen, 2 von 48 Pixeln Rand werden abgeschnitten */
 .portraet{--p:36px;--f:calc(var(--p)*48/44);flex:none;display:block;width:var(--p);height:var(--p);border-radius:11px;background:#15122b url(bilder/riot/champions.webp) calc(var(--x)*var(--f)*-1 - var(--f)/24) calc(var(--y)*var(--f)*-1 - var(--f)/24)/calc(var(--f)*10) calc(var(--f)*18)}
+.portraet.leer{display:grid;place-items:center;background:#15122b;color:#ffd257;font-style:normal;font-weight:800;font-size:18px}
 .wert span{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 #erkanntknopf{display:block;min-height:32px;margin:4px 0 -6px;color:var(--leise);text-decoration:underline;text-underline-offset:3px}
 .sucht #figur{animation:wippen .9s ease-in-out infinite}

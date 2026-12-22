@@ -15,23 +15,26 @@ const SETUPS = {
 };
 const SCHUHE = ["Ionian Boots of Lucidity", "Sorcerer's Shoes", "Plated Steelcaps", "Mercury's Treads"];
 
-function auftrag(champion, items) {
+function auftrag(champion, items, bekannt = { team: [], gegner: [] }) {
+  const vorher = bekannt.gegner.length < 3 ? "" : `
+Aus einem früheren Foto derselben Runde ist schon bekannt: Ihr Team ist ${bekannt.team.join(", ") || "unbekannt"}. Die Gegner sind ${bekannt.gegner.join(", ")}. Ordne damit in der Übersicht im Spiel jede Zeile der Gegner zu, auch wenn das Porträt abgedunkelt ist. Achte auf Porträt, Rolle, Zauber und Items. Zeigt das Bild ein anderes eigenes Team, ist es eine neue Runde, dann gilt diese Liste nicht.
+`;
   return `Das Foto zeigt einen Monitor mit League of Legends, abfotografiert mit dem Handy. Lies nur ab, was zu sehen ist. Rate nicht.
 
 Mögliche Bilder:
 - "champselect": die Champion-Auswahl vor dem Spiel. Links steht das eigene Team, rechts das gegnerische.
 - "laden": der Ladebildschirm mit zwei Reihen großer Champion-Karten. Ihr Team ist die Reihe, in der ihr Champion steht. Skins verändern das Aussehen, achte deshalb auch auf die Beschriftung der Karten.
-- "tab": die Übersicht im Spiel mit Kills, Toden, Assists und Items beider Teams.
-- "anderes": alles andere oder unlesbar.
+- "tab": die Übersicht im Spiel mit Kills, Toden, Assists und Items beider Teams. Jedes Team hat fünf Zeilen, meistens in der Reihenfolge top, jungle, mid, adc, support. Ihr Name hat eine andere Schriftfarbe als die anderen, und ihre Zeile ist etwas heller. Über Gegnern, die gerade nicht zu sehen sind, liegt ein gelbes Fragezeichen, das Porträt darunter ist nur abgedunkelt. Tote sind ausgegraut.
+- "anderes": etwas ganz anderes. Kannst du nur einen Teil lesen, nenne trotzdem die richtige Art des Bildes.
 
 Die Spielerin ist die hervorgehobene Person. Sie spielt wahrscheinlich ${champion}. Ihr Team ist das Team, in dem sie steht. In der Übersicht im Spiel kann ihr Team links oder rechts sein.
 Ist sie nicht zu erkennen, lass "champion" bei "ich" leer und trag trotzdem beide Teams ein: die linke oder obere Seite als "team", die andere als "gegner".
-
+${vorher}
 Antworte nur mit einem JSON-Objekt in dieser Form:
 {"bild":"tab","ich":{"champion":"Neeko","rolle":"support","items":["Hextech Rocketbelt"]},"team":[{"champion":"Jinx","rolle":"adc","schaden":"physisch","k":3,"d":1,"a":4}],"gegner":[{"champion":"Draven","rolle":"adc","schaden":"physisch","k":5,"d":2,"a":1}]}
 
 Regeln:
-- Champion-Namen in englischer Schreibweise. Nicht erkannte Champions weglassen.
+- Champion-Namen in englischer Schreibweise. Nicht erkannte Champions weglassen. Nur in der Übersicht im Spiel bleibt die Zeile drin: "champion" leer, aber mit "rolle", k, d und a.
 - "champion" bei "ich" ist nur der Champion, den du im Bild wirklich als ihren erkennst, nicht der vermutete.
 - "team" enthält alle Champions ihres Teams, auch sie selbst. "gegner" enthält nur die Gegner.
 - "rolle" ist top, jungle, mid, adc oder support. Wenn nicht zu erkennen, leer lassen.
@@ -53,6 +56,14 @@ async function gleich(a, b) {
   return x.reduce((d, v, i) => d | (v ^ y[i]), 0) === 0;
 }
 const entschluessle = (x) => { try { return decodeURIComponent(x || ""); } catch { return ""; } };
+
+// Champions aus einem früheren Foto derselben Runde, nur echte Namen
+function leseBekannt(text) {
+  const namen = (l) => (Array.isArray(l) ? l : []).filter((n) => typeof n === "string" && /^[\p{L} .'&]{2,20}$/u.test(n)).slice(0, 5);
+  let j = {};
+  try { j = JSON.parse(text) || {}; } catch {}
+  return { team: namen(j.team), gegner: namen(j.gegner) };
+}
 
 // ---------- Live-Daten von Riot ----------
 const STUFEN = { IRON: "Eisen", BRONZE: "Bronze", SILVER: "Silber", GOLD: "Gold", PLATINUM: "Platin", EMERALD: "Smaragd", DIAMOND: "Diamant", MASTER: "Meister", GRANDMASTER: "Großmeister", CHALLENGER: "Herausforderer" };
@@ -119,7 +130,7 @@ async function live(env, alles) {
 export default {
   async fetch(req, env) {
     const von = req.headers.get("origin") || "", darf = von === env.SEITE || /^https:\/\/[a-z0-9-]+\.github\.io$/i.test(von);
-    const cors = { ...(darf ? { "access-control-allow-origin": von } : {}), "access-control-allow-headers": "content-type,x-code,x-setup", "access-control-allow-methods": "POST", vary: "origin" };
+    const cors = { ...(darf ? { "access-control-allow-origin": von } : {}), "access-control-allow-headers": "content-type,x-code,x-setup,x-bekannt", "access-control-allow-methods": "POST", vary: "origin" };
     const antwort = (status, daten) => new Response(JSON.stringify(daten), { status, headers: { ...cors, "content-type": "application/json" } });
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     if (req.method !== "POST") return antwort(405, { fehler: "nur POST" });
@@ -149,6 +160,7 @@ export default {
     if (!env.ANTHROPIC_API_KEY) return antwort(501, { fehler: "Fotos nicht eingerichtet" });
     const setup = SETUPS[entschluessle(req.headers.get("x-setup"))];
     if (!setup) return antwort(400, { fehler: "Setup" });
+    const bekannt = leseBekannt(entschluessle(req.headers.get("x-bekannt")));
     const bild = await req.arrayBuffer();
     if (!bild.byteLength || bild.byteLength > MAX_BYTES) return antwort(413, { fehler: "Bildgröße" });
     if (!(await zaehle("foto", LIMIT))) return antwort(429, { fehler: "Limit" });
@@ -160,7 +172,7 @@ export default {
         model: "claude-sonnet-5-6", max_tokens: 4000,
         messages: [{ role: "user", content: [
           { type: "image", source: { type: "base64", media_type: "image/jpeg", data: base64(bild) } },
-          { type: "text", text: auftrag(setup[0], [...setup[1], ...SCHUHE]) }
+          { type: "text", text: auftrag(setup[0], [...setup[1], ...SCHUHE], bekannt) }
         ] }]
       })
     });

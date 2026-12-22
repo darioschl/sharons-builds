@@ -57,7 +57,7 @@ Der Dienst nimmt höchstens 60 Fotos am Tag an und speichert keine. Nach 20 fals
 ## Was die App im Spiel macht
 
 - **Foto vor dem Spiel:** Champ Select oder Ladebildschirm. Im Ladebildschirm stehen alle zehn Champions fest.
-- **Foto vom Tab:** nächstes Item, größte Gefahr und wem Sharon hilft.
+- **Foto vom Tab:** nächstes Item, größte Gefahr und wem Sharon hilft. Gegner, die gerade nicht zu sehen sind, haben dort ein Fragezeichen. Die App ordnet sie mit den Champions aus dem ersten Foto zu. Fehlt das Foto, nennt sie die Rolle, zum Beispiel „Achtung, der Jungler“.
 - **Schuhe:** Sie wechseln nur, wenn mindestens vier von fünf Gegnern dieselbe Schadensart haben und mindestens drei davon viel aushalten. Gegen Squishies bleiben Zauberschuhe besser. Amumu wechselt schon bei vier Magiern.
 - **Laufende Runde:** Ist die App offen, fragt sie alle 30 Sekunden nach. Startet eine Runde, stellen sich Champion, Schuhe und Matchup selbst ein, danach kommt das Ergebnis. Riot hat angekündigt, diese Abfrage abzuschalten. Antwortet sie nicht mehr, steht das unter „Stats“, und alles andere läuft weiter.
 
