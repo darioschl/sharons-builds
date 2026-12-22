@@ -9,12 +9,14 @@ Mögliche Bilder:
 - "anderes": alles andere oder unlesbar.
 
 Die Spielerin ist die hervorgehobene Person. Sie spielt wahrscheinlich ${champion}. Ihr Team ist das Team, in dem sie steht. In der Übersicht im Spiel kann ihr Team links oder rechts sein.
+Ist sie nicht zu erkennen, lass "champion" bei "ich" leer und trag trotzdem beide Teams ein: die linke oder obere Seite als "team", die andere als "gegner".
 
 Antworte nur mit einem JSON-Objekt in dieser Form:
 {"bild":"tab","ich":{"champion":"Neeko","rolle":"support","items":["Hextech Rocketbelt"]},"team":[{"champion":"Jinx","rolle":"adc","schaden":"physisch","k":3,"d":1,"a":4}],"gegner":[{"champion":"Draven","rolle":"adc","schaden":"physisch","k":5,"d":2,"a":1}]}
 
 Regeln:
 - Champion-Namen in englischer Schreibweise. Nicht erkannte Champions weglassen.
+- "champion" bei "ich" ist nur der Champion, den du im Bild wirklich als ihren erkennst, nicht der vermutete.
 - "team" enthält alle Champions ihres Teams, auch sie selbst. "gegner" enthält nur die Gegner.
 - "rolle" ist top, jungle, mid, adc oder support. Wenn nicht zu erkennen, leer lassen.
 - "schaden" ist die Schadensart, die der Champion meistens macht: physisch, magisch oder gemischt.

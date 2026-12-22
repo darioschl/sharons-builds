@@ -110,10 +110,14 @@ document.addEventListener("visibilitychange", bleibWach);
 
 // ---------- Foto ----------
 function verarbeite(roh) {
-  const e = logik.pruefe(roh);
-  if (e.bild === "anderes" || e.gegner.length < 3) { meldung = [{ titel: "Das konnte ich nicht lesen", text: "Halt das Handy gerade und nah an den Monitor." }]; return; }
+  const e = logik.spielerin(logik.pruefe(roh), setup().champion), sage = (titel, text) => { meldung = [{ titel, text }]; };
+  if (e.bild === "anderes") return sage("Das konnte ich nicht lesen", "Ich brauche Champ Select, Ladebildschirm oder Tab, gerade und nah am Monitor.");
   const neu = e.ich.champion ? logik.setupFuer(e.ich, z.setup) : z.setup;
-  if (!neu) { meldung = [{ titel: `Du spielst ${e.ich.champion}?`, text: "Ich habe nur Builds für Neeko, Vex und Amumu." }]; return; }
+  if (!neu) return sage(`Du spielst ${e.ich.champion}?`, "Ich habe nur Builds für Neeko, Vex und Amumu.");
+  if (!e.ich.champion && e.team.length === 5) return sage("Dein Champion ist nicht dabei", "Ich habe nur Builds für Neeko, Vex und Amumu.");
+  if (e.gegner.length < 3) return e.art === "champselect"
+    ? sage(e.gegner.length ? `Ich sehe erst ${e.gegner.length} Gegner` : "Ich sehe noch keine Gegner", "Mach das Foto nochmal, wenn alle gewählt haben, oder im Ladebildschirm.")
+    : sage("Ich erkenne zu wenige Gegner", "Alle zehn Champions müssen mit aufs Foto.");
   if (neu !== z.setup) z = neuerStand(neu);
   const s = setup(), imSpiel = e.bild === "tab";
   if (imSpiel) for (const x of e.items) {

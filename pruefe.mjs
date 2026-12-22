@@ -86,6 +86,18 @@ const voll = { spiele: 1, siege: 0, k: 1, a: 1, meisteKills: 1, meisteAssists: 1
 for (const w of [voll, { ...voll, k: 0, a: 0, cc: null, wards: null, gerettet: null, mehrfach: null }]) for (const s of seiten(w)) assert(s.text && !/undefined|NaN|null/.test(JSON.stringify(s)), JSON.stringify(s));
 assert.equal(titel({ ...voll, spiele: 17, siege: 9, a: 192, k: 42, wards: null, gerettet: null })[0], "Herz des Teams");
 
+// Foto: Wer ist sie, und welches Team ist ihres?
+const fotoTeam = (l) => l.split(" ").map((champion) => ({ champion }));
+const wer = (bild, ich, links, rechts, champion = "Neeko") => { const e = L.spielerin(L.pruefe({ bild, ich: { champion: ich }, team: fotoTeam(links), gegner: fotoTeam(rechts) }), champion); return [e.ich.champion, e.gegner[0].champion]; };
+const A5 = "Ahri Garen Jinx Lulu Elise", B5 = "Neeko Draven Zed Ornn Sejuani";
+assert.deepEqual(wer("laden", "", B5, A5), ["Neeko", "Ahri"]);
+assert.deepEqual(wer("laden", "", A5, B5), ["Neeko", "Ahri"], "Teams müssen getauscht werden");
+assert.deepEqual(wer("laden", "Neeko", A5, "Teemo Draven Zed Ornn Sejuani"), ["", "Teemo"], "nur vermutet, nicht im Bild");
+assert.deepEqual(wer("laden", "", "Vex Garen Jinx Lulu Elise", "Teemo Draven Zed Ornn Sejuani"), ["Vex", "Teemo"]);
+assert.deepEqual(wer("tab", "Ahri", A5, B5), ["Ahri", "Neeko"], "die hervorgehobene Zeile zählt");
+assert.deepEqual(wer("champselect", "", A5, B5), ["", "Neeko"], "in der Champ Select ist ihr Team links");
+assert.deepEqual(wer("tab", "Neeko", "Jinx", "Draven Ahri Lulu"), ["Neeko", "Draven"], "unvollständig gelesen");
+
 assert(dienst.includes(auftrag.toString()), "Auftrag im Dienst weicht ab");
 for (const [n, c] of Object.entries(P.champions)) assert(c.siege <= c.spiele && c.schnitt.length === 3, n);
 assert(P.lp >= 0 && P.zuletzt.siege <= P.zuletzt.spiele);

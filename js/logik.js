@@ -111,11 +111,25 @@ export function erzeugeLogik(D) {
     const liste = (l) => (Array.isArray(l) ? l : []).slice(0, 5).map(spieler).filter((s) => s.champion && !/^(unbekannt|unknown|null)$/i.test(s.champion));
     return {
       // Vom Ladebildschirm kommt dasselbe wie aus der Champ Select: wer gegen wen spielt
+      art: roh?.bild,
       bild: roh?.bild === "laden" ? "champselect" : ["champselect", "tab"].includes(roh?.bild) ? roh.bild : "anderes",
       ich: { champion: wort(roh?.ich?.champion), rolle: rollen.includes(roh?.ich?.rolle) ? roh.ich.rolle : "" },
       items: (Array.isArray(roh?.ich?.items) ? roh.ich.items : []).slice(0, 8).map(wort).filter(Boolean),
       team: liste(roh?.team), gegner: liste(roh?.gegner)
     };
+  }
+
+  // Wer ist sie, und welches Team ist ihres? Im Ladebildschirm ist niemand hervorgehoben,
+  // dann zählt, wo einer ihrer Champions steht. In der Champ Select ist ihr Team immer links.
+  const BEKANNT = [...new Set(Object.values(D.setups).map((s) => s.champion))];
+  function spielerin(e, champion) {
+    const steht = (l, n) => l.some((s) => norm(s.champion) === norm(n)), links = e.art === "champselect";
+    const da = (n) => steht(e.team, n) || (!links && steht(e.gegner, n));
+    let ich = e.ich.champion;
+    if (ich && !da(ich) && e.team.length === 5) ich = "";
+    ich ||= [champion, ...BEKANNT].find(da) || "";
+    const tausch = ich && !links && !steht(e.team, ich) && steht(e.gegner, ich);
+    return { ...e, ich: { ...e.ich, champion: ich }, team: tausch ? e.gegner : e.team, gegner: tausch ? e.team : e.gegner };
   }
 
   // Passendes Setup zum erkannten Champion, sonst null
@@ -128,5 +142,5 @@ export function erzeugeLogik(D) {
   const kurzItem = (n) => norm(n).replace("oflucidity", "").replace("oftheironsolari", "");
   const gleich = (a, b) => kurzItem(a) === kurzItem(b) || norm(D.namen[a]) === norm(b);
 
-  return { schuhe, weg, naechstes, istQuest, gegenueber, duell, gefahr, helfen, kda, hinweiseAuswahl, hinweiseSpiel, pruefe, setupFuer, gleich };
+  return { schuhe, weg, naechstes, istQuest, gegenueber, duell, gefahr, helfen, kda, hinweiseAuswahl, hinweiseSpiel, pruefe, spielerin, setupFuer, gleich };
 }
