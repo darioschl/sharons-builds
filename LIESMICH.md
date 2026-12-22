@@ -10,7 +10,7 @@ Reine Webseite ohne Bauschritt: ES-Module, CSS und vier JSON-Dateien mit den Dat
 | --- | --- |
 | `daten.json` | Builds, Runen, Matchups, deutsche Namen und Tipps |
 | `spieler.json` | Sharons Ranglisten-Statistik über die ganze Saison |
-| `woche.json`, `runden.json` | Zahlen für „Deine Woche“ und die Match History, holt GitHub stündlich neu |
+| `woche.json`, `runden.json` | Zahlen für „Deine Woche“ und die Match History, holt GitHub jede halbe Stunde neu |
 | `konfig.js` | Adresse des Dienstes für Fotos und laufende Runden |
 | `js/logik.js` | Regeln für Schuhe, nächstes Item und Hinweise |
 | `js/woche.js`, `js/runden.js` | Wochenrückblick und Match History |
@@ -39,7 +39,7 @@ Damit laufen App, Builds, Wochenrückblick und Match History. Kein PC muss dafü
    - `RIOT_ID`: Sharons Riot-ID in der Form `Name#Kürzel`
 5. Actions > Seite > „Run workflow“. Danach liegt die App unter `https://DEINNAME.github.io/sharons-builds/`.
 
-GitHub holt die Zahlen jetzt jede Stunde zwischen 6 und 24 Uhr (Weltzeit) und stellt die App neu online. Ohne Schlüssel läuft die App auch, nur Wochenrückblick und Match History bleiben auf dem letzten Stand. Passiert in einem öffentlichen Repository 60 Tage lang nichts, schaltet GitHub den Zeitplan ab. Jede Änderung, auch ein Build-Update, setzt die Frist zurück. Unter Actions lässt er sich wieder einschalten.
+GitHub holt die Zahlen jetzt jede halbe Stunde zwischen 7 und 1 Uhr nachts und stellt die App neu online. Bei viel Betrieb startet GitHub später oder lässt einen Lauf aus. Ohne Schlüssel läuft die App auch, nur Wochenrückblick und Match History bleiben auf dem letzten Stand. Passiert in einem öffentlichen Repository 60 Tage lang nichts, schaltet GitHub den Zeitplan ab. Jede Änderung, auch ein Build-Update, setzt die Frist zurück. Unter Actions lässt er sich wieder einschalten.
 
 ## Teil 2: Cloudflare
 

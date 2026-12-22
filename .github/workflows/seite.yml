@@ -1,11 +1,13 @@
-# Stellt die App online und holt jede Stunde Sharons neue Zahlen.
+# Stellt die App online und holt jede halbe Stunde Sharons neue Zahlen.
 name: Seite
 
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "23 6-23 * * *"
+    # Zweimal je Stunde: Bei viel Betrieb lässt GitHub einzelne Läufe aus
+    - cron: "17,47 0,7-23 * * *"
+      timezone: "Europe/Berlin"
   workflow_dispatch:
 
 permissions:
