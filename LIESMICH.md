@@ -1,0 +1,90 @@
+# Sharons Builds
+
+Build-App für League of Legends mit Berni, Twi und Polina. Champions: Neeko (Mid, Support), Vex (Mid, Support), Amumu (Support).
+
+Reine Webseite ohne Bauschritt: ES-Module, CSS und vier JSON-Dateien mit den Daten.
+
+## Dateien
+
+| Datei | Inhalt |
+| --- | --- |
+| `daten.json` | Builds, Runen, Matchups, deutsche Namen und Tipps |
+| `spieler.json` | Sharons Ranglisten-Statistik über die ganze Saison |
+| `woche.json`, `runden.json` | Zahlen für „Deine Woche“ und die Match History, holt GitHub stündlich neu |
+| `konfig.js` | Adresse des Dienstes für Fotos und laufende Runden |
+| `js/logik.js` | Regeln für Schuhe, nächstes Item und Hinweise |
+| `js/woche.js`, `js/runden.js` | Wochenrückblick und Match History |
+| `js/ansicht.js`, `js/app.js`, `stil.css`, `index.html` | Oberfläche und Bedienung |
+| `js/foto.js`, `js/auftrag.js` | Foto verkleinern und auswerten |
+| `js/live.js`, `js/dienst.js` | Laufende Runde abfragen, Verbindung mit Zugangscode |
+| `js/bilder.js`, `js/champions.js`, `bilder/riot/` | Riots Originalbilder, fest in der App |
+| `js/symbole.js` | Gezeichneter Ersatz, falls ein Bild fehlt |
+| `bilder/` | Berni, Twi und Polina, App-Icons, kleine Item-Bilder in `items/` |
+| `sw.js`, `manifest.json` | Installation und Offline-Betrieb |
+| `werkzeug/`, `.github/workflows/seite.yml` | Holt die Statistik und stellt die App online |
+| `dienst/` | Dienst für Cloudflare: Fotos und laufende Runden |
+| `pruefe.mjs` | Prüft Daten und Regeln: `node pruefe.mjs` |
+
+## Teil 1: GitHub
+
+Damit laufen App, Builds, Wochenrückblick und Match History. Kein PC muss dafür an sein.
+
+1. Neues öffentliches Repository `sharons-builds` anlegen und den Inhalt dieses Ordners hochladen, nicht den Ordner selbst. Der Ordner `.github` muss dabei sein.
+2. Settings > Pages > Source: „GitHub Actions“ auswählen.
+3. Auf developer.riotgames.com mit dem Riot-Konto anmelden und ein Produkt mit „Personal API Key“ registrieren. Der Entwicklungsschlüssel von der Startseite geht nur zum Testen, er läuft nach 24 Stunden ab.
+4. Settings > Secrets and variables > Actions > „New repository secret“, zweimal:
+   - `RIOT_KEY`: der Schlüssel
+   - `RIOT_ID`: Sharons Riot-ID in der Form `Name#Kürzel`
+5. Actions > Seite > „Run workflow“. Danach liegt die App unter `https://DEINNAME.github.io/sharons-builds/`.
+
+GitHub holt die Zahlen jetzt jede Stunde zwischen 6 und 24 Uhr (Weltzeit) und stellt die App neu online. Ohne Schlüssel läuft die App auch, nur Wochenrückblick und Match History bleiben auf dem letzten Stand. Passiert in einem öffentlichen Repository 60 Tage lang nichts, schaltet GitHub den Zeitplan ab. Unter Actions lässt er sich wieder einschalten.
+
+## Teil 2: Cloudflare
+
+Nur nötig für die Foto-Auswertung und das Erkennen laufender Runden. Der Dienst läuft auf den Servern von Cloudflare, nicht auf dem eigenen PC, und braucht keinen Tunnel.
+
+1. Bei Cloudflare unter Workers & Pages > Create application > „Import a repository“ das Repository `sharons-builds` auswählen.
+2. Name: `sharon-dienst`. Root directory (Path): `dienst`. Dann Deploy. Den Zähler-Speicher legt Cloudflare selbst an.
+3. Im Worker unter Settings > Variables and Secrets als Secret eintragen:
+   - `ZUGANGSCODE`: ein selbst gewählter, langer Code für Sharons Handy
+   - `ANTHROPIC_API_KEY`: für die Fotos, aus der Claude Console (platform.claude.com). Dort auch ein Ausgabenlimit setzen.
+   - `RIOT_KEY` und `RIOT_ID`: wie bei GitHub, für laufende Runden
+4. Die Adresse des Workers in `konfig.js` bei `DIENST` eintragen.
+5. Beim ersten Öffnen fragt die App nach dem Zugangscode und merkt ihn sich.
+
+Der Dienst nimmt höchstens 60 Fotos am Tag an und speichert keine. Ändert sich etwas im Ordner `dienst`, spielt Cloudflare es von selbst ein.
+
+## Was die App im Spiel macht
+
+- **Foto vor dem Spiel:** Champ Select oder Ladebildschirm. Im Ladebildschirm stehen alle zehn Champions fest.
+- **Foto vom Tab:** nächstes Item, größte Gefahr und wem Sharon hilft.
+- **Schuhe:** Sie wechseln nur, wenn mindestens vier von fünf Gegnern dieselbe Schadensart haben und mindestens drei davon viel aushalten. Gegen Squishies bleiben Zauberschuhe besser. Amumu wechselt schon bei vier Magiern.
+- **Laufende Runde:** Ist die App offen, fragt sie alle 30 Sekunden nach. Startet eine Runde, stellen sich Champion, Schuhe und Matchup selbst ein, danach kommt das Ergebnis. Riot hat angekündigt, diese Abfrage abzuschalten. Antwortet sie nicht mehr, steht das unter „Stats“, und alles andere läuft weiter.
+
+## Auf dem iPhone
+
+Seite in Safari öffnen, Teilen antippen, dann „Zum Home-Bildschirm“.
+
+## Daten
+
+| Was | Quelle |
+| --- | --- |
+| Builds und Runen | OP.GG, Emerald und höher, Patch 16.24 |
+| Matchups Neeko Support, Vex Mid, Amumu Support (`duelle`) | OP.GG, alle Ränge, Patch 16.24 |
+| Matchups Neeko Mid | OP.GG, Emerald und höher, nur fünf Gegner |
+| Zweite Meinung Neeko Support (`gegenprobe`) | U.GG, Emerald und höher |
+| Sharons Stats | OP.GG |
+| Deine Woche, Match History | Riot (die letzten 40 Runden), bis dahin OP.GG vom 22.12.2026 (19 Runden) |
+| Wer viel aushält (`zaeh`) | Riots Klassen Tank und Kämpfer, ohne Yasuo, Yone, Master Yi, Nilah und Jayce |
+
+Für Vex Support gibt es keine Matchups, weil dort zu wenige Spiele zusammenkommen.
+
+Die Zahlen sind immer die Winrate des eigenen Champions, nicht die des Gegners. `pruefe.mjs` schlägt an, wenn das vertauscht ist. „Wird schwer“ oder „liegt dir“ sagt die App nur, wenn der Abstand zum Schnitt größer ist als der Zufall und die zweite Quelle nicht widerspricht.
+
+Bilder: Riots Data Dragon, Version 16.24.1.
+
+Schrift: Gabarito, SIL Open Font License (`schrift/LIZENZ.txt`).
+
+## Rechtliches
+
+Sharons Builds ist kein offizielles Produkt von Riot Games. Riot Games und alle zugehörigen Marken gehören Riot Games, Inc.

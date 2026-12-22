@@ -1,0 +1,22 @@
+{
+  "von": "16. Dezember",
+  "bis": "22. Dezember",
+  "spiele": 17,
+  "siege": 9,
+  "k": 42,
+  "a": 192,
+  "meisteKills": 7,
+  "meisteAssists": 19,
+  "beteiligung": 41,
+  "cc": null,
+  "wards": null,
+  "gerettet": null,
+  "mehrfach": null,
+  "beste": {
+    "champion": "Neeko",
+    "sieg": true,
+    "k": 2,
+    "d": 0,
+    "a": 14
+  }
+}

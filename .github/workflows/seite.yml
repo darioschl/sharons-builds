@@ -1,0 +1,46 @@
+# Stellt die App online und holt jede Stunde Sharons neue Zahlen.
+name: Seite
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 6-23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  online:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.online.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: pages
+        uses: actions/configure-pages@v6
+      - name: Statistik holen
+        run: node werkzeug/statistik.mjs
+        env:
+          RIOT_KEY: ${{ secrets.RIOT_KEY }}
+          RIOT_ID: ${{ secrets.RIOT_ID }}
+          SEITE: ${{ steps.pages.outputs.base_url }}
+      - name: Daten prüfen
+        run: node pruefe.mjs
+      - name: Dateien der App zusammenstellen
+        run: |
+          mkdir _site
+          cp -r index.html stil.css konfig.js daten.json spieler.json woche.json runden.json manifest.json sw.js js bilder schrift _site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: online
+        uses: actions/deploy-pages@v5

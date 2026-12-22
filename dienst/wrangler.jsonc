@@ -1,0 +1,10 @@
+{
+  // Cloudflare liest diese Datei, wenn das Repository dort verbunden ist.
+  // Der Zähler-Speicher wird beim ersten Mal von selbst angelegt.
+  "name": "sharon-dienst",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "keep_vars": true,
+  "kv_namespaces": [{ "binding": "ZAEHLER" }]
+}

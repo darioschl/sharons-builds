@@ -1,0 +1,92 @@
+// Prüft daten.json und spieler.json, bevor neue Daten online gehen.
+// Aufruf: node pruefe.mjs
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { erzeugeLogik, SCHUHE } from "./js/logik.js";
+import { SYMBOLE, BAEUME } from "./js/symbole.js";
+import { auftrag } from "./js/auftrag.js";
+import { bilder, portraet } from "./js/bilder.js";
+import { CHAMPIONS } from "./js/champions.js";
+import { seiten, titel } from "./js/woche.js";
+import { verlauf } from "./js/runden.js";
+
+const lies = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url), "utf8"));
+const D = lies("daten.json"), P = lies("spieler.json"), L = erzeugeLogik(D);
+const dienst = readFileSync(new URL("dienst/worker.js", import.meta.url), "utf8");
+const g = (...n) => n.map((x) => ({ rolle: "", k: 0, d: 0, a: 0, ...(typeof x === "string" ? { champion: x } : x) }));
+const teams = {
+  physZaeh: g("Darius", "Lee Sin", "Zed", "Jinx", "Leona"),   // vier AD, drei davon zäh
+  physSquishy: g("Quinn", "Kha'Zix", "Zed", "Draven", "Nami"), // vier AD, aber alle squishy
+  normal: g("Jinx", "Garen", "Vi", "Ahri", "Lulu"),
+  magZaeh: g("Mordekaiser", "Amumu", "Ahri", "Jinx", "Leona"),
+  magSquishy: g("Ahri", "Lux", "Elise", "Ezreal", "Brand")
+};
+const VERBOTEN = /Zhonya/;
+
+assert.deepEqual(Object.keys(D.setups), ["Neeko Support", "Neeko Mid", "Vex Mid", "Vex Support", "Amumu Support"]);
+for (const [k, s] of Object.entries(D.setups)) {
+  assert.equal(s.weg.length, 6, k);
+  assert.equal(s.weg.filter((n) => n === "@").length, 1, k);
+  assert.equal(s.runen.length, 6, k);
+  assert(SCHUHE.includes(s.schuhe), k);
+  for (const n of [...s.weg.filter((x) => x !== "@"), ...s.runen, ...SCHUHE]) { assert(SYMBOLE[n], `Symbol fehlt: ${n}`); assert(D.namen[n], `Name fehlt: ${n}`); assert(!VERBOTEN.test(n), n); }
+  for (const r of s.runen) assert(BAEUME.some((b) => b.runen.includes(r)), `Baum fehlt: ${r}`);
+  for (const [w, n] of Object.values(s.duelle)) assert(w > 20 && w < 80 && n > 0, k);
+  // Fällt auf, wenn versehentlich die Winrate des Gegners eingetragen wurde
+  for (const l of [s.duelle, s.gegenprobe || {}]) {
+    const v = Object.values(l), n = v.reduce((a, x) => a + x[1], 0);
+    if (n > 5000) assert(Math.abs(v.reduce((a, x) => a + x[0] * x[1], 0) / n - s.schnitt) < 1.5, `${k}: Matchups passen nicht zum Schnitt`);
+  }
+  if (s.champion === "Neeko") assert(s.weg.includes("Hextech Rocketbelt"), "Neeko ohne Raketengürtel");
+  const schuh = (t) => L.schuhe(s, teams[t]).item;
+  assert.equal(schuh("physZaeh"), "Plated Steelcaps", k);
+  assert.equal(schuh("magZaeh"), "Mercury's Treads", k);
+  assert.equal(schuh("normal"), s.schuhe, k);
+  if (!s.tank) for (const t of ["physSquishy", "magSquishy"]) assert.equal(schuh(t), s.schuhe, `${k} ${t}`);
+  for (const i of s.weg.slice(s.rolle === "support" ? 1 : 0)) if (i !== "@") assert(dienst.includes(i), `Dienst kennt ${i} nicht`);
+  assert(L.hinweiseAuswahl(s, teams.physZaeh).length, k);
+}
+const N = D.setups["Neeko Support"], draven = g({ champion: "Draven", k: 17, d: 3, a: 4 }, "Ahri", "Lulu", "Malphite", "Elise");
+assert.equal(L.schuhe(N, draven).item, N.schuhe); // ein starker Gegner allein reicht nicht
+assert.equal(L.gefahr(draven).champion, "Draven");
+assert.equal(L.helfen(g({ champion: "Jinx", k: 9, d: 2, a: 6 }, { champion: "Neeko", k: 12 }, "Ornn"), "Neeko").champion, "Jinx");
+const w = L.weg(N, "Plated Steelcaps");
+assert.equal(L.naechstes(N, w, []), "Hextech Rocketbelt");
+assert.equal(L.naechstes(N, w, ["Hextech Rocketbelt", "Plated Steelcaps"]), "Stormsurge");
+assert.equal(L.naechstes(N, w, w), null);
+assert.equal(L.setupFuer({ champion: "Vex", rolle: "support" }, "Neeko Mid"), "Vex Support");
+assert.equal(L.setupFuer({ champion: "Lux" }, "Neeko Mid"), null);
+assert.equal(L.pruefe({ bild: "laden" }).bild, "champselect");
+for (const x of [null, {}, [1], { gegner: "x", team: [null, { champion: "<img src=x onerror=1>", k: "zz" }] }]) L.pruefe(x);
+assert(!L.pruefe({ gegner: [{ champion: "<b>Zed" }] }).gegner[0].champion.includes("<"));
+// Bilder und Champion-Namen: alles vorhanden, überall gleich geschrieben
+const da = (f) => existsSync(new URL(f, import.meta.url)), sw = readFileSync(new URL("sw.js", import.meta.url), "utf8");
+for (const [n, f] of Object.entries(bilder)) assert(da(f), `Bild fehlt: ${n}`);
+for (const f of [...readdirSync(new URL("js", import.meta.url)).map((x) => `js/${x}`), ...readdirSync(new URL("bilder/riot", import.meta.url)).map((x) => `bilder/riot/${x}`)]) assert(sw.includes(`"${f}"`), `sw.js kennt ${f} nicht`);
+for (const f of ["berni", "twi", "polina"]) assert(da(`bilder/${f}.webp`) && sw.includes(`bilder/${f}.webp`), f);
+for (const s of Object.values(D.setups)) for (const n of [s.champion, ...Object.keys(s.duelle)]) assert(portraet(n), `Porträt fehlt: ${n}`);
+assert.equal(new Set(CHAMPIONS).size, CHAMPIONS.length);
+for (const n of CHAMPIONS) assert(dienst.includes(`:"${n}"`), `Dienst kennt ${n} nicht`);
+assert.equal(L.hinweiseAuswahl(N, [{ champion: "Lux", rolle: "jungle" }, ...g("Nami", "Jinx", "Garen", "Zed")])[0].wer, "Nami");
+// „Deine Woche“: Zahlen passen zusammen, und jede Seite hat Text
+const W = lies("woche.json");
+if (W.spiele) {
+  assert(W.siege <= W.spiele && W.meisteKills <= W.k && W.meisteAssists <= W.a, "woche.json passt nicht zusammen");
+  assert(portraet(W.beste.champion), `Porträt fehlt: ${W.beste.champion}`);
+}
+// Match History: jede Runde vollständig, Champion mit Porträt, neueste zuerst
+const V = lies("runden.json");
+V.runden.forEach((r, i) => {
+  assert(portraet(r.champion) && r.modus && r.dauer > 0 && [r.k, r.d, r.a].every(Number.isInteger), `Runde ${i} unvollständig`);
+  assert(!i || r.zeit <= V.runden[i - 1].zeit, "Runden falsch sortiert");
+  for (const id of r.items || []) if (!da(`bilder/items/${id}.png`)) console.log(`Hinweis: Bild zu Item ${id} fehlt, die App lässt es weg.`);
+});
+for (const n of [null, ...Object.keys(P.champions)]) assert(!/undefined|NaN/.test(verlauf(V, n)), String(n));
+const voll = { spiele: 1, siege: 0, k: 1, a: 1, meisteKills: 1, meisteAssists: 1, cc: 60, wards: 3, gerettet: 1, mehrfach: 1, von: "1. Mai", bis: "7. Mai", beste: { champion: "Lux", sieg: false, k: 1, d: 0, a: 1 } };
+for (const w of [voll, { ...voll, k: 0, a: 0, cc: null, wards: null, gerettet: null, mehrfach: null }]) for (const s of seiten(w)) assert(s.text && !/undefined|NaN|null/.test(JSON.stringify(s)), JSON.stringify(s));
+assert.equal(titel({ ...voll, spiele: 17, siege: 9, a: 192, k: 42, wards: null, gerettet: null })[0], "Herz des Teams");
+
+assert(dienst.includes(auftrag.toString()), "Auftrag im Dienst weicht ab");
+for (const [n, c] of Object.entries(P.champions)) assert(c.siege <= c.spiele && c.schnitt.length === 3, n);
+assert(P.lp >= 0 && P.zuletzt.siege <= P.zuletzt.spiele);
+console.log("Alles in Ordnung.");

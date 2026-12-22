@@ -1,0 +1,27 @@
+{
+  "stand": "19.12.2026",
+  "rang": "Silber 3",
+  "lp": 40,
+  "saison": { "siege": 48, "niederlagen": 54 },
+  "zuletzt": {
+    "spiele": 20,
+    "siege": 13
+  },
+  "champions": {
+    "Neeko": {
+      "spiele": 58,
+      "siege": 29,
+      "schnitt": [1.6, 7.9, 8.4]
+    },
+    "Vex": {
+      "spiele": 31,
+      "siege": 11,
+      "schnitt": [2.4, 8.5, 7.2]
+    },
+    "Amumu": {
+      "spiele": 13,
+      "siege": 8,
+      "schnitt": [3.1, 9.9, 11.8]
+    }
+  }
+}
