@@ -1,0 +1,21 @@
+# Holt Fähigkeiten und Items auf Deutsch aus Riots Data Dragon und legt sie auf den Zweig „wissen-roh“.
+name: Wissen
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: node werkzeug/wissen_holen.mjs roh
+      - run: |
+          cd roh
+          git init -q -b wissen-roh
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Wissen aus Data Dragon"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" wissen-roh
