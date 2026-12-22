@@ -159,6 +159,7 @@ svg.strich{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;s
 [data-ansicht=zuhause] #coach{display:none}
 @media(max-width:899.9px){
   #app:not([data-ansicht=build]){grid-template-rows:auto auto 1fr auto}
+  #app[data-ansicht=zuhause]{grid-template-rows:auto 1fr auto}
   #app:not([data-ansicht=build]) #coach{order:1;margin-top:8px}
   #app:not([data-ansicht=build]) #buehne{order:2;margin:6px 0 34px}
   #app:not([data-ansicht=build]) #dock{order:3}
@@ -244,6 +245,9 @@ button#stopp{background:var(--held);color:var(--heldtext)}
 #woche[data-farbe=violett]{--w:#b0a3f5;--i:#1b1145;--z:#5a3fd6}
 #woche[data-farbe=eis]{--w:#a3d6f0;--i:#0a2a3d;--z:#1c86bd}
 #woche[data-farbe=gelb]{--w:#ffd25e;--i:#3d2600;--z:#e08a00}
+#woche[data-farbe=Neeko]{--w:#e7a6ec;--i:#2b0b45;--z:#8a35b8}
+#woche[data-farbe=Vex]{--w:#82d9e6;--i:#0b1a45;--z:#1c86bd}
+#woche[data-farbe=Amumu]{--w:#a4db92;--i:#16281a;--z:#4d9238}
 #woche::backdrop{background:#000000a6}
 .balken{position:absolute;inset:max(12px,env(safe-area-inset-top,0px)) 18px auto;display:flex;gap:5px}
 .balken i{flex:1;height:5px;border-radius:3px;background:color-mix(in oklab,var(--i) 22%,transparent)}

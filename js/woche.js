@@ -32,7 +32,7 @@ export function seiten(w) {
   if (w.cc >= 60) extras.push({ farbe: "minze", zahl: Math.round(w.cc / 60), text: `${Math.round(w.cc / 60) === 1 ? "Minute" : "Minuten"} hast du Gegner festgehalten.`, klein: "Weglaufen konnten die vergessen.", form: "", figuren: ["berni"] });
   if (w.wards) extras.push({ farbe: "eis", zahl: w.wards, text: "Augen hast du aufgestellt.", klein: "Dein Team hat gesehen, was kommt.", form: AUGE, figuren: ["twi"] });
   l.push(...extras.slice(0, 2));
-  if (b) l.push({ farbe: "gelb", art: "beste", champion: b.champion, text: "Deine beste Runde", gross: `${b.k}/${b.d}/${b.a}`, klein: b.sieg ? (b.d ? "Gewonnen, und du warst mittendrin." : "Gewonnen, ohne ein einziges Mal zu sterben!") : "Verloren, aber nicht wegen dir.", figuren: ["polina"] });
+  if (b) l.push({ farbe: ["Neeko", "Vex", "Amumu"].includes(b.champion) ? b.champion : "gelb", art: "beste", champion: b.champion, text: "Deine beste Runde", gross: `${b.k}/${b.d}/${b.a}`, klein: b.sieg ? (b.d ? "Gewonnen, und du warst mittendrin." : "Gewonnen, ohne ein einziges Mal zu sterben!") : "Verloren, aber nicht wegen dir.", figuren: ["polina"] });
   const [name, grund] = titel(w);
   l.push({ farbe: "minze", art: "ende", text: "Du bist das", gross: name, klein: grund, figuren: ["twi", "berni", "polina"] });
   return l;

@@ -62,7 +62,7 @@ Nur nötig für die Foto-Auswertung, „Frag Twi“ und das Erkennen laufender R
    - `ANTHROPIC_API_KEY`: für Fotos und Fragen, aus der Claude Console (platform.claude.com). Dort auch ein Ausgabenlimit setzen.
    - `RIOT_KEY` und `RIOT_ID`: wie bei GitHub, für laufende Runden
 4. Die Adresse des Workers in `konfig.js` bei `DIENST` eintragen (seit dem 22.12.2026 erledigt).
-5. Beim ersten Öffnen fragt die App nach dem Zugangscode und merkt ihn sich.
+5. Beim ersten Foto oder der ersten Frage an Twi fragt die App nach dem Zugangscode und merkt ihn sich.
 
 Der Dienst nimmt höchstens 60 Fotos und 60 Fragen am Tag an und speichert nichts davon. Nach 20 falschen Codes ist für den Anschluss bis zum nächsten Tag Schluss. Ändert sich etwas im Ordner `dienst`, spielt Cloudflare es von selbst ein.
 
