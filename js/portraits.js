@@ -1,15 +1,33 @@
-// Erkennt die Champions im Tab-Foto direkt auf dem Gerät: Jedes Porträt wird mit Riots Originalbildern
-// verglichen. Das klappt auch bei Gegnern, über denen das Fragezeichen für „gerade nicht zu sehen“ liegt,
+// Erkennt die Champions im Tab-Foto direkt auf dem Gerät. Geschult ist das mit den Porträts aus dem Spiel,
+// alle Champions mit allen Skins (werkzeug/portraits_lernen.py, Ergebnis in bilder/portraits.json).
+// Es klappt auch bei Gegnern, über denen das Fragezeichen für „gerade nicht zu sehen“ liegt,
 // denn darunter ist das Porträt nur abgedunkelt.
-import { CHAMPIONS } from "./champions.js";
 
-const FELD = 48, SPALTEN = 10, INNEN = 0.95; // Porträtbogen und der Teil davon, den das Spiel zeigt
 // Aufbau der Übersicht, gemessen in Porträt-Durchmessern: Zeile zu Zeile und eigenes Team zu Gegner
-const ZEILE = 1.566, SEITE = 3.84;
-const SICHER = 0.62, ABSTAND = 0.1; // Mindestwert und Vorsprung vor dem Zweitbesten
+const ZEILE = 1.503, SEITE = 3.743;
+const SICHER = 0.72, ABSTAND = 0.1; // Mindestwert und Vorsprung vor dem Zweitbesten
+const GROESSEN = [0.94, 1, 1.065];
 const LESEN = { willReadFrequently: true };
 const pause = () => new Promise((ok) => setTimeout(ok));
 
+// ---------- Geschulte Daten ----------
+let daten = null;
+const bytes = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+async function lade() {
+  if (daten) return daten;
+  const r = await fetch("bilder/portraits.json");
+  if (!r.ok) throw new Error("Porträts fehlen");
+  const { champions, wer, modelle, finder: F } = await r.json();
+  const fertig = modelle.map((o) => {
+    const n = o.m.length, dim = n * 3, P = Float32Array.from(new Int16Array(bytes(o.p).buffer)), C = Float32Array.from(new Int8Array(bytes(o.c).buffer), (v) => v * o.cs);
+    for (let j = 0; j < P.length; j++) P[j] *= o.ps[j % o.k];
+    return { G: o.g, K: o.k, n, dim, P, C, zeilen: C.length / o.k, off: o.off, x: o.m.map((v) => v % o.g), y: o.m.map((v) => Math.floor(v / o.g)), roh: new Float32Array(dim), kurz: new Float32Array(o.k) };
+  });
+  const gewicht = ({ w, s, b }) => ({ w: Float32Array.from(new Int16Array(bytes(w).buffer), (v) => v * s), b });
+  return (daten = { champions, wer: Uint8Array.from(wer), team: fertig[0], gegner: fertig[1], finder: { G: F.g, fenster: F.fenster, team: gewicht(F.team), gegner: gewicht(F.gegner) } });
+}
+
+// ---------- Bild ----------
 function leinwand(w, h) {
   const c = document.createElement("canvas");
   c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h));
@@ -26,235 +44,208 @@ function skaliere(quelle, f) {
   return { px: x.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height, fx: c.width / quelle.width, fy: c.height / quelle.height };
 }
 
-// Welche Pixel zählen: der Kreis ohne Stufe und Mana unten, bei Gegnern auch ohne das Fragezeichen
-function maske(G, gegner) {
-  const m = [], c = (G - 1) / 2;
-  for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) {
-    const u = (x + 0.5) / G, v = (y + 0.5) / G;
-    if (Math.hypot(x - c, y - c) > G * 0.44 || (v > 0.62 && (u < 0.36 || u > 0.64))) continue;
-    if (gegner && u > 0.34 && u < 0.66 && v > 0.2 && v < 0.8) continue;
-    m.push(x, y);
-  }
-  return m;
-}
-
-// Was alle Porträts gemeinsam haben (helle Mitte, dunkler Rand, Farbstich), sagt nichts über den Champion.
-// Die stärksten gemeinsamen Muster werden gesucht und aus den Vorlagen herausgerechnet.
-const KERN = 6;
-function gemeinsames(t, dim, anzahl) {
-  const N = t.length / dim, u = [];
-  for (let a = 0; a < anzahl; a++) {
-    let v = Float64Array.from({ length: dim }, (_, j) => Math.sin(j * 7.3 + a) + 0.3);
-    for (let runde = 0; runde < 25; runde++) {
-      const w = new Float64Array(dim);
-      for (let i = 0; i < N; i++) { let s = 0; const o = i * dim; for (let j = 0; j < dim; j++) s += t[o + j] * v[j]; for (let j = 0; j < dim; j++) w[j] += s * t[o + j]; }
-      let l = 0; for (const x of w) l += x * x; l = Math.sqrt(l) || 1;
-      v = w.map((x) => x / l);
-    }
-    u.push(Float32Array.from(v));
-    for (let i = 0; i < N; i++) { let s = 0; const o = i * dim; for (let j = 0; j < dim; j++) s += t[o + j] * v[j]; for (let j = 0; j < dim; j++) t[o + j] -= s * v[j]; }
-  }
-  for (let i = 0; i < N; i++) { let s = 0; const o = i * dim; for (let j = 0; j < dim; j++) s += t[o + j] ** 2; s = 1 / Math.sqrt(s || 1); for (let j = 0; j < dim; j++) t[o + j] *= s; }
-  return u;
-}
-
-let bogen = null;
-async function ladeBogen() {
-  if (bogen) return bogen;
-  const b = new Image();
-  b.src = "bilder/riot/champions.webp";
-  await b.decode();
-  const c = leinwand(b.naturalWidth, b.naturalHeight);
-  c.getContext("2d", LESEN).drawImage(b, 0, 0);
-  return (bogen = c);
-}
-// Vergleichswerte aller Champions in Größe G, je Farbkanal ohne Mittelwert und auf Länge 1 gebracht
-const fertig = new Map();
-function vorlagen(G, gegner) {
-  const k = `${G}${gegner}`;
-  if (fertig.has(k)) return fertig.get(k);
-  const m = maske(G, gegner), n = m.length / 2, dim = n * 3, t = new Float32Array(CHAMPIONS.length * dim);
-  const rand = (FELD * (1 - INNEN)) / 2, innen = FELD * INNEN;
-  const c = leinwand(G, G), x = c.getContext("2d", LESEN);
-  x.imageSmoothingQuality = "high";
-  const halb = leinwand(FELD / 2, FELD / 2), hx = halb.getContext("2d", LESEN);
-  CHAMPIONS.forEach((_, i) => {
-    const sx = (i % SPALTEN) * FELD + rand, sy = Math.floor(i / SPALTEN) * FELD + rand;
-    if (G <= 12) { hx.drawImage(bogen, sx, sy, innen, innen, 0, 0, FELD / 2, FELD / 2); x.drawImage(halb, 0, 0, G, G); }
-    else x.drawImage(bogen, sx, sy, innen, innen, 0, 0, G, G);
-    const p = x.getImageData(0, 0, G, G).data, o = i * dim;
-    let s = 0;
-    for (let k = 0; k < 3; k++) {
-      let mu = 0;
-      for (let j = 0; j < n; j++) mu += p[(m[2 * j + 1] * G + m[2 * j]) * 4 + k];
-      mu /= n;
-      for (let j = 0; j < n; j++) { const v = p[(m[2 * j + 1] * G + m[2 * j]) * 4 + k] - mu; t[o + j * 3 + k] = v; s += v * v; }
-    }
-    s = 1 / Math.sqrt(s || 1);
-    for (let j = 0; j < dim; j++) t[o + j] *= s;
-  });
-  const v = { G, m, n, dim, t, u: gemeinsames(t, dim, G > 12 ? KERN : 2) };
-  fertig.set(k, v);
-  return v;
-}
-
-// Ausschnitt ab (x0, y0) holen. Gibt 1/Länge zurück oder 0, wenn dort fast nichts zu sehen ist.
-function hole(bild, V, x0, y0, aus) {
-  const { px, w } = bild, { m, n } = V;
+// Fasst den Ausschnitt ab (x0, y0) in wenigen Zahlen zusammen, M.kurz mit Länge 1. Gibt false zurück, wenn dort fast nichts zu sehen ist.
+function fasse(bild, M, x0, y0) {
+  const { px, w } = bild, { n, dim, K, P, off, x, y, roh, kurz } = M;
+  if (x0 < 0 || y0 < 0 || x0 + M.G > w || y0 + M.G > bild.h) return false;
   let r = 0, g = 0, b = 0, q = 0;
   for (let j = 0, k = 0; j < n; j++) {
-    const p = ((y0 + m[2 * j + 1]) * w + x0 + m[2 * j]) * 4, R = px[p], G = px[p + 1], B = px[p + 2];
-    aus[k++] = R; aus[k++] = G; aus[k++] = B;
+    const p = ((y0 + y[j]) * w + x0 + x[j]) * 4, R = px[p], G = px[p + 1], B = px[p + 2];
+    roh[k++] = R; roh[k++] = G; roh[k++] = B;
     r += R; g += G; b += B; q += R * R + G * G + B * B;
   }
-  let e = q - (r * r + g * g + b * b) / n;
-  if (e < n * 3 * 9) return 0;
-  for (const u of V.u) { let s = 0; for (let j = 0; j < u.length; j++) s += u[j] * aus[j]; e -= s * s; }
-  return 1 / Math.sqrt(Math.max(e, 1));
+  const e = q - (r * r + g * g + b * b) / n;
+  if (e < dim * 6) return false;
+  const l = 1 / Math.sqrt(e);
+  r /= n; g /= n; b /= n;
+  kurz.fill(0);
+  for (let j = 0, o = 0; j < dim; j += 3) {
+    const R = (roh[j] - r) * l, G = (roh[j + 1] - g) * l, B = (roh[j + 2] - b) * l;
+    for (let k = 0; k < K; k++, o++) kurz[k] += R * P[o] + G * P[o + K] + B * P[o + 2 * K];
+    o += 2 * K;
+  }
+  let s = 0;
+  for (let k = 0; k < K; k++) { kurz[k] -= off[k]; s += kurz[k] * kurz[k]; }
+  s = 1 / Math.sqrt(s || 1);
+  for (let k = 0; k < K; k++) kurz[k] *= s;
+  return true;
 }
-const wert = (t, o, p, dim) => { let s = 0; for (let j = 0; j < dim; j++) s += t[o + j] * p[j]; return s; };
+const wert = ({ C, K, kurz }, i) => { let s = 0; for (let k = 0, o = i * K; k < K; k++) s += kurz[k] * C[o + k]; return s; };
 
-// Vergleicht rund um (x, y) alle Champions mit dem Porträt vom Durchmesser d, das Foto dabei um dreh zurückgedreht.
-// Ergebnis: für jeden Champion der beste Wert und die Stelle im Foto.
-function vergleiche(quelle, x, y, d, spanne, gegner, dreh = 0, G = 16) {
-  const V = vorlagen(G, gegner), { t, dim } = V, puffer = new Float32Array(dim), N = CHAMPIONS.length;
-  const werte = new Float32Array(N).fill(-1), ort = new Array(N), r = Math.ceil(spanne * G), cos = Math.cos(dreh), sin = Math.sin(dreh);
-  if (x < d / 2 || y < d / 2 || x > quelle.width - d / 2 || y > quelle.height - d / 2) return { werte, ort };
-  for (const gr of [0.93, 1, 1.075]) {
-    const dd = d * gr, halb = (spanne + 0.6) * dd + 2, c = leinwand(2 * halb, 2 * halb), k = c.getContext("2d", LESEN), m = c.width / 2;
+// Vergleicht an der Stelle (X, Y) alle Champions, jeder zählt mit seinem besten Skin. In aus[N] steht, wie sehr die Stelle
+// nach „kein Porträt“ aussieht: danebengegriffen, Rand oder Hintergrund. Auch das ist geschult.
+function miss(bild, M, X, Y, aus) {
+  const { wer, champions } = daten, N = champions.length;
+  if (!fasse(bild, M, X, Y)) return null;
+  aus.fill(-1);
+  for (let i = 0; i < M.zeilen; i++) { const s = wert(M, i), n = i < wer.length ? wer[i] : N; if (s > aus[n]) aus[n] = s; }
+  let a = 0, z = -1;
+  for (let n = 1; n < N; n++) if (aus[n] > aus[a]) { z = aus[a]; a = n; } else if (aus[n] > z) z = aus[n];
+  return { i: a, name: champions[a], s: aus[a], vor: aus[a] - Math.max(z, aus[N]), da: aus[a] - aus[N] };
+}
+
+// Sucht rund um (x, y) ein Porträt vom Durchmesser d, das Foto dabei um dreh zurückgedreht.
+// bester: der Champion mit der Stelle im Foto, karten: wie sehr jede Stelle nach einem Porträt aussieht, je Größe.
+function suche(quelle, x, y, d, spanne, M, dreh = 0) {
+  const { G } = M, karten = [], aus = new Float32Array(daten.champions.length + 1);
+  let bester = null;
+  if (x < d / 2 || y < d / 2 || x > quelle.width - d / 2 || y > quelle.height - d / 2) return { bester, karten };
+  const schritt = spanne * G > 4 ? 2 : 1, r = schritt * Math.ceil((spanne * G) / schritt), cos = Math.cos(dreh), sin = Math.sin(dreh);
+  for (const gr of GROESSEN) {
+    const dd = d * gr, halb = (spanne + 0.65) * dd + 2, c = leinwand(2 * halb, 2 * halb), k = c.getContext("2d", LESEN), m = c.width / 2;
     k.translate(m, m); k.rotate(-dreh); k.translate(-x, -y); k.drawImage(quelle, 0, 0);
-    const bild = skaliere(c, G / dd), mitte = m * bild.fx - G / 2;
-    for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
-      const X = Math.round(mitte + dx), Y = Math.round(mitte + dy);
-      if (X < 0 || Y < 0 || X + G > bild.w || Y + G > bild.h) continue;
-      const l = hole(bild, V, X, Y, puffer);
-      if (!l) continue;
-      const u = (X + G / 2) / bild.fx - m, v = (Y + G / 2) / bild.fy - m;
-      for (let i = 0; i < N; i++) { const s = wert(t, i * dim, puffer, dim) * l; if (s > werte[i]) { werte[i] = s; ort[i] = [x + u * cos - v * sin, y + u * sin + v * cos, dd]; } }
+    const bild = skaliere(c, G / dd), mitte = Math.round(m * bild.fx - G / 2), karte = new Map();
+    karten.push({ karte, schritt });
+    for (let dy = -r; dy <= r; dy += schritt) for (let dx = -r; dx <= r; dx += schritt) {
+      const e = miss(bild, M, mitte + dx, mitte + dy, aus);
+      if (!e) continue;
+      karte.set(dx * 1000 + dy, Math.max(0, e.da) * e.s);
+      if (!bester || e.s + e.vor > bester.s + bester.vor) {
+        const u = (mitte + dx + G / 2) / bild.fx - m, v = (mitte + dy + G / 2) / bild.fy - m;
+        bester = { ...e, x: x + u * cos - v * sin, y: y + u * sin + v * cos, d: dd };
+      }
     }
   }
-  return { werte, ort };
+  return { bester, karten };
 }
-// Die besten n Champions einer Stelle, mit Vorsprung vor dem nächsten
-function beste(r, n = 1) {
-  const o = [...r.werte.keys()].sort((a, b) => r.werte[b] - r.werte[a]).slice(0, n + 1);
-  return o.slice(0, n).filter((i) => r.ort[i]).map((i, k) => ({ i, name: CHAMPIONS[i], s: r.werte[i], vor: r.werte[i] - r.werte[o[k + 1]], x: r.ort[i][0], y: r.ort[i][1], d: r.ort[i][2] }));
+// Der Wert der Karte an der Stelle (u, v), gemessen in Durchmessern ab der Mitte der Suche
+function passung({ karten }, g, u, v, G) {
+  if (!karten[g]) return 0;
+  const { karte, schritt: t } = karten[g], a = t * Math.round((u * G) / t), b = t * Math.round((v * G) / t);
+  let m = 0;
+  for (const [p, q] of [[0, 0], [t, 0], [-t, 0], [0, t], [0, -t]]) m = Math.max(m, (karte.get((a + p) * 1000 + b + q) || 0) * (p || q ? 0.9 : 1));
+  return m;
 }
-const sicher = (r, vor = ABSTAND) => !!r && r.s >= SICHER && r.vor >= vor;
+const sicher = (r) => !!r && r.s >= SICHER && r.vor >= ABSTAND && r.s + 2 * r.vor >= 1;
 
-// Schritt 1: ihren Champion im ganzen Foto suchen, in allen möglichen Größen
-async function anker(quelle, nummern, stopp) {
-  const G = 10, V = vorlagen(G, false), { t, dim } = V, puffer = new Float32Array(dim), funde = [];
-  for (let d = quelle.width * 0.052; d >= Math.max(12, quelle.width * 0.0145); d /= 1.11) {
+// ---------- Schritt 1: Wo ist die Übersicht? ----------
+// Gesucht werden zehn Porträts in zwei Spalten, egal welche Champions. Woran man ein Porträt erkennt (Ring, Stufe,
+// dunkler Rand), ist ebenfalls geschult. Alle Größen und Winkel werden durchprobiert.
+async function findeUebersicht(quelle, stopp) {
+  const { G, fenster, team, gegner } = daten.finder, dim = G * G * 3, lagen = [];
+  for (let d = quelle.width * 0.054; d >= Math.max(13, quelle.width * 0.0145); d /= 1.14) {
     if (stopp?.aborted) return [];
-    const bild = skaliere(quelle, G / d), hier = [];
-    for (let y = 0; y + G <= bild.h; y++) for (let x = 0; x + G <= bild.w; x++) {
-      const l = hole(bild, V, x, y, puffer);
-      if (!l) continue;
-      for (const i of nummern) { const s = wert(t, i * dim, puffer, dim) * l; if (s > 0.55) hier.push({ i, s, x: (x + G / 2) / bild.fx, y: (y + G / 2) / bild.fy, d }); }
+    const bild = skaliere(quelle, G / (fenster * d)), { px, w, h } = bild, W = w - G + 1, H = h - G + 1;
+    if (W < 40 || H < 40) continue;
+    const T = new Float32Array(W * H).fill(-1), E = new Float32Array(W * H).fill(-1), roh = new Float32Array(dim);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      let r = 0, g = 0, b = 0, q = 0, k = 0;
+      for (let v = 0; v < G; v++) for (let u = 0, p = ((y + v) * w + x) * 4; u < G; u++, p += 4) {
+        const R = px[p], N = px[p + 1], B = px[p + 2];
+        roh[k++] = R; roh[k++] = N; roh[k++] = B;
+        r += R; g += N; b += B; q += R * R + N * N + B * B;
+      }
+      const n = G * G, e = q - (r * r + g * g + b * b) / n;
+      if (e < dim * 6) continue;
+      r /= n; g /= n; b /= n;
+      const l = 1 / Math.sqrt(e), A = team.w, C = gegner.w;
+      let t = 0, z = 0;
+      for (let j = 0; j < dim; j += 3) {
+        const R = roh[j] - r, N = roh[j + 1] - g, B = roh[j + 2] - b;
+        t += R * A[j] + N * A[j + 1] + B * A[j + 2]; z += R * C[j] + N * C[j + 1] + B * C[j + 2];
+      }
+      T[y * W + x] = Math.max(-1, Math.min(0.8, t * l + team.b)); E[y * W + x] = Math.max(-1, Math.min(0.8, z * l + gegner.b));
     }
-    hier.sort((a, b) => b.s - a.s);
-    funde.push(...hier.slice(0, 60));
+    // Ein Feld Spielraum in jede Richtung
+    const weiter = (a) => {
+      const o = new Float32Array(a.length), t = new Float32Array(a.length);
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; t[i] = Math.max(a[i], x ? a[i - 1] : -1, x < W - 1 ? a[i + 1] : -1); }
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; o[i] = Math.max(t[i], y ? t[i - W] : -1, y < H - 1 ? t[i + W] : -1); }
+      return o;
+    };
+    const Tw = weiter(T), Ew = weiter(E), e = G / fenster, hier = [];
+    for (let grad = -9; grad <= 9; grad += 1.5) {
+      const a = (grad * Math.PI) / 180, vx = -Math.sin(a) * ZEILE * e, vy = Math.cos(a) * ZEILE * e, qx = Math.cos(a) * SEITE * e, qy = Math.sin(a) * SEITE * e;
+      const ox = [], oy = [];
+      for (let k = 0; k < 5; k++) { ox.push(Math.round(vx * k), Math.round(vx * k + qx)); oy.push(Math.round(vy * k), Math.round(vy * k + qy)); }
+      const L = Math.max(0, -Math.min(...ox)), O = Math.max(0, -Math.min(...oy)), R = W - Math.max(...ox), U = H - Math.max(...oy);
+      for (let y = O; y < U; y++) for (let x = L; x < R; x++) {
+        if (T[y * W + x] < -0.6) continue;
+        let n = 0;
+        for (let k = 0; k < 10; k += 2) n += Tw[(y + oy[k]) * W + x + ox[k]] + Ew[(y + oy[k + 1]) * W + x + ox[k + 1]];
+        if (n > 0) hier.push({ n, x: (x + G / 2) / bild.fx, y: (y + G / 2) / bild.fy, d, a });
+      }
+    }
+    lagen.push(...hier.sort((p, q) => q.n - p.n).slice(0, 200));
     await pause();
   }
-  funde.sort((a, b) => b.s - a.s);
-  const eigen = [];
-  for (const f of funde) if (eigen.length < 14 && !eigen.some((e) => Math.hypot(e.x - f.x, e.y - f.y) < 0.5 * f.d)) eigen.push(f);
-  // Genauer nachmessen, dabei gegen alle anderen Champions
   const gut = [];
-  for (const f of eigen) { const [r] = beste(vergleiche(quelle, f.x, f.y, f.d, 0.16, false)); if (sicher(r) && nummern.includes(r.i)) gut.push(r); await pause(); }
-  return gut.sort((a, b) => b.s - a.s).slice(0, 4);
+  for (const l of lagen.sort((p, q) => q.n - p.n)) if (gut.length < 3 && !gut.some((g) => Math.hypot(g.x - l.x, g.y - l.y) < 0.7 * l.d && Math.abs(g.d / l.d - 1) < 0.2)) gut.push(l);
+  return gut;
 }
 
-// Schritt 2: vom Anker aus die Zeilen darüber und darunter ablesen. Das Foto kann schief sein, deshalb
-// wird zuerst die Linie gesucht, auf der die meisten Zeilen gut passen, und dann genau dort nachgesehen.
-async function spalte(quelle, a) {
-  // Wie schief das Foto ist, verrät schon das Ankerporträt selbst
-  const winkel = [-9, -6, -3, 0, 3, 6, 9].map((g) => (g * Math.PI) / 180), passt = winkel.map((w) => vergleiche(quelle, a.x, a.y, a.d, 0.1, false, w).werte[a.i]);
-  const o = passt.indexOf(Math.max(...passt)), l = passt[o - 1], re = passt[o + 1], m = passt[o];
-  const schief = winkel[o] + (l === undefined || re === undefined ? 0 : ((l - re) / (2 * (l - 2 * m + re) || 1)) * (Math.PI / 60));
-  const vx = -Math.sin(schief) * ZEILE * a.d, vy = Math.cos(schief) * ZEILE * a.d, grob = [];
-  for (let k = -4; k <= 4; k++) if (k) {
-    const v = vergleiche(quelle, a.x + vx * k, a.y + vy * k, a.d, 0.14 + 0.1 * Math.abs(k), false, schief);
-    for (const b of beste(v, 4)) if (b.s > 0.5) grob.push({ ...b, k });
-    await pause();
-  }
+// ---------- Schritt 2: eine Spalte genau ablesen ----------
+// Ein schräges Foto verschiebt die Zeilen etwas. Es gilt die Lage, an der alle fünf zusammen am besten passen.
+async function spalte(quelle, { x, y, v, d }, M) {
+  const dreh = -Math.atan2(v[0], v[1]), cs = Math.cos(dreh), sn = Math.sin(dreh), weit = [];
+  for (let k = 0; k < 5; k++) { weit.push(suche(quelle, x + v[0] * k, y + v[1] * k, d, 0.32, M, dreh)); await pause(); }
+  const lage = (karten, breite, schritt, neigung, ns) => {
+    let best = null;
+    for (let g = 0; g < GROESSEN.length; g++) for (let a = -ns; a <= ns; a++) for (let b = -ns; b <= ns; b++) for (let i = -breite; i <= breite; i++) for (let j = -breite; j <= breite; j++) {
+      const u = i * schritt, w = j * schritt, su = a * neigung, sw = b * neigung;
+      let n = -0.03 * Math.hypot(u, w) - 0.1 * Math.hypot(su, sw);
+      for (let k = 0; k < 5; k++) n += passung(karten[k], g, u + su * (k - 2), w + sw * (k - 2), M.G);
+      if (!best || n > best.n) best = { n, g, u, w, su, sw };
+    }
+    return best;
+  };
+  const best = lage(weit, 6, 0.05, 0.04, 2);
+  const ab = (u, w) => [(u * cs - w * sn) * d, (u * sn + w * cs) * d], [sx, sy] = ab(best.su, best.sw), [hx, hy] = ab(best.u, best.w);
+  const neu = { v: [v[0] + sx, v[1] + sy], d: d * GROESSEN[best.g] };
+  neu.x = x + hx - 2 * sx; neu.y = y + hy - 2 * sy;
+  const lies = async (spanne) => {
+    const z = [], genau = -Math.atan2(neu.v[0], neu.v[1]);
+    for (let k = 0; k < 5; k++) { z.push(suche(quelle, neu.x + neu.v[0] * k, neu.y + neu.v[1] * k, neu.d, spanne, M, genau).bester); await pause(); }
+    return z;
+  };
+  // Die fünf Porträts sitzen auf einer Linie im gleichen Abstand. Wer aus der Reihe tanzt, hat danebengegriffen und
+  // wird noch einmal genau dort angesehen, wo sein Porträt nach den anderen sitzen muss.
+  const erste = await lies(0.15), da = erste.map((b, k) => b && { ...b, k }).filter(Boolean);
   let linie = null;
-  for (const g of grob) {
-    const v = [(g.x - a.x) / g.k, (g.y - a.y) / g.k];
-    if (Math.abs(v[0] - vx) > 0.16 * a.d || Math.abs(v[1] / a.d - ZEILE) > 0.24) continue;
-    const je = new Map();
-    for (const h of grob) if (Math.hypot(h.x - a.x - v[0] * h.k, h.y - a.y - v[1] * h.k) < 0.14 * a.d) je.set(h.k, Math.max(je.get(h.k) || 0, h.s - 0.45 + h.vor));
-    let punkte = 0;
-    for (let o = -4; o <= 0; o++) { let n = 0; for (let k = o; k < o + 5; k++) n += je.get(k) || 0; punkte = Math.max(punkte, n); }
-    if (!linie || punkte > linie.punkte) linie = { punkte, v };
+  for (const p of da) for (const q of da) if (q.k > p.k) {
+    const n = q.k - p.k, w = [(q.x - p.x) / n, (q.y - p.y) / n];
+    if (Math.hypot(w[0] - neu.v[0], w[1] - neu.v[1]) > 0.09 * d) continue;
+    const mit = da.filter((r) => Math.hypot(r.x - p.x - w[0] * (r.k - p.k), r.y - p.y - w[1] * (r.k - p.k)) < 0.06 * d), g = mit.reduce((s, r) => s + r.s + 2 * Math.max(0, r.vor), 0);
+    if (!linie || g > linie.g) linie = { g, mit };
   }
-  if (!linie) return null;
-  const { v } = linie, dreh = -Math.atan2(v[0], v[1]), d = (Math.hypot(...v) / ZEILE + a.d) / 2, zeilen = new Map();
-  for (let k = -4; k <= 4; k++) { zeilen.set(k, vergleiche(quelle, a.x + v[0] * k, a.y + v[1] * k, d, 0.16, false, dreh)); await pause(); }
-  let best = null;
-  for (let o = -4; o <= 0; o++) {
-    const teil = [0, 1, 2, 3, 4].map((k) => zeilen.get(o + k)), n = teil.reduce((s, r) => { const [b] = beste(r); return s + (b && b.s > 0.55 ? b.s - 0.45 + b.vor : 0); }, 0);
-    if (!best || n > best.n) best = { n, teil, o };
+  if (linie?.mit.length > 2) {
+    // Ausgleichsgerade durch alle, die dazugehören
+    const m = linie.mit, n = m.length, mk = m.reduce((s, r) => s + r.k, 0) / n, mx = m.reduce((s, r) => s + r.x, 0) / n, my = m.reduce((s, r) => s + r.y, 0) / n;
+    const kk = m.reduce((s, r) => s + (r.k - mk) ** 2, 0);
+    neu.v = [m.reduce((s, r) => s + (r.k - mk) * (r.x - mx), 0) / kk, m.reduce((s, r) => s + (r.k - mk) * (r.y - my), 0) / kk];
+    neu.x = mx - neu.v[0] * mk; neu.y = my - neu.v[1] * mk; neu.d = m.reduce((s, r) => s + r.d, 0) / n;
   }
-  return { ...best, v, dreh, d, start: [a.x + v[0] * best.o, a.y + v[1] * best.o] };
+  const zeilen = await lies(0.05);
+  return { ...neu, zeilen, sicher: zeilen.filter(sicher).length };
 }
 
-// Schritt 3: auf der anderen Seite die Gegner, jeweils in derselben Zeile
-async function gegenseite(quelle, s, seite) {
-  const quer = [(s.v[1] * seite * SEITE) / ZEILE, (-s.v[0] * seite * SEITE) / ZEILE];
-  const suche = (k, dx, dy, spanne) => vergleiche(quelle, s.start[0] + s.v[0] * k + quer[0] + dx, s.start[1] + s.v[1] * k + quer[1] + dy, s.d, spanne, true, s.dreh);
-  const zeilen = [], lage = [];
-  for (let k = 0; k < 5; k++) {
-    zeilen.push(suche(k, 0, 0, 0.45));
-    for (const b of beste(zeilen[k], 3)) lage.push({ k, g: b.s - 0.45 + b.vor, x: b.x - s.start[0] - s.v[0] * k - quer[0], y: b.y - s.start[1] - s.v[1] * k - quer[1] });
-    await pause();
-  }
-  // Alle fünf sitzen ähnlich weit daneben, bei schrägen Fotos von Zeile zu Zeile etwas mehr.
-  // Es gilt die Lage, die am besten zu allen passt.
-  let best = null;
-  for (const p of lage) for (const q of lage) {
-    if (q.k < p.k || (q.k === p.k && q !== p)) continue;
-    const n = q.k - p.k, sx = n ? (q.x - p.x) / n : 0, sy = n ? (q.y - p.y) / n : 0;
-    if (Math.hypot(sx, sy) > 0.09 * s.d) continue;
-    let summe = -Math.hypot(sx, sy) / s.d;
-    for (let k = 0; k < 5; k++) summe += Math.max(0, ...lage.filter((r) => r.k === k && Math.hypot(r.x - p.x - sx * (k - p.k), r.y - p.y - sy * (k - p.k)) < 0.12 * s.d).map((r) => r.g));
-    if (!best || summe > best.summe) best = { summe, x: p.x - sx * p.k, y: p.y - sy * p.k, sx, sy };
-  }
-  if (!best) return null;
-  return { n: best.summe, zeilen: [0, 1, 2, 3, 4].map((k) => suche(k, best.x + best.sx * k, best.y + best.sy * k, 0.16)) };
-}
-
-// Manche Porträts passen überall ein bisschen. Deshalb zählt, wie viel besser ein Champion hier passt als in den
-// anderen Zeilen derselben Seite.
-function entscheide(zeilen) {
-  const N = CHAMPIONS.length, ueblich = new Float32Array(N);
-  for (let i = 0; i < N; i++) ueblich[i] = zeilen.map((z) => z.werte[i]).sort((a, b) => a - b)[2];
-  return zeilen.map((z) => {
-    const [b] = beste({ werte: z.werte.map((w, i) => w - UEBLICH * Math.max(0, ueblich[i])), ort: z.ort });
-    return b ? { ...b, s: z.werte[b.i] } : null;
-  });
-}
-const UEBLICH = 0.5;
-
+// Liest die Champions beider Teams aus einem Tab-Foto.
 // Gibt { team, gegner } mit je fünf Namen von oben nach unten zurück, null steht für „nicht sicher“.
 // Findet sich keine Übersicht, kommt null.
-export async function liesPortraits(quelle, namen, stopp) {
-  await ladeBogen();
-  const nummern = namen.map((n) => CHAMPIONS.indexOf(n)).filter((i) => i >= 0);
+export async function liesPortraits(quelle, stopp) {
+  await lade();
   let best = null;
-  for (const a of await anker(quelle, nummern, stopp)) {
+  for (const l of await findeUebersicht(quelle, stopp)) {
     if (stopp?.aborted) return null;
-    const s = await spalte(quelle, a);
-    if (!s) continue;
-    for (const seite of [1, -1]) {
-      const g = await gegenseite(quelle, s, seite), punkte = s.n + (g?.n || 0);
-      if (g && (!best || punkte > best.punkte)) best = { punkte, team: entscheide(s.teil), gegner: entscheide(g.zeilen) };
+    const v = [-Math.sin(l.a) * ZEILE * l.d, Math.cos(l.a) * ZEILE * l.d];
+    const beide = async (start) => {
+      const t = await spalte(quelle, start, daten.team);
+      return [t, await spalte(quelle, { x: t.x + (t.v[1] * SEITE) / ZEILE, y: t.y - (t.v[0] * SEITE) / ZEILE, v: t.v, d: t.d }, daten.gegner)];
+    };
+    let [t, g] = await beide({ ...l, v });
+    // Eine Zeile zu hoch oder zu tief angesetzt? Dann passen die Porträts davor besser als die letzten oder umgekehrt.
+    const guete = (b) => (b ? Math.max(0, b.s - 0.6) + Math.max(0, b.vor) : 0);
+    const neben = (k) => [[t, daten.team], [g, daten.gegner]].reduce((n, [s, M]) => n + guete(suche(quelle, s.x + s.v[0] * k, s.y + s.v[1] * k, s.d, 0.12, M, -Math.atan2(s.v[0], s.v[1])).bester), 0);
+    for (let n = 0; n < 2; n++) {
+      const k = neben(-1) > guete(t.zeilen[4]) + guete(g.zeilen[4]) ? -1 : neben(5) > guete(t.zeilen[0]) + guete(g.zeilen[0]) ? 1 : 0;
+      if (!k) break;
+      [t, g] = await beide({ ...t, x: t.x + t.v[0] * k, y: t.y + t.v[1] * k });
     }
-    if (best && [...best.team, ...best.gegner].filter((r) => sicher(r)).length > 6) break;
+    const n = t.sicher + g.sicher;
+    if (!best || n > best.n) best = { n, t, g };
+    if (n > 7) break;
   }
-  if (!best) return null;
-  // Je weniger im Ganzen passt, desto klarer muss die einzelne Zeile sein
-  const n = [...best.team, ...best.gegner].filter((r) => sicher(r)).length, vor = n >= 5 ? ABSTAND : 0.2, klar = (r) => (sicher(r, vor) ? r.name : null);
-  return { team: best.team.map(klar), gegner: best.gegner.map(klar), genau: best };
+  if (!best || best.n < 5) return null;
+  const klar = (s) => s.zeilen.map((b) => (sicher(b) ? b.name : null));
+  return { team: klar(best.t), gegner: klar(best.g), genau: { team: best.t.zeilen, gegner: best.g.zeilen } };
 }

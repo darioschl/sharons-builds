@@ -1,23 +1,32 @@
-# Holt die runden Porträts aus dem Spiel, damit die App die Champions im Tab-Foto erkennt.
+# Holt die runden Porträts aus dem Spiel (alle Champions, alle Skins) und schult damit die Erkennung im Tab-Foto.
 name: Porträts
 
 on:
   workflow_dispatch:
+    inputs:
+      uebernehmen:
+        description: Ergebnis direkt in die App übernehmen
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
 jobs:
-  holen:
+  schulen:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
-      - run: pip install --quiet pillow
+      - run: pip install --quiet pillow numpy opencv-python-headless
       - run: python werkzeug/portraits_holen.py roh
-      - name: Auf den Zweig „portraits-roh“ legen
+      - run: python werkzeug/portraits_lernen.py roh
+      - run: node pruefe.mjs
+      - name: Ergebnis ablegen
         run: |
-          cd roh
-          git init -q -b portraits-roh
-          git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Porträts aus dem Spiel"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" portraits-roh
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bilder/portraits.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Porträts neu geschult"
+          git push ${{ inputs.uebernehmen && ' ' || '-f' }} origin HEAD:${{ inputs.uebernehmen && 'main' || 'portraits-neu' }}

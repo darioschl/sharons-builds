@@ -151,14 +151,10 @@ async function foto(datei) {
   zeige();
   try {
     const { blob, leinwand } = await verkleinere(datei);
-    const suche = (namen) => liesPortraits(leinwand, namen, mein.signal).catch(() => null), sehen = suche(CHAMPIONS);
+    const sehen = liesPortraits(leinwand, mein.signal);
+    sehen.catch(() => {});
     const antwort = await werteAus(blob, z.setup, setup(), mein.signal, z.bekannt);
-    let gesehen = null;
-    if (antwort?.bild === "tab") {
-      gesehen = await hoechstens(sehen);
-      // Ihr eigenes Porträt nicht gefunden? Dann von den Mitspielern aus suchen, die Claude gelesen hat
-      if (!gesehen && Array.isArray(antwort.team)) gesehen = await hoechstens(suche(antwort.team.map((s) => String(s?.champion || "")).filter((n) => n && !CHAMPIONS.includes(n))));
-    }
+    const gesehen = antwort?.bild === "tab" ? await hoechstens(sehen) : null;
     if (!mein.signal.aborted) { verarbeite(antwort, gesehen); merke(); }
   } catch (f) {
     if (!mein.signal.aborted && f?.code !== "cancelled") { const [titel, text] = FEHLER[f?.code] || FEHLER.sonst; meldung = [{ titel, text }]; }

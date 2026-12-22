@@ -16,7 +16,8 @@ Reine Webseite ohne Bauschritt: ES-Module, CSS und vier JSON-Dateien mit den Dat
 | `js/woche.js`, `js/runden.js` | Wochenrückblick und Match History |
 | `js/ansicht.js`, `js/app.js`, `stil.css`, `index.html` | Oberfläche und Bedienung |
 | `js/foto.js`, `js/auftrag.js` | Foto verkleinern und auswerten |
-| `js/portraits.js` | Erkennt die Champions im Tab-Foto direkt auf dem Gerät |
+| `js/portraits.js`, `bilder/portraits.json` | Erkennt die Champions im Tab-Foto direkt auf dem Gerät, mit den geschulten Daten |
+| `werkzeug/portraits_*.py`, `.github/workflows/portraits.yml` | Holt die Porträts aus dem Spiel und schult die Erkennung neu, zum Beispiel nach neuen Champions oder Skins: Actions > Porträts > „Run workflow“ |
 | `js/live.js`, `js/dienst.js` | Laufende Runde abfragen, Verbindung mit Zugangscode |
 | `js/bilder.js`, `js/champions.js`, `bilder/riot/` | Riots Originalbilder, fest in der App |
 | `js/symbole.js` | Gezeichneter Ersatz, falls ein Bild fehlt |
@@ -58,7 +59,7 @@ Der Dienst nimmt höchstens 60 Fotos am Tag an und speichert keine. Nach 20 fals
 ## Was die App im Spiel macht
 
 - **Foto vor dem Spiel:** Champ Select oder Ladebildschirm. Im Ladebildschirm stehen alle zehn Champions fest.
-- **Foto vom Tab:** nächstes Item, größte Gefahr und wem Sharon hilft. Gegner, die gerade nicht zu sehen sind, haben dort ein Fragezeichen. Darunter ist das Porträt nur abgedunkelt, deshalb vergleicht die App es auf dem Handy mit Riots Originalbildern. Ist ein Porträt nicht klar genug, nennt sie die Rolle, zum Beispiel „Achtung, der Jungler“.
+- **Foto vom Tab:** nächstes Item, größte Gefahr und wem Sharon hilft. Gegner, die gerade nicht zu sehen sind, haben dort ein Fragezeichen. Darunter ist das Porträt nur abgedunkelt, deshalb erkennt die App den Champion auf dem Handy am Porträt. Geschult ist das mit den Porträts aus dem Spiel, alle Champions mit allen Skins. Ist ein Porträt nicht klar genug, nennt sie die Rolle, zum Beispiel „Achtung, der Jungler“.
 - **Schuhe:** Sie wechseln nur, wenn mindestens vier von fünf Gegnern dieselbe Schadensart haben und mindestens drei davon viel aushalten. Gegen Squishies bleiben Zauberschuhe besser. Amumu wechselt schon bei vier Magiern.
 - **Laufende Runde:** Ist die App offen, fragt sie alle 30 Sekunden nach. Startet eine Runde, stellen sich Champion, Schuhe und Matchup selbst ein, danach kommt das Ergebnis. Riot hat angekündigt, diese Abfrage abzuschalten. Antwortet sie nicht mehr, steht das unter „Stats“, und alles andere läuft weiter.
 
@@ -82,7 +83,7 @@ Für Vex Support gibt es keine Matchups, weil dort zu wenige Spiele zusammenkomm
 
 Die Zahlen sind immer die Winrate des eigenen Champions, nicht die des Gegners. `pruefe.mjs` schlägt an, wenn das vertauscht ist. „Wird schwer“ oder „liegt dir“ sagt die App nur, wenn der Abstand zum Schnitt größer ist als der Zufall und die zweite Quelle nicht widerspricht.
 
-Bilder: Riots Data Dragon, Version 16.24.1.
+Bilder: Riots Data Dragon, Version 16.24.1. Porträts zum Schulen der Erkennung: CommunityDragon, Patch 16.24.
 
 Schrift: Gabarito, SIL Open Font License (`schrift/LIZENZ.txt`).
 
