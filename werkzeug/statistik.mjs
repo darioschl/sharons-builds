@@ -39,8 +39,8 @@ export async function hole(jetzt = Date.now()) {
   for (const id of ids) {
     const { info } = await riot("europe", `/lol/match/v5/matches/${id}`);
     const s = info.participants.find((p) => p.puuid === puuid), c = s?.challenges || {};
-    // Nur Runden auf der Kluft der Beschwörer (Karte 11)
-    if (s && info.mapId === 11) runden.push({
+    // Nur Runden auf der Kluft der Beschwörer (Karte 11). Eigene Spiele (Modus 0) darf man laut Riot nicht öffentlich zeigen
+    if (s && info.mapId === 11 && info.queueId !== 0) runden.push({
       zeit: info.gameStartTimestamp, champion: champion(s.championName), sieg: s.win, abgebrochen: !!s.gameEndedInEarlySurrender,
       k: s.kills, d: s.deaths, a: s.assists, beteiligung: c.killParticipation, cc: s.timeCCingOthers, wards: s.wardsPlaced,
       gerettet: c.saveAllyFromDeath, mehrfach: s.doubleKills + s.tripleKills + s.quadraKills + s.pentaKills,

@@ -67,7 +67,7 @@ export function tafelStats({ spieler, daten, live, woche, runden, nur }) {
       <p>${ziel ? `<span>Noch ${Math.max(0, 100 - jetzt.lp)} LP bis ${esc(ziel)}</span>` : ""}${siege ? `<span>${siege} Siege diese Saison</span>` : ""}</p></div>
     <div><ul class="champs">${zeilen}</ul>${runden?.runden?.length ? '<p class="tipp">Tipp auf einen Champion, um nur seine Runden zu sehen.</p>' : ""}</div></div>
     ${verlauf(runden, nur)}
-    <p class="quelle">Die drei Zahlen sind Kills, Tode und Assists. ${neu ? "Rang aktuell, Champions" : "Rang und Champions"} vom ${esc(spieler.stand)}. Quellen: ${daten.quellen.map(esc).join(", ")}. ${live.gesperrt ? "Laufende Runden gibt Riot gerade nicht heraus. " : ""}Kein offizielles Produkt von Riot Games.</p></div>`;
+    <p class="quelle">Die drei Zahlen sind Kills, Tode und Assists. ${neu ? "Rang aktuell, Champions" : "Rang und Champions"} vom ${esc(spieler.stand)}. Quellen: ${[...(neu ? ["Riot Games"] : []), ...daten.quellen].map(esc).join(", ")}. ${live.gesperrt ? "Laufende Runden gibt Riot gerade nicht heraus. " : ""}Sharons Builds ist kein offizielles Produkt von Riot Games und gibt nicht deren Ansichten wieder. Riot Games und alle zugehörigen Marken gehören Riot Games, Inc.</p></div>`;
 }
 
 export function hinweisStats({ spieler, live, woche }) {
