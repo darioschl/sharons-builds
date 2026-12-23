@@ -281,6 +281,58 @@ button#stopp{background:var(--held);color:var(--heldtext)}
 .zurueck:focus-visible,.weiter:focus-visible{outline-offset:-6px;border-radius:14px;outline-color:var(--i)}
 .zu{right:12px;top:calc(max(12px,env(safe-area-inset-top,0px)) + 12px);width:44px;height:44px;display:grid;place-items:center}
 .zu svg{width:22px;height:22px;fill:none;stroke:var(--i);stroke-width:3;stroke-linecap:round}
+/* Dein Jahr: lange Zahlen und Seiten mit eigenem Bild */
+.riesig[style]{font-size:clamp(58px,min(calc(150vw/var(--n)),27svh),230px)}
+.mitbild .wort{font-size:clamp(48px,min(17vw,10svh),84px)}
+.mitbild .kda{font-size:clamp(48px,min(16vw,9svh),76px)}
+.mitbild .held-bild,.mitbild .held-bild .portraet{width:clamp(72px,min(24vw,12svh),104px);--p:clamp(72px,min(24vw,12svh),104px)}
+.unten:not(:has(.figuren)){grid-template-rows:minmax(0,1fr);padding-bottom:max(18px,env(safe-area-inset-bottom,0px))}
+#woche .unten{pointer-events:none}
+.herzregen{display:block;width:100%;height:100%}
+.rundbild{display:block;border-radius:50%;overflow:hidden}
+.kette{list-style:none;margin:0;padding:6px 0 0;display:flex;flex-wrap:wrap;gap:10px 0;max-width:360px}
+.kette li{position:relative;padding-right:22px;animation:plumps .4s var(--v) backwards cubic-bezier(.3,1.5,.5,1)}
+.kette li:not(:last-child)::after{content:"";position:absolute;right:0;top:calc(50% - 4px);width:22px;height:8px;background:var(--z)}
+.kette .portraet{--p:62px}
+@keyframes plumps{from{transform:scale(0)}}
+.jahr-runde{display:grid;gap:12px;align-content:start}
+.jahr-items{display:flex;gap:7px}.jahr-items img{width:46px;height:46px;border-radius:12px}
+.jahr-team{display:grid;grid-template-columns:repeat(5,auto);justify-content:start;gap:6px 8px}
+.jahr-team>span:first-child{grid-column:1/-1;font-weight:700}
+.jahr-team .portraet{--p:52px}
+.paar>div{display:flex;align-items:center}.paar .portraet{--p:clamp(76px,min(24vw,13svh),104px)}.paar svg{width:54px;margin:0 -10px;z-index:1;fill:var(--z);stroke:var(--w);stroke-width:2.500}
+.paar p{margin:14px 0 0;max-width:30ch;font-size:clamp(16px,min(4.6vw,2.7svh),19px);line-height:1.3}.paar b{display:block;font-weight:800}
+.mitbild .wort{margin-bottom:4px}
+.waage{display:grid;gap:10px;padding-top:4px}.waage h3{margin:0;font-size:21px;font-weight:800}
+.waage div{display:grid;grid-template-columns:1fr auto;align-items:center;width:calc(max(var(--p),.4)*100%);padding:9px 16px;border-radius:18px;background:var(--z);color:#2a1a00;font-size:20px;font-weight:700;animation:wachse .8s .2s backwards cubic-bezier(.3,.9,.4,1);transform-origin:0 50%}
+.waage .die{background:color-mix(in oklab,var(--i) 16%,transparent);color:var(--i)}
+.waage b{font-size:30px;font-weight:900;line-height:1}
+@keyframes wachse{from{transform:scaleX(.1)}}
+.flug{width:100%;height:100%;max-height:260px;fill:none;overflow:visible}
+.flug g{animation:sausen 1.5s var(--v) linear infinite}
+.flug path{stroke:var(--z);stroke-width:8;stroke-linecap:round;opacity:.45}.flug circle{fill:var(--z)}
+@keyframes sausen{from{transform:translateX(-190px)}to{transform:translateX(400px)}}
+.wuchs{display:grid;gap:22px;padding-top:6px}
+.wuchs h3{margin:0 0 8px;font-size:21px;font-weight:800}
+.wuchs p{display:grid;grid-template-columns:104px minmax(0,1fr) 48px;gap:10px;align-items:center;font-weight:700}
+.wuchs p+p{margin-top:8px}
+.wuchs i{height:24px;width:calc(var(--p)*100%);border-radius:12px;background:color-mix(in oklab,var(--i) 24%,transparent);transform-origin:0 50%;animation:wachse .8s .15s backwards cubic-bezier(.3,.9,.4,1)}
+.wuchs .neu i{background:var(--z);animation-delay:.6s}
+.wuchs b{font-size:21px;font-weight:900;text-align:right}
+.mitbild:not(.voll) .unten{grid-template-rows:auto minmax(0,1fr)}
+.mitbild:not(.voll) .platzhalter{overflow:visible}
+.mitbild:not(.voll) .figuren{align-self:end;justify-content:flex-end!important;margin:0!important;height:min(100%,clamp(84px,19svh,170px))!important}
+.mitbild:not(.voll) .figuren .berni{height:112%;margin:0}
+@media(max-height:760px){.mitbild:has(.jahr-runde,.wuchs,.paar) .figuren{display:none}}
+.voll .unten{margin-left:-24px;margin-right:-24px}
+.voll .platzhalter{position:absolute;inset:0}
+.gipfel{width:100%;height:100%;display:block}
+.fahne{transform-box:fill-box;transform-origin:0 50%;animation:flattern 2.2s ease-in-out infinite}
+@keyframes flattern{50%{transform:skewY(-3deg) scaleX(.97)}}
+.voll .figuren{grid-row:2;position:relative;margin:0!important;height:clamp(92px,17svh,140px)!important;padding-bottom:6px}
+#woche .teilen{position:relative;z-index:2;margin-top:8px;padding:13px 22px 14px;border-radius:99px;background:var(--i);color:#fff;font-size:18px;font-weight:800}
+@media(min-width:600px) and (min-height:600px){#woche .riesig[style]{font-size:min(190px,calc(640px/var(--n)))}.mitbild .wort{font-size:76px!important}.mitbild .kda{font-size:70px!important}}
+@media(prefers-reduced-motion:reduce){.flug g{transform:translateX(calc(var(--v,0s)/1s*60px))}}
 @media(min-width:600px) and (min-height:600px){#woche{inset:auto;left:50%;top:50%;translate:-50% -50%;width:430px;height:min(800px,92vh);border-radius:34px}.riesig{font-size:190px}.wort,.kopf .kda{font-size:84px}.held-bild,.held-bild .portraet{width:150px;--p:150px}}
 @media(max-height:480px){.blattinhalt{grid-template:1fr/minmax(0,1.2fr) minmax(0,1fr);gap:20px;padding:44px 68px 0 24px}.riesig{font-size:110px}.wort,.kopf .kda{font-size:58px}.unten{margin:0}}
 

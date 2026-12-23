@@ -49,17 +49,22 @@ function feld(form, n, breite, hoehe) {
   return `<svg class="feld" width="${(Math.min(menge, spalten) * s).toFixed(1)}" height="${(zeilen * s).toFixed(1)}" aria-hidden="true">${zeichen}</svg>`;
 }
 
-export function starteWoche(w, ruhig) {
+export const starteWoche = (w, ruhig) => starteSeiten(seiten(w), ruhig, { name: "Deine Woche" });
+
+// Seiten zum Durchtippen, auch für „Dein Jahr“. Eine Seite kann statt der Zeichen ein eigenes Bild haben
+// (bild: HTML, male: Funktion) und einen Knopf.
+export function starteSeiten(l, ruhig, { name, knopf, zu } = {}) {
   const d = document.getElementById("woche"), blatt = d.querySelector(".blattinhalt"), balken = d.querySelector(".balken");
-  const l = seiten(w);
   let i = 0, lauf = 0;
+  d.setAttribute("aria-label", name);
+  const zahl = (n) => n.toLocaleString("de-DE");
   function zaehle(el, ziel) {
-    const mein = ++lauf, los = performance.now();
+    const mein = ++lauf, los = performance.now(), dauer = ziel > 999 ? 2200 : 900;
     if (ruhig.matches) return;
     const schritt = (t) => {
       if (mein !== lauf || !el.isConnected) return;
-      const p = Math.min(1, (t - los) / 900);
-      el.textContent = Math.round(ziel * (1 - (1 - p) ** 3));
+      const p = Math.min(1, (t - los) / dauer);
+      el.textContent = zahl(Math.round(ziel * (1 - (1 - p) ** 3)));
       if (p < 1) requestAnimationFrame(schritt);
     };
     requestAnimationFrame(schritt);
@@ -73,19 +78,24 @@ export function starteWoche(w, ruhig) {
     balken.innerHTML = l.map((_, k) => `<i${k <= i ? ' class="voll"' : ""}></i>`).join("");
     balken.setAttribute("aria-label", `Seite ${i + 1} von ${l.length}`);
     const bild = s.champion ? (gross ? `<img class="held-bild" src="bilder/riot/gross-${s.champion.toLowerCase()}.webp" alt="${esc(s.champion)}">` : `<span class="held-bild">${portraet(s.champion)}</span>`) : "";
-    const kopf = s.zahl ? `<b class="riesig" aria-label="${s.zahl}">${s.zahl}</b><strong>${esc(s.text)}</strong>`
+    const kopf = s.zahl ? `<b class="riesig" style="--n:${zahl(s.zahl).length}" aria-label="${s.zahl}">${zahl(s.zahl)}</b><strong>${esc(s.text)}</strong>`
       : s.art === "start" ? `<b class="wort">${esc(s.gross)}</b><strong>${esc(s.text)}</strong>`
-      : `${bild}<strong class="vor">${esc(s.text)}</strong><b class="${s.art === "beste" ? "kda" : "wort"}">${esc(s.gross)}</b>`;
-    blatt.innerHTML = `<div class="kopf">${kopf}${s.klein ? `<p>${esc(s.klein)}</p>` : ""}</div><div class="unten"><div class="platzhalter"></div><div class="figuren">${s.figuren.map((f) => `<img class="${f}" src="bilder/${f}.webp" alt="">`).join("")}</div></div>`;
+      : `${bild}<strong class="vor">${esc(s.text)}</strong><b class="${s.art === "beste" && !s.wort ? "kda" : "wort"}">${esc(s.gross)}</b>${s.nach ? `<strong>${esc(s.nach)}</strong>` : ""}`;
+    const eigen = s.bild || s.male;
+    blatt.className = `blattinhalt${s.art === "wort" || s.bild ? " mitbild" : ""}${s.voll ? " voll" : ""}`;
+    blatt.innerHTML = `<div class="kopf">${kopf}${s.klein ? `<p>${esc(s.klein)}</p>` : ""}${s.knopf ? `<button type="button" class="teilen">${esc(s.knopf)}</button>` : ""}</div><div class="unten"><div class="platzhalter">${s.bild || ""}</div>${s.figuren.length ? `<div class="figuren">${s.figuren.map((f) => `<img class="${f}" src="bilder/${f}.webp" alt="">`).join("")}</div>` : ""}</div>`;
     const p = blatt.querySelector(".platzhalter");
-    if (s.form) p.innerHTML = feld(s.form, s.zahl, p.clientWidth, p.clientHeight);
+    if (s.form && !eigen) p.innerHTML = feld(s.form, s.zahl, p.clientWidth, p.clientHeight);
+    s.male?.(p, ruhig);
     if (s.zahl) zaehle(blatt.querySelector(".riesig"), s.zahl);
+    if (s.knopf) blatt.querySelector(".teilen").onclick = (e) => knopf(e.currentTarget);
     d.querySelector(".weiter").setAttribute("aria-label", i === l.length - 1 ? "Fertig" : "Weiter");
   }
   let start = null;
   d.querySelector(".zurueck").onclick = () => zeige(i - 1);
   d.querySelector(".weiter").onclick = () => zeige(i + 1);
   d.querySelector(".zu").onclick = () => d.close();
+  d.onclose = () => { d.onclose = null; blatt.innerHTML = ""; zu?.(); };
   d.onkeydown = (e) => { if (e.key === "ArrowRight") zeige(i + 1); if (e.key === "ArrowLeft") zeige(i - 1); };
   d.ontouchstart = (e) => { start = e.touches[0].clientX; };
   d.ontouchend = (e) => { const dx = e.changedTouches[0].clientX - (start ?? e.changedTouches[0].clientX); start = null; if (Math.abs(dx) > 60) { e.preventDefault(); zeige(i + (dx < 0 ? 1 : -1)); } };

@@ -9,6 +9,8 @@ import { bilder, portraet } from "./js/bilder.js";
 import { CHAMPIONS } from "./js/champions.js";
 import { seiten, titel } from "./js/woche.js";
 import { verlauf, rundenSeite } from "./js/runden.js";
+import { rueckblick, jahresseiten } from "./js/jahr.js";
+import { ARTEN, drache, drachenbild, drachenkarte, eibild, STUFEN } from "./js/drache.js";
 import * as Z from "./js/ziele.js";
 import { SACHEN, FIGUREN, figur, zeichnung } from "./js/figuren.js";
 import { heft, planbild, sticker as zeichneSticker } from "./js/zeichen.js";
@@ -91,6 +93,21 @@ for (const n of [null, ...Object.keys(P.champions)]) assert(!/undefined|NaN/.tes
 const voll = { spiele: 1, siege: 0, k: 1, a: 1, meisteKills: 1, meisteAssists: 1, cc: 60, wards: 3, gerettet: 1, mehrfach: 1, von: "1. Mai", bis: "7. Mai", beste: { champion: "Lux", sieg: false, k: 1, d: 0, a: 1 } };
 for (const w of [voll, { ...voll, k: 0, a: 0, cc: null, wards: null, gerettet: null, mehrfach: null }]) for (const s of seiten(w)) assert(s.text && !/undefined|NaN|null/.test(JSON.stringify(s)), JSON.stringify(s));
 assert.equal(titel({ ...voll, spiele: 17, siege: 9, a: 192, k: 42, wards: null, gerettet: null })[0], "Herz des Teams");
+// „Dein Jahr 2026“: jede Seite mit Text, und die Zahlen passen zusammen
+const J = rueckblick(V.runden);
+if (J) {
+  assert(J.siege <= J.spiele && J.serie.length <= J.siege && J.beste && J.champions[0].spiele <= J.spiele, "Jahresrückblick passt nicht zusammen");
+  for (const s of jahresseiten(J, { fahne: W.fahne || "" })) assert(s.text && !/undefined|NaN|null|Infinity/.test(JSON.stringify(s)), JSON.stringify(s).slice(0, 300));
+  if (J.duo) assert(J.duo.spiele <= J.spiele && portraet(J.duo.beste.duo.champion));
+}
+assert.equal(rueckblick([]), null);
+// Das Ei zählt erst ab Heiligabend, und Runden ohne Drachenart stören nicht
+const mitDrachen = (n, arten) => ({ ...V.runden[0], abgebrochen: false, zeit: Date.UTC(2026, 11, 25, 12), drachen: n, arten });
+assert.equal(drache([{ ...mitDrachen(3), zeit: Date.UTC(2026, 11, 23, 20) }]).zahl, 0);
+assert.equal(drache([mitDrachen(3)]).zahl, 3);
+assert.equal(drache([mitDrachen(3, { berg: 2, ahnen: 9 }), mitDrachen(1, { hoelle: 1 })]).art, "berg");
+for (const n of [0, ...STUFEN, 400]) assert(!/undefined|NaN/.test(drachenkarte(drache(n ? [mitDrachen(n, { wolke: n })] : []))), String(n));
+for (const a of Object.keys(ARTEN)) if (a !== "ahnen") for (const st of [3, 4, 5]) assert(!/undefined|NaN/.test(drachenbild(a, st) + eibild(st - 3, a)), a);
 
 // Foto: Wer ist sie, und welches Team ist ihres?
 const fotoTeam = (l) => l.split(" ").map((champion) => ({ champion }));

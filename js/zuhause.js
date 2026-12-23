@@ -4,7 +4,11 @@ import { FIGUREN, SACHEN, an, zieheAn, figur, zeichnung } from "./figuren.js";
 import { heft, sticker as zeichneSticker, zeichen, HERZ } from "./zeichen.js";
 import { FEHLT, herzen, wochenziele, wochennummer, sticker, stunde, tag } from "./ziele.js";
 import { quizHerzen } from "./quiz.js";
-import { oeffne, neu, inhaltVon } from "./blatt.js";
+import { oeffne, neu, inhaltVon, schliesse } from "./blatt.js";
+import { drache, drachenbild, drachenbuch, drachenkarte, dracheNeu, dracheSagt, eibild, geburt } from "./drache.js";
+import { ausgepackt, geschenkGruss, pakete } from "./geschenke.js";
+import { paketJahr } from "./jahr.js";
+import { probe } from "./vorschau.js";
 
 // ---------- Was sie schon gesehen hat, damit Neues auffällt ----------
 let gesehen = null;
@@ -30,7 +34,11 @@ const SPRUECHE = {
   polina: ["Brrr, bei mir ist immer Winter. Kuscheln wir?", "Ich zähle deine Herzen. Es werden immer mehr.", "Leg den Kopf auch mal so schief wie ich. Dann sieht alles lustiger aus.", "Neue Runde, neues Glück!", "Ich hab dir einen Platz neben mir frei gehalten."]
 };
 const zuletzt = {};
-function gruss(g, jetzt) {
+function gruss(g, d, jetzt) {
+  const schenk = geschenkGruss(jetzt), wuchs = d && dracheNeu(d, gesehen?.ei);
+  // Hat sie das Ei schon, geht es vor. Sonst sind erst die Geschenke dran.
+  if (schenk && !(d && wuchs)) return schenk;
+  if (wuchs) return wuchs;
   const s = stunde(jetzt), r = g.l[0], heute = r && tag(r.zeit) === tag(jetzt), reihe = g.l.slice(0, 3);
   if (g.neueSachen.length) return { titel: `Level ${g.h.level}!`, text: `Im Kleiderschrank liegt etwas Neues: ${g.neueSachen.map((x) => x.name).join(" und ")}.` };
   if (g.neueSticker.length) return { titel: g.neueSticker.length > 1 ? `${g.neueSticker.length} neue Sticker!` : "Ein neuer Sticker!", text: `${g.neueSticker.map((x) => `„${x.titel}“`).slice(0, 2).join(" und ")} klebt jetzt in deinem Album.` };
@@ -58,24 +66,29 @@ function zimmer(jetzt) {
 }
 
 export function tafelZuhause({ runden, meldung, post, jetzt = Date.now() }) {
-  const g = lage(runden, jetzt), { h } = g, w = meldung || gruss(g, jetzt), n = naechste(h.level), da = g.sticker.filter((s) => s.da).length, frei = SACHEN.filter((x) => x.ab <= h.level).length;
+  const d = ausgepackt("ei") ? drache(runden?.runden || []) : null;
+  const g = lage(runden, jetzt), { h } = g, w = meldung || gruss(g, d, jetzt), n = naechste(h.level), da = g.sticker.filter((s) => s.da).length, frei = SACHEN.filter((x) => x.ab <= h.level).length;
   const brief = post?.text ? `<button type="button" class="brief${gesehen?.post === post.text ? "" : " neu"}" data-seite="post"><svg viewBox="0 0 40 30" aria-hidden="true"><rect x="1.500" y="1.500" width="37" height="27" rx="4"/><path d="M2 4l18 13L38 4"/><path class="siegel" transform="translate(12.500 9) scale(.62)" d="${HERZ}"/></svg><span>Post von ${esc(post.von || "Dario")}</span></button>` : "";
   return `<div class="zuhause"><div class="szene">${zimmer(jetzt)}<div class="sprech" id="sprech" role="status"><b>${esc(w.titel)}</b>${w.text ? ` ${esc(w.text)}` : ""}</div>${brief}
-      <div class="trio">${["twi", "berni", "polina"].map((f) => `<button type="button" class="kuschel" data-figur="${f}" aria-label="${FIGUREN[f].name} streicheln">${figur(f)}</button>`).join("")}</div></div>
+      <div class="trio">${["twi", "berni", "polina"].map((f) => `<button type="button" class="kuschel" data-figur="${f}" aria-label="${FIGUREN[f].name} streicheln">${figur(f)}</button>`).join("")}</div>${pakete()}${d ? `<button type="button" class="haustier s${d.stufe}${d.bereit ? " bereit" : ""}" data-haustier aria-label="${d.da ? esc(d.name || "Dein Drache") : "Das Ei"} streicheln">${d.da ? drachenbild(d.art, d.stufe) : eibild(d.stufe, d.geahnt ? d.art : "")}</button>` : ""}</div>
     <div class="herzkonto"><span class="level">${zeichen("herz")}<b>${h.level}</b></span><div><p><b>Level ${h.level}</b><span>${zahl(h.herzen)} Herzen</span></p><span class="leiste"><i style="width:${Math.max(4, Math.round(h.anteil * 100))}%"></i></span><p class="klein">Noch ${h.rest} bis Level ${h.level + 1}${n ? n.ab === h.level + 1 ? `, dann gibt es: ${esc(n.name)}` : `. ${esc(n.name)} gibt es ab Level ${n.ab}` : ""}.</p></div></div>
-    <section class="wochenziele"><h3>Diese Woche</h3><ul>${g.ziele.map((z) => `<li class="${z.fertig ? "fertig" : ""}"><span class="kreis" style="--p:${(z.wert / z.ziel).toFixed(3)}">${z.fertig ? zeichen("herz") : `<b>${z.wert}</b>`}</span><div><b>${esc(z.text)}</b><span>${z.fertig ? "Geschafft! 25 Herzen extra" : `${z.wert} von ${z.ziel}`}</span></div></li>`).join("")}</ul></section>
-    <div class="hefte">${heft({ id: "album", titel: "Stickeralbum", text: `${da} von ${g.sticker.length}${g.neueSticker.length ? ", neu!" : ""}`, farbe: "lila", bild: zeichneSticker(g.neueSticker[0] || g.sticker.filter((s) => s.da).at(-1) || g.sticker[0]) })}${heft({ id: "schrank", titel: "Kleiderschrank", text: `${frei} von ${SACHEN.length}${g.neueSachen.length ? ", neu!" : ""}`, farbe: "rosa", bild: zeichnung((g.neueSachen[0] || SACHEN.filter((x) => x.ab <= h.level).at(-1)).id) })}</div>
+    ${d ? drachenkarte(d) : ""}<section class="wochenziele"><h3>Diese Woche</h3><ul>${g.ziele.map((z) => `<li class="${z.fertig ? "fertig" : ""}"><span class="kreis" style="--p:${(z.wert / z.ziel).toFixed(3)}">${z.fertig ? zeichen("herz") : `<b>${z.wert}</b>`}</span><div><b>${esc(z.text)}</b><span>${z.fertig ? "Geschafft! 25 Herzen extra" : `${z.wert} von ${z.ziel}`}</span></div></li>`).join("")}</ul></section>
+    <div class="hefte">${heft({ id: "album", titel: "Stickeralbum", text: `${da} von ${g.sticker.length}${g.neueSticker.length ? ", neu!" : ""}`, farbe: "lila", bild: zeichneSticker(g.neueSticker[0] || g.sticker.filter((s) => s.da).at(-1) || g.sticker[0]) })}${heft({ id: "schrank", titel: "Kleiderschrank", text: `${frei} von ${SACHEN.length}${g.neueSachen.length ? ", neu!" : ""}`, farbe: "rosa", bild: zeichnung((g.neueSachen[0] || SACHEN.filter((x) => x.ab <= h.level).at(-1)).id) })}${ausgepackt("jahr") ? heft({ id: "jahr", titel: "Dein Jahr 2026", text: "Nochmal ansehen", farbe: "pfirsich", bild: paketJahr(), breit: true }) : ""}</div>
     <p class="quelle">Für jede Runde gibt es 5 Herzen, für jeden Assist eins und für einen Sieg 10. Ein Wochenziel bringt 25, jede richtige Antwort im Quiz eins.</p></div>`;
 }
 
 // ---------- Streicheln ----------
-export function streichle(b, ruhig) {
+export const sage = (titel, text) => { document.getElementById("sprech").innerHTML = `<b>${esc(titel)}</b> ${esc(text)}`; };
+export function streichle(b, ruhig, runden) {
   const f = b.dataset.figur, l = SPRUECHE[f];
-  zuletzt[f] = ((zuletzt[f] ?? Math.floor(Math.random() * l.length)) + 1) % l.length;
-  document.getElementById("sprech").innerHTML = `<b>${FIGUREN[f].name}</b> ${esc(l[zuletzt[f]])}`;
+  if (f) { zuletzt[f] = ((zuletzt[f] ?? Math.floor(Math.random() * l.length)) + 1) % l.length; sage(FIGUREN[f].name, l[zuletzt[f]]); }
+  else { const s = dracheSagt(drache(runden)); sage(s.titel, s.text); merkeStufe(runden); }
   if (ruhig.matches) return;
   b.firstElementChild.animate([{ transform: "none" }, { transform: "translateY(-9%) rotate(-4deg)" }, { transform: "scale(1.05,.94)" }, { transform: "none" }], { duration: 420, easing: "ease-out" });
-  for (let i = 0; i < 6; i++) {
+  fliegt(b, 6);
+}
+export function fliegt(b, n) {
+  for (let i = 0; i < n; i++) {
     const s = document.createElement("span");
     s.className = "flugherz"; s.innerHTML = zeichen("herz");
     s.style.left = `${20 + Math.random() * 60}%`;
@@ -83,6 +96,9 @@ export function streichle(b, ruhig) {
     s.animate([{ transform: "translate(-50%,0) scale(.3)", opacity: 0 }, { opacity: 1, offset: 0.25 }, { transform: `translate(calc(-50% + ${(Math.random() - 0.5) * 70}px),${-90 - Math.random() * 60}px) scale(${0.8 + Math.random() * 0.6})`, opacity: 0 }], { duration: 900 + Math.random() * 500, delay: i * 60, easing: "ease-out", fill: "both" }).onfinish = () => s.remove();
   }
 }
+
+// Hat sie die neue Stufe gesehen, wird sie beim nächsten Mal nicht nochmal gemeldet
+export function merkeStufe(runden) { if (!probe && ausgepackt("ei")) { const { stufe, bereit } = drache(runden); if (!bereit && stufe !== gesehen?.ei) merke({ ...gesehen, ei: stufe }); } }
 
 // ---------- Stickeralbum ----------
 function album(g) {
@@ -106,5 +122,7 @@ export function oeffneZuhause(id, { runden, post, fertig }) {
   const g = lage(runden);
   if (id === "album") { oeffne({ ...album(g), zu: fertig }); merke({ ...gesehen, sticker: g.sticker.filter((s) => s.da).map((s) => s.id) }); }
   if (id === "schrank") { oeffne(schrank(g, fertig)); merke({ ...gesehen, level: g.h.level }); }
+  if (id === "drache") { oeffne({ ...drachenbuch(g.l, neu), zu: fertig }); merkeStufe(g.l); }
+  if (id === "geburt") oeffne(geburt(g.l, { ruhig: matchMedia("(prefers-reduced-motion: reduce)"), fertig, schliesse }));
   if (id === "post") { oeffne({ titel: `Post von ${post.von || "Dario"}`, farbe: "rosa", zu: fertig, male: () => `<div class="briefpapier">${post.text.split(/\n+/).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` }); merke({ ...gesehen, post: post.text }); }
 }

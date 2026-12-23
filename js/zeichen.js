@@ -33,6 +33,8 @@ export function sticker(s) {
     : `<g transform="translate(26 26) scale(2)">${FORMEN[z]}</g>`;
   return `<svg class="sticker${s.da ? "" : " zu"}" data-c="${s.farbe}" viewBox="-4 -4 108 108" aria-hidden="true"><path class="rand" d="${ZACKEN}"/><path class="grund" d="${ZACKEN}"/>${innen}</svg>`;
 }
+// Freie Zeichnung im Stil der Figuren: braune Tinte und ringsum ein weißer Stickerrand
+export const gemalt = (feld, innen, klasse = "") => `<svg class="gemalt ${klasse}" viewBox="${feld}" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><g class="rand">${innen}</g><g class="tinte">${innen}</g></svg>`;
 export const zeichen = (n) => `<svg class="zeichen" viewBox="0 0 24 24" aria-hidden="true">${FORMEN[n]}</svg>`;
 
 // Ein Schulheft oder Album als Knopf: Umschlag mit Rücken und aufgeklebtem Schild

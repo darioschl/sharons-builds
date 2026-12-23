@@ -34,6 +34,7 @@ jobs:
         env:
           RIOT_KEY: ${{ secrets.RIOT_KEY }}
           RIOT_ID: ${{ secrets.RIOT_ID }}
+          DUO: "DAMPEX#EUW"
           SEITE: ${{ steps.pages.outputs.base_url }}
       - name: Daten prüfen
         run: node pruefe.mjs

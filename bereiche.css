@@ -76,6 +76,55 @@
 .brief svg{width:58px;height:44px;fill:#fffdf8;stroke:#4a0a2b;stroke-width:1.500;stroke-linejoin:round}
 .brief .siegel{fill:#ff5d8f}
 .brief.neu svg{animation:wippen 1.6s ease-in-out infinite}
+.gemalt{display:block;overflow:visible;fill:none}
+.gemalt .rand *{fill:#fffaf2!important;stroke:#fffaf2!important;stroke-width:13px!important}
+.gemalt .tinte{stroke:#2a1712;stroke-width:3.600}
+.geschenk{position:absolute;z-index:3;bottom:14px;width:min(18.500cqw,104px,26cqh);display:grid;justify-items:center;transform-origin:50% 100%}
+.geschenk.ei{right:49%}.geschenk.jahr{left:51.500%}
+.geschenk svg{width:100%;transform-origin:50% 100%;animation:wippen 3.4s ease-in-out infinite}
+.geschenk.jahr svg{animation-delay:-1.7s}
+.geschenk>span:not(.flugherz){margin-top:-24%;z-index:1;padding:2px 10px 3px;border-radius:99px;background:#fffdf8;color:#2f1433;font-size:14px;font-weight:800;line-height:1.2}
+.geschenk .deckel{transform-box:fill-box;transform-origin:50% 100%}
+.geschenk.auf svg{animation:none}
+.geschenk.auf .deckel{animation:deckel .9s forwards cubic-bezier(.3,.7,.4,1)}
+@keyframes deckel{30%{transform:translate(0,-26px) rotate(-8deg)}to{transform:translate(34px,-120px) rotate(64deg);opacity:0}}
+.haustier{position:absolute;z-index:3;left:51%;translate:-50% 0;bottom:10px;width:min(27cqw,150px,34cqh);transform-origin:50% 100%}
+.haustier svg{width:100%}
+.haustier.s1 .ei,.haustier.s2 .ei{transform-box:fill-box;transform-origin:50% 90%;animation:wackeln 4.2s ease-in-out infinite}
+.haustier.bereit .ei{transform-box:fill-box;transform-origin:50% 90%;animation:wackeln .9s ease-in-out infinite}
+@keyframes wackeln{0%,62%,100%{transform:none}68%,80%{transform:rotate(-6deg)}74%,86%{transform:rotate(6deg)}}
+.haustier.s4{width:min(34cqw,190px,44cqh)}
+.szene:has(.geschenk.jahr) .haustier:not(.s5){left:auto;right:49.500%;translate:0 0;width:min(21cqw,116px,28cqh)}
+.haustier.s5{left:auto;translate:0 0;right:3cqw;bottom:38cqh;z-index:1;width:min(25cqw,140px);animation:schweben 3.2s ease-in-out infinite}
+@keyframes schweben{50%{translate:0 -9px}}
+.s5 .fluegel path{transform-box:fill-box;animation:schlagen .5s ease-in-out infinite alternate}
+.s5 .links{transform-origin:100% 30%}.s5 .rechts{transform-origin:0 30%}
+@keyframes schlagen{to{transform:scaleY(.62)}}
+.drachenkarte{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:14px 18px 16px;border-radius:26px;background:var(--fach)}
+.drachenkarte h3{font-size:20px;font-weight:800}
+.drachenkarte .leiste,.drachenkarte p{grid-column:1/-1}
+.drachenkarte .leiste{display:block;height:12px;border-radius:6px;background:color-mix(in oklab,var(--tinte) 13%,transparent)}
+.drachenkarte .leiste i{background:var(--k)}
+.drachenkarte .klein{font-size:15px;line-height:1.25;color:var(--leise)}
+#seiteInhalt .drachenkarte{margin:14px 0 20px}
+.drachenkopf{display:grid;place-items:center;padding:18px 0 14px;border-radius:26px;background:color-mix(in oklab,var(--c) 40%,var(--blase))}
+.drachenkopf svg{width:190px;height:auto}.drachenkopf .nest{width:160px}.drachenkopf .s4,.drachenkopf .s5{width:250px}
+.geburt svg{width:230px}
+.mitte{text-align:center}
+.taufe{margin:14px 0 16px}
+.taufe label{display:block;margin-bottom:6px;font-weight:700}
+.taufe>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.taufe .pille{min-height:48px;padding:0 20px;border-radius:99px;white-space:nowrap}
+.taufe input{min-height:48px;padding:0 18px;border:0;border-radius:99px;background:color-mix(in oklab,var(--c) 40%,var(--blase));color:inherit;font:700 18px Gabarito,sans-serif}
+.arten{list-style:none;margin:10px 0 16px;padding:0;display:grid;gap:12px}
+.arten li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;line-height:1.22}
+.arten li b{display:block;font-weight:800}
+.arten li span{font-size:15px;color:var(--leise)}
+.arten em{font-style:normal;font-weight:800}
+.artbild{display:grid;place-items:center;width:46px;height:46px;border-radius:50%}
+.artbild svg{width:28px;fill:#fff;stroke:#2a1712;stroke-width:1.700;stroke-linejoin:round}
+.arten .fehlt .artbild{filter:grayscale(1);opacity:.45}
+.hefte .breit{grid-column:1/-1}
 .herzkonto{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
 .level{position:relative;display:grid;place-items:center;color:var(--k)}
 .level .zeichen{width:74px;height:74px}
@@ -313,10 +362,11 @@ mark{background:var(--k);color:var(--t)}
   .zuhause{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:20px 30px;max-width:1040px}
   .szene{grid-column:1;grid-row:1/3;margin:0;height:auto;aspect-ratio:4/3;border-radius:34px 34px 0 0}
   .herzkonto{grid-column:2;align-self:start}
-  .wochenziele{grid-column:2;align-self:start}
+  .wochenziele,.drachenkarte{grid-column:2;align-self:start}
+  .zuhause:has(.drachenkarte){grid-template-rows:auto auto 1fr}.zuhause:has(.drachenkarte) .szene{grid-row:1/4}
   .zuhause .hefte{grid-column:1/-1}
   .zuhause .quelle{grid-column:1/-1}
   #seite{width:600px;height:min(860px,92vh);inset:auto 0 0}
 }
-@media(max-width:350px){.szene{height:310px}.sprech{font-size:15px}}
+@media(max-width:350px){.h-schild{padding:6px 7px 7px}.h-schild b{font-size:13.500px}.szene{height:310px}.sprech{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.flocke{transform:translateY(10px)}}

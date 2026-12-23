@@ -10,11 +10,13 @@ import { fasseZusammen } from "./woche.mjs";
 const ort = (f) => new URL(`../${f}`, import.meta.url);
 const HOECHSTENS = 1500; // so viele Runden bleiben gespeichert
 const SAISON = Math.floor(Date.UTC(2026, 0, 8) / 1000); // Beginn der Saison 2026
+const DRACHEN_AB = Date.UTC(2026, 11, 23, 23); // 24. Dezember, 0 Uhr in Deutschland
 const { SEITE } = process.env;
 // Beim Kopieren rutscht leicht ein Leerzeichen oder Zeilenumbruch mit
-const [RIOT_KEY, RIOT_ID] = [process.env.RIOT_KEY, process.env.RIOT_ID].map((x) => (x || "").trim());
+const [RIOT_KEY, RIOT_ID, DUO] = [process.env.RIOT_KEY, process.env.RIOT_ID, process.env.DUO].map((x) => (x || "").trim());
 const STUFEN = { IRON: "Eisen", BRONZE: "Bronze", SILVER: "Silber", GOLD: "Gold", PLATINUM: "Platin", EMERALD: "Smaragd", DIAMOND: "Diamant", MASTER: "Meister", GRANDMASTER: "Großmeister", CHALLENGER: "Herausforderer" };
 const STUFE = { I: 1, II: 2, III: 3, IV: 4 };
+const ZUZWEIT = JSON.parse(readFileSync(new URL("duo.json", import.meta.url), "utf8"));
 const klein = (n) => String(n).toLowerCase().replace(/[^a-z]/g, "");
 const ANDERS = { monkeyking: "Wukong", nunu: "Nunu & Willump", renata: "Renata Glasc" };
 const champion = (n) => ANDERS[klein(n)] || CHAMPIONS.find((c) => klein(c) === klein(n)) || n;
@@ -37,14 +39,16 @@ const ROLLE = { TOP: "top", JUNGLE: "jungle", MIDDLE: "mid", BOTTOM: "adc", UTIL
 const rund = (x, stellen = 0) => (typeof x === "number" && Number.isFinite(x) ? Math.round(x * 10 ** stellen) / 10 ** stellen : undefined);
 
 // Alles, was die App über eine Runde wissen will. Von anderen Spielern kommen nur die Champions mit, keine Namen.
-export function kurz(nr, info, puuid) {
+// duo: Darios Account. Spielt er in ihrem Team, kommen sein Champion und seine Zahlen dazu.
+export function kurz(nr, info, puuid, duo) {
   const s = info.participants.find((p) => p.puuid === puuid);
   // Nur Runden auf der Kluft der Beschwörer (Karte 11). Eigene Spiele (Modus 0) darf man laut Riot nicht öffentlich zeigen
   if (!s || info.mapId !== 11 || info.queueId === 0) return { nr, weg: true };
   const c = s.challenges || {}, mein = info.participants.filter((p) => p.teamId === s.teamId), andere = info.participants.filter((p) => p.teamId !== s.teamId);
   const liste = (l) => [...l].sort((x, y) => REIHE.indexOf(ROLLE[x.teamPosition]) - REIHE.indexOf(ROLLE[y.teamPosition])).map((p) => champion(p.championName));
-  const kills = (l) => l.reduce((n, p) => n + p.kills, 0);
+  const kills = (l) => l.reduce((n, p) => n + p.kills, 0), er = duo && mein.find((p) => p.puuid === duo);
   return {
+    ...(er ? { duo: { champion: champion(er.championName), rolle: ROLLE[er.teamPosition] || "", k: er.kills, d: er.deaths, a: er.assists } } : {}),
     nr, zeit: info.gameStartTimestamp, modus: MODUS[info.queueId] || "Andere", champion: champion(s.championName), rolle: ROLLE[s.teamPosition] || "", sieg: s.win, abgebrochen: !!s.gameEndedInEarlySurrender, dauer: info.gameDuration,
     k: s.kills, d: s.deaths, a: s.assists, beteiligung: rund(c.killParticipation, 2), mehr: s.largestMultiKill, mehrfach: s.doubleKills + s.tripleKills + s.quadraKills + s.pentaKills,
     items: [s.item0, s.item1, s.item2, s.item3, s.item4, s.item5].filter((i) => i > 0), stand: [kills(mein), kills(andere)],
@@ -55,11 +59,26 @@ export function kurz(nr, info, puuid) {
   };
 }
 
+// Bei welchen Drachen war sie dabei? Das steht nur im Verlauf der Runde, und den gibt es einzeln.
+const ART = { FIRE_DRAGON: "hoelle", WATER_DRAGON: "ozean", AIR_DRAGON: "wolke", EARTH_DRAGON: "berg", HEXTECH_DRAGON: "hextech", CHEMTECH_DRAGON: "chemtech", ELDER_DRAGON: "ahnen" };
+export function drachenarten(verlauf, puuid) {
+  const ich = verlauf.info.participants.find((p) => p.puuid === puuid)?.participantId, arten = {};
+  for (const e of verlauf.info.frames.flatMap((f) => f.events)) {
+    const art = e.type === "ELITE_MONSTER_KILL" && e.monsterType === "DRAGON" && ART[e.monsterSubType];
+    if (art && (e.killerId === ich || (e.assistingParticipantIds || []).includes(ich))) arten[art] = (arten[art] || 0) + 1;
+  }
+  return arten;
+}
+
 // alt: Runden, die schon da sind. Geholt werden nur neue, beim ersten Mal die ganze Saison.
 export async function hole(alt = [], jetzt = Date.now()) {
   const [name, kuerzel] = RIOT_ID.split("#").map((t) => encodeURIComponent(t.trim()));
   const { puuid } = await riot("europe", `/riot/account/v1/accounts/by-riot-id/${name}/${kuerzel}`);
+  // Darios Account ist nur Beigabe. Fehlt er, läuft der Rest trotzdem.
+  const duo = DUO.includes("#") ? await riot("europe", `/riot/account/v1/accounts/by-riot-id/${DUO.split("#").map((t) => encodeURIComponent(t.trim())).join("/")}`).then((x) => x.puuid, () => null) : null;
   const da = new Map(alt.filter((r) => r.nr).map((r) => [r.nr, r])), neu = [];
+  // Die gemeinsamen Runden bis zum 23. Dezember 2026 wurden einmal nachgeschlagen
+  for (const [nr, d] of Object.entries(ZUZWEIT)) { const r = da.get(nr); if (r && !r.weg) r.duo ||= d; }
   for (let start = 0; start < HOECHSTENS; start += 100) {
     const ids = await riot("europe", `/lol/match/v5/matches/by-puuid/${puuid}/ids?startTime=${SAISON}&start=${start}&count=100`);
     neu.push(...ids.filter((id) => !da.has(kennung(id))));
@@ -68,13 +87,23 @@ export async function hole(alt = [], jetzt = Date.now()) {
   for (const [i, id] of neu.entries()) {
     try {
       const { info } = await riot("europe", `/lol/match/v5/matches/${id}`);
-      da.set(kennung(id), kurz(kennung(id), info, puuid));
+      da.set(kennung(id), kurz(kennung(id), info, puuid, duo));
     } catch (f) {
       if (!i) throw f;
       console.log(`::warning::Nach ${i} von ${neu.length} neuen Runden abgebrochen, der Rest kommt beim nächsten Mal: ${f.message}`);
       break;
     }
     await warte(60);
+  }
+  // Für Twis Ei: die Drachenarten ab Heiligabend. Was heute nicht klappt, kommt beim nächsten Mal nach.
+  const gesucht = [...da.entries()].filter(([, r]) => r.drachen > 0 && !r.arten && r.zeit >= DRACHEN_AB).slice(0, 40);
+  if (gesucht.length) {
+    const nummern = new Map((await riot("europe", `/lol/match/v5/matches/by-puuid/${puuid}/ids?startTime=${Math.floor(Math.min(...gesucht.map(([, r]) => r.zeit)) / 1000) - 7200}&count=100`)).map((id) => [kennung(id), id]));
+    for (const [nr, r] of gesucht) {
+      if (!nummern.has(nr)) continue;
+      try { r.arten = drachenarten(await riot("europe", `/lol/match/v5/matches/${nummern.get(nr)}/timeline`), puuid); } catch (f) { console.log(`::warning::Drachenarten fehlen noch: ${f.message}`); break; }
+      await warte(60);
+    }
   }
   const e = (await riot("euw1", `/lol/league/v4/entries/by-puuid/${puuid}`)).find((x) => x.queueType === "RANKED_SOLO_5x5");
   const hoch = e && ["MASTER", "GRANDMASTER", "CHALLENGER"].includes(e.tier);
@@ -110,6 +139,9 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split(/[\\/]/).p
   try {
     if (!RIOT_KEY || !RIOT_ID.includes("#")) throw new Error("RIOT_KEY oder RIOT_ID fehlt");
     const { woche: w, runden, neu } = await hole(alt.runden.runden);
+    // Der Rang vom Jahresende bleibt für „Dein Jahr 2026“ stehen, auch wenn Riot im Januar alle zurücksetzt
+    const fahne = Date.now() < Date.UTC(2026, 11, 31, 23) ? w.rang?.rang : alt.woche.fahne || alt.woche.rang?.rang;
+    if (fahne) w.fahne = fahne;
     schreibe("woche.json", w);
     schreibe("runden.json", runden);
     console.log(`Neu: ${neu} Runden. Diese Woche ${w.spiele}, insgesamt ${runden.runden.filter((r) => !r.weg).length}.`);

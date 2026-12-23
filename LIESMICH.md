@@ -23,6 +23,9 @@ Reine Webseite ohne Bauschritt: ES-Module, CSS und JSON-Dateien mit den Daten.
 | `laden.json`, `js/einkauf.js`, `bilder/teile/` | Einkaufshilfe: Preise und Bauteile der Items |
 | `js/ziele.js` | Herzen, Level, Wochenziele, Sticker, Lob und Tipps, alles ausgerechnet aus `runden.json` |
 | `js/zuhause.js`, `js/figuren.js`, `js/zeichen.js` | Zimmer, Album, Kleiderschrank und alle Zeichnungen |
+| `js/geschenke.js`, `js/jahr.js` | Die zwei Geschenke in Zuhause (gehen am 24. Dezember 2026 um 16 Uhr auf) und „Dein Jahr 2026“ |
+| `js/drache.js` | Twis Ei und der Drache. Zählt Drachen ab dem 24. Dezember 2026, schlüpft bei 25, wächst bei 60, fliegt ab 120 |
+| `werkzeug/duo.json` | Runden bis zum 23. Dezember 2026, in denen Dario mitgespielt hat. Neue erkennt die Statistik selbst über `DUO` in `seite.yml` |
 | `post.json` | Eine Nachricht an Sharon. Steht bei `text` etwas, liegt Zuhause ein Brief. Achtung: Das Repository ist öffentlich, jeder kann sie lesen. |
 | `werkzeug/wissen_*`, `.github/workflows/wissen.yml` | Holt Fähigkeiten, Items und Preise nach einem Patch neu und baut sie ein |
 | `js/foto.js`, `js/auftrag.js` | Foto verkleinern und auswerten, Aufträge an Claude |
@@ -72,6 +75,10 @@ Der Dienst nimmt höchstens 60 Fotos und 60 Fragen am Tag an und speichert nicht
 - **Foto vom Tab:** nächstes Item, größte Gefahr und wem Sharon hilft. Sind Uhr und Gold im Bild, stellt sich der Rundenplan danach, und die Einkaufshilfe kennt das Gold. Gegner, die gerade nicht zu sehen sind, haben dort ein Fragezeichen. Darunter ist das Porträt nur abgedunkelt, deshalb erkennt die App den Champion auf dem Handy am Porträt. Geschult ist das mit den Porträts aus dem Spiel, alle Champions mit allen Skins. Ist ein Porträt nicht klar genug, nennt sie die Rolle, zum Beispiel „Achtung, der Jungler“.
 - **Schuhe:** Sie wechseln nur, wenn mindestens vier von fünf Gegnern dieselbe Schadensart haben und mindestens drei davon viel aushalten. Gegen Squishies bleiben Zauberschuhe besser. Amumu wechselt schon bei vier Magiern.
 - **Laufende Runde:** Ist die App offen, fragt sie alle 30 Sekunden nach. Startet eine Runde, stellen sich Champion, Schuhe und Matchup selbst ein, danach kommt das Ergebnis. Riot hat angekündigt, diese Abfrage abzuschalten. Antwortet sie nicht mehr, steht das unter „Stats“, und alles andere läuft weiter.
+
+## Ausprobieren
+
+Hinter die Adresse der App `?vorschau` hängen, dann gehen die Geschenke sofort auf. Mit `?vorschau=30` ist das Ei bereit zum Schlüpfen, mit `60` und `120` geht es weiter. Gespeichert wird dabei nichts.
 
 ## Auf dem iPhone
 

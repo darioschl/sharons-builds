@@ -1,11 +1,11 @@
 // Macht die App offline nutzbar. Eigene Dateien kommen immer frisch aus dem Netz,
 // ohne Netz aus dem Speicher.
-const SPEICHER = "sharons-builds-15";
+const SPEICHER = "sharons-builds-16";
 const DATEIEN = [
   "./", "stil.css", "bereiche.css", "konfig.js", "daten.json", "schule.json", "champions.json", "laden.json", "spieler.json",
   "woche.json", "runden.json", "post.json", "manifest.json", "js/ansicht.js", "js/app.js", "js/auftrag.js", "js/bilder.js",
-  "js/blatt.js", "js/champions.js", "js/dienst.js", "js/einkauf.js", "js/figuren.js", "js/foto.js", "js/frage.js", "js/live.js",
-  "js/logik.js", "js/portraits.js", "js/quiz.js", "js/runden.js", "js/schule.js", "js/symbole.js", "js/woche.js", "js/zeichen.js",
+  "js/blatt.js", "js/champions.js", "js/dienst.js", "js/drache.js", "js/einkauf.js", "js/figuren.js", "js/foto.js", "js/frage.js", "js/geschenke.js", "js/jahr.js", "js/live.js",
+  "js/logik.js", "js/portraits.js", "js/quiz.js", "js/runden.js", "js/schule.js", "js/symbole.js", "js/vorschau.js", "js/woche.js", "js/zeichen.js",
   "js/ziele.js", "js/zuhause.js", "bilder/portraits.json", "bilder/berni.webp", "bilder/twi.webp", "bilder/polina.webp",
   "bilder/icon-192.png", "schrift/gabarito.woff2", "bilder/faehigkeiten/amumu-e.webp", "bilder/faehigkeiten/amumu-p.webp",
   "bilder/faehigkeiten/amumu-q.webp", "bilder/faehigkeiten/amumu-r.webp", "bilder/faehigkeiten/amumu-w.webp",

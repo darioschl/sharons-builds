@@ -75,7 +75,7 @@
   ],
   "danach": [
     ["Vier Drachen", "Hat ein Team vier Drachen, bekommt es die Drachenseele. Die hilft bis zum Ende."],
-    ["Ältestendrache", "Er kommt nach der Seele. Mit ihm gewinnt ihr fast jeden Kampf."],
+    ["Ahnendrache", "Er kommt nach der Seele. Mit ihm gewinnt ihr fast jeden Kampf."],
     ["Gewonnen?", "Nach einem gewonnenen Kampf immer sofort etwas holen: Drache, Baron oder Turm."]
   ],
   "tipps": [
@@ -169,7 +169,7 @@
     ["Wohin stellst du Augen am besten?", ["Ins hohe Gras", "Unter den eigenen Turm", "In die Basis"], "Im Gras laufen Gegner gern vorbei."],
     ["Was heißt CC?", ["Gegner festhalten oder bremsen", "Ganz viel Schaden", "Zusammen nach Hause gehen"], "Neeko, Vex und Amumu können das alle drei."],
     ["Was bedeutet Peel?", ["Gegner vom ADC fernhalten", "Einen Turm angreifen", "Items verkaufen"], "Dafür ist Neekos E perfekt."],
-    ["Wie viele Drachen braucht ein Team für die Drachenseele?", ["Vier", "Zwei", "Sechs"], "Danach kommt der Ältestendrache."],
+    ["Wie viele Drachen braucht ein Team für die Drachenseele?", ["Vier", "Zwei", "Sechs"], "Danach kommt der Ahnendrache."],
     ["Ihr habt den Kampf gewonnen. Was jetzt?", ["Turm oder Drache holen", "Alle nach Hause gehen", "Auf die Gegner warten"], "Solange die Gegner weg sind, habt ihr freie Bahn."],
     ["Wann schießt ein Turm sofort auf dich?", ["Wenn du dort einen Champion haust", "Wenn du Minions haust", "Wenn du ein Auge stellst"], "Vorsicht beim Kämpfen unter fremden Türmen."],
     ["Ab welchem Level gibt es die Ult?", ["Level 6", "Level 3", "Level 11"], "Mit 11 und 16 wird sie nochmal stärker."],

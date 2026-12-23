@@ -10,7 +10,10 @@ import { figur } from "./figuren.js";
 import { oeffne } from "./blatt.js";
 import { einkaufSeite } from "./einkauf.js";
 import { alsNaechstes, laeuftSeit, lade, schlageAuf, stelleUhr, tafelSchule, tagestipp } from "./schule.js";
-import { oeffneZuhause, streichle, tafelZuhause } from "./zuhause.js";
+import { fliegt, merkeStufe, oeffneZuhause, sage, streichle, tafelZuhause } from "./zuhause.js";
+import { drache } from "./drache.js";
+import { AUF, ausgepackt, tippeAn } from "./geschenke.js";
+import { starteJahr } from "./jahr.js";
 import * as A from "./ansicht.js";
 
 const $ = (id) => document.getElementById(id);
@@ -262,7 +265,7 @@ function waehleChampion(c) {
 }
 $("champions").onclick = (e) => { const b = e.target.closest("button"); if (b) waehleChampion(b.textContent); };
 $("rollen").onclick = (e) => { const b = e.target.closest("[data-setup]"); if (b) waehle(b.dataset.setup); };
-const gehZu = (neu) => { ansicht = neu; meldung = null; nur = null; uebergang(() => { male(); scrollTo(0, 0); $("buehne").scrollTop = 0; }); };
+const gehZu = (neu) => { if (ansicht === "zuhause") merkeStufe(runden?.runden || []); ansicht = neu; meldung = null; nur = null; uebergang(() => { male(); scrollTo(0, 0); $("buehne").scrollTop = 0; }); };
 $("ansichten").onclick = (e) => {
   const b = e.target.closest("button");
   if (!b) return;
@@ -276,10 +279,21 @@ const fuerSchule = () => ({ S, setup: setup(), name: z.setup, daten, logik, foto
 $("schule").onclick = (e) => { const b = e.target.closest("[data-seite]"); if (b) schlageAuf(b.dataset.seite, fuerSchule()); };
 $("schule").onsubmit = (e) => { e.preventDefault(); const f = $("fragtext"), t = f.value.trim(); f.value = ""; f.blur(); schlageAuf("frage", fuerSchule(), t); };
 $("zuhause").onclick = (e) => {
-  const f = e.target.closest("[data-figur]"), b = e.target.closest("[data-seite]");
-  if (f) return streichle(f, ruhig);
+  const f = e.target.closest("[data-figur],[data-haustier]"), b = e.target.closest("[data-seite]"), g = e.target.closest("[data-geschenk]"), l = runden?.runden || [];
+  if (g) return tippeAn(g, { ruhig, sage, herzen: fliegt, danach: (id) => {
+    if (id === "jahr" && zeigeJahr()) return;
+    if (id === "ei") meldung = [{ titel: "Ein Ei!", text: "Halt es schön warm. Ich glaub, da drin schläft jemand." }];
+    male();
+  } });
+  if (f && "haustier" in f.dataset && drache(l).bereit) return oeffneZuhause("geburt", { runden, fertig: male });
+  if (f) return streichle(f, ruhig, l);
+  if (b?.dataset.seite === "jahr") return zeigeJahr();
   if (b) oeffneZuhause(b.dataset.seite, { runden, post, fertig: male });
 };
+// Die Fahne vom Jahresende bleibt, auch wenn der Rang im Januar neu anfängt
+const zeigeJahr = () => starteJahr({ runden: runden?.runden, fahne: woche?.fahne || woche?.rang?.rang || spieler.rang, ruhig, fertig: male });
+// Ist die App offen, wenn die Geschenke dran sind, merkt sie es selbst
+if (AUF > Date.now() && AUF - Date.now() < 864e5 && !(ausgepackt("ei") && ausgepackt("jahr"))) setTimeout(() => { if (ansicht === "zuhause" && !document.querySelector("dialog[open]")) { meldung = null; male(); } }, AUF - Date.now() + 500);
 
 // ---------- Einkaufshilfe ----------
 $("kaufknopf").onclick = () => oeffne(einkaufSeite({
