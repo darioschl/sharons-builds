@@ -13,18 +13,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: node werkzeug/wissen_holen.mjs roh
-      - name: Stand der Statistik dazulegen
-        run: |
-          mkdir -p roh/online/items
-          SEITE="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
-          for f in runden.json woche.json; do curl -fsS "$SEITE/$f?$RANDOM" -o "roh/online/$f"; done
-          for i in $(jq -r '[.runden[:200][].items // [] | .[]] | unique | .[]' roh/online/runden.json); do
-            [ -f "bilder/items/$i.png" ] || curl -fsS "$SEITE/bilder/items/$i.png" -o "roh/online/items/$i.png" || true
-          done
+      - run: node werkzeug/duo.mjs
+        env:
+          RIOT_KEY: ${{ secrets.RIOT_KEY }}
+          RIOT_ID: ${{ secrets.RIOT_ID }}
+          DUO: "DAMPEX#EUW"
       - run: |
           cd roh
-          git init -q -b wissen-roh
+          git init -q -b duo-roh
           git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Wissen aus Data Dragon"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" wissen-roh
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Gemeinsame Runden"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" duo-roh
