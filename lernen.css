@@ -1,0 +1,176 @@
+/* Lernpfad, Lektionen und Übungsplatz */
+
+/* ---------- Einstieg in der Schule ---------- */
+.heft.pfad{grid-column:1/-1;grid-template-rows:auto auto;gap:0;min-height:0;padding:12px 12px 12px 28px;overflow:hidden}
+.pfad .h-bild{display:flex;justify-content:center;align-items:flex-end;gap:2px;height:88px}
+.pfad .h-bild>*{width:auto;height:78px}
+.pfad .h-bild>.berni{height:88px}
+.pfad .h-schild{gap:3px;padding:10px 14px 12px}
+.pfad .h-schild b{font-size:21px}
+.pfad .h-schild small{font-size:15px}
+.pfad .leiste{display:block;height:9px;margin-top:5px;border-radius:5px;background:#2f143322;overflow:hidden}
+.pfad .leiste i{display:block;height:100%;border-radius:5px;background:color-mix(in oklab,var(--c) 70%,var(--ct))}
+.hefte.vier{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vier .heft{grid-template:auto/auto minmax(0,1fr);align-items:center;gap:8px;min-height:72px;padding:9px 9px 9px 21px;background:linear-gradient(90deg,color-mix(in oklab,var(--c) 72%,var(--ct)) 0 11px,transparent 11px),var(--c)}
+.vier .h-bild>*{width:52px;height:52px}
+.vier .h-schild{padding:9px 4px 10px;text-align:center}
+
+.hefte .h-bild>.zeichen{width:54px;height:54px}
+.drei .h-bild>.zeichen{width:46px;height:46px}
+
+/* ---------- Bilder ---------- */
+.lbild{display:block;width:100%;border-radius:24px;overflow:hidden;--ink:#3a1d2c;--blau:#58b6f0;--rot:#ff7f8f;--gras:light-dark(#cdeec4,#2c5247);--weg:light-dark(#f8ecd2,#4d6a5c);--gut:#4fd39a}
+.lbild.karte{max-width:min(100%,46svh);margin-inline:auto}
+.lbild .gras{fill:var(--gras)}
+.lbild .weg{fill:var(--weg)}
+.lbild .weich{opacity:.75}
+.lbild .busch{fill:light-dark(#8fcf8c,#4f8a68);stroke:none}
+.lbild .kreis{fill:color-mix(in srgb,var(--f) 14%,transparent);stroke:var(--f);stroke-width:2;stroke-dasharray:5 6;opacity:.85}
+.lbild .kreis.blau{--f:light-dark(#2c8fd0,#7ccbff)}.lbild .kreis.rot{--f:light-dark(#e0405c,#ff94a2)}
+.lbild .zone{fill:#ffe680;fill-opacity:.55;stroke:#f0b400;stroke-width:2;stroke-dasharray:7 6}
+.mini{stroke:var(--ink);stroke-width:1.300}
+.blau .team{fill:var(--blau)}.rot .team{fill:var(--rot)}
+.mini .haut{fill:#fff3df;stroke-width:1}
+.mini .l,.turmbild .l{fill:none}
+.mini .gelb{fill:#ffcf4d}
+.mini .holz{fill:#d39a62}.mini .rohr{fill:#8f8799}.mini .rad{fill:#6d4b3a}
+.turmbild{stroke:var(--ink);stroke-width:1.800}
+.turmbild .stein{fill:#efe6f2}
+.turmbild .l{opacity:.45}
+.kopfbild .ring{fill:#fff}
+.kopfbild.blau .ring{fill:var(--blau)}.kopfbild.rot .ring{fill:var(--rot)}.kopfbild.du .ring{fill:#ffd24a}
+.kopfbild .schild{fill:#ffd24a}
+.lbild text{font:800 13.500px Gabarito,sans-serif;text-anchor:middle;fill:#3a1d2c}
+.kopfbild .schildtext{font-size:12.500px}
+.lb{fill:#3a1d2c;stroke:none}
+.lv{fill:#ff7f8f;stroke:none}
+.blau .lv,.du .lv{fill:var(--gut)}
+.lv.reif{fill:var(--gut)}
+.zettel rect{fill:#fffdf8;stroke:none}
+.pfeil{fill:none;stroke-width:5;stroke:light-dark(#2c8fd0,#7ccbff)}
+.pfeil.r{stroke:light-dark(#e0405c,#ff94a2)}
+.pfeil.g{stroke:light-dark(#8a4fd8,#d3b4ff);stroke-dasharray:9 8}
+.augebild .schein{fill:#fff6b0;opacity:.6}
+.augebild ellipse{fill:#fffdf8;stroke:var(--ink);stroke-width:1.600}
+.augebild .k{fill:#e0a100;stroke:none}
+.augebild .stiel{fill:none;stroke:var(--ink);stroke-width:2.200}
+.augebild.rosa ellipse{fill:#ffd0e2}.augebild.rosa .k{fill:#ff3f86}.augebild.rosa .schein{fill:#ffb0cf}
+.schildkreis{fill:#b2a2ff;fill-opacity:.35;stroke:#8a6cf0;stroke-width:3}
+.karte .wald{fill:light-dark(#a9d8a4,#294b41)}
+.karte .fluss{fill:none;stroke:light-dark(#a5dcf2,#3a7690);stroke-width:20}.karte .fluss2{fill:light-dark(#a5dcf2,#3a7690)}
+.karte .lanes{fill:none;stroke:var(--weg);stroke-width:12}
+.karte .basis.blau{fill:light-dark(#a8d9f7,#2f6f99)}.karte .basis.rot{fill:light-dark(#ffc0c8,#8c3f50)}
+.karte .gruen{fill:none;stroke:light-dark(#6cb56b,#5a9a74);stroke-width:7}
+.karte .t{stroke:#fffdf8;stroke-width:1.500}.karte .t.blau{fill:#2c8fd0}.karte .t.rot{fill:#e0405c}
+.karte .nebel{fill:#1d1838;fill-opacity:.62}.karte .nebel.ganz{fill-opacity:.8}
+.karte text{font-size:12.500px}
+.karte .ziel circle{fill:#ffcf4d;stroke:var(--ink);stroke-width:1.800}.karte .ziel path{fill:#fffdf8;stroke:var(--ink);stroke-width:1.500}
+.huepf{animation:minihuepf .7s var(--v,0s) ease-in-out infinite alternate}
+@keyframes minihuepf{from{transform:none}to{transform:translateY(-2px)}}
+.lbild.dreier{container-type:inline-size;display:flex;justify-content:center;align-items:flex-end;gap:4px;height:170px;padding:12px;background:var(--gras)}
+.dreier .figur{height:min(33cqw,122px)}.dreier .figur.berni{height:min(39cqw,144px)}
+.film{border-radius:24px;overflow:hidden;aspect-ratio:320/150}
+.lane-live .schuss path{fill:none;stroke-width:3;stroke:var(--blau)}.lane-live .schuss.rot path{stroke:var(--rot)}
+.lane-live .gold circle{fill:#ffcf4d;stroke:var(--ink);stroke-width:1.200;animation:goldhoch .65s ease-out forwards}
+.lane-live .zauber ellipse{fill:#b57bff;opacity:.4;animation:zauberweg .42s ease-out forwards}
+@keyframes goldhoch{to{transform:translateY(-26px);opacity:0}}
+@keyframes zauberweg{to{opacity:0}}
+
+/* ---------- Lernpfad ---------- */
+#seiteInhalt .dran-karte{align-items:end}
+.dran-karte .haupt{margin-top:10px}
+.kapitel{scroll-margin-top:84px;margin-top:10px}
+.k-kopf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.k-kopf .sticker{width:76px;height:76px;rotate:-5deg}
+#seiteInhalt .k-kopf h3{margin:0;font-size:22px}
+.k-kopf .leiste{display:block;height:9px;margin-top:7px;border-radius:5px;background:var(--flaeche);overflow:hidden}
+.k-kopf .leiste i{display:block;height:100%;border-radius:5px;background:light-dark(color-mix(in oklab,var(--c) 70%,var(--ct)),var(--c))}
+.kapitel ol{list-style:none;margin:12px 0 0;padding:0 0 0 14px}
+.kapitel li{position:relative}
+.kapitel li:not(:last-child)::before{content:"";position:absolute;left:21px;top:34px;height:100%;width:5px;background:color-mix(in oklab,var(--c) 55%,var(--blase))}
+.kapitel button{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;min-height:62px;text-align:left}
+.kapitel button i{display:grid;place-items:center;width:47px;height:47px;border-radius:50%;background:var(--blase);box-shadow:inset 0 0 0 5px color-mix(in oklab,var(--c) 75%,var(--blase))}
+.kapitel .da i{background:var(--c);box-shadow:none;color:#ff4d86}
+.kapitel .dran i{background:#ffd24a;box-shadow:inset 0 0 0 5px #ffd24a,0 0 0 6px color-mix(in oklab,#ffd24a 38%,transparent)}
+.kapitel .zeichen{width:25px;height:25px;fill:currentColor;stroke:#fffdf8;stroke-width:2;stroke-linejoin:round;paint-order:stroke}
+.kapitel button b{font-size:18px;font-weight:700;line-height:1.15}
+.kapitel button small{padding:4px 10px;border-radius:99px;background:var(--flaeche);font-size:13.500px;font-weight:700;color:var(--leise)}
+
+/* ---------- Eine Lektion ---------- */
+.erklaer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:end;margin-top:4px}
+.erklaer .figur{height:92px}
+.erklaer>div{align-self:center;position:relative;padding:14px 18px 16px;border-radius:24px 24px 24px 6px;background:color-mix(in oklab,var(--c) 34%,var(--blase))}
+#seiteInhalt .erklaer h3{margin:0 0 4px;font-size:21px;hyphens:auto;overflow-wrap:break-word}
+#seiteInhalt .erklaer p{font-size:17.500px;line-height:1.36;color:var(--tinte)}
+.erklaer.schmal .figur{height:66px}
+.erklaer.schmal>div{padding:11px 16px 12px;min-height:46px}
+.blaettern{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin:4px -8px 0;padding:10px 8px 6px;background:linear-gradient(transparent,var(--blase) 22%)}
+.blaettern .leise{width:auto;padding:0 18px;background:var(--flaeche)}
+.blaettern .leise:disabled{visibility:hidden}
+.q-ende .klein{font-size:34px!important;font-weight:900;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.q-ende p{text-wrap:balance}
+.q-ende .haupt,.q-ende .leise{margin-top:2px}
+.vorher .figur{height:150px}
+#seiteInhalt .q-frage.links{text-align:left;font-size:21px;text-wrap:pretty}
+
+/* ---------- Übungsplatz ---------- */
+.sterne{display:flex;justify-content:center;gap:3px}
+.sterne .zeichen{width:20px;height:20px;fill:color-mix(in oklab,currentColor 22%,transparent);stroke:none}
+.sterne .an{fill:#ffc21a;stroke:#7a4a00;stroke-width:1.300;stroke-linejoin:round}
+.uebungen .h-bild{gap:6px;padding-top:4px}
+.uebungen .h-bild>.zeichen{width:50px;height:50px}
+.uebungen .h-bild>.sterne{width:auto;height:auto}
+.uebungen .sterne .zeichen{fill:#fffdf899;stroke:none}
+.uebungen .sterne .an{fill:#ffc21a;stroke:#7a4a00;stroke-width:1.300}
+.q-ende .sterne .zeichen{width:54px;height:54px}
+.aufgaben{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.aufgaben button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:center;width:100%;min-height:72px;padding:13px 18px 14px;border-radius:22px;background:var(--flaeche);text-align:left;line-height:1.25}
+.aufgaben b{font-size:19px;font-weight:800;color:var(--tinte)}
+.aufgaben span:not(.sterne){grid-column:1;color:var(--leise)}
+.aufgaben .sterne{grid-column:2;grid-row:1/3}
+.fort{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;font-weight:700;font-variant-numeric:tabular-nums}
+.fort .leiste{display:block;grid-column:1;height:13px;border-radius:7px;background:var(--flaeche);overflow:hidden}
+.fort .leiste i{display:block;height:100%;border-radius:7px;background:light-dark(color-mix(in oklab,var(--c) 70%,var(--ct)),var(--c));transition:width .2s linear}
+#seiteInhalt .ziel-satz{font-size:18px;line-height:1.25;font-weight:700;color:var(--tinte)}
+.unten-fest{position:sticky;bottom:0;z-index:2;margin:0 -8px;padding:8px 8px 4px;background:linear-gradient(transparent,var(--blase) 20%)}
+.unten-fest .haupt{width:100%}
+.tun{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tun button{display:grid;gap:1px;min-height:62px;padding:9px 12px;border-radius:19px;background:var(--flaeche);line-height:1.15;text-align:center;color:var(--tinte)}
+.tun b{font-size:17px;font-weight:800}
+.tun span{font-size:14px;color:var(--leise)}
+.tun [aria-pressed=true]{background:var(--c);color:var(--ct)}
+.tun [aria-pressed=true] span{color:inherit}
+.tun button:disabled{opacity:.6}
+.spielfeld{touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+.spielfeld.hoch{max-height:56svh;margin-inline:auto;width:auto;max-width:100%}
+.fang{fill:transparent;stroke:none}
+.ziel-mini .marke{fill:none;stroke:#fffdf8;stroke-width:2.500}
+.ziel-mini.reif .mini{stroke:#0f7a4c}
+.ruf{font-size:17px!important;stroke:#fffdf8;stroke-width:4;paint-order:stroke;animation:ruf .7s ease-out forwards}
+.ruf.ok{fill:#0f7a4c}.ruf.ne{fill:#b8324a}
+@keyframes ruf{to{transform:translateY(-14px);opacity:0}}
+.warnt{fill:none;stroke:#ff4d66;stroke-width:6;stroke-dasharray:4 10;opacity:.75}
+.hierhin{fill:none;stroke:#fffdf8;stroke-width:3}
+.still{opacity:0}.steht .still{opacity:1}
+#z-schuss circle{fill:#8a4fd8;stroke:#fffdf8;stroke-width:2.500}
+#z-schuss.rot circle{fill:#ff4d66}
+#z-schuss .schweif{opacity:.28;stroke:none}
+.koennen-bild{width:52px;height:52px;border-radius:15px}
+.kartenblick{display:grid;gap:10px}
+.kartenblick .leiste{display:block;height:10px;border-radius:5px;background:var(--flaeche);overflow:hidden}
+.kartenblick .leiste i{display:block;height:100%;width:100%;border-radius:5px;background:light-dark(color-mix(in oklab,var(--c) 70%,var(--ct)),var(--c));transform-origin:0 50%;animation:ablauf var(--d) linear forwards}
+@keyframes ablauf{to{transform:scaleX(0)}}
+.gegnerteam{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;line-height:1.1;font-weight:600}
+.gegnerteam li{display:grid;justify-items:center;gap:4px}
+.gegnerteam .portraet{--p:46px;border-radius:14px}
+.q-wahl.zwei{grid-template-columns:repeat(2,minmax(0,1fr))}
+.q-wahl.zwei button{display:flex;justify-content:center;align-items:center;gap:9px;padding:8px 10px;font-size:17px}
+.q-wahl.zwei .portraet{--p:36px}
+
+@media(min-width:900px){
+  .schule .hefte.vier{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .vier .heft{min-height:84px}
+  .heft.pfad{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){.huepf,.kartenblick .leiste i{animation:none}}
+@media(max-width:350px){.erklaer{gap:8px}.erklaer .figur{height:64px}.erklaer>div{padding:12px 14px 13px}#seiteInhalt .erklaer h3{font-size:19px}#seiteInhalt .erklaer p{font-size:16.500px}.k-kopf .sticker{width:60px;height:60px}}

@@ -1,15 +1,19 @@
 {
  "version": "16.24.1",
  "builds": {
+  "Blackfire Torch": "2503",
   "Celestial Opposition": "3869",
   "Hextech Rocketbelt": "3152",
+  "Imperial Mandate": "4005",
   "Ionian Boots of Lucidity": "3158",
   "Knight's Vow": "3109",
+  "Liandry's Torment": "6653",
   "Locket of the Iron Solari": "3190",
   "Luden's Echo": "6655",
   "Mercury's Treads": "3111",
   "Plated Steelcaps": "3047",
   "Rabadon's Deathcap": "3089",
+  "Rylai's Crystal Scepter": "3116",
   "Shadowflame": "4645",
   "Sorcerer's Shoes": "3020",
   "Stormsurge": "4646",
@@ -19,6 +23,45 @@
   "Zeke's Convergence": "3050"
  },
  "teile": {
+  "2503": [
+   "Schwarzfeuer-Fackel",
+   2800,
+   [
+    "3802",
+    "2508"
+   ]
+  ],
+  "3802": [
+   "Verlorenes Kapitel",
+   1200,
+   [
+    "1052",
+    "1027",
+    "2022"
+   ]
+  ],
+  "1052": [
+   "Verstärkender Wälzer",
+   400,
+   []
+  ],
+  "1027": [
+   "Saphirkristall",
+   300,
+   []
+  ],
+  "2022": [
+   "Glühendes Partikel",
+   250,
+   []
+  ],
+  "2508": [
+   "Schicksalhafte Asche",
+   900,
+   [
+    "1052"
+   ]
+  ],
   "3869": [
    "Himmlischer Widerstand",
    400,
@@ -48,11 +91,6 @@
     "1052"
    ]
   ],
-  "1052": [
-   "Verstärkender Wälzer",
-   400,
-   []
-  ],
   "3067": [
    "Zündjuwel",
    800,
@@ -66,9 +104,27 @@
    400,
    []
   ],
-  "2022": [
-   "Glühendes Partikel",
-   250,
+  "4005": [
+   "Imperiale Verfügung",
+   2400,
+   [
+    "1052",
+    "4642",
+    "1052"
+   ]
+  ],
+  "4642": [
+   "Bandleglas-Spiegel",
+   900,
+   [
+    "1004",
+    "1052",
+    "2022"
+   ]
+  ],
+  "1004": [
+   "Feenamulett",
+   200,
    []
   ],
   "3158": [
@@ -110,6 +166,22 @@
    300,
    []
   ],
+  "6653": [
+   "Liandrys Qual",
+   3000,
+   [
+    "3147",
+    "2508"
+   ]
+  ],
+  "3147": [
+   "Geisterhafte Erscheinung",
+   1300,
+   [
+    "1052",
+    "1028"
+   ]
+  ],
   "3190": [
    "Amulett der eisernen Solari",
    2200,
@@ -131,20 +203,6 @@
     "3802",
     "3145"
    ]
-  ],
-  "3802": [
-   "Verlorenes Kapitel",
-   1200,
-   [
-    "1052",
-    "1027",
-    "2022"
-   ]
-  ],
-  "1027": [
-   "Saphirkristall",
-   300,
-   []
   ],
   "3111": [
    "Merkurs Schuhe",
@@ -174,6 +232,27 @@
    "Übergroßer Stab",
    1200,
    []
+  ],
+  "3116": [
+   "Rylais Kristallzepter",
+   2600,
+   [
+    "1026",
+    "1011",
+    "1052"
+   ]
+  ],
+  "1026": [
+   "Zauberstab",
+   850,
+   []
+  ],
+  "1011": [
+   "Gürtel des Riesen",
+   900,
+   [
+    "1028"
+   ]
   ],
   "4645": [
    "Schattenflamme",
@@ -236,11 +315,6 @@
    [
     "1052"
    ]
-  ],
-  "1026": [
-   "Zauberstab",
-   850,
-   []
   ],
   "3871": [
    "Zaz'Zaks Weltenstachel",

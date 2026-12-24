@@ -1,5 +1,7 @@
 // Alle Champions in der Reihenfolge der Porträts in bilder/riot/champions.webp:
 // zehn nebeneinander, je 48 Pixel. Neue Champions gehören an ihre Stelle im Bild.
+// Für diese gibt es Builds und eigene Farben
+export const EIGENE = ["Neeko", "Vex", "Amumu", "Morgana"];
 export const CHAMPIONS = `Aatrox,Ahri,Akali,Akshan,Alistar,Ambessa,Amumu,Anivia,Annie,Aphelios,
 Ashe,Aurelion Sol,Aurora,Azir,Bard,Bel'Veth,Blitzcrank,Brand,Braum,Briar,
 Caitlyn,Camille,Cassiopeia,Cho'Gath,Corki,Darius,Diana,Draven,Dr. Mundo,Ekko,

@@ -1,4 +1,5 @@
 // Herzen, Level, Wochenziele und Sticker. Alles wird aus runden.json ausgerechnet, gespeichert wird nichts.
+import { EIGENE } from "./champions.js";
 const TAG = 864e5, ZONE = "Europe/Berlin";
 const datum = new Intl.DateTimeFormat("en-CA", { timeZone: ZONE, year: "numeric", month: "2-digit", day: "2-digit" });
 const uhr = new Intl.DateTimeFormat("de-DE", { timeZone: ZONE, hour: "numeric", hourCycle: "h23" });
@@ -84,13 +85,14 @@ export const STICKER = [
   ["neeko", "Neekos Freundin", "100 Siege mit Neeko", 100, mit("Neeko"), "@Neeko", "minze"],
   ["vex", "Vex mag dich", "100 Siege mit Vex", 100, mit("Vex"), "@Vex", "lila"],
   ["amumu", "Amumu weint nicht mehr", "10 Siege mit Amumu", 10, mit("Amumu"), "@Amumu", "eis"],
-  ["trio", "Kleeblatt", "Neeko, Vex und Amumu an einem Tag", 3, (l) => hoechstes(jeTag(l), (t) => new Set(t.map((r) => r.champion).filter((c) => ["Neeko", "Vex", "Amumu"].includes(c))).size), "blatt", "minze"],
+  ["morgana", "Unter Morganas Flügeln", "10 Siege mit Morgana", 10, mit("Morgana"), "@Morgana", "lila"],
+  ["trio", "Kleeblatt", "Drei deiner Champions an einem Tag", 3, (l) => hoechstes(jeTag(l), (t) => new Set(t.map((r) => r.champion).filter((c) => EIGENE.includes(c))).size), "blatt", "minze"],
   ["nacht", "Nachteule", "Spiel nach Mitternacht", 1, (l) => anzahl(l, (r) => stunde(r.zeit) < 4), "mond", "lila"],
   ["marathon", "Langer Atem", "Gewinn eine Runde über 45 Minuten", 1, (l) => anzahl(l, (r) => r.sieg && r.dauer >= 2700), "uhr", "eis"],
   ["stamm", "Stammgast", "500 Runden insgesamt", 500, (l) => l.length, "@500", "pfirsich"]
 ].map(([id, titel, was, ziel, wert, zeichen, farbe, einheit]) => ({ id, titel, was, ziel, wert, zeichen, farbe, einheit }));
 // Wovon noch etwas fehlt: „Noch 37 Assists“
-export const FEHLT = { dreitausend: "Assists", schutzengel: "Rettungen", tausend: "Kills", lichter: "Augen", rosa: "Kontroll-Augen", neeko: "Siege mit Neeko", vex: "Siege mit Vex", amumu: "Siege mit Amumu", stamm: "Runden" };
+export const FEHLT = { dreitausend: "Assists", schutzengel: "Rettungen", tausend: "Kills", lichter: "Augen", rosa: "Kontroll-Augen", neeko: "Siege mit Neeko", vex: "Siege mit Vex", amumu: "Siege mit Amumu", morgana: "Siege mit Morgana", stamm: "Runden" };
 
 export function sticker(runden) {
   const l = echte(runden);

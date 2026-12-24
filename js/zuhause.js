@@ -4,6 +4,7 @@ import { FIGUREN, SACHEN, an, zieheAn, figur, zeichnung } from "./figuren.js";
 import { heft, sticker as zeichneSticker, zeichen, HERZ } from "./zeichen.js";
 import { FEHLT, herzen, wochenziele, wochennummer, sticker, stunde, tag } from "./ziele.js";
 import { quizHerzen } from "./quiz.js";
+import { lernHerzen } from "./lernen.js";
 import { oeffne, neu, inhaltVon, schliesse } from "./blatt.js";
 import { drache, drachenbild, drachenbuch, drachenkarte, dracheNeu, dracheSagt, eibild, geburt } from "./drache.js";
 import { ausgepackt, geschenkGruss, pakete } from "./geschenke.js";
@@ -16,7 +17,7 @@ try { gesehen = JSON.parse(localStorage.getItem("sharon-gesehen")); } catch {}
 const merke = (g) => { gesehen = g; try { localStorage.setItem("sharon-gesehen", JSON.stringify(g)); } catch {} };
 
 export function lage(runden, jetzt = Date.now()) {
-  const l = runden?.runden || [], h = herzen(l, quizHerzen(), jetzt), st = sticker(l);
+  const l = runden?.runden || [], h = herzen(l, quizHerzen() + lernHerzen(), jetzt), st = sticker(l);
   if (!gesehen?.level) merke({ level: h.level, sticker: st.filter((s) => s.da).map((s) => s.id), post: gesehen?.post || "" });
   return { l, h, sticker: st, ziele: wochenziele(l, wochennummer(jetzt)), neueSticker: st.filter((s) => s.da && !gesehen.sticker.includes(s.id)), neueSachen: SACHEN.filter((x) => x.ab <= h.level && x.ab > gesehen.level) };
 }
@@ -74,7 +75,7 @@ export function tafelZuhause({ runden, meldung, post, jetzt = Date.now() }) {
     <div class="herzkonto"><span class="level">${zeichen("herz")}<b>${h.level}</b></span><div><p><b>Level ${h.level}</b><span>${zahl(h.herzen)} Herzen</span></p><span class="leiste"><i style="width:${Math.max(4, Math.round(h.anteil * 100))}%"></i></span><p class="klein">Noch ${h.rest} bis Level ${h.level + 1}${n ? n.ab === h.level + 1 ? `, dann gibt es: ${esc(n.name)}` : `. ${esc(n.name)} gibt es ab Level ${n.ab}` : ""}.</p></div></div>
     ${d ? drachenkarte(d) : ""}<section class="wochenziele"><h3>Diese Woche</h3><ul>${g.ziele.map((z) => `<li class="${z.fertig ? "fertig" : ""}"><span class="kreis" style="--p:${(z.wert / z.ziel).toFixed(3)}">${z.fertig ? zeichen("herz") : `<b>${z.wert}</b>`}</span><div><b>${esc(z.text)}</b><span>${z.fertig ? "Geschafft! 25 Herzen extra" : `${z.wert} von ${z.ziel}`}</span></div></li>`).join("")}</ul></section>
     <div class="hefte">${heft({ id: "album", titel: "Stickeralbum", text: `${da} von ${g.sticker.length}${g.neueSticker.length ? ", neu!" : ""}`, farbe: "lila", bild: zeichneSticker(g.neueSticker[0] || g.sticker.filter((s) => s.da).at(-1) || g.sticker[0]) })}${heft({ id: "schrank", titel: "Kleiderschrank", text: `${frei} von ${SACHEN.length}${g.neueSachen.length ? ", neu!" : ""}`, farbe: "rosa", bild: zeichnung((g.neueSachen[0] || SACHEN.filter((x) => x.ab <= h.level).at(-1)).id) })}${ausgepackt("jahr") ? heft({ id: "jahr", titel: "Dein Jahr 2026", text: "Nochmal ansehen", farbe: "pfirsich", bild: paketJahr(), breit: true }) : ""}</div>
-    <p class="quelle">Für jede Runde gibt es 5 Herzen, für jeden Assist eins und für einen Sieg 10. Ein Wochenziel bringt 25, jede richtige Antwort im Quiz eins.</p></div>`;
+    <p class="quelle">Für jede Runde gibt es 5 Herzen, für jeden Assist eins und für einen Sieg 10. Ein Wochenziel bringt 25, jede Lektion und jeder neue Stern beim Üben bringt 5, jede richtige Antwort im Quiz eins.</p></div>`;
 }
 
 // ---------- Streicheln ----------

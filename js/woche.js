@@ -1,6 +1,7 @@
 // „Deine Woche“: ein Rückblick zum Durchtippen. Gezeigt wird nur, was gut gelaufen ist.
 import { esc } from "./ansicht.js";
 import { portraet } from "./bilder.js";
+import { EIGENE } from "./champions.js";
 
 const HERZ = "M12 20.500C5 15.500 2 11.800 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 3.800-3 7.500-10 12.500z";
 const STERN = "M12 1.500l3.200 6.800 7.300.9-5.400 5.100 1.400 7.400L12 18.100l-6.500 3.600 1.400-7.400L1.500 9.200l7.300-.9z";
@@ -32,7 +33,7 @@ export function seiten(w) {
   if (w.cc >= 60) extras.push({ farbe: "minze", zahl: Math.round(w.cc / 60), text: `${Math.round(w.cc / 60) === 1 ? "Minute" : "Minuten"} hast du Gegner festgehalten.`, klein: "Weglaufen konnten die vergessen.", form: "", figuren: ["berni"] });
   if (w.wards) extras.push({ farbe: "eis", zahl: w.wards, text: "Augen hast du aufgestellt.", klein: "Dein Team hat gesehen, was kommt.", form: AUGE, figuren: ["twi"] });
   l.push(...extras.slice(0, 2));
-  if (b) l.push({ farbe: ["Neeko", "Vex", "Amumu"].includes(b.champion) ? b.champion : "gelb", art: "beste", champion: b.champion, text: "Deine beste Runde", gross: `${b.k}/${b.d}/${b.a}`, klein: b.sieg ? (b.d ? "Gewonnen, und du warst mittendrin." : "Gewonnen, ohne ein einziges Mal zu sterben!") : "Verloren, aber nicht wegen dir.", figuren: ["polina"] });
+  if (b) l.push({ farbe: EIGENE.includes(b.champion) ? b.champion : "gelb", art: "beste", champion: b.champion, text: "Deine beste Runde", gross: `${b.k}/${b.d}/${b.a}`, klein: b.sieg ? (b.d ? "Gewonnen, und du warst mittendrin." : "Gewonnen, ohne ein einziges Mal zu sterben!") : "Verloren, aber nicht wegen dir.", figuren: ["polina"] });
   const [name, grund] = titel(w);
   l.push({ farbe: "minze", art: "ende", text: "Du bist das", gross: name, klein: grund, figuren: ["twi", "berni", "polina"] });
   return l;
@@ -73,7 +74,7 @@ export function starteSeiten(l, ruhig, { name, knopf, zu } = {}) {
     if (n < 0) return;
     if (n >= l.length) return d.close();
     i = n;
-    const s = l[i], gross = ["Neeko", "Vex", "Amumu"].includes(s.champion);
+    const s = l[i], gross = EIGENE.includes(s.champion);
     d.dataset.farbe = s.farbe;
     balken.innerHTML = l.map((_, k) => `<i${k <= i ? ' class="voll"' : ""}></i>`).join("");
     balken.setAttribute("aria-label", `Seite ${i + 1} von ${l.length}`);

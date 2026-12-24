@@ -2,10 +2,12 @@
 
 /* h = Grund am Tag, t = Tinte, n = Grund bei Nacht, k = Knopf.
    Die Champions haben die Farben aus ihren Bildern: Neeko ihr Lila mit goldenen Augen,
-   Vex ihr türkises Haar mit violetten Augen, Amumu seine grünen Bandagen mit gelben Augen. */
+   Vex ihr türkises Haar mit violetten Augen, Amumu seine grünen Bandagen mit gelben Augen,
+   Morgana ihr tiefes Violett mit leuchtend pinken Augen. */
 :root{color-scheme:light dark;--h:#e7a6ec;--t:#2b0b45;--n:#2c1044;--k:#ffcb52}
 :root[data-champion=Vex]{--h:#82d9e6;--t:#0b1a45;--n:#122249;--k:#cba4ff}
 :root[data-champion=Amumu]{--h:#a4db92;--t:#16281a;--n:#1c3223;--k:#ffe374}
+:root[data-champion=Morgana]{--h:#b2a4ff;--t:#1d1048;--n:#231656;--k:#ff9fe4}
 /* Die anderen Bereiche haben ihre eigene Farbe */
 :root[data-bereich=schule]{--h:#ffd2a0;--t:#43200a;--n:#38200f;--k:#ff93b8}
 :root[data-bereich=zuhause]{--h:#ffc4d6;--t:#4a0a2b;--n:#3a1226;--k:#ff79a5}
@@ -37,9 +39,10 @@ h2,h3,p,ul{margin:0;padding:0}
   padding:max(12px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
 
 /* ---------- Kopf ---------- */
-#champions{display:flex;gap:clamp(12px,4.2vw,22px);align-items:baseline}
-#champions button{min-height:52px;font-size:clamp(30px,10.4vw,46px);line-height:1;font-weight:800;letter-spacing:-.025em;color:light-dark(color-mix(in oklab,var(--t) 58%,var(--h)),color-mix(in oklab,var(--h) 58%,var(--n)));transition:color .25s}
-#champions button[aria-pressed=true]{color:var(--tinte)}
+/* Der gewählte Name ist groß, die anderen stehen klein daneben. So passen alle vier in eine Zeile. */
+#champions{display:flex;align-items:baseline;justify-content:space-between;max-width:420px}
+#champions button{flex:none;min-height:52px;min-width:44px;text-align:left;font-size:clamp(16px,5.050vw,25px);line-height:1;font-weight:800;letter-spacing:-.025em;color:light-dark(color-mix(in oklab,var(--t) 58%,var(--h)),color-mix(in oklab,var(--h) 58%,var(--n)));transition:color .25s}
+#champions button[aria-pressed=true]{color:var(--tinte);font-size:clamp(28px,9.200vw,44px)}
 .zeile{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin-top:2px}
 
 /* Schalter mit Marke, die zum gewählten Knopf gleitet */
@@ -248,6 +251,7 @@ button#stopp{background:var(--held);color:var(--heldtext)}
 #woche[data-farbe=Neeko]{--w:#e7a6ec;--i:#2b0b45;--z:#8a35b8}
 #woche[data-farbe=Vex]{--w:#82d9e6;--i:#0b1a45;--z:#1c86bd}
 #woche[data-farbe=Amumu]{--w:#a4db92;--i:#16281a;--z:#4d9238}
+#woche[data-farbe=Morgana]{--w:#b2a4ff;--i:#1d1048;--z:#5b3bd0}
 #woche::backdrop{background:#000000a6}
 .balken{position:absolute;inset:max(12px,env(safe-area-inset-top,0px)) 18px auto;display:flex;gap:5px}
 .balken i{flex:1;height:5px;border-radius:3px;background:color-mix(in oklab,var(--i) 22%,transparent)}
@@ -351,7 +355,7 @@ button#stopp{background:var(--held);color:var(--heldtext)}
   #ansichten button:nth-child(3){grid-column:auto}
   header{grid-column:1;grid-row:2;margin-top:22px}
   #champions{flex-direction:column;gap:0}
-  #champions button{font-size:clamp(38px,6.400vh,56px);min-height:1.1em}
+  #champions button,#champions button[aria-pressed=true]{font-size:clamp(36px,5.400vh,52px);min-height:1.1em}
   .zeile{margin-top:12px}
   #teile{display:none}
   #app:not([data-ansicht=build]) #titel{font-size:38px}
@@ -372,8 +376,8 @@ button#stopp{background:var(--held);color:var(--heldtext)}
   #dock .foto{position:relative;left:auto;top:auto;margin:0;grid-column:1;grid-row:4;width:100%;height:60px;border-radius:99px;box-shadow:none;grid-auto-flow:column;grid-auto-columns:max-content;justify-content:center;gap:10px;font-size:19px;z-index:2}
 }
 @media(min-width:900px) and (max-height:820px){
-  #champions{flex-direction:row;gap:12px}
-  #champions button{font-size:31px;min-height:44px}
+  #champions{display:grid;grid-template-columns:auto 1fr;gap:0 18px}
+  #champions button,#champions button[aria-pressed=true]{font-size:30px;min-height:38px}
   header{margin-top:14px}.zeile{margin-top:4px}
 }
 @media(min-width:900px) and (min-height:821px) and (hover:hover){#pcTipp{display:block;grid-column:1;grid-row:5;margin-top:12px;color:var(--leise)}}

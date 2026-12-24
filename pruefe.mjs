@@ -6,7 +6,7 @@ import { erzeugeLogik, SCHUHE } from "./js/logik.js";
 import { SYMBOLE, BAEUME } from "./js/symbole.js";
 import { auftrag, rolle } from "./js/auftrag.js";
 import { bilder, portraet } from "./js/bilder.js";
-import { CHAMPIONS } from "./js/champions.js";
+import { CHAMPIONS, EIGENE } from "./js/champions.js";
 import { seiten, titel } from "./js/woche.js";
 import { verlauf, rundenSeite } from "./js/runden.js";
 import { rueckblick, jahresseiten } from "./js/jahr.js";
@@ -15,6 +15,9 @@ import * as Z from "./js/ziele.js";
 import { SACHEN, FIGUREN, figur, zeichnung } from "./js/figuren.js";
 import { heft, planbild, sticker as zeichneSticker } from "./js/zeichen.js";
 import { kaufe, nachKauf } from "./js/einkauf.js";
+import { szene } from "./js/szenen.js";
+import { schritt, amTurm } from "./js/welle.js";
+import { AUFGABEN, neueAufgabe, stelleAuf } from "./js/wellenlabor.js";
 
 const lies = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url), "utf8"));
 const D = lies("daten.json"), P = lies("spieler.json"), L = erzeugeLogik(D);
@@ -29,7 +32,8 @@ const teams = {
 };
 const VERBOTEN = /Zhonya/;
 
-assert.deepEqual(Object.keys(D.setups), ["Neeko Support", "Neeko Mid", "Vex Mid", "Vex Support", "Amumu Support"]);
+assert.deepEqual(Object.keys(D.setups), ["Neeko Support", "Neeko Mid", "Vex Mid", "Vex Support", "Amumu Support", "Morgana Support", "Morgana Mid"]);
+assert.deepEqual([...new Set(Object.values(D.setups).map((s) => s.champion))], EIGENE);
 for (const [k, s] of Object.entries(D.setups)) {
   assert.equal(s.weg.length, 6, k);
   assert.equal(s.weg.filter((n) => n === "@").length, 1, k);
@@ -62,6 +66,7 @@ assert.equal(L.naechstes(N, w, ["Hextech Rocketbelt", "Plated Steelcaps"]), "Sto
 assert.equal(L.naechstes(N, w, w), null);
 assert.equal(L.setupFuer({ champion: "Vex", rolle: "support" }, "Neeko Mid"), "Vex Support");
 assert.equal(L.setupFuer({ champion: "Lux" }, "Neeko Mid"), null);
+assert.equal(L.setupFuer({ champion: "Morgana", rolle: "mid" }, "Neeko Support"), "Morgana Mid");
 assert.equal(L.pruefe({ bild: "laden" }).bild, "champselect");
 for (const x of [null, {}, [1], { gegner: "x", team: [null, { champion: "<img src=x onerror=1>", k: "zz" }] }]) L.pruefe(x);
 assert(!L.pruefe({ gegner: [{ champion: "<b>Zed" }] }).gegner[0].champion.includes("<"));
@@ -177,6 +182,29 @@ for (const n of CHAMPIONS) {
   assert(da(`bilder/champions/${n.toLowerCase().replace(/[^a-z]/g, "")}.webp`), `Großes Porträt fehlt: ${n}`);
 }
 assert(!/Zhonya/i.test(JSON.stringify([S, X])));
+
+// ---------- Lernpfad und Übungen ----------
+const U = lies("lektionen.json"), heil = (x, wo) => assert(!/undefined|NaN|\[object/.test(x), wo);
+assert(sw2.includes('"lektionen.json"') && sw2.includes('"lernen.css"'));
+assert.equal(new Set(U.lektionen.map((l) => l.id)).size, U.lektionen.length);
+for (const l of U.lektionen) {
+  assert(U.kapitel.some((k) => k.id === l.kapitel) && l.titel && l.merk && l.worte.length, l.id);
+  assert(l.karten.length >= 3 && l.karten.length <= 4, `${l.id}: ${l.karten.length} Karten`);
+  assert(!l.ueben || ["letzter", "zielen", "ausweichen", "karte"].includes(l.ueben) || AUFGABEN[l.ueben.replace("wellen:", "")], `${l.id}: Übung ${l.ueben}`);
+  for (const [t, x, b] of l.karten) { const bild = szene(b, "Morgana"); assert(t && x && bild, `${l.id}: ${t}`); heil(bild, `${l.id}: ${t}`); }
+  const [f, a, d] = l.frage; assert(f && d && a.length === 3 && new Set(a).size === 3, l.id);
+}
+for (const x of U.lagen) { heil(szene(x.bild, "Vex"), x.frage); assert(x.wahl.length === 3 && x.wahl.filter((w) => w[1]).length === 1 && x.wahl.every((w) => w[2]), x.frage); }
+// Alle Porträts in den Zeichnungen gibt es
+for (const [, n] of [...U.lektionen.flatMap((l) => l.karten.map((k) => szene(k[2], "Neeko"))), ...U.lagen.map((x) => szene(x.bild, "Neeko"))].join("").matchAll(/bilder\/champions\/(\w+)\.webp/g)) assert(da(`bilder/champions/${n}.webp`), n);
+assert(!/Zhonya/i.test(JSON.stringify(U)));
+// Im Wellen-Labor klappt genau das, was die Lektion erklärt
+const spiele = (id, saat, tun) => { const w = stelleAuf(AUFGABEN[id].art, saat), a = neueAufgabe(id, w); for (let i = 0; i < 4000; i++) { if (a.z.weg === null) w.modus[0] = tun; if (id === "heim" && a.z.weg === null && amTurm(w, 1).length >= 3) a.heim(); schritt(w); const e = a.pruefe(); if (e) return e.sterne; } return -1; };
+for (const saat of [7, 99, 1234, 5, 31]) {
+  assert.deepEqual(["last", "fern", "alles", "nichts"].map((t) => spiele("freeze", saat, t)), [3, 0, 0, 0], `Freeze ${saat}`);
+  assert(spiele("slow", saat, "fern") === 3 && ["last", "alles", "nichts"].every((t) => spiele("slow", saat, t) < 2), `Slow Push ${saat}`);
+  assert(spiele("heim", saat, "alles") >= 2 && spiele("zurueck", saat, "last") === 3 && spiele("zurueck", saat, "alles") === 0, `Heim und zurück ${saat}`);
+}
 
 // ---------- Einkaufen ----------
 for (const [n, id] of Object.entries(X.builds)) {

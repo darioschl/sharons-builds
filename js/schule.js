@@ -1,4 +1,4 @@
-// Twis Schule: Fragen stellen, Champion lernen, Rundenplan, Gegner-Check, Quiz und Wörterbuch.
+// Twis Schule: Fragen stellen, Lernpfad, Übungsplatz, Champion lernen, Rundenplan, Gegner-Check, Quiz und Wörterbuch.
 import { esc } from "./ansicht.js";
 import { portraet } from "./bilder.js";
 import { CHAMPIONS } from "./champions.js";
@@ -8,6 +8,8 @@ import { oeffne, neu, inhaltVon } from "./blatt.js";
 import { frage, KANN_FRAGEN } from "./frage.js";
 import { echte, tag } from "./ziele.js";
 import { starteQuiz } from "./quiz.js";
+import { geschafft, merksaetze, naechste, pfadSeite } from "./lernen.js";
+import { alleSterne, starte, sterneGesamt, uebungsSeite } from "./ueben.js";
 
 const hole = (pfad) => fetch(new URL(`../${pfad}`, import.meta.url)).then((r) => { if (!r.ok) throw new Error(pfad); return r.json(); });
 const sammlung = {};
@@ -18,14 +20,21 @@ const FRAGEN = ["Wann gehe ich nach Hause?", "Was mache ich im Teamkampf?", "Wo 
 
 export const tagestipp = (S, jetzt = Date.now()) => S.tipps[Math.floor(Date.parse(tag(jetzt)) / 864e5) % S.tipps.length];
 
-export function tafelSchule({ champions }) {
+// Der Lernpfad steht ganz oben, mit der Lektion, die als Nächstes passt
+function einstieg(L, runden) {
+  const n = geschafft(L), alle = L.lektionen.length, dran = naechste(L, runden);
+  return `<button type="button" class="heft pfad" data-seite="pfad" data-c="minze"><span class="h-bild">${["twi", "berni", "polina"].map((f) => figur(f)).join("")}</span><span class="h-schild"><b>Twis Lernpfad</b><small>${dran ? `${dran.warum ? "Passt zu dir" : n ? "Als Nächstes" : "Fang hier an"}: ${esc(dran.lektion.titel)}` : "Du hast alles gelernt!"}</small><span class="leiste" role="img" aria-label="${n} von ${alle} Lektionen gelernt"><i style="width:${(n / alle) * 100}%"></i></span></span></button>`;
+}
+
+export function tafelSchule({ champions, L, runden }) {
   return `<div class="schule">${KANN_FRAGEN ? `<form class="fragfeld" id="fragfeld"><label for="fragtext">Frag Twi, was du wissen willst</label><div><input id="fragtext" type="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Zum Beispiel: Was ist ein Gank?"><button aria-label="Fragen">${zeichen("herz")}</button></div></form>` : ""}
-    <h3>So spielst du</h3><div class="hefte drei">${champions.map((c) => heft({ id: `champion:${c}`, titel: c, farbe: c, bild: `<img src="bilder/riot/gross-${c.toLowerCase()}.webp" alt="">` })).join("")}</div>
-    <div class="hefte">
-      ${heft({ id: "plan", titel: "Rundenplan", text: "Was wann kommt", farbe: "butter", bild: zeichen("uhr") })}
-      ${heft({ id: "gegner", titel: "Gegner-Check", text: "Was können die?", farbe: "beere", bild: zeichen("blitz") })}
-      ${heft({ id: "quiz", titel: "Quiz", text: "Fünf Fragen, fünf Herzen", farbe: "minze", bild: zeichen("stern") })}
-      ${heft({ id: "woerter", titel: "Wörterbuch", text: "Gank? Peel? Diff?", farbe: "eis", bild: zeichen("blume") })}
+    <div class="hefte">${L ? `${einstieg(L, runden)}${heft({ id: "ueben", titel: "Übungsplatz", text: `${sterneGesamt()} von ${alleSterne().length * 3} Sternen`, farbe: "pfirsich", bild: zeichen("blitz") })}` : ""}
+      ${heft({ id: "quiz", titel: "Quiz", text: "Fünf Fragen, fünf Herzen", farbe: "butter", bild: zeichen("stern") })}</div>
+    <h3>So spielst du</h3><div class="hefte vier">${champions.map((c) => heft({ id: `champion:${c}`, titel: c, farbe: c, bild: `<img src="bilder/riot/gross-${c.toLowerCase()}.webp" alt="">` })).join("")}</div>
+    <h3>Zum Nachschlagen</h3><div class="hefte drei">
+      ${heft({ id: "plan", titel: "Runden\u00adplan", farbe: "butter", bild: zeichen("uhr") })}
+      ${heft({ id: "gegner", titel: "Gegner-Check", farbe: "beere", bild: zeichen("krone") })}
+      ${heft({ id: "woerter", titel: "Wörter\u00adbuch", farbe: "eis", bild: zeichen("blume") })}
     </div></div>`;
 }
 
@@ -154,15 +163,15 @@ function fragSeite(kontext, erste) {
 }
 
 // Was Twi zum Antworten wissen muss: Build, Zeiten, Fähigkeiten und die laufende Runde
-export function wissenFuer({ S, setup, name, daten, foto, wissen, frage: text, rang, runden = [] }) {
+export function wissenFuer({ S, L, setup, name, daten, foto, wissen, frage: text, rang, runden = [] }) {
   const n = (x) => daten.namen[x] || x, g = S.guides[name], sagt = norm(text);
   const genannt = CHAMPIONS.filter((c) => norm(c).length > 2 && sagt.includes(norm(c))).slice(0, 3);
   const l = [`Sharon spielt gerade ${name}. ${rang ? `Ihr Rang: ${rang}. ` : ""}Build: ${setup.weg.map((x) => (x === "@" ? n(setup.schuhe) : n(x))).join(", ")}. Runen: ${setup.runen.map(n).join(", ")}. Zauber: ${setup.zauber}.`,
     `Fähigkeiten zuerst: ${[...g.start].join(", ")}, danach voll machen: ${[...g.voll].join(", ")}. Kombos: ${g.kombos.map((k) => k.join(": ")).join(" ")}`,
-    `Zeiten in der Runde: ${S.plan.map(([t, x]) => `${t} ${x}`).join(", ")}. Drachen kommen alle 5 Minuten wieder, Baron alle 6 Minuten. Vier Drachen geben die Drachenseele, danach kommt der Ältestendrache.`];
+    `Zeiten in der Runde: ${S.plan.map(([t, x]) => `${t} ${x}`).join(", ")}. Drachen kommen alle 5 Minuten wieder, Baron alle 6 Minuten. Vier Drachen geben die Drachenseele, danach kommt der Ahnendrache.`];
   const neu = echte(runden).slice(0, 20), m = (feld) => { const w = neu.map((r) => r[feld]).filter((x) => typeof x === "number"); return w.length ? (w.reduce((a, b) => a + b, 0) / w.length).toFixed(1).replace(".", ",") : "?"; };
   if (neu.length >= 10) l.push(`Ihre letzten ${neu.length} Runden: ${neu.filter((r) => r.sieg).length} gewonnen, im Schnitt ${m("k")} Kills, ${m("d")} Tode, ${m("a")} Assists, ${m("wards")} Augen, ${m("kontroll")} Kontroll-Augen.`);
-  l.push(`Merksätze für sie: ${S.tipps.join(" ")}`);
+  l.push(`Merksätze für sie: ${[...merksaetze(L, text), ...S.tipps].join(" ")}`);
   for (const c of new Set([setup.champion, ...genannt])) if (wissen?.[c]) l.push(`${c}: ${wissen[c][1].map(([f, t], i) => `${i ? "QWER"[i - 1] : "Passiv"} ${f}: ${t}`).join(" ")}${daten.tipps[c] ? ` Tipp gegen ${c}: ${daten.tipps[c]}` : ""}`);
   if (foto) l.push(`Laufende Runde. Ihr Team: ${foto.team.map((s) => s.champion).filter(Boolean).join(", ") || "unbekannt"}. Gegner: ${foto.gegner.map((s) => `${s.champion || "?"}${foto.bild === "tab" ? ` ${s.k}/${s.d}/${s.a}` : ""}`).join(", ")}.`);
   return l.join("\n").slice(0, 9000);
@@ -180,8 +189,14 @@ export async function schlageAuf(id, p, erste) {
   }
   if (id === "plan") return oeffne(planSeite(S, p.setup));
   if (id === "woerter") return oeffne(woerterSeite(S));
+  const L = await lade("lektionen.json").catch(() => null);
+  if (id === "pfad" || id === "ueben") {
+    if (!L) return fehlt();
+    const q = { ...p, L, ueben: (u) => starte(q, u) };
+    return oeffne(id === "pfad" ? pfadSeite(q) : uebungsSeite(q));
+  }
   const wissen = await lade("champions.json").catch(() => null);
-  if (id === "frage") return oeffne(fragSeite(async (text) => wissenFuer({ ...p, wissen, frage: text }), erste));
+  if (id === "frage") return oeffne(fragSeite(async (text) => wissenFuer({ ...p, L, wissen, frage: text }), erste));
   if (!wissen) return fehlt();
   if (id === "gegner") return oeffne(gegnerSeite({ ...p, wissen }, erste));
   if (id === "quiz") return starteQuiz({ ...p, wissen });

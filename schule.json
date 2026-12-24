@@ -20,6 +20,13 @@
       ["W", "Verzweiflung", "Deine Tränen tun allen in der Nähe weh.", "Lass es an, solange ihr kämpft. Danach wieder aus, sonst ist dein Mana weg."],
       ["E", "Wutanfall", "Du haust um dich und hältst außerdem mehr aus.", "Je öfter du getroffen wirst, desto schneller ist er wieder da."],
       ["R", "Fluch der traurigen Mumie", "Betäubt alle um dich herum.", "Warte, bis mindestens zwei Gegner nah bei dir sind."]
+    ],
+    "Morgana": [
+      ["P", "Seelenabzug", "Deine Fähigkeiten heilen dich ein bisschen, wenn sie Champions treffen.", "Steh lieber öfter mal in der Nähe und triff, statt ganz wegzubleiben."],
+      ["Q", "Dunkle Bindung", "Hält einen Gegner richtig lange fest.", "Minions fangen sie ab. Such dir eine Lücke."],
+      ["W", "Gepeinigter Schatten", "Ein dunkler Kreis am Boden. Wer drin steht, bekommt Schaden.", "Leg ihn unter Gegner, die gerade festhängen. Er macht auch ganze Wellen weg."],
+      ["E", "Schwarzer Schild", "Schützt dich oder jemanden aus deinem Team vor Magie. Solange er hält, kann ihn niemand festhalten.", "Gib ihn erst, wenn der Haken oder die Betäubung wirklich kommt."],
+      ["R", "Seelenfessel", "Du kettest alle Gegner um dich herum an. Wer nicht weit genug wegläuft, wird betäubt.", "Gib dir vorher selbst den Schild. Dann stoppt dich so schnell nichts."]
     ]
   },
   "guides": {
@@ -62,6 +69,22 @@
       "lane": ["Such dir eine Lücke zwischen den Minions, dann Q.", "Zieh dich nur ran, wenn dein ADC auch nah genug ist.", "Steht der gegnerische Turm direkt dahinter, lass es lieber."],
       "kampf": ["Du darfst als Erste rein. Dein Team kommt hinterher.", "Drück R, sobald zwei oder mehr Gegner nah sind.", "Stell dich danach vor deinen ADC."],
       "trick": "Du kannst dich auch an großen Monstern heranziehen, zum Beispiel zum Weglaufen."
+    },
+    "Morgana Support": {
+      "aufgabe": "Du hältst Gegner lange fest und beschützt dein Team mit deinem Schild.",
+      "start": "QWE", "voll": "QWE",
+      "kombos": [["Q W", "Festhalten, dunkler Kreis drunter."], ["E R Q W", "Schild auf dich, alle anketten, einen festhalten, Kreis drunter."]],
+      "lane": ["Such dir für Q eine Lücke zwischen den Minions.", "Dein Q trifft am leichtesten, wenn der Gegner gerade einen Minion haut.", "Heb dir den Schild für deinen ADC auf, wenn drüben Blitzcrank, Thresh oder Leona stehen."],
+      "kampf": ["Bleib neben deinem ADC und warte mit dem Schild auf die wichtigste Fähigkeit der Gegner.", "Sind zwei oder mehr Gegner nah bei dir, drück R und bleib dran."],
+      "trick": "Dein Schild stoppt sogar Haken. Fliegt Blitzcranks Hand auf deinen ADC zu, drück schnell E auf ihn."
+    },
+    "Morgana Mid": {
+      "aufgabe": "Du räumst Wellen schnell weg und fängst alle, die zu nah kommen.",
+      "start": "WQE", "voll": "WQE",
+      "kombos": [["Q W", "Festhalten, dunkler Kreis drunter."], ["E R Q W", "Schild auf dich, alle anketten, einen festhalten, Kreis drunter."]],
+      "lane": ["Dein W macht ganze Wellen weg. Danach hast du Zeit, unten oder oben zu helfen.", "Willst du freezen, lass W stecken und mach nur den letzten Schlag.", "Kommt der Jungler zu Besuch, gib dir den Schild und lauf zum Turm."],
+      "kampf": ["Fang jemanden mit Q, dann hat dein Team leichtes Spiel.", "Geh für R nur rein, wenn dein Team dicht bei dir ist."],
+      "trick": "Schieb die Welle mit W zum Turm und verschwinde im Fluss. Keiner weiß, wo dein nächstes Q herkommt."
     }
   },
   "plan": [
@@ -110,7 +133,7 @@
     ["Jungler", "Leute", "Er besiegt Monster zwischen den Lanes und kommt überraschend zu Besuch."],
     ["Carry", "Leute", "Wer so stark ist, dass er das Team zum Sieg trägt."],
     ["Tank", "Leute", "Hält ganz viel aus und geht zuerst rein. Zum Beispiel Amumu."],
-    ["Squishy", "Leute", "Hält wenig aus und ist schnell besiegt. Zum Beispiel Neeko und Vex."],
+    ["Squishy", "Leute", "Hält wenig aus und ist schnell besiegt. Zum Beispiel Neeko, Vex und Morgana."],
     ["Minions", "Karte", "Die kleinen Soldaten, die über die Lanes laufen. Auf Deutsch heißen sie Vasallen."],
     ["Lane", "Karte", "Einer der drei Wege: oben, Mitte und unten."],
     ["Jungle", "Karte", "Der Wald zwischen den Lanes mit den Monstern."],
@@ -167,7 +190,7 @@
     ["Was hilft gegen viele Magier?", ["Magieresistenz", "Rüstung", "Angriffstempo"], "Deshalb gibt es dann Merkurs Schuhe."],
     ["Drei Gegner sind nicht auf der Karte zu sehen. Was machst du?", ["Näher an den Turm gehen", "Ganz weit nach vorne laufen", "Stehen bleiben"], "Vielleicht sind sie gerade auf dem Weg zu dir."],
     ["Wohin stellst du Augen am besten?", ["Ins hohe Gras", "Unter den eigenen Turm", "In die Basis"], "Im Gras laufen Gegner gern vorbei."],
-    ["Was heißt CC?", ["Gegner festhalten oder bremsen", "Ganz viel Schaden", "Zusammen nach Hause gehen"], "Neeko, Vex und Amumu können das alle drei."],
+    ["Was heißt CC?", ["Gegner festhalten oder bremsen", "Ganz viel Schaden", "Zusammen nach Hause gehen"], "Neeko, Vex, Amumu und Morgana können das alle."],
     ["Was bedeutet Peel?", ["Gegner vom ADC fernhalten", "Einen Turm angreifen", "Items verkaufen"], "Dafür ist Neekos E perfekt."],
     ["Wie viele Drachen braucht ein Team für die Drachenseele?", ["Vier", "Zwei", "Sechs"], "Danach kommt der Ahnendrache."],
     ["Ihr habt den Kampf gewonnen. Was jetzt?", ["Turm oder Drache holen", "Alle nach Hause gehen", "Auf die Gegner warten"], "Solange die Gegner weg sind, habt ihr freie Bahn."],

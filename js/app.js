@@ -27,10 +27,12 @@ const [woche, runden, laden, post] = await Promise.all(["woche.json", "runden.js
 // weg: Runden auf anderen Karten. Sie stehen nur drin, damit sie nicht noch einmal geholt werden.
 // Was nach weniger als fünf Minuten vorbei ist, war ein Remake und zählt wie abgebrochen.
 if (runden) { runden.runden = runden.runden.filter((r) => !r.weg); for (const r of runden.runden) r.abgebrochen ||= r.dauer < 300; }
-let S = null; // Inhalte der Schule, kommen gleich nach
+let S = null, L = null; // Inhalte der Schule, kommen gleich nach
 lade("schule.json").then((x) => { S = x; male(); }, () => {});
+lade("lektionen.json").then((x) => { L = x; if (ansicht === "schule") schuleNeu(); }, () => {});
 const logik = erzeugeLogik(daten);
 const SETUPS = daten.setups, CHAMPIONS = [...new Set(Object.values(SETUPS).map((s) => s.champion))];
+const NUR_FUER = `Ich habe nur Builds für ${CHAMPIONS.slice(0, -1).join(", ")} und ${CHAMPIONS.at(-1)}.`;
 const TITEL = { schule: "Twis Schule", zuhause: "Hallo Sharon!", stats: "Deine Stats" };
 const ruhig = matchMedia("(prefers-reduced-motion: reduce)"), breit = matchMedia("(min-width: 900px)");
 
@@ -103,7 +105,7 @@ function male() {
   const tafel = (id, html) => { $(id).lastElementChild.innerHTML = ansicht === id || (id === "runen" && ansicht === "build") ? html() : ""; };
   tafel("build", () => A.tafelBuild(p));
   tafel("runen", () => A.tafelRunen(p));
-  if (ansicht !== "schule" || !$("fragtext")) tafel("schule", () => tafelSchule({ champions: CHAMPIONS }));
+  if (ansicht !== "schule" || !$("fragtext")) tafel("schule", () => tafelSchule({ champions: CHAMPIONS, L, runden: runden?.runden }));
   tafel("zuhause", () => tafelZuhause({ runden, post, meldung: meldung?.[0] }));
   tafel("stats", () => A.tafelStats(p));
 
@@ -154,8 +156,8 @@ function verarbeite(roh, gesehen) {
   const e = logik.spielerin(logik.pruefe(logik.verbinde(roh, gesehen)), setup().champion), sage = (titel, text) => { meldung = [{ titel, text }]; };
   if (e.bild === "anderes") return sage("Das konnte ich nicht lesen", "Ich brauche Champ Select, Ladebildschirm oder Tab, gerade und nah am Monitor.");
   const neu = e.ich.champion ? logik.setupFuer(e.ich, z.setup) : z.setup;
-  if (!neu) return sage(`Du spielst ${e.ich.champion}?`, "Ich habe nur Builds für Neeko, Vex und Amumu.");
-  if (!e.ich.champion && e.team.length === 5) return sage("Dein Champion ist nicht dabei", "Ich habe nur Builds für Neeko, Vex und Amumu.");
+  if (!neu) return sage(`Du spielst ${e.ich.champion}?`, NUR_FUER);
+  if (!e.ich.champion && e.team.length === 5) return sage("Dein Champion ist nicht dabei", NUR_FUER);
   const imSpiel = e.bild === "tab", voll = (l) => l.filter(Boolean).map((champion) => ({ champion }));
   const vorher = gesehen && voll(gesehen.gegner).length > 2 ? { team: voll(gesehen.team), gegner: voll(gesehen.gegner) } : z.bekannt;
   if (e.gegner.length < 3 && !(imSpiel && e.team.length > 2)) return e.art === "champselect"
@@ -218,7 +220,7 @@ let wartet = null, versuche = 0;
 function beginne(r) {
   const e = logik.pruefe({ bild: "champselect", ...r }), neu = logik.setupFuer(e.ich, z.setup);
   runde = r.id; wartet = null;
-  if (!neu) { meldung = [{ wer: e.ich.champion, titel: `Du spielst ${e.ich.champion}?`, text: "Ich habe nur Builds für Neeko, Vex und Amumu." }]; return; }
+  if (!neu) { meldung = [{ wer: e.ich.champion, titel: `Du spielst ${e.ich.champion}?`, text: NUR_FUER }]; return; }
   // In den ersten Minuten ist kein Item fertig, was noch abgehakt ist, stammt also aus der Runde davor
   const mitten = neu === z.setup && r.dauer >= 180;
   const bekannt = mitten && z.foto?.bild === "tab" && e.gegner.filter((g) => z.foto.gegner.some((x) => logik.gleich(x.champion, g.champion))).length >= 4;
@@ -275,7 +277,9 @@ $("ansichten").onclick = (e) => {
 $("teile").onclick = (e) => { const b = e.target.closest("[data-teil]"); if (b && b.dataset.teil !== teil) { teil = b.dataset.teil; zeige(); } };
 
 // ---------- Schule und Zuhause ----------
-const fuerSchule = () => ({ S, setup: setup(), name: z.setup, daten, logik, foto: z.foto, rang: (live.rang || woche?.rang || spieler).rang, runden: runden?.runden, fertig: male });
+const fuerSchule = () => ({ S, setup: setup(), name: z.setup, daten, logik, foto: z.foto, rang: (live.rang || woche?.rang || spieler).rang, runden: runden?.runden, fertig: schuleNeu });
+// Nach einer Lektion stehen Fortschritt und Herzen neu da. Eine angefangene Frage bleibt stehen.
+function schuleNeu() { if (!$("fragtext")?.value) $("schule").lastElementChild.innerHTML = ""; male(); }
 $("schule").onclick = (e) => { const b = e.target.closest("[data-seite]"); if (b) schlageAuf(b.dataset.seite, fuerSchule()); };
 $("schule").onsubmit = (e) => { e.preventDefault(); const f = $("fragtext"), t = f.value.trim(); f.value = ""; f.blur(); schlageAuf("frage", fuerSchule(), t); };
 $("zuhause").onclick = (e) => {

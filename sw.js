@@ -1,11 +1,11 @@
 // Macht die App offline nutzbar. Eigene Dateien kommen immer frisch aus dem Netz,
 // ohne Netz aus dem Speicher.
-const SPEICHER = "sharons-builds-16";
+const SPEICHER = "sharons-builds-17";
 const DATEIEN = [
-  "./", "stil.css", "bereiche.css", "konfig.js", "daten.json", "schule.json", "champions.json", "laden.json", "spieler.json",
+  "./", "stil.css", "bereiche.css", "lernen.css", "konfig.js", "daten.json", "schule.json", "lektionen.json", "champions.json", "laden.json", "spieler.json",
   "woche.json", "runden.json", "post.json", "manifest.json", "js/ansicht.js", "js/app.js", "js/auftrag.js", "js/bilder.js",
-  "js/blatt.js", "js/champions.js", "js/dienst.js", "js/drache.js", "js/einkauf.js", "js/figuren.js", "js/foto.js", "js/frage.js", "js/geschenke.js", "js/jahr.js", "js/live.js",
-  "js/logik.js", "js/portraits.js", "js/quiz.js", "js/runden.js", "js/schule.js", "js/symbole.js", "js/vorschau.js", "js/woche.js", "js/zeichen.js",
+  "js/blatt.js", "js/champions.js", "js/dienst.js", "js/drache.js", "js/einkauf.js", "js/figuren.js", "js/foto.js", "js/frage.js", "js/geschenke.js", "js/jahr.js", "js/lernen.js", "js/live.js",
+  "js/logik.js", "js/portraits.js", "js/quiz.js", "js/runden.js", "js/schule.js", "js/symbole.js", "js/szenen.js", "js/ueben.js", "js/vorschau.js", "js/welle.js", "js/wellenlabor.js", "js/woche.js", "js/zeichen.js",
   "js/ziele.js", "js/zuhause.js", "bilder/portraits.json", "bilder/berni.webp", "bilder/twi.webp", "bilder/polina.webp",
   "bilder/icon-192.png", "schrift/gabarito.woff2", "bilder/faehigkeiten/amumu-e.webp", "bilder/faehigkeiten/amumu-p.webp",
   "bilder/faehigkeiten/amumu-q.webp", "bilder/faehigkeiten/amumu-r.webp", "bilder/faehigkeiten/amumu-w.webp",
@@ -31,6 +31,11 @@ const DATEIEN = [
   "bilder/riot/shadowflame.webp", "bilder/riot/sorcerersshoes.webp", "bilder/riot/stormsurge.webp",
   "bilder/riot/tasteofblood.webp", "bilder/riot/thornmail.webp", "bilder/riot/transcendence.webp",
   "bilder/riot/ultimatehunter.webp", "bilder/riot/unflinching.webp", "bilder/riot/voidstaff.webp",
+  "bilder/faehigkeiten/morgana-e.webp", "bilder/faehigkeiten/morgana-p.webp", "bilder/faehigkeiten/morgana-q.webp", "bilder/faehigkeiten/morgana-r.webp",
+  "bilder/faehigkeiten/morgana-w.webp", "bilder/teile/1004.webp", "bilder/teile/1011.webp", "bilder/teile/2503.webp",
+  "bilder/teile/2508.webp", "bilder/teile/3116.webp", "bilder/teile/3147.webp", "bilder/teile/4005.webp",
+  "bilder/teile/4642.webp", "bilder/teile/6653.webp", "bilder/riot/blackfiretorch.webp", "bilder/riot/gross-morgana.webp",
+  "bilder/riot/imperialmandate.webp", "bilder/riot/liandrystorment.webp", "bilder/riot/rylaiscrystalscepter.webp",
   "bilder/riot/zazzaksrealmspike.webp", "bilder/riot/zekesconvergence.webp"
 ];
 

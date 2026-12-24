@@ -12,7 +12,9 @@ const SETUPS = {
   "Neeko Mid": ["Neeko", ["Hextech Rocketbelt", "Stormsurge", "Shadowflame", "Rabadon's Deathcap", "Void Staff"]],
   "Vex Mid": ["Vex", ["Luden's Echo", "Shadowflame", "Rabadon's Deathcap", "Stormsurge", "Void Staff"]],
   "Vex Support": ["Vex", ["Luden's Echo", "Stormsurge", "Shadowflame", "Rabadon's Deathcap"]],
-  "Amumu Support": ["Amumu", ["Zeke's Convergence", "Locket of the Iron Solari", "Knight's Vow", "Thornmail"]]
+  "Amumu Support": ["Amumu", ["Zeke's Convergence", "Locket of the Iron Solari", "Knight's Vow", "Thornmail"]],
+  "Morgana Support": ["Morgana", ["Liandry's Torment", "Rylai's Crystal Scepter", "Imperial Mandate", "Rabadon's Deathcap"]],
+  "Morgana Mid": ["Morgana", ["Blackfire Torch", "Liandry's Torment", "Rylai's Crystal Scepter", "Rabadon's Deathcap", "Shadowflame"]]
 };
 const SCHUHE = ["Ionian Boots of Lucidity", "Sorcerer's Shoes", "Plated Steelcaps", "Mercury's Treads"];
 

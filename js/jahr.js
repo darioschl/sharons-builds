@@ -1,6 +1,7 @@
 // „Dein Jahr 2026“: zehn Seiten zum Durchtippen, ausgerechnet aus runden.json. Gezeigt wird nur, was schön ist.
 import { esc } from "./ansicht.js";
 import { portraet } from "./bilder.js";
+import { EIGENE } from "./champions.js";
 import { gemalt, HERZ } from "./zeichen.js";
 import { echte, tag } from "./ziele.js";
 import { titel, starteSeiten } from "./woche.js";
@@ -69,7 +70,7 @@ export const berg = (rang) => `<svg class="gipfel" viewBox="0 0 390 300" preserv
 
 const erster = (l) => l[0], endeSerie = (s) => amTag(s.at(-1).zeit);
 export function jahresseiten(j, { fahne = "" } = {}) {
-  const l = [], fav = erster(j.champions), zweite = j.champions[1], b = j.beste, r = j.rueck, eigen = (c, sonst) => (["Neeko", "Vex", "Amumu"].includes(c) ? c : sonst);
+  const l = [], fav = erster(j.champions), zweite = j.champions[1], b = j.beste, r = j.rueck, eigen = (c, sonst) => (EIGENE.includes(c) ? c : sonst);
   l.push({ farbe: "gelb", art: "start", gross: `Dein Jahr ${j.jahr}`, text: `${zahl(j.spiele)} Runden an ${j.tage} Tagen`, klein: "Schau mal, was du alles geschafft hast!", figuren: ["twi", "berni", "polina"] });
   l.push({ farbe: "rosa", zahl: j.a, text: "Mal hast du deinem Team geholfen.", klein: "Zähl ruhig nach: Jeder Assist ist ein Herz.", male: (el, ruhig) => herzregen(el, j.a, ruhig), figuren: [] });
   l.push({ farbe: eigen(fav.name, "minze"), art: "beste", champion: fav.name, text: "Dein Lieblingschampion", gross: fav.name, klein: `${fav.spiele} Runden, ${fav.siege} davon gewonnen.${zweite ? ` Gleich dahinter: ${zweite.name} mit ${zweite.spiele}.` : ""}`, wort: true, figuren: ["berni"] });

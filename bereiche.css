@@ -5,6 +5,7 @@
 [data-c=Neeko]{--c:#e7a6ec;--ct:#2b0b45}
 [data-c=Vex]{--c:#82d9e6;--ct:#0b1a45}
 [data-c=Amumu]{--c:#a4db92;--ct:#16281a}
+[data-c=Morgana]{--c:#b2a4ff;--ct:#1d1048}
 [data-c=rosa]{--c:#ffb3cc}
 [data-c=beere]{--c:#ff8bb2}
 [data-c=lila]{--c:#cbb9ff}
@@ -199,7 +200,7 @@ kbd.klein{position:absolute;right:-5px;bottom:-5px;min-width:24px;height:24px;fo
 .merke p b{display:block;font-weight:800}
 
 /* Das Heft eines Champions ist ganz in seinen Farben */
-#seite:is([data-c=Neeko],[data-c=Vex],[data-c=Amumu]){--tinte:light-dark(var(--ct),color-mix(in oklab,var(--c) 22%,#fff));--leise:light-dark(color-mix(in oklab,var(--ct) 80%,var(--c)),color-mix(in oklab,var(--c) 80%,#fff));--blase:light-dark(#fff,color-mix(in oklab,var(--ct) 82%,#fff))}
+#seite:is([data-c=Neeko],[data-c=Vex],[data-c=Amumu],[data-c=Morgana]){--tinte:light-dark(var(--ct),color-mix(in oklab,var(--c) 22%,#fff));--leise:light-dark(color-mix(in oklab,var(--ct) 80%,var(--c)),color-mix(in oklab,var(--c) 80%,#fff));--blase:light-dark(#fff,color-mix(in oklab,var(--ct) 82%,#fff))}
 
 /* Rundenplan */
 .uhrknoepfe button{background:var(--blase)!important}

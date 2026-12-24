@@ -1,6 +1,6 @@
 # Sharons Builds
 
-Build-App für League of Legends mit Berni, Twi und Polina. Champions: Neeko (Mid, Support), Vex (Mid, Support), Amumu (Support).
+Build-App für League of Legends mit Berni, Twi und Polina. Champions: Neeko (Mid, Support), Vex (Mid, Support), Amumu (Support), Morgana (Support, Mid).
 
 Vier Bereiche: **Build** (Items, Runen, Fotos, Einkaufen) mit Berni, **Schule** mit Twi, **Zuhause** mit allen dreien und **Stats** mit Polina.
 
@@ -18,6 +18,10 @@ Reine Webseite ohne Bauschritt: ES-Module, CSS und JSON-Dateien mit den Daten.
 | `js/woche.js`, `js/runden.js` | Wochenrückblick und Match History |
 | `js/ansicht.js`, `js/app.js`, `js/blatt.js`, `stil.css`, `bereiche.css`, `index.html` | Oberfläche und Bedienung |
 | `schule.json`, `js/schule.js`, `js/quiz.js` | Twis Schule: Hefte je Champion, Rundenplan, Gegner-Check, Quiz, Wörterbuch |
+| `lektionen.json`, `js/lernen.js`, `lernen.css` | Twis Lernpfad: 32 Lektionen in fünf Kapiteln mit Bildern und je einer Frage, dazu 24 Situationen für „Was machst du?“ |
+| `js/ueben.js` | Übungsplatz: Letzter Schlag, Zielen, Ausweichen, Kartenblick, Was machst du? |
+| `js/welle.js`, `js/wellenlabor.js` | Wellen-Labor: rechnet eine Lane mit Minions, Türmen und zwei Spielerinnen aus. Dieselbe Rechnung zeigt auch die kleinen Filme in den Lektionen |
+| `js/szenen.js` | Zeichnet Lane, Karte und Kampffeld für Lektionen und Übungen |
 | `champions.json`, `bilder/champions/`, `bilder/faehigkeiten/` | Fähigkeiten aller Champions auf Deutsch, Porträts und Symbole |
 | `js/frage.js` | „Frag Twi“ über den Dienst |
 | `laden.json`, `js/einkauf.js`, `bilder/teile/` | Einkaufshilfe: Preise und Bauteile der Items |
@@ -80,6 +84,10 @@ Der Dienst nimmt höchstens 60 Fotos und 60 Fragen am Tag an und speichert nicht
 
 Hinter die Adresse der App `?vorschau` hängen, dann gehen die Geschenke sofort auf. Mit `?vorschau=30` ist das Ei bereit zum Schlüpfen, mit `60` und `120` geht es weiter. Gespeichert wird dabei nichts.
 
+## Lernpfad und Übungsplatz
+
+Was Sharon gelernt hat, steht nur auf ihrem Handy (`sharon-lernen` im Speicher des Browsers). Jede Lektion bringt 5 Herzen, jeder neue Stern beim Üben auch 5. Der Vorschlag ganz oben richtet sich nach ihren letzten zehn Runden, zum Beispiel wenn darin kaum Kontroll-Augen standen. Neue Lektionen kommen einfach in `lektionen.json` dazu, `pruefe.mjs` sagt, wenn etwas nicht passt. Im Wellen-Labor ist alles vereinfacht: Leben und Schaden der Minions sind gerundet, damit man das Prinzip in einer halben Minute sieht.
+
 ## Auf dem iPhone
 
 Seite in Safari öffnen, Teilen antippen, dann „Zum Home-Bildschirm“.
@@ -91,6 +99,8 @@ Seite in Safari öffnen, Teilen antippen, dann „Zum Home-Bildschirm“.
 | Builds und Runen | OP.GG, Emerald und höher, Patch 16.24 |
 | Matchups Neeko Support, Vex Mid, Amumu Support (`duelle`) | OP.GG, alle Ränge, Patch 16.24 |
 | Matchups Neeko Mid | OP.GG, Emerald und höher, nur fünf Gegner |
+| Matchups Morgana Support | OP.GG, alle Ränge, Patch 16.24 |
+| Matchups Morgana Mid | OP.GG, alle Ränge, nur zehn Gegner |
 | Zweite Meinung Neeko Support (`gegenprobe`) | U.GG, Emerald und höher |
 | Sharons Stats | OP.GG |
 | Deine Woche, Match History, Herzen, Sticker | Riot, alle Runden seit dem 8. Januar 2026 |
