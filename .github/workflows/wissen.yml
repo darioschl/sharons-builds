@@ -14,6 +14,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: node werkzeug/wissen_holen.mjs roh
+        env:
+          DAZU: Morgana
+          ITEMS: "Liandry's Torment,Blackfire Torch,Rylai's Crystal Scepter,Morellonomicon,Imperial Mandate,Cryptbloom,Horizon Focus,Cosmic Drive,Seraph's Embrace,Mikael's Blessing"
+      - name: Morgana bei OP.GG
+        run: |
+          mkdir -p roh/opgg
+          for s in build/support build/mid counters/support counters/mid; do
+            curl -sSL -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36" -w "%{http_code} $s\n" "https://op.gg/lol/champions/morgana/$s" -o "roh/opgg/${s/\//-}.html" || true
+            sleep 3
+          done
       - name: Stand der Statistik dazulegen
         run: |
           mkdir -p roh/online/items
