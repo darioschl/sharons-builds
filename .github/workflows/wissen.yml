@@ -20,8 +20,8 @@ jobs:
       - name: Morgana bei OP.GG
         run: |
           mkdir -p roh/opgg
-          for s in build/support build/mid counters/support counters/mid; do
-            curl -sSL -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36" -w "%{http_code} $s\n" "https://op.gg/lol/champions/morgana/$s" -o "roh/opgg/${s/\//-}.html" || true
+          for s in "build/support?tier=all" "build/mid?tier=all" "counters/support?tier=all" "counters/mid?tier=all"; do
+            curl -sSL -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36" -w "%{http_code} $s\n" "https://op.gg/lol/champions/morgana/$s&region=global" -o "roh/opgg/alle-$(echo "$s" | tr -c "a-z\n" "-").html" || true
             sleep 3
           done
       - name: Stand der Statistik dazulegen
