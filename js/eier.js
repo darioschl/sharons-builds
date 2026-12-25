@@ -17,7 +17,7 @@ const sohle = (x, y, w, farbe) => `<g transform="translate(${x} ${y}) rotate(${w
 // ei: Schale und Flecken, die schon verraten, wer drin ist.
 export const TIERE = [
   { id: "pandoria", name: "Pandoria", was: "ein Panda", ei: ["#fffdf8", S], ruft: ["Hello! Do you have some bamboo?", "I cheer for you. Lying down.", "Black and white goes with everything, darling.", "Good game! Cuddle time now?"],
-    foto: [464, 760] },
+    foto: [459, 760] },
   { id: "teddy", name: "Teddy", was: "ein Teddybär", ei: ["#ffe6bf", "#a4693a"], ruft: ["Hallo! Ich winke dir schon die ganze Zeit.", "Ich halte dir den Platz warm.", "Du schaffst das, ich hab ein gutes Gefühl.", "Wer hat gewonnen? Egal, komm her!"],
     bild: () => { const f = "#a4693a", h = "#ecca9c"; return `<circle cx="54" cy="36" r="20" fill="${f}"/><circle cx="146" cy="36" r="20" fill="${f}"/><circle cx="54" cy="37" r="10.500" fill="${h}" stroke="none"/><circle cx="146" cy="37" r="10.500" fill="${h}" stroke="none"/>
       <path fill="${f}" d="M62 118C42 122 20 112 10 92C2 74 22 62 34 76C44 90 60 98 78 104Z"/><g fill="${h}" stroke="none"><ellipse cx="21" cy="84" rx="7.500" ry="8.500" transform="rotate(-30 21 84)"/></g>

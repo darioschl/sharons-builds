@@ -9,7 +9,7 @@
 .karte h3{margin:0;padding:2.600cqw 4cqw 2.200cqw;font-size:clamp(16px,6.800cqw,22px);font-weight:800;line-height:1.05;white-space:nowrap;color:var(--ink)}
 .k-bild{position:relative;display:grid;place-items:center;overflow:hidden;background:repeating-conic-gradient(from 0deg at 50% 60%,var(--b2) 0 11.250deg,var(--b) 0 22.500deg)}
 .karte .k-bild{flex:1;min-height:0;margin:0 3cqw;border-radius:12px}
-.k-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.k-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 .k-figur{position:absolute;left:6%;bottom:3%;width:74%;height:90%;display:flex;align-items:flex-end}
 .k-figur>.figur{width:100%}.k-figur>.gemalt{width:100%;height:100%}
 .k-figur.twi{width:66%;left:5%}.k-figur.berni{width:80%;left:2%}
