@@ -16,7 +16,7 @@ const sohle = (x, y, w, farbe) => `<g transform="translate(${x} ${y}) rotate(${w
 // In dieser Reihenfolge schlüpfen sie. Ein neues Kuscheltier kommt vor die Lane-Bande.
 // ei: Schale und Flecken, die schon verraten, wer drin ist.
 export const TIERE = [
-  { id: "pandoria", name: "Pandoria", was: "ein Panda", ei: ["#fffdf8", S], ruft: ["Hast du Bambus dabei?", "Ich feuere dich an. Aber im Liegen.", "Schwarz und Weiß passt zu allem, oder?", "Nach der Runde wird gekuschelt!"],
+  { id: "pandoria", name: "Pandoria", was: "ein Panda", ei: ["#fffdf8", S], ruft: ["Hello! Do you have some bamboo?", "I cheer for you. Lying down.", "Black and white goes with everything, darling.", "Good game! Cuddle time now?"],
     bild: () => `<circle cx="55" cy="34" r="19" fill="${S}"/><circle cx="145" cy="34" r="19" fill="${S}"/>
       <path fill="#fffdf8" d="M100 94C140 94 154 124 152 152C150 180 130 189 100 189C70 189 50 180 48 152C46 124 60 94 100 94Z"/>
       <path fill="${S}" d="M54 122C64 100 136 100 146 122L141 138C120 126 80 126 59 138Z"/>

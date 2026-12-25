@@ -1,6 +1,6 @@
 // Zwei Geschenke in Zuhause: von Polina „Dein Jahr 2026“, von Twi ein Ei. Aufmachen geht ab Heiligabend, 16 Uhr.
 import { gemalt } from "./zeichen.js";
-import { probe } from "./vorschau.js";
+import { probe, vorschau } from "./vorschau.js";
 import { tag } from "./ziele.js";
 
 export const AUF = probe ? 0 : Date.parse("2026-12-24T16:00:00+01:00");
@@ -8,7 +8,7 @@ export const GESCHENKE = [
   { id: "ei", von: "Twi", papier: "#cbb9ff", band: "#ff8bb2" },
   { id: "jahr", von: "Polina", papier: "#8fd3f4", band: "#fffdf8" }
 ];
-let auf = {};
+let auf = String(vorschau || "").startsWith("karten") ? { ei: 1, jahr: 1 } : {};
 try { const alt = !probe && JSON.parse(localStorage.getItem("sharon-geschenke")); if (alt && typeof alt === "object") auf = alt; } catch {}
 export const ausgepackt = (id) => !!auf[id];
 export const offene = () => GESCHENKE.filter((g) => !auf[g.id]);

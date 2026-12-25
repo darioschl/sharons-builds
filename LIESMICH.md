@@ -35,6 +35,7 @@ Reine Webseite ohne Bauschritt: ES-Module, CSS und JSON-Dateien mit den Daten.
 | `js/zuhause.js`, `js/figuren.js`, `js/zeichen.js` | Zimmer, Album, Kleiderschrank und alle Zeichnungen |
 | `js/geschenke.js`, `js/jahr.js` | Die zwei Geschenke in Zuhause (gehen am 24. Dezember 2026 um 16 Uhr auf) und „Dein Jahr 2026“ |
 | `js/eier.js` | Twis Nest. Zählt Drachen ab dem 24. Dezember 2026, alle 12 Drachen schlüpft ein Kuscheltier. Neue Kuscheltiere kommen in die Liste `TIERE`, vor die Lane-Bande |
+| `js/karten.js`, `karten.json`, `js/requisiten.js` | Kuschelkarten: Punkte, Booster-Packs, Karten, Kekse und Album. Alle Texte, Werte und Chancen stehen in `karten.json` |
 | `js/drache.js` | Die Drachenarten aus dem Spiel, für das Nest und die Missionen |
 | `werkzeug/duo.json` | Runden bis zum 23. Dezember 2026, in denen Dario mitgespielt hat. Neue erkennt die Statistik selbst über `DUO` in `seite.yml` |
 | `post.json` | Eine Nachricht an Sharon. Steht bei `text` etwas, liegt Zuhause ein Brief. Achtung: Das Repository ist öffentlich, jeder kann sie lesen. |
@@ -125,3 +126,11 @@ Schrift: Gabarito, SIL Open Font License (`schrift/LIZENZ.txt`).
 ## Rechtliches
 
 Sharons Builds ist kein offizielles Produkt von Riot Games. Riot Games und alle zugehörigen Marken gehören Riot Games, Inc.
+
+## Kuschelkarten
+
+Noch aus: In `karten.json` steht `"an": false`, Sharon sieht davon nichts. Ansehen geht mit `?vorschau=karten` (60 Packs zum Aufreißen) und `?vorschau=karten-alle` (alle Karten schon im Album). Gespeichert wird dabei nichts.
+
+1. Bilder nach `bilder/karten/` legen, zum Beispiel `berni-4.webp`. Quadratisch, mindestens 800 × 800, die Figur in der Mitte mit etwas Luft drumherum.
+2. In `karten.json` bei der Karte den Dateinamen unter `bild` eintragen. Ohne Bild zeigt die Karte die gezeichnete Figur mit ihrem Gegenstand.
+3. Zum Anschalten `an` auf `true` setzen und bei `ab` den Startzeitpunkt eintragen, zum Beispiel `2026-12-31T18:00:00+01:00`. Ab dann zählen Kills und Assists, das erste Pack gibt es sofort.

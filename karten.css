@@ -1,0 +1,94 @@
+/* Kuschelkarten: Karte, Booster-Pack, Album */
+.karte{--r:#d8bd94;--r2:#f6e7cc;--b:#fff4e0;--b2:#f3d9b1;--ink:#2f1a24;container-type:inline-size;position:relative;width:min(100%,310px);aspect-ratio:310/500;margin:0 auto;padding:0;border-radius:22px;background:linear-gradient(150deg,var(--r2),var(--r) 45%,var(--r2) 60%,var(--r));color:var(--ink);text-align:left;overflow:hidden;isolation:isolate}
+.s-selten{--r:#4fa9e0;--r2:#c4ecff;--b:#e6f7ff;--b2:#a4dbf8}
+.s-episch{--r:#8a5fe0;--r2:#e2cfff;--b:#f2e9ff;--b2:#c5a6f7}
+.s-legendaer{--r:#e09a1f;--r2:#fff0b0;--b:#fff8da;--b2:#ffd25e}
+.s-geheim{--r:#ff8fc0;--r2:#aef0e6;--b:#fff5fb;--b2:#cdbcff}
+.karte.s-geheim{background:conic-gradient(from 40deg,#ffb3cf,#ffe08a,#b7f0c4,#a8dcff,#d3bcff,#ffb3cf)}
+.k-innen{position:absolute;inset:3.200cqw;display:flex;flex-direction:column;border-radius:15px;background:#fffdf8;overflow:hidden}
+.karte h3{margin:0;padding:2.600cqw 4cqw 2.200cqw;font-size:clamp(16px,6.800cqw,22px);font-weight:800;line-height:1.05;white-space:nowrap;color:var(--ink)}
+.k-bild{position:relative;display:grid;place-items:center;overflow:hidden;background:repeating-conic-gradient(from 0deg at 50% 60%,var(--b2) 0 11.250deg,var(--b) 0 22.500deg)}
+.karte .k-bild{flex:1;min-height:0;margin:0 3cqw;border-radius:12px}
+.k-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.k-figur{position:absolute;left:6%;bottom:3%;width:74%;height:90%;display:flex;align-items:flex-end}
+.k-figur>.figur{width:100%}.k-figur>.gemalt{width:100%;height:100%}
+.k-figur.twi{width:66%;left:5%}.k-figur.berni{width:80%;left:2%}
+.k-ding{position:absolute;right:2%;bottom:3%;width:43%}.k-ding svg{width:100%;height:auto}
+.k-alle{position:absolute;inset:4% 3% 3%;display:grid;grid-template-columns:repeat(12,1fr);align-content:end;align-items:end}
+.k-alle>.figur{grid-column:span 4;width:118%;margin-left:-9%}.k-alle>.gemalt{grid-column:span 3;width:100%;height:auto;margin-top:-14%;position:relative}
+#seiteInhalt .karte p{margin:0;color:inherit}
+.k-stufe{display:flex;align-items:center;justify-content:space-between;padding:2cqw 4cqw 0;font-size:max(14px,4.700cqw)}
+.k-stufe b{color:color-mix(in oklab,var(--r) 62%,#1d0b1c)}
+.k-punkte{display:flex;gap:4px}.k-punkte b{width:10px;height:10px;border-radius:3px;rotate:45deg;background:var(--r);box-shadow:inset 0 0 0 1.500px color-mix(in oklab,var(--r) 60%,#2f1a24)}
+.karte dl{margin:0;padding:1.200cqw 4cqw 0;font-size:max(14px,4.700cqw);line-height:1.28}
+.karte dl div{display:flex;align-items:center;justify-content:space-between}.karte dt{font-weight:500}.karte dd{margin:0}
+.k-sterne{--s:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.800l3.100 6.700 7.200.9-5.300 5 1.400 7.200L12 18l-6.400 3.600L7 14.400l-5.300-5 7.200-.9z'/%3E%3C/svg%3E");position:relative;display:block;width:85px;height:17px;background:#e7dbd3;-webkit-mask:var(--s) 0 0/17px 17px repeat-x;mask:var(--s) 0 0/17px 17px repeat-x}
+.k-sterne::before{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--w)*20%);background:#f2a51d}
+.k-sterne i{position:absolute;inset:0 auto 0 calc((var(--w) - 1)*20%);width:20%;background:#ff5d8f}
+#seiteInhalt .karte .k-text{margin:1.600cqw 3cqw 0}
+.k-text{padding:1.800cqw 2.600cqw;border-radius:10px;background:var(--b);font-size:max(14px,4.700cqw);line-height:1.22}
+.k-fuss{display:flex;justify-content:space-between;padding:1.500cqw 4cqw 2cqw;font-size:14px}
+/* Level 2 glitzert, Level 3 hat einen goldenen Rand */
+.k-glanz{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:soft-light;z-index:2;background:linear-gradient(115deg,transparent 30%,#fff 42%,#ffb9e4 49%,#9fe9ff 55%,transparent 68%) 0 0/300% 100%}
+.l2 .k-glanz,.l3 .k-glanz,.s-legendaer .k-glanz,.s-geheim .k-glanz{opacity:.85;animation:k-glanz 4.500s ease-in-out infinite}
+@keyframes k-glanz{0%{background-position:140% 0}55%,100%{background-position:-60% 0}}
+.karte.l3{background:linear-gradient(150deg,#fff3b8,#e9a21f 30%,#fff1a8 50%,#d98c12 72%,#ffe58a)}
+.karte.l3 .k-innen{box-shadow:0 0 0 1.500px #b87409}
+.karte.l3 .k-fuss span:last-child,.karte.l2 .k-fuss span:last-child{font-weight:800;color:var(--ink)}
+.ruecken{--r:#8f7be8;--r2:#cdbfff}
+.ruecken.s-selten{--r:#4fa9e0;--r2:#c4ecff}.ruecken.s-episch{--r:#8a5fe0;--r2:#e2cfff}.ruecken.s-legendaer{--r:#e09a1f;--r2:#fff0b0}.ruecken.s-gewoehnlich{--r:#d8bd94;--r2:#f6e7cc}
+.ruecken .k-innen{background:radial-gradient(circle at 50% 42%,#ffb9d4 0 24cqw,transparent 24.500cqw),radial-gradient(#ffffff38 2.200px,transparent 2.600px) 0 0/17px 17px,#5b48b8;color:#fff}
+.ruecken .zeichen{position:absolute;left:50%;top:42%;translate:-50% -46%;width:30cqw;height:30cqw;fill:#ff5d8f;stroke:none}.ruecken b{position:absolute;left:0;right:0;bottom:22%;text-align:center;font-size:10cqw;font-weight:800}
+
+/* Umdrehen */
+.k-zug{position:relative;display:grid;justify-items:center;padding:6px 0 4px;perspective:1100px}
+.k-zug::before{content:"";position:absolute;inset:8% 12%;border-radius:50%;background:var(--r2);filter:blur(34px);opacity:.75}
+.k-zug.s-gewoehnlich::before{opacity:.35}
+.k-dreh{position:relative;display:block;width:min(100%,310px,max(236px,calc((100svh - 270px)*.62)));transform-style:preserve-3d;border-radius:22px}
+.k-dreh>span{display:block;backface-visibility:hidden}
+.k-zug:not(.offen) .k-vorn,.k-zug.offen .k-hinten{display:none}
+.k-zug:not(.offen) .k-dreh{animation:wippen 2.800s ease-in-out infinite}
+.k-funke{position:absolute;left:50%;top:46%;width:14px;height:14px;background:var(--f);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);pointer-events:none;z-index:3}
+.k-satz{min-height:2.600em}
+.k-einzeln{position:relative;display:grid;justify-items:center;margin:4px 0 14px}.k-einzeln .karte{width:min(100%,310px,max(236px,calc((100svh - 250px)*.62)))}
+.k-wahl{margin:4px 0 14px;padding:14px;border-radius:20px;background:color-mix(in oklab,var(--c) 40%,var(--blase));text-align:center}
+.k-wahl div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+
+/* Das Pack */
+.pack{position:relative;display:block;width:100%;aspect-ratio:200/280;container-type:inline-size;color:#fff}
+.pack>*{position:absolute;left:0;right:0;background:linear-gradient(120deg,#ff8bb2,#b48cf2 38%,#ffd0e2 50%,#8f7be8 64%,#ff8bb2)}
+.p-oben{top:0;height:13%;clip-path:polygon(0 30%,4% 0,8% 30%,12% 0,16% 30%,20% 0,24% 30%,28% 0,32% 30%,36% 0,40% 30%,44% 0,48% 30%,52% 0,56% 30%,60% 0,64% 30%,68% 0,72% 30%,76% 0,80% 30%,84% 0,88% 30%,92% 0,96% 30%,100% 0,100% 100%,0 100%)}
+.p-oben::after{content:"";position:absolute;inset:40% 0 18%;background:repeating-linear-gradient(90deg,#ffffff70 0 2px,transparent 2px 6px)}
+.p-vorn{top:12.500%;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7cqw 0 12cqw;border-radius:0 0 5cqw 5cqw}
+.p-vorn b{white-space:nowrap;font-size:14.400cqw;line-height:.95;font-weight:800;text-align:center;text-shadow:0 1.500px 0 #5b48b8;hyphens:manual}
+.p-vorn small{padding:.5cqw 6cqw;border-radius:99px;background:#fffdf8;color:#5b2a8a;font-size:8.500cqw;font-weight:800}
+.p-figuren{display:flex;align-items:flex-end;justify-content:center;width:96%}.p-figuren .figur{flex:1;margin:0 -2.500cqw}.p-figuren .berni{flex:1.300;order:0}
+.p-gross{display:block;width:min(62%,230px);margin:14px auto 22px;animation:wippen 3s ease-in-out infinite}
+.reisst{animation:none}.reisst .p-oben{animation:p-riss .85s forwards cubic-bezier(.4,0,.3,1)}.reisst .p-vorn{animation:p-weg .5s .45s forwards ease-in}
+@keyframes p-riss{25%{transform:rotate(-3deg) translate(2%,-20%)}to{transform:translate(70%,-420%) rotate(48deg);opacity:0}}
+@keyframes p-weg{to{transform:translateY(60%) scale(.9);opacity:0}}
+.packknopf{display:grid;grid-template-columns:58px minmax(0,1fr);gap:16px;align-items:center;width:100%;padding:12px 18px 12px 16px;border-radius:26px;background:linear-gradient(110deg,#ffd0e2,#dccbff);color:#3a1150;text-align:left;line-height:1.25}
+.packknopf>span:last-child>b{display:block;font-size:20px;font-weight:800}
+.packknopf .pack{rotate:-6deg;animation:wippen 2.600s ease-in-out infinite}
+#seiteInhalt .packknopf{margin-bottom:16px}
+
+/* Album */
+.k-konto{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
+.k-konto p{display:grid;margin:0;padding:10px 6px;border-radius:18px;background:color-mix(in oklab,var(--c) 40%,var(--blase));text-align:center;line-height:1.15}.k-konto b{font-size:20px;font-weight:800}
+#seiteInhalt .k-reihe{margin:0 0 20px}#seiteInhalt .k-reihe h3{margin:0}#seiteInhalt .k-reihe p{margin:0 0 8px}.k-reihe p{margin:0 0 8px;font-size:15px;line-height:1.25;color:var(--leise)}
+.k-reihe>div,.k-fertig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.k-reihe.geheim>div{grid-template-columns:minmax(0,1fr) minmax(0,3fr)}
+.k-fertig{grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 14px}
+.mini{--r:#d8bd94;--r2:#f6e7cc;--b:#fff4e0;--b2:#f3d9b1;position:relative;display:block;aspect-ratio:3/4;padding:4px;border-radius:14px;background:linear-gradient(150deg,var(--r2),var(--r) 50%,var(--r2) 64%,var(--r))}
+.mini.s-selten{--r:#4fa9e0;--r2:#c4ecff;--b:#e6f7ff;--b2:#a4dbf8}.mini.s-episch{--r:#8a5fe0;--r2:#e2cfff;--b:#f2e9ff;--b2:#c5a6f7}.mini.s-legendaer{--r:#e09a1f;--r2:#fff0b0;--b:#fff8da;--b2:#ffd25e}
+.mini.s-geheim{--b:#fff5fb;--b2:#e1d5ff;background:conic-gradient(from 40deg,#ffb3cf,#ffe08a,#b7f0c4,#a8dcff,#d3bcff,#ffb3cf)}
+.mini .k-bild{width:100%;height:100%;border-radius:10px}
+.mini .k-ding{width:50%}
+.mini.fehlt{opacity:.62}.mini.fehlt .k-bild{background:color-mix(in oklab,var(--b2) 55%,#6d5a7a)}.mini.fehlt b{font-size:26px;font-weight:800;color:#fffdf8}
+.mini>.k-punkte{position:absolute;left:0;right:0;bottom:7px;justify-content:center;gap:3px}.mini>.k-punkte b{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.500px #2f1a24}
+.mini.l3>.k-punkte b{background:#ffc93d}
+.mini mark{position:absolute;top:-6px;right:-4px;padding:1px 8px 2px;border-radius:99px;background:#ff5d8f;color:#fff;font-size:14px;font-weight:800;line-height:1.25}
+.k-regeln{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.35}.k-regeln li+li{margin-top:6px}
+@media(min-width:900px){.zuhause>.packknopf{grid-column:2}}
+@media(prefers-reduced-motion:reduce){.l2 .k-glanz,.l3 .k-glanz,.s-legendaer .k-glanz,.s-geheim .k-glanz{background-position:52% 0}}
+.k-stapel{position:relative}.k-stapel i{position:absolute;left:50%;top:50%;width:38px;height:54px;border-radius:7px;border:3px solid #fffdf8;background:#8a5fe0;translate:-50% -50%;box-shadow:0 0 0 1.500px #2f1a24}.k-stapel i:first-child{rotate:-16deg;background:#4fa9e0;margin-left:-20px}.k-stapel i:last-child{rotate:15deg;background:#ffc93d;margin-left:20px}
