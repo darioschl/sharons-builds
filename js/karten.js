@@ -25,7 +25,7 @@ export async function holeKarten(x = schild, fragen = false) {
 }
 const SCHLOSSFEHLER = { kein_code: "Ohne Code bleiben sie zu. Tipp nochmal drauf, wenn du ihn hast.", falscher_code: "Der Code stimmt nicht. Tipp nochmal drauf und gib ihn neu ein.", offline: "Dafür brauchst du kurz Internet.", zu_oft: "Das waren zu viele Versuche. Morgen geht es wieder." };
 export async function freischalten(b) { // Knopf „Kuschelkarten freischalten“
-  const t = b.querySelector("small"); b.disabled = true;
+  const t = b.querySelector("[role=status]"); b.disabled = true;
   try { return await holeKarten(schild, true); } catch (f) { t.textContent = SCHLOSSFEHLER[f?.code] || "Das hat gerade nicht geklappt. Versuch es gleich nochmal."; return false; } finally { b.disabled = false; }
 }
 const schlossknopf = () => (!K && schild?.schluessel && (schild.an || zeig) ? `<button type="button" class="packknopf" data-seite="schloss">${packbild()}<span><b>Kuschelkarten freischalten</b><small role="status">Gib einmal den Zugangscode ein, dann gehört das Album dir.</small></span></button>` : "");
@@ -89,10 +89,10 @@ const nummer = (k) => String(K.karten.indexOf(k) + 1).padStart(2, "0"), punkte =
 export function karte(k, l = Math.max(1, level(k))) {
   const f = K.figuren[k.figur], st = K.stufen[k.stufe], en = f?.englisch ? ' lang="en"' : "", w = { ...k.werte }, plus = S.stern[k.id];
   if (plus && l >= HOECHSTES) w[plus] = Math.min(5, w[plus] + 1);
-  return `<article class="karte s-${st.id} l${l}"><div class="k-innen"><h3${en}>${esc(k.titel)}</h3><div class="k-bild">${bild(k)}<i class="k-glanz"></i></div>
+  return `<article class="karte s-${st.id} l${l}"><div class="k-innen"><h3${en}${k.titel.length > 20 ? ' class="lang"' : ""}>${esc(k.titel)}</h3><div class="k-bild">${bild(k)}<i class="k-glanz"></i></div>
     <p class="k-stufe"><b>${st.name}</b>${punkte(k.stufe + 1)}</p>
     <dl>${Object.entries(K.werte).map(([id, name]) => `<div><dt>${name}</dt><dd>${sterne(w[id], plus === id && l >= HOECHSTES)}</dd></div>`).join("")}</dl>
-    <p class="k-text"${en}><b>${esc(k.faehigkeit)}</b> ${esc(k.text)}</p>
+    <p class="k-text"${en}><b>${esc(k.faehigkeit)}${/[.!?]$/.test(k.faehigkeit) ? "" : "."}</b> ${esc(k.text)}</p>
     <p class="k-fuss"><span>${nummer(k)} von ${K.karten.length}</span>${k.stufe < 4 ? `<span>Level ${l}</span>` : ""}</p></div></article>`;
 }
 const ruecken = (st) => `<div class="karte ruecken s-${st.id}"><div class="k-innen">${zeichen("herz")}<b>Kuschelkarten</b></div></div>`;
@@ -105,7 +105,7 @@ export const packknopf = (s) => (!s ? schlossknopf() : s.packs ? `<button type="
 // Das ganze Bild ohne Kartenrahmen
 function grossesBild(k) {
   const d = document.createElement("dialog"); d.className = "k-gross"; d.setAttribute("aria-label", k.titel);
-  d.innerHTML = `<button type="button" aria-label="Schließen"><geheim-bild n="${k.gross}" alt="${esc(k.titel)}"></geheim-bild><b>${esc(k.titel)}</b></button>`;
+  d.innerHTML = `<button type="button" aria-label="Schließen"><geheim-bild sofort n="${k.gross}" alt="${esc(k.titel)}"></geheim-bild><b>${esc(k.titel)}</b></button>`;
   d.onclick = () => d.close(); d.onclose = () => d.remove(); document.body.append(d); d.showModal();
 }
 const WERTFRAGE = (k) => `<div class="k-wahl"><p><b>Level ${HOECHSTES}!</b> Such dir einen Extra-Stern aus:</p><div>${Object.entries(K.werte).filter(([id]) => k.werte[id] < 5).map(([id, n]) => `<button type="button" class="pille" data-stern="${id}">${n}</button>`).join("")}</div></div>`;

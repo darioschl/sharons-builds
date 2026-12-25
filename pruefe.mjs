@@ -281,7 +281,7 @@ assert(P.lp >= 0 && P.zuletzt.siege <= P.zuletzt.spiele);
   pruefeKarten({ ...MUSTER, an: S.an });
   assert(!S.an || (Date.parse(S.ab) && S.schluessel && S.inhalt), "karten.json: Zum Anschalten fehlt etwas");
   assert(!S.inhalt || ordner.includes(S.inhalt), "Karteninhalt fehlt");
-  for (const f of ordner) assert(/^[0-9a-f]{12}\.bin$/.test(f) && !["RIFF", "\x89PNG", "{"].some((a) => readFileSync(new URL(`bilder/karten/${f}`, import.meta.url)).subarray(0, 4).toString("latin1").startsWith(a)), `${f} ist nicht verschlüsselt`);
+  for (const f of ordner) assert(/^[0-9a-f]{12}\.bin$/.test(f) && !["RIFF", "\x89PNG", "{\""].some((a) => readFileSync(new URL(`bilder/karten/${f}`, import.meta.url)).subarray(0, 4).toString("latin1").startsWith(a)), `${f} ist nicht verschlüsselt`);
   assert.deepEqual(Object.keys(S), ["hinweis", "an", "ab", "schluessel", "inhalt"]);
 }
 console.log("Alles in Ordnung.");

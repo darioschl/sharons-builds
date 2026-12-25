@@ -13,7 +13,7 @@ export function pruefeKarten(D) {
   for (const f of Object.keys(D.figuren)) assert(l.some((k) => k.figur === f), `${f} hat keine Karte`);
   for (const k of l) {
     assert(D.figuren[k.figur] || k.figur === "alle", k.id);
-    assert(k.titel && k.titel.length < 23 && k.faehigkeit && k.text && k.faehigkeit.length + k.text.length < 74, `Text zu lang: ${k.id}`);
+    assert(k.titel && k.titel.length < 30 && k.faehigkeit && k.text && k.faehigkeit.length + k.text.length < 76, `Text zu lang: ${k.id}`);
     assert.deepEqual(Object.keys(k.werte), Object.keys(D.werte), k.id);
     for (const w of Object.values(k.werte)) assert(Number.isInteger(w) && w > 0 && w < 6, k.id);
     assert(!k.ding || DINGE.includes(k.ding), k.id);

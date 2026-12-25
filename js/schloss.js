@@ -39,7 +39,7 @@ function holeBild(name) {
 if (globalThis.customElements) {
   const sicht = new IntersectionObserver((l) => { for (const e of l) if (e.isIntersecting) { sicht.unobserve(e.target); e.target.zeige(); } }, { rootMargin: "300px" });
   customElements.define("geheim-bild", class extends HTMLElement {
-    connectedCallback() { const u = urls.get(this.getAttribute("n")); if (u) this.male(u); else sicht.observe(this); }
+    connectedCallback() { const u = urls.get(this.getAttribute("n")); if (u) this.male(u); else if (this.hasAttribute("sofort")) this.zeige(); else sicht.observe(this); }
     disconnectedCallback() { sicht.unobserve(this); }
     zeige() { holeBild(this.getAttribute("n")).then((u) => this.isConnected && this.male(u, true), () => {}); }
     male(u, sanft) { const i = new Image(); i.alt = this.getAttribute("alt") || ""; i.src = u; this.replaceChildren(i); if (sanft) i.animate([{ opacity: 0 }, { opacity: 1 }], 220); }

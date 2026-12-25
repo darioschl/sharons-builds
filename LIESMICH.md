@@ -35,7 +35,8 @@ Reine Webseite ohne Bauschritt: ES-Module, CSS und JSON-Dateien mit den Daten.
 | `js/zuhause.js`, `js/figuren.js`, `js/zeichen.js` | Zimmer, Album, Kleiderschrank und alle Zeichnungen |
 | `js/geschenke.js`, `js/jahr.js` | Die zwei Geschenke in Zuhause (gehen am 24. Dezember 2026 um 16 Uhr auf) und „Dein Jahr 2026“ |
 | `js/eier.js` | Twis Nest. Zählt Drachen ab dem 24. Dezember 2026, alle 12 Drachen schlüpft ein Kuscheltier. Neue Kuscheltiere kommen in die Liste `TIERE`, vor die Lane-Bande |
-| `js/karten.js`, `karten.json`, `js/requisiten.js` | Kuschelkarten: Punkte, Booster-Packs, Karten, Kekse und Album. Alle Texte, Werte und Chancen stehen in `karten.json` |
+| `js/karten.js`, `karten.json`, `js/requisiten.js` | Kuschelkarten: Punkte, Booster-Packs, Karten, Kekse und Album |
+| `js/schloss.js`, `bilder/karten/` | Bilder, Texte und Werte der Karten, verschlüsselt. Geöffnet werden sie nur mit dem Zugangscode |
 | `js/drache.js` | Die Drachenarten aus dem Spiel, für das Nest und die Missionen |
 | `werkzeug/duo.json` | Runden bis zum 23. Dezember 2026, in denen Dario mitgespielt hat. Neue erkennt die Statistik selbst über `DUO` in `seite.yml` |
 | `post.json` | Eine Nachricht an Sharon. Steht bei `text` etwas, liegt Zuhause ein Brief. Achtung: Das Repository ist öffentlich, jeder kann sie lesen. |
@@ -129,8 +130,14 @@ Sharons Builds ist kein offizielles Produkt von Riot Games. Riot Games und alle 
 
 ## Kuschelkarten
 
-Noch aus: In `karten.json` steht `"an": false`, Sharon sieht davon nichts. Ansehen geht mit `?vorschau=karten` (60 Packs zum Aufreißen) und `?vorschau=karten-alle` (alle Karten schon im Album). Gespeichert wird dabei nichts.
+Die Seite ist öffentlich, die Karten sind privat. Deshalb liegt alles darüber verschlüsselt in `bilder/karten/`. Beim ersten Öffnen schickt die App den Zugangscode an den Dienst, bekommt den Bilderschlüssel und merkt ihn sich auf dem Gerät. Ohne Code ist nur der Knopf „Kuschelkarten freischalten“ zu sehen.
 
-1. Bilder nach `bilder/karten/` legen, zum Beispiel `berni-4.webp`. Quadratisch, mindestens 800 × 800, die Figur in der Mitte mit etwas Luft drumherum.
-2. In `karten.json` bei der Karte den Dateinamen unter `bild` eintragen. Ohne Bild zeigt die Karte die gezeichnete Figur mit ihrem Gegenstand.
-3. Zum Anschalten `an` auf `true` setzen und bei `ab` den Startzeitpunkt eintragen, zum Beispiel `2026-12-31T18:00:00+01:00`. Ab dann zählen Kills und Assists, das erste Pack gibt es sofort.
+Ansehen, ohne dass etwas gespeichert wird: `?vorschau=karten` (viele Packs zum Aufreißen) und `?vorschau=karten-alle` (alle Karten schon im Album). Den Code braucht man dafür auch.
+
+Karten ändern oder neue Bilder aufnehmen:
+
+1. Ein Ordner außerhalb des Repositorys enthält `karten.json` (Texte, Werte, Chancen), `bilder/` und `schluessel.txt`. Zu jeder Karte mit Bild gehören drei Dateien: `name.webp` (816 × 684), `name-klein.webp` (270 × 360) und `name-gross.webp`.
+2. `node werkzeug/karten-packen.mjs <ordner> <ordner>/schluessel.txt <offener Teil>` prüft alles und schreibt die verschlüsselten Dateien. Den offenen Teil zeigt der Dienst unter `/schloss`.
+3. `node pruefe.mjs` passt auf, dass in `bilder/karten/` nichts Unverschlüsseltes liegt.
+
+In `karten.json` steht nur, ob die Karten an sind (`an`), ab wann Punkte zählen (`ab`) und der verpackte Schlüssel. Das Schloss selbst liegt im Speicher des Dienstes. Wird dieser Speicher gelöscht, legt `/schloss?neu` ein neues an, danach einmal neu packen.
