@@ -1,19 +1,34 @@
 // Kuschelkarten: Jeder Kill und jeder Assist ist ein Punkt. Bei zufälligen Punkteständen gibt es ein Booster-Pack
-// mit drei Karten. Doppelte Karten steigen ein Level auf und bringen Kekse. Alles über die Karten steht in karten.json,
-// solange dort „an“ auf false steht, sieht Sharon davon nichts.
+// mit drei Karten. Doppelte Karten steigen ein Level auf und bringen Kekse. Alles über die Karten liegt verschlüsselt in
+// bilder/karten, siehe schloss.js. Solange in karten.json „an“ auf false steht, sieht Sharon davon nichts.
 import { esc } from "./ansicht.js";
 import { inhaltVon, neu, oeffne } from "./blatt.js";
 import { TIERE, tierbild } from "./eier.js";
 import { figur } from "./figuren.js";
 import { requisit } from "./requisiten.js";
+import { holeInhalt, schliesseAuf } from "./schloss.js";
 import { probe, vorschau } from "./vorschau.js";
 import { zeichen } from "./zeichen.js";
 import { echte } from "./ziele.js";
 
 export const HOECHSTES = 3, SAAT = 20261225;
 const zeig = String(vorschau || "").startsWith("karten"), ALLE = vorschau === "karten-alle";
-let K = null;
+let K = null, schild = null;
 export function setzeKarten(x) { K = x; }
+// Holt die Karten, sobald das Gerät einmal freigeschaltet ist. Mit fragen kommt vorher die Frage nach dem Zugangscode.
+export async function holeKarten(x = schild, fragen = false) {
+  schild = x;
+  if (K || !(x.an || zeig) || !x.schluessel || !(await schliesseAuf(x.schluessel, fragen))) return !!K;
+  const inhalt = await holeInhalt(x.inhalt);
+  setzeKarten({ ...inhalt, an: x.an, ab: x.ab });
+  return true;
+}
+const SCHLOSSFEHLER = { kein_code: "Ohne Code bleiben sie zu. Tipp nochmal drauf, wenn du ihn hast.", falscher_code: "Der Code stimmt nicht. Tipp nochmal drauf und gib ihn neu ein.", offline: "Dafür brauchst du kurz Internet.", zu_oft: "Das waren zu viele Versuche. Morgen geht es wieder." };
+export async function freischalten(b) { // Knopf „Kuschelkarten freischalten“
+  const t = b.querySelector("small"); b.disabled = true;
+  try { return await holeKarten(schild, true); } catch (f) { t.textContent = SCHLOSSFEHLER[f?.code] || "Das hat gerade nicht geklappt. Versuch es gleich nochmal."; return false; } finally { b.disabled = false; }
+}
+const schlossknopf = () => (!K && schild?.schluessel && (schild.an || zeig) ? `<button type="button" class="packknopf" data-seite="schloss">${packbild()}<span><b>Kuschelkarten freischalten</b><small role="status">Gib einmal den Zugangscode ein, dann gehört das Album dir.</small></span></button>` : "");
 
 // ---------- Zufall, der bei jedem Öffnen gleich ausfällt ----------
 // Neu laden bringt also keine besseren Karten, und nach einem Handywechsel kommen dieselben wieder.
@@ -65,8 +80,8 @@ export function kartenstand(runden) {
 // ---------- Eine Karte ----------
 const sterne = (n, plus) => `<span class="k-sterne" role="img" aria-label="${n} von 5" style="--w:${n}">${plus ? "<i></i>" : ""}</span>`;
 const BANDE = ["twi", "berni", "polina"];
-function bild(k) {
-  if (k.bild) return `<img class="k-foto" src="bilder/karten/${k.bild}" alt="" loading="lazy">`;
+function bild(k, klein) {
+  if (k.bild) return `<geheim-bild class="k-foto" n="${klein ? k.klein : k.bild}"></geheim-bild>${klein ? "" : '<i class="k-lupe"></i>'}`;
   if (k.figur === "alle") return `<span class="k-alle">${BANDE.map((f) => figur(f, [])).join("")}${TIERE.slice(0, 4).map(tierbild).join("")}</span>`;
   return `<span class="k-figur ${k.figur}">${BANDE.includes(k.figur) ? figur(k.figur, k.an) : tierbild(TIERE.find((t) => t.id === k.figur))}</span>${k.ding ? `<span class="k-ding">${requisit(k.ding)}</span>` : ""}`;
 }
@@ -81,12 +96,18 @@ export function karte(k, l = Math.max(1, level(k))) {
     <p class="k-fuss"><span>${nummer(k)} von ${K.karten.length}</span>${k.stufe < 4 ? `<span>Level ${l}</span>` : ""}</p></div></article>`;
 }
 const ruecken = (st) => `<div class="karte ruecken s-${st.id}"><div class="k-innen">${zeichen("herz")}<b>Kuschelkarten</b></div></div>`;
-const mini = (k) => { const l = level(k), st = K.stufen[k.stufe]; return `<button type="button" class="mini s-${st.id} l${l}${l ? "" : " fehlt"}" data-karte="${k.id}" aria-label="${l ? `${esc(k.titel)}, ${st.name}, Level ${l}` : `Fehlt noch: ${st.name}`}"><span class="k-bild">${l ? bild(k) : "<b>?</b>"}</span>${l && k.stufe < 4 ? punkte(l) : ""}${S.neu.includes(k.id) ? "<mark>Neu</mark>" : ""}</button>`; };
+const mini = (k) => { const l = level(k), st = K.stufen[k.stufe]; return `<button type="button" class="mini s-${st.id} l${l}${l ? "" : " fehlt"}" data-karte="${k.id}" aria-label="${l ? `${esc(k.titel)}, ${st.name}, Level ${l}` : `Fehlt noch: ${st.name}`}"><span class="k-bild">${l ? bild(k, true) : "<b>?</b>"}</span>${l && k.stufe < 4 ? punkte(l) : ""}${S.neu.includes(k.id) ? "<mark>Neu</mark>" : ""}</button>`; };
 
 // ---------- Das Pack ----------
 export const packbild = () => `<span class="pack" aria-hidden="true"><i class="p-oben"></i><span class="p-vorn"><b>Kuschelkarten</b><span class="p-figuren">${BANDE.map((f) => figur(f, [])).join("")}</span><small>3 Karten</small></span></span>`;
-export const packknopf = (s) => (s?.packs ? `<button type="button" class="packknopf" data-seite="pack">${packbild()}<span><b>${s.packs === 1 ? "Ein Booster-Pack!" : `${s.packs} Booster-Packs!`}</b>Tipp drauf und reiß es auf.</span></button>` : "");
+export const packknopf = (s) => (!s ? schlossknopf() : s.packs ? `<button type="button" class="packknopf" data-seite="pack">${packbild()}<span><b>${s.packs === 1 ? "Ein Booster-Pack!" : `${s.packs} Booster-Packs!`}</b>Tipp drauf und reiß es auf.</span></button>` : "");
 
+// Das ganze Bild ohne Kartenrahmen
+function grossesBild(k) {
+  const d = document.createElement("dialog"); d.className = "k-gross"; d.setAttribute("aria-label", k.titel);
+  d.innerHTML = `<button type="button" aria-label="Schließen"><geheim-bild n="${k.gross}" alt="${esc(k.titel)}"></geheim-bild><b>${esc(k.titel)}</b></button>`;
+  d.onclick = () => d.close(); d.onclose = () => d.remove(); document.body.append(d); d.showModal();
+}
 const WERTFRAGE = (k) => `<div class="k-wahl"><p><b>Level ${HOECHSTES}!</b> Such dir einen Extra-Stern aus:</p><div>${Object.entries(K.werte).filter(([id]) => k.werte[id] < 5).map(([id, n]) => `<button type="button" class="pille" data-stern="${id}">${n}</button>`).join("")}</div></div>`;
 const brauchtStern = (k) => level(k) >= HOECHSTES && !S.stern[k.id] && Object.keys(K.werte).some((id) => k.werte[id] < 5);
 const finde = (id) => K.karten.find((k) => k.id === id);
@@ -111,6 +132,7 @@ export function packSeite(runden, { ruhig, fertig }) {
       if (!ruhig.matches) { b.classList.add("reisst"); await new Promise((r) => setTimeout(r, 900)); if (!el.contains(b)) return; }
       i = 0; offen = false; return neu(false);
     }
+    if (p === "dreh" && offen && finde(zug[i].id).gross) return grossesBild(finde(zug[i].id));
     if (p === "dreh" && !offen) { offen = true; neu(); if (!ruhig.matches) { const d = el.querySelector(".k-dreh"); d.animate([{ transform: "rotateY(180deg) scale(.92)" }, { transform: "rotateY(0) scale(1.04)", offset: 0.75 }, { transform: "none" }], { duration: 620, easing: "cubic-bezier(.3,.8,.4,1)" }); if (finde(zug[i].id).stufe > 1) funkel(el.querySelector(".k-zug"), finde(zug[i].id).stufe * 8); } return; }
     if (p === "weiter") { i++; offen = false; return neu(false); }
     if (p === "noch") { zug = null; i = 0; return neu(false); }
@@ -140,12 +162,13 @@ function kartenSeite(k, runden, ctx) {
   S.neu = S.neu.filter((x) => x !== k.id); merke();
   const male = () => {
     const l = level(k), kann = st.preis && l < HOECHSTES, genug = S.kekse >= st.preis;
-    return `<div class="k-einzeln">${l ? karte(k) : ruecken(st)}</div>${l ? "" : `<p class="mitte"><b>${k.stufe === 4 ? "Die geheime Karte." : `${esc(f.name)}, ${st.name.toLowerCase()}.`}</b> ${k.stufe === 4 ? "Sammel alle anderen, dann kommt sie von selbst." : "Diese Karte fehlt dir noch."}</p>`}
+    return `${l && k.gross ? `<button type="button" class="k-einzeln" data-k="gross" aria-label="${esc(k.titel)}: ganzes Bild ansehen">${karte(k)}</button>` : `<div class="k-einzeln">${l ? karte(k) : ruecken(st)}</div>`}${l ? "" : `<p class="mitte"><b>${k.stufe === 4 ? "Die geheime Karte." : `${esc(f.name)}, ${st.name.toLowerCase()}.`}</b> ${k.stufe === 4 ? "Sammel alle anderen, dann kommt sie von selbst." : "Diese Karte fehlt dir noch."}</p>`}
       ${l && brauchtStern(k) ? WERTFRAGE(k) : ""}${l && kann ? `<p class="mitte">Noch ${HOECHSTES - l === 1 ? "eine doppelte" : `${HOECHSTES - l} doppelte`} bis Level ${HOECHSTES}.</p>` : ""}
       ${kann ? `<button type="button" class="haupt" data-k="keks" ${genug ? "" : "disabled"}>${genug ? `${l ? "Füttern" : "Holen"} für ${st.preis} Kekse` : `${l ? "Füttern" : "Holen"} kostet ${st.preis} Kekse, du hast ${S.kekse}`}</button>` : ""}<button type="button" class="leise" data-k="album">Zum Album</button>`;
   };
   return { titel: level(k) ? (k.titel) : "Fehlt noch", farbe: "lila", zu: ctx.fertig, male, klick: (b) => {
     if (b?.dataset.stern) { S.stern[k.id] = b.dataset.stern; merke(); return neu(); }
+    if (b?.dataset.k === "gross") return grossesBild(k);
     if (b?.dataset.k === "album") return oeffne(albumSeite(runden, ctx));
     if (b?.dataset.k === "keks" && S.kekse >= st.preis && level(k) < HOECHSTES) {
       S.kekse -= st.preis; const war = S.kekse; nimm(S, k, K.stufen); S.kekse = war; bonus(); merke(); oeffne(kartenSeite(k, runden, ctx));

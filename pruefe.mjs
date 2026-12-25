@@ -274,30 +274,14 @@ rundenSeite({ zeit: 1, champion: "Lux", modus: "Normal", dauer: 1500, k: 1, d: 2
 Z.fortschritt(R); Z.fortschritt([]);
 for (const [n, c] of Object.entries(P.champions)) assert(c.siege <= c.spiele && c.schnitt.length === 3, n);
 assert(P.lp >= 0 && P.zuletzt.siege <= P.zuletzt.spiele);
-// Kuschelkarten: vollständig, fair und ohne Lücken
+// Kuschelkarten: Die Regeln stimmen, und auf der Seite liegt nichts unverschlüsselt
 {
-  const D = lies("karten.json"), { grenze, karte: zeichneKarte, kartenstand, nimm, setzeKarten, ziehe, albumSeite } = await import("./js/karten.js"), { DINGE } = await import("./js/requisiten.js");
-  setzeKarten(D);
-  assert(!D.an || Date.parse(D.ab), "karten.json: Zum Anschalten fehlt „ab“");
-  assert.equal(new Set(D.karten.map((k) => k.id)).size, D.karten.length);
-  for (const f of Object.keys(D.figuren)) assert.deepEqual(D.karten.filter((k) => k.figur === f).map((k) => k.stufe), [0, 1, 2, 3], f);
-  for (const k of D.karten) {
-    assert(k.titel.length < 23 && k.outfit && k.faehigkeit && k.text.length < 62, k.id); assert.deepEqual(Object.keys(k.werte), Object.keys(D.werte), k.id);
-    for (const w of Object.values(k.werte)) assert(Number.isInteger(w) && w > 0 && w < 6, k.id);
-    assert(!k.ding || DINGE.includes(k.ding), k.id); assert(!k.bild || existsSync(`bilder/karten/${k.bild}`), `Bild fehlt: ${k.bild}`);
-    for (const l of [1, 2, 3]) heil(zeichneKarte(k, l), k.id);
-  }
-  assert.equal(D.stufen.slice(0, 4).reduce((s, x) => s + x.chance, 0), 100);
-  assert.equal(grenze(0), 0); for (let n = 1; n < 80; n++) { const d = grenze(n) - grenze(n - 1); assert(d >= D.pack.von && d <= D.pack.bis, n); }
-  assert.equal(kartenstand([]) === null, !D.an);
-  const z = { auf: 0, hab: {}, kekse: 0, ohne: 0, stern: {}, neu: [] }; let laenge = 0, laengste = 0;
-  const y = structuredClone(z); assert.deepEqual(ziehe(y, D), ziehe(structuredClone(z), D)); // gleiches Pack, gleiche Karten
-  for (let i = 0; i < 400; i++) {
-    const zug = ziehe(z, D), l = zug.map((x) => D.karten.find((k) => k.id === x.id));
-    assert(zug.length === D.pack.karten && new Set(zug.map((x) => x.id)).size === zug.length && l.some((k) => k.stufe > 0) && l.every((k) => k.stufe < 4), i);
-    laenge = l.some((k) => k.stufe === 3) ? 0 : laenge + 1; laengste = Math.max(laengste, laenge);
-  }
-  assert(laengste < D.pack.sicher && Object.keys(z.hab).length === D.karten.length - 1 && z.kekse > 0);
-  const e = { hab: {}, kekse: 0, neu: [] }, m = D.karten[0]; assert.deepEqual([1, 2, 3, 4].map(() => { const r = nimm(e, m, D.stufen); return [r.level, !!r.auf, r.kekse]; }), [[1, false, 0], [2, true, 1], [3, true, 1], [3, false, 1]]);
+  const S = lies("karten.json"), { kartenstand } = await import("./js/karten.js"), { MUSTER, pruefeKarten } = await import("./werkzeug/karten-pruefen.mjs"), ordner = readdirSync(new URL("bilder/karten", import.meta.url));
+  assert.equal(kartenstand([]), null);
+  pruefeKarten({ ...MUSTER, an: S.an });
+  assert(!S.an || (Date.parse(S.ab) && S.schluessel && S.inhalt), "karten.json: Zum Anschalten fehlt etwas");
+  assert(!S.inhalt || ordner.includes(S.inhalt), "Karteninhalt fehlt");
+  for (const f of ordner) assert(/^[0-9a-f]{12}\.bin$/.test(f) && !["RIFF", "\x89PNG", "{"].some((a) => readFileSync(new URL(`bilder/karten/${f}`, import.meta.url)).subarray(0, 4).toString("latin1").startsWith(a)), `${f} ist nicht verschlüsselt`);
+  assert.deepEqual(Object.keys(S), ["hinweis", "an", "ab", "schluessel", "inhalt"]);
 }
 console.log("Alles in Ordnung.");

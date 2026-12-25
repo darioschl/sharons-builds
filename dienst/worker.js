@@ -78,6 +78,22 @@ async function gleich(a, b) {
   const [x, y] = await Promise.all([summe(a), summe(b)]);
   return x.reduce((d, v, i) => d | (v ^ y[i]), 0) === 0;
 }
+// Schloss für die Kuschelkarten: Der Dienst denkt sich einmal ein Schlüsselpaar aus und behält den geheimen Teil im Speicher.
+// Mit dem offenen Teil verpackt werkzeug/karten-packen.mjs den Bilderschlüssel, auspacken kann ihn nur dieser Dienst.
+const KURVE = { name: "ECDH", namedCurve: "P-256" };
+const bytes = (t) => Uint8Array.from(atob(t), (z) => z.charCodeAt(0));
+async function neuesSchloss() {
+  const p = await crypto.subtle.generateKey(KURVE, true, ["deriveBits"]);
+  return { geheim: await crypto.subtle.exportKey("jwk", p.privateKey), offen: base64(await crypto.subtle.exportKey("raw", p.publicKey)) };
+}
+// paket: 65 Byte offener Schlüssel des Verpackers, 12 Byte Startwert, dann der verpackte Bilderschlüssel
+async function packeAus(schloss, paket) {
+  const b = bytes(paket), geheim = await crypto.subtle.importKey("jwk", schloss.geheim, KURVE, false, ["deriveBits"]);
+  const von = await crypto.subtle.importKey("raw", b.subarray(0, 65), KURVE, false, []);
+  const stoff = await crypto.subtle.importKey("raw", await crypto.subtle.deriveBits({ name: "ECDH", public: von }, geheim, 256), "HKDF", false, ["deriveKey"]);
+  const k = await crypto.subtle.deriveKey({ name: "HKDF", hash: "SHA-256", salt: b.subarray(0, 65), info: new TextEncoder().encode("kuschelkarten") }, stoff, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  return base64(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.subarray(65, 77) }, k, b.subarray(77)));
+}
 const entschluessle = (x) => { try { return decodeURIComponent(x || ""); } catch { return ""; } };
 
 // Champions aus einem früheren Foto derselben Runde, nur echte Namen
@@ -179,6 +195,13 @@ export default {
     const cors = { ...(darf ? { "access-control-allow-origin": von } : {}), "access-control-allow-headers": "content-type,x-code,x-setup,x-bekannt", "access-control-allow-methods": "POST", vary: "origin" };
     const antwort = (status, daten) => new Response(JSON.stringify(daten), { status, headers: { ...cors, "content-type": "application/json" } });
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+    const url = new URL(req.url);
+    // Der offene Teil des Schlosses ist nicht geheim. Angelegt wird es nur einmal und nur auf Wunsch, danach bleibt es.
+    if (req.method === "GET" && url.pathname === "/schloss" && env.ZAEHLER) {
+      let s = await env.ZAEHLER.get("schloss", "json");
+      if (!s && url.searchParams.has("neu")) { s = await neuesSchloss(); await env.ZAEHLER.put("schloss", JSON.stringify(s)); }
+      return antwort(s ? 200 : 404, s ? { offen: s.offen } : { fehler: "noch keins" });
+    }
     if (req.method !== "POST") return antwort(405, { fehler: "nur POST" });
     if (!env.ZUGANGSCODE || !env.ZAEHLER) return antwort(500, { fehler: "nicht eingerichtet" });
 
@@ -197,11 +220,14 @@ export default {
       await zaehle(falsch, VERSUCHE);
       return antwort(401, { fehler: "Code" });
     }
-    const url = new URL(req.url);
     if (url.pathname === "/live") {
       if (!env.RIOT_KEY || !env.RIOT_ID?.includes("#")) return antwort(501, { fehler: "Live-Daten nicht eingerichtet" });
       try { return antwort(200, await live(env, url.searchParams.has("alles"))); }
       catch (f) { return antwort(502, { fehler: f.message }); }
+    }
+    if (url.pathname === "/album") {
+      try { return antwort(200, { schluessel: await packeAus(await env.ZAEHLER.get("schloss", "json"), (await req.json()).paket) }); }
+      catch { return antwort(502, { fehler: "Schloss" }); }
     }
     if (!env.ANTHROPIC_API_KEY) return antwort(501, { fehler: "Fotos nicht eingerichtet" });
     if (url.pathname === "/frage") {

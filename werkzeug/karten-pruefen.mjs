@@ -1,0 +1,43 @@
+// Prüft, ob die Kuschelkarten vollständig, fair und ohne Lücken sind. karten-packen.mjs prüft damit die echten Karten,
+// pruefe.mjs das Muster unten, denn die echten liegen verschlüsselt auf der Seite.
+import assert from "node:assert/strict";
+import { grenze, karte, nimm, setzeKarten, ziehe } from "../js/karten.js";
+import { DINGE } from "../js/requisiten.js";
+
+export function pruefeKarten(D) {
+  setzeKarten(D);
+  const l = D.karten, sammelbar = l.filter((k) => k.stufe < 4);
+  assert.equal(new Set(l.map((k) => k.id)).size, l.length, "Nummer doppelt vergeben");
+  assert.equal(l.length - sammelbar.length, 1, "genau eine geheime Karte");
+  for (const s of [0, 1, 2, 3]) assert(sammelbar.filter((k) => k.stufe === s).length >= D.pack.karten, `zu wenige Karten: ${D.stufen[s].name}`);
+  for (const f of Object.keys(D.figuren)) assert(l.some((k) => k.figur === f), `${f} hat keine Karte`);
+  for (const k of l) {
+    assert(D.figuren[k.figur] || k.figur === "alle", k.id);
+    assert(k.titel && k.titel.length < 23 && k.faehigkeit && k.text && k.faehigkeit.length + k.text.length < 74, `Text zu lang: ${k.id}`);
+    assert.deepEqual(Object.keys(k.werte), Object.keys(D.werte), k.id);
+    for (const w of Object.values(k.werte)) assert(Number.isInteger(w) && w > 0 && w < 6, k.id);
+    assert(!k.ding || DINGE.includes(k.ding), k.id);
+    for (const n of [1, 2, 3]) assert(!/undefined|NaN|\[object/.test(karte(k, n)), k.id);
+  }
+  assert.equal(D.stufen.slice(0, 4).reduce((s, x) => s + x.chance, 0), 100);
+  assert.equal(grenze(0), 0); for (let n = 1; n < 80; n++) { const d = grenze(n) - grenze(n - 1); assert(d >= D.pack.von && d <= D.pack.bis, String(n)); }
+  const z = { auf: 0, hab: {}, kekse: 0, ohne: 0, stern: {}, neu: [] }; let laenge = 0, laengste = 0;
+  assert.deepEqual(ziehe(structuredClone(z), D), ziehe(structuredClone(z), D)); // gleiches Pack, gleiche Karten
+  for (let i = 0; i < 600; i++) {
+    const zug = ziehe(z, D), a = zug.map((x) => l.find((k) => k.id === x.id));
+    assert(zug.length === D.pack.karten && new Set(zug.map((x) => x.id)).size === zug.length && a.some((k) => k.stufe > 0) && a.every((k) => k.stufe < 4), String(i));
+    laenge = a.some((k) => k.stufe === 3) ? 0 : laenge + 1; laengste = Math.max(laengste, laenge);
+  }
+  assert(laengste < D.pack.sicher && Object.keys(z.hab).length === sammelbar.length && z.kekse > 0, "nicht jede Karte kommt vor");
+  const e = { hab: {}, kekse: 0, neu: [] }, k0 = l.find((k) => k.stufe === 0);
+  assert.deepEqual([1, 2, 3, 4].map(() => { const r = nimm(e, k0, D.stufen); return [r.level, !!r.auf, r.kekse]; }), [[1, false, 0], [2, true, 1], [3, true, 1], [3, false, 1]]);
+}
+
+const werte = { suess: "Süßnis", witz: "Witzigkeit", klug: "Intelligenz", charme: "Charme", mut: "Mut" }, drei = { suess: 3, witz: 3, klug: 3, charme: 3, mut: 3 };
+export const MUSTER = {
+  werte, pack: { karten: 3, von: 20, bis: 50, sicher: 10 },
+  stufen: [["gewoehnlich", 60, 1, 6], ["selten", 28, 2, 14], ["episch", 9.5, 5, 30], ["legendaer", 2.5, 12, 70], ["geheim", 0, 0, 0]].map(([id, chance, kekse, preis]) => ({ id, name: id, chance, kekse, preis })),
+  figuren: Object.fromEntries(["berni", "twi", "polina", "pandoria"].map((f) => [f, { name: f, art: f }])),
+  karten: [...["berni", "twi", "polina", "pandoria"].flatMap((figur) => [0, 1, 2, 3].map((stufe) => ({ id: `${figur}-${stufe}`, figur, stufe, titel: figur, faehigkeit: "Muster", text: "Nur zum Prüfen.", werte: drei, ding: "", an: [], bild: stufe ? "" : "x", klein: "x" }))),
+    { id: "alle", figur: "alle", stufe: 4, titel: "Alle", faehigkeit: "Muster", text: "Nur zum Prüfen.", werte: drei, ding: "", an: [], bild: "" }]
+};

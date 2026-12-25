@@ -7,7 +7,7 @@ import { quizHerzen } from "./quiz.js";
 import { lernHerzen } from "./lernen.js";
 import { oeffne, neu, inhaltVon, schliesse } from "./blatt.js";
 import { geburt, nest, nestbuch, nestkarte, nestNeu, nestszene, tierSagt } from "./eier.js";
-import { albumSeite, kartenstand, packknopf, packSeite } from "./karten.js";
+import { albumSeite, freischalten, kartenstand, packknopf, packSeite } from "./karten.js";
 import { ausgepackt, geschenkGruss, pakete } from "./geschenke.js";
 import { paketJahr } from "./jahr.js";
 import { probe } from "./vorschau.js";
@@ -127,6 +127,7 @@ export function oeffneZuhause(id, { runden, post, fertig }) {
   if (id === "schrank") { oeffne(schrank(g, fertig)); merke({ ...gesehen, level: g.h.level }); }
   if (id === "nest") { oeffne({ ...nestbuch(g.l), zu: fertig }); merkeStufe(g.l); }
   if (id === "pack" || id === "karten") oeffne((id === "pack" ? packSeite : albumSeite)(g.l, { ruhig: matchMedia("(prefers-reduced-motion: reduce)"), fertig }));
+  if (id === "schloss") freischalten(document.querySelector('[data-seite="schloss"]')).then((auf) => auf && fertig());
   if (id === "geburt") oeffne(geburt(g.l, { ruhig: matchMedia("(prefers-reduced-motion: reduce)"), fertig, schliesse }));
   if (id === "post") { oeffne({ titel: `Post von ${post.von || "Dario"}`, farbe: "rosa", zu: fertig, male: () => `<div class="briefpapier">${post.text.split(/\n+/).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` }); merke({ ...gesehen, post: post.text }); }
 }

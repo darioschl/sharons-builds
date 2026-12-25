@@ -1,0 +1,37 @@
+// Verschlüsselt die Kuschelkarten für die öffentliche Seite.
+// Aufruf: node werkzeug/karten-packen.mjs <ordner mit karten.json und bilder/> <schlüsseldatei> <offener Teil des Schlosses>
+// Der Ordner und die Schlüsseldatei gehören nie ins Repository. Den offenen Teil zeigt der Dienst unter /schloss.
+import { createHmac, randomBytes, webcrypto } from "node:crypto";
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+
+const { subtle } = webcrypto, KURVE = { name: "ECDH", namedCurve: "P-256" }, bytes = (t) => new Uint8Array(Buffer.from(t, "base64"));
+// Verpackt den Bilderschlüssel so, dass ihn nur der Dienst wieder auspacken kann
+export async function verpacke(roh, offen) {
+  const p = await subtle.generateKey(KURVE, true, ["deriveBits"]), mein = new Uint8Array(await subtle.exportKey("raw", p.publicKey)), iv = randomBytes(12);
+  const stoff = await subtle.importKey("raw", await subtle.deriveBits({ name: "ECDH", public: await subtle.importKey("raw", bytes(offen), KURVE, false, []) }, p.privateKey, 256), "HKDF", false, ["deriveKey"]);
+  const k = await subtle.deriveKey({ name: "HKDF", hash: "SHA-256", salt: mein, info: new TextEncoder().encode("kuschelkarten") }, stoff, { name: "AES-GCM", length: 256 }, false, ["encrypt"]);
+  return Buffer.concat([mein, iv, new Uint8Array(await subtle.encrypt({ name: "AES-GCM", iv }, k, roh))]).toString("base64");
+}
+export async function verschluessle(roh, name, daten) {
+  const iv = randomBytes(12), k = await subtle.importKey("raw", roh, "AES-GCM", false, ["encrypt"]);
+  return Buffer.concat([iv, new Uint8Array(await subtle.encrypt({ name: "AES-GCM", iv, additionalData: new TextEncoder().encode(name) }, k, daten))]);
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [, , ordner, datei, offen] = process.argv, ziel = new URL("../bilder/karten/", import.meta.url), schild = new URL("../karten.json", import.meta.url);
+  const attrappe = { addEventListener() {}, querySelector: () => ({}), dataset: {} };
+  globalThis.document ??= { getElementById: () => attrappe, addEventListener() {}, createElement: () => ({}) }; globalThis.localStorage ??= { getItem: () => null, setItem() {} };
+  if (!existsSync(datei)) writeFileSync(datei, randomBytes(32).toString("base64"), { mode: 0o600 });
+  const roh = bytes(readFileSync(datei, "utf8").trim()), D = JSON.parse(readFileSync(`${ordner}/karten.json`, "utf8")), S = JSON.parse(readFileSync(schild, "utf8"));
+  const deckname = (x) => `${createHmac("sha256", roh).update(x).digest("hex").slice(0, 12)}.bin`; // verrät nicht, was drin ist
+  for (const f of readdirSync(ziel)) rmSync(new URL(f, ziel));
+  let summe = 0;
+  const packe = async (name, daten) => { const n = deckname(name), b = await verschluessle(roh, n, daten); writeFileSync(new URL(n, ziel), b); summe += b.length; return n; };
+  for (const k of D.karten) if (k.bild) { const b = k.bild; for (const [feld, zusatz] of [["bild", ""], ["klein", "-klein"], ["gross", "-gross"]]) k[feld] = await packe(b + zusatz, readFileSync(`${ordner}/bilder/${b}${zusatz}.webp`)); }
+  (await import("./karten-pruefen.mjs")).pruefeKarten(D);
+  S.inhalt = await packe("inhalt", new TextEncoder().encode(JSON.stringify(D)));
+  if (offen) S.schluessel = await verpacke(roh, offen);
+  writeFileSync(schild, JSON.stringify(S, null, 1) + "\n");
+  console.log(`${D.karten.length} Karten, ${D.karten.filter((k) => k.bild).length} mit Bild, ${Math.round(summe / 1024)} KB${S.schluessel ? "" : ", noch ohne Schloss"}`);
+}

@@ -9,7 +9,14 @@
 .karte h3{margin:0;padding:2.600cqw 4cqw 2.200cqw;font-size:clamp(16px,6.800cqw,22px);font-weight:800;line-height:1.05;white-space:nowrap;color:var(--ink)}
 .k-bild{position:relative;display:grid;place-items:center;overflow:hidden;background:repeating-conic-gradient(from 0deg at 50% 60%,var(--b2) 0 11.250deg,var(--b) 0 22.500deg)}
 .karte .k-bild{flex:1;min-height:0;margin:0 3cqw;border-radius:12px}
-.k-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+geheim-bild{display:block}geheim-bild img{display:block;width:100%;height:100%;object-fit:cover}
+.k-foto{position:absolute;inset:0}
+.k-lupe{position:absolute;right:7px;bottom:7px;width:30px;height:30px;border-radius:50%;background:#fffdf8e6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f1a24' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-6.500 6.500M4 20l6.500-6.500'/%3E%3C/svg%3E") center/17px no-repeat;z-index:3}
+.k-gross{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#1d0b1cf2}.k-gross::backdrop{background:none}
+.k-gross button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:100%;height:100%;padding:16px;color:#fff;font-size:20px;line-height:1.2}
+.k-gross geheim-bild{display:contents}.k-gross img{width:auto;height:auto;min-height:0;max-width:100%;max-height:calc(100% - 44px);object-fit:contain;border-radius:16px}
+.k-gross[open]{animation:k-auf .2s ease-out}@keyframes k-auf{from{opacity:0}}
+.packknopf small{font-size:inherit}
 .k-figur{position:absolute;left:6%;bottom:3%;width:74%;height:90%;display:flex;align-items:flex-end}
 .k-figur>.figur{width:100%}.k-figur>.gemalt{width:100%;height:100%}
 .k-figur.twi{width:66%;left:5%}.k-figur.berni{width:80%;left:2%}

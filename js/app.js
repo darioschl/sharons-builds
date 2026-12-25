@@ -12,7 +12,7 @@ import { einkaufSeite } from "./einkauf.js";
 import { alsNaechstes, laeuftSeit, lade, schlageAuf, stelleUhr, tafelSchule, tagestipp } from "./schule.js";
 import { fliegt, merkeStufe, oeffneZuhause, sage, streichle, tafelZuhause } from "./zuhause.js";
 import { nest } from "./eier.js";
-import { setzeKarten } from "./karten.js";
+import { holeKarten } from "./karten.js";
 import { AUF, ausgepackt, tippeAn } from "./geschenke.js";
 import { starteJahr } from "./jahr.js";
 import * as A from "./ansicht.js";
@@ -29,7 +29,7 @@ const [woche, runden, laden, post] = await Promise.all(["woche.json", "runden.js
 // Was nach weniger als fünf Minuten vorbei ist, war ein Remake und zählt wie abgebrochen.
 if (runden) { runden.runden = runden.runden.filter((r) => !r.weg); for (const r of runden.runden) r.abgebrochen ||= r.dauer < 300; }
 let S = null, L = null; // Inhalte der Schule, kommen gleich nach
-lade("karten.json").then((x) => { setzeKarten(x); if (ansicht === "zuhause") male(); }, () => {});
+lade("karten.json").then((x) => holeKarten(x).catch(() => {}).then(() => { if (ansicht === "zuhause") male(); }), () => {});
 lade("schule.json").then((x) => { S = x; male(); }, () => {});
 lade("lektionen.json").then((x) => { L = x; if (ansicht === "schule") schuleNeu(); }, () => {});
 const logik = erzeugeLogik(daten);
