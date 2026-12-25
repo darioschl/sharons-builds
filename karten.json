@@ -1,7 +1,7 @@
 {
  "hinweis": "an: false heißt, Sharon sieht davon nichts. Zum Anschalten: an auf true, ab auf den Startzeitpunkt. Karten und Bilder liegen verschlüsselt in bilder/karten.",
  "an": true,
- "ab": "2026-12-25T00:00:00+01:00",
- "schluessel": "BEdBKT20HSeLXq7EovDjPAHJl6+SPyMhMQxpBfP1I0esujXI6+uZsst7bVw9+jb77MTEYyNT0ct8WCOVUk8kwJaTMVUgpmf3jL+YwPtkNQtkZ3GBaRJzvwCBalxGCPuVXk/MqLMcTJixM1m/F5C3LJqt/U4S5zhOgl7Caiw=",
+ "ab": "2026-12-25T22:50:00+01:00",
+ "schluessel": "BDpYSksp+wJUyMlv7K6HJk/etQMbymhUdoSCwN/fi2ePLaSTNy2+Ft5sSg2isIMv/t/GwTmm8isZanTafhdY5OHTq3ObIKiMMO+Xxso9AZjsj45UimOMmOoCTj6o2/8MrcNOKqD6Rhy3giesBdv6XOSGIArKX2fcGFjcdWY=",
  "inhalt": "1b4eeff82e7b.bin"
 }

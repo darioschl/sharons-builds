@@ -20,7 +20,7 @@ export function pruefeKarten(D) {
     for (const n of [1, 2, 3]) assert(!/undefined|NaN|\[object/.test(karte(k, n)), k.id);
   }
   assert.equal(D.stufen.slice(0, 4).reduce((s, x) => s + x.chance, 0), 100);
-  assert.equal(grenze(0), 0); for (let n = 1; n < 80; n++) { const d = grenze(n) - grenze(n - 1); assert(d >= D.pack.von && d <= D.pack.bis, String(n)); }
+  const frei = D.pack.frei || 1; assert.equal(grenze(frei - 1), 0); for (let n = frei; n < 80; n++) { const d = grenze(n) - grenze(n - 1); assert(d >= D.pack.von && d <= D.pack.bis, String(n)); }
   const z = { auf: 0, hab: {}, kekse: 0, ohne: 0, stern: {}, neu: [] }; let laenge = 0, laengste = 0;
   assert.deepEqual(ziehe(structuredClone(z), D), ziehe(structuredClone(z), D)); // gleiches Pack, gleiche Karten
   for (let i = 0; i < 600; i++) {

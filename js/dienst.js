@@ -7,6 +7,10 @@ const merker = {
   setze(c) { try { c ? localStorage.setItem("sharon-code", c) : localStorage.removeItem("sharon-code"); } catch {} }
 };
 let code = merker.lies(), offen = null;
+// Persönlicher Link: Steht der Code hinter #code= in der Adresse, merkt ihn sich die App und nimmt ihn dort wieder weg.
+// Alles hinter # bleibt auf dem Gerät und wird nie an die Seite geschickt.
+const mitgebracht = globalThis.location?.hash?.startsWith("#code=") ? location.hash.slice(6) : "";
+if (mitgebracht) { try { if (!code) { code = decodeURIComponent(mitgebracht).trim(); merker.setze(code); } } catch {} history.replaceState(null, "", location.pathname + location.search); }
 export const hatCode = () => !!code;
 
 // Fragt höchstens einmal gleichzeitig, auch wenn Foto und Live-Daten beide den Code brauchen

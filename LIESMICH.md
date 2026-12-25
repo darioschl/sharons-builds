@@ -130,9 +130,9 @@ Sharons Builds ist kein offizielles Produkt von Riot Games. Riot Games und alle 
 
 ## Kuschelkarten
 
-Die Seite ist öffentlich, die Karten sind privat. Deshalb liegt alles darüber verschlüsselt in `bilder/karten/`. Beim ersten Öffnen schickt die App den Zugangscode an den Dienst, bekommt den Bilderschlüssel und merkt ihn sich auf dem Gerät. Ohne Code ist nur der Knopf „Kuschelkarten freischalten“ zu sehen.
+Die Seite ist öffentlich, die Karten sind privat. Deshalb liegt alles darüber verschlüsselt in `bilder/karten/`. Die App fragt beim ersten Öffnen einmal nach dem Zugangscode, holt damit den Bilderschlüssel beim Dienst und merkt ihn sich. Danach ist auf diesem Gerät immer alles offen. Noch einfacher geht es mit einem persönlichen Link: `https://darioschl.github.io/sharons-builds/#code=DEINCODE` einmal öffnen, dann fragt niemand mehr. Ohne Code ist nur der Knopf „Kuschelkarten freischalten“ zu sehen.
 
-Ansehen, ohne dass etwas gespeichert wird: `?vorschau=karten` (viele Packs zum Aufreißen) und `?vorschau=karten-alle` (alle Karten schon im Album). Den Code braucht man dafür auch.
+Ansehen, ohne dass etwas gespeichert wird: `?vorschau=karten` (drei Packs wie beim Start), `?vorschau=karten-viele` (60 Packs) und `?vorschau=karten-alle` (alle Karten schon im Album). Den Code braucht man dafür auch.
 
 Karten ändern oder neue Bilder aufnehmen:
 

@@ -4,6 +4,7 @@
 import { esc } from "./ansicht.js";
 import { inhaltVon, neu, oeffne } from "./blatt.js";
 import { TIERE, tierbild } from "./eier.js";
+import { hatCode } from "./dienst.js";
 import { figur } from "./figuren.js";
 import { requisit } from "./requisiten.js";
 import { holeInhalt, schliesseAuf } from "./schloss.js";
@@ -28,13 +29,20 @@ export async function freischalten(b) { // Knopf „Kuschelkarten freischalten�
   const t = b.querySelector("[role=status]"); b.disabled = true;
   try { return await holeKarten(schild, true); } catch (f) { t.textContent = SCHLOSSFEHLER[f?.code] || "Das hat gerade nicht geklappt. Versuch es gleich nochmal."; return false; } finally { b.disabled = false; }
 }
+// Beim Öffnen der App: Ist das Gerät schon freigeschaltet, geht alles von selbst auf. Sonst kommt die Frage einmal gleich am Anfang.
+export async function starteKarten(x) {
+  if (await holeKarten(x).catch(() => false)) return;
+  if (!(x.an || zeig) || !x.schluessel || hatCode() || !navigator.onLine || document.querySelector("dialog[open]")) return;
+  try { if (sessionStorage.getItem("sharon-gefragt")) return; sessionStorage.setItem("sharon-gefragt", "1"); } catch {}
+  await holeKarten(x, true).catch(() => {});
+}
 const schlossknopf = () => (!K && schild?.schluessel && (schild.an || zeig) ? `<button type="button" class="packknopf" data-seite="schloss">${packbild()}<span><b>Kuschelkarten freischalten</b><small role="status">Gib einmal den Zugangscode ein, dann gehört das Album dir.</small></span></button>` : "");
 
 // ---------- Zufall, der bei jedem Öffnen gleich ausfällt ----------
 // Neu laden bringt also keine besseren Karten, und nach einem Handywechsel kommen dieselben wieder.
 export function wuerfel(saat) { let a = saat >>> 0; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-// So viele Punkte braucht das n-te Pack. Das erste ist ein Geschenk.
-export function grenze(n, p = K.pack) { let s = 0; for (let i = 1; i <= n; i++) s += p.von + Math.floor(wuerfel(SAAT + i * 7919)() * (p.bis - p.von + 1)); return s; }
+// So viele Punkte braucht das n-te Pack. Die ersten (pack.frei) sind ein Geschenk.
+export function grenze(n, p = K.pack) { let s = 0; for (let i = p.frei || 1; i <= n; i++) s += p.von + Math.floor(wuerfel(SAAT + i * 7919)() * (p.bis - p.von + 1)); return s; }
 
 // ---------- Was sie hat ----------
 const LEER = { auf: 0, hab: {}, kekse: 0, ohne: 0, stern: {}, neu: [] };
@@ -71,8 +79,8 @@ const bonus = () => { const b = K.karten.find((k) => k.stufe === 4); if (S.hab[b
 
 export function kartenstand(runden) {
   if (!K || !(K.an || zeig)) return null;
-  if (ALLE && !S.auf) { S.auf = 1; S.kekse = 40; for (const [i, k] of K.karten.entries()) S.hab[k.id] = k.stufe < 4 ? 1 + (i % 3) : 1; }
-  const ab = Date.parse(K.ab) || 0, punkte = zeig ? grenze(60) + 12 : echte(runden).filter((r) => r.zeit >= ab).reduce((s, r) => s + (r.k || 0) + (r.a || 0), 0);
+  if (ALLE && !S.kekse) { S.kekse = 40; for (const [i, k] of K.karten.entries()) S.hab[k.id] = k.stufe < 4 ? 1 + (i % 3) : 1; }
+  const ab = Date.parse(K.ab) || 0, punkte = zeig ? (vorschau === "karten-viele" ? grenze(60) + 12 : 0) : echte(runden).filter((r) => r.zeit >= ab).reduce((s, r) => s + (r.k || 0) + (r.a || 0), 0);
   let n = S.auf; while (grenze(n) <= punkte) n++;
   return { punkte: punkte - grenze(Math.max(0, n - 1)), packs: n - S.auf, da: K.karten.filter((k) => S.hab[k.id]).length, von: K.karten.length, kekse: S.kekse, neu: S.neu.length };
 }
