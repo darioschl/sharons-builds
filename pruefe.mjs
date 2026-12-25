@@ -124,6 +124,7 @@ for (let da = 0; da <= TIERE.length; da++) for (const n of [0, 1, 4, 8, JE, JE *
 }
 assert.equal(new Set(TIERE.map((t) => t.id)).size, TIERE.length);
 assert.equal(nest([], ["teddy"]).ei.id, "pandoria");
+for (const t of TIERE.filter((t) => t.foto)) assert(existsSync(new URL(`bilder/${t.id}.webp`, import.meta.url)), t.id);
 for (const t of TIERE) { assert(!/undefined|NaN/.test(tierbild(t) + eibild(0, t) + eibild(1, t) + eibild(2, t)), t.id); assert(t.ruft.length > 2 && t.was, t.id); }
 for (const a of Object.keys(ARTEN)) if (a !== "ahnen") for (const st of [3, 4]) assert(!/undefined|NaN/.test(drachenbild(a, st)), a);
 

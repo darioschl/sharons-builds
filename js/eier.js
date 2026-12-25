@@ -17,15 +17,7 @@ const sohle = (x, y, w, farbe) => `<g transform="translate(${x} ${y}) rotate(${w
 // ei: Schale und Flecken, die schon verraten, wer drin ist.
 export const TIERE = [
   { id: "pandoria", name: "Pandoria", was: "ein Panda", ei: ["#fffdf8", S], ruft: ["Hello! Do you have some bamboo?", "I cheer for you. Lying down.", "Black and white goes with everything, darling.", "Good game! Cuddle time now?"],
-    bild: () => `<circle cx="55" cy="34" r="19" fill="${S}"/><circle cx="145" cy="34" r="19" fill="${S}"/>
-      <path fill="#fffdf8" d="M100 94C140 94 154 124 152 152C150 180 130 189 100 189C70 189 50 180 48 152C46 124 60 94 100 94Z"/>
-      <path fill="${S}" d="M54 122C64 100 136 100 146 122L141 138C120 126 80 126 59 138Z"/>
-      <path fill="${S}" d="M62 112C36 116 24 142 36 158C48 168 66 152 72 130ZM138 112C164 116 176 142 164 158C152 168 134 152 128 130Z"/>
-      <ellipse cx="60" cy="176" rx="25" ry="21" fill="${S}" transform="rotate(-10 60 176)"/><ellipse cx="140" cy="176" rx="25" ry="21" fill="${S}" transform="rotate(10 140 176)"/>${sohle(59, 177, -10, "#ffb9cf")}${sohle(141, 177, 10, "#ffb9cf")}
-      <path fill="#fffdf8" d="M100 18C144 18 165 45 161 77C158 104 134 115 100 115C66 115 42 104 39 77C35 45 56 18 100 18Z"/>
-      <ellipse cx="72" cy="68" rx="16" ry="20" fill="${S}" transform="rotate(26 72 68)"/><ellipse cx="128" cy="68" rx="16" ry="20" fill="${S}" transform="rotate(-26 128 68)"/>
-      <circle cx="75" cy="66" r="9.500" fill="#fff" stroke="none"/><circle cx="125" cy="66" r="9.500" fill="#fff" stroke="none"/>${auge(76, 67, 7)}${auge(124, 67, 7)}${backen([54, 91], [146, 91])}
-      <path fill="${T}" d="M91 82C94 78 106 78 109 82C109 87 104 90 100 90C96 90 91 87 91 82Z"/>${mund(100, 90)}<path fill="none" d="M92 19C92 11 97 8 101 9M101 18C102 12 107 11 110 13"/>` },
+    foto: [464, 760] },
   { id: "teddy", name: "Teddy", was: "ein Teddybär", ei: ["#ffe6bf", "#a4693a"], ruft: ["Hallo! Ich winke dir schon die ganze Zeit.", "Ich halte dir den Platz warm.", "Du schaffst das, ich hab ein gutes Gefühl.", "Wer hat gewonnen? Egal, komm her!"],
     bild: () => { const f = "#a4693a", h = "#ecca9c"; return `<circle cx="54" cy="36" r="20" fill="${f}"/><circle cx="146" cy="36" r="20" fill="${f}"/><circle cx="54" cy="37" r="10.500" fill="${h}" stroke="none"/><circle cx="146" cy="37" r="10.500" fill="${h}" stroke="none"/>
       <path fill="${f}" d="M62 118C42 122 20 112 10 92C2 74 22 62 34 76C44 90 60 98 78 104Z"/><g fill="${h}" stroke="none"><ellipse cx="21" cy="84" rx="7.500" ry="8.500" transform="rotate(-30 21 84)"/></g>
@@ -96,7 +88,9 @@ export const TIERE = [
       <circle cx="170" cy="150" r="32" fill="#ffe27a" opacity=".45" stroke="none"/><path fill="none" stroke-width="4" d="M158 126C158 112 182 112 182 126"/><path fill="#8b7bd1" d="M154 126H186L182 134H158Z"/><path fill="#fff3b0" d="M158 134H182L186 164H154Z"/><path fill="#8b7bd1" d="M151 164H189V172H151Z"/><path fill="#ffb52e" stroke-width="2.600" d="M170 141C177 148 178 154 175 158C173 161 167 161 165 158C162 154 163 148 170 141Z"/>
       <path fill="${g}" d="M138 124C150 118 164 114 172 114C178 116 178 124 172 126C160 130 150 136 144 140ZM62 128C52 134 46 146 52 152C60 156 68 146 72 138Z"/>`; } }
 ];
-export const tierbild = (t) => gemalt("-4 -4 210 202", t.bild(), `tier ${t.id}`);
+// foto: nach einem Foto vom echten Kuscheltier gezeichnet, so wie Berni, Twi und Polina. Breite und Höhe von bilder/<id>.webp.
+// Der Kopf ragt etwas über das Feld, sonst wäre sie neben den anderen zu klein.
+export const tierbild = (t) => (t.foto ? `<svg class="gemalt tier ${t.id}" viewBox="${t.foto[0] / 2 - 345} 70 690 690" aria-hidden="true"><image href="bilder/${t.id}.webp" width="${t.foto[0]}" height="${t.foto[1]}"/></svg>` : gemalt("-4 -4 210 202", t.bild(), `tier ${t.id}`));
 
 // Das Ei wackelt, bekommt einen Riss, und dann schauen zwei Augen heraus
 export function eibild(stufe, t) {
