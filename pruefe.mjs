@@ -119,9 +119,11 @@ assert.equal(nest([{ ...mitDrachen(3), zeit: Date.UTC(2026, 11, 23, 20) }]).zahl
 assert.equal(nest([mitDrachen(3)]).zahl, 3);
 assert.deepEqual(nest([mitDrachen(3, { berg: 2, ahnen: 1 }), mitDrachen(1, { hoelle: 1 })]).arten, { berg: 2, ahnen: 1, hoelle: 1 });
 for (let da = 0; da <= TIERE.length; da++) for (const n of [0, 1, 4, 8, JE, JE * da, JE * da + 5, 400]) {
-  const x = nest(n ? [mitDrachen(n, { wolke: n })] : [], da);
-  assert(!/undefined|NaN/.test(nestkarte(x) + nestszene(x)), `${da} ${n}`); assert.equal(x.bereit, da < TIERE.length && n >= JE * (da + 1), `${da} ${n}`);
+  const x = nest(n ? [mitDrachen(n, { wolke: n })] : [], TIERE.slice(0, da).map((t) => t.id));
+  assert(!/undefined|NaN/.test(nestkarte(x) + nestszene(x)), `${da} ${n}`); assert.equal(x.bereit, da < TIERE.length && (!da || n >= JE * da), `${da} ${n}`);
 }
+assert.equal(new Set(TIERE.map((t) => t.id)).size, TIERE.length);
+assert.equal(nest([], ["teddy"]).ei.id, "pandoria");
 for (const t of TIERE) { assert(!/undefined|NaN/.test(tierbild(t) + eibild(0, t) + eibild(1, t) + eibild(2, t)), t.id); assert(t.ruft.length > 2 && t.was, t.id); }
 for (const a of Object.keys(ARTEN)) if (a !== "ahnen") for (const st of [3, 4]) assert(!/undefined|NaN/.test(drachenbild(a, st)), a);
 
