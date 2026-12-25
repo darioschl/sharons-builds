@@ -34,7 +34,8 @@ Reine Webseite ohne Bauschritt: ES-Module, CSS und JSON-Dateien mit den Daten.
 | `js/ziele.js` | Herzen, Level, Wochenziele, Sticker, Lob und Tipps, alles ausgerechnet aus `runden.json` |
 | `js/zuhause.js`, `js/figuren.js`, `js/zeichen.js` | Zimmer, Album, Kleiderschrank und alle Zeichnungen |
 | `js/geschenke.js`, `js/jahr.js` | Die zwei Geschenke in Zuhause (gehen am 24. Dezember 2026 um 16 Uhr auf) und „Dein Jahr 2026“ |
-| `js/drache.js` | Twis Ei und der Drache. Zählt Drachen ab dem 24. Dezember 2026, schlüpft bei 25, wächst bei 60, fliegt ab 120 |
+| `js/eier.js` | Twis Nest. Zählt Drachen ab dem 24. Dezember 2026, alle 12 Drachen schlüpft ein Kuscheltier. Ein neues Tier kommt hinten in die Liste `TIERE` |
+| `js/drache.js` | Die Drachenarten aus dem Spiel, für das Nest und die Missionen |
 | `werkzeug/duo.json` | Runden bis zum 23. Dezember 2026, in denen Dario mitgespielt hat. Neue erkennt die Statistik selbst über `DUO` in `seite.yml` |
 | `post.json` | Eine Nachricht an Sharon. Steht bei `text` etwas, liegt Zuhause ein Brief. Achtung: Das Repository ist öffentlich, jeder kann sie lesen. |
 | `werkzeug/wissen_*`, `.github/workflows/wissen.yml` | Holt Fähigkeiten, Items und Preise nach einem Patch neu und baut sie ein |
@@ -88,7 +89,7 @@ Der Dienst nimmt höchstens 60 Fotos und 60 Fragen am Tag an und speichert nicht
 
 ## Ausprobieren
 
-Hinter die Adresse der App `?vorschau` hängen, dann gehen die Geschenke sofort auf. Mit `?vorschau=30` ist das Ei bereit zum Schlüpfen, mit `60` und `120` geht es weiter. Gespeichert wird dabei nichts.
+Hinter die Adresse der App `?vorschau` hängen, dann gehen die Geschenke sofort auf. Mit `?vorschau=8` schauen zwei Augen aus dem Ei, mit `12` schlüpft das erste Tier, mit `36` alle drei nacheinander. Gespeichert wird dabei nichts.
 
 ## Lernpfad und Übungsplatz
 

@@ -10,7 +10,8 @@ import { CHAMPIONS, EIGENE } from "./js/champions.js";
 import { seiten, titel } from "./js/woche.js";
 import { verlauf, rundenSeite } from "./js/runden.js";
 import { rueckblick, jahresseiten } from "./js/jahr.js";
-import { ARTEN, drache, drachenbild, drachenkarte, eibild, STUFEN } from "./js/drache.js";
+import { ARTEN, drachenbild } from "./js/drache.js";
+import { eibild, JE, nest, nestkarte, nestszene, tierbild, TIERE } from "./js/eier.js";
 import * as Z from "./js/ziele.js";
 import { SACHEN, FIGUREN, figur, zeichnung } from "./js/figuren.js";
 import { heft, planbild, sticker as zeichneSticker } from "./js/zeichen.js";
@@ -114,11 +115,15 @@ if (J) {
 assert.equal(rueckblick([]), null);
 // Das Ei zählt erst ab Heiligabend, und Runden ohne Drachenart stören nicht
 const mitDrachen = (n, arten) => ({ ...V.runden[0], abgebrochen: false, zeit: Date.UTC(2026, 11, 25, 12), drachen: n, arten });
-assert.equal(drache([{ ...mitDrachen(3), zeit: Date.UTC(2026, 11, 23, 20) }]).zahl, 0);
-assert.equal(drache([mitDrachen(3)]).zahl, 3);
-assert.equal(drache([mitDrachen(3, { berg: 2, ahnen: 9 }), mitDrachen(1, { hoelle: 1 })]).art, "berg");
-for (const n of [0, ...STUFEN, 400]) assert(!/undefined|NaN/.test(drachenkarte(drache(n ? [mitDrachen(n, { wolke: n })] : []))), String(n));
-for (const a of Object.keys(ARTEN)) if (a !== "ahnen") for (const st of [3, 4, 5]) assert(!/undefined|NaN/.test(drachenbild(a, st) + eibild(st - 3, a)), a);
+assert.equal(nest([{ ...mitDrachen(3), zeit: Date.UTC(2026, 11, 23, 20) }]).zahl, 0);
+assert.equal(nest([mitDrachen(3)]).zahl, 3);
+assert.deepEqual(nest([mitDrachen(3, { berg: 2, ahnen: 1 }), mitDrachen(1, { hoelle: 1 })]).arten, { berg: 2, ahnen: 1, hoelle: 1 });
+for (let da = 0; da <= TIERE.length; da++) for (const n of [0, 1, 4, 8, JE, JE * da, JE * da + 5, 400]) {
+  const x = nest(n ? [mitDrachen(n, { wolke: n })] : [], da);
+  assert(!/undefined|NaN/.test(nestkarte(x) + nestszene(x)), `${da} ${n}`); assert.equal(x.bereit, da < TIERE.length && n >= JE * (da + 1), `${da} ${n}`);
+}
+for (const t of TIERE) { assert(!/undefined|NaN/.test(tierbild(t) + eibild(0, t) + eibild(1, t) + eibild(2, t)), t.id); assert(t.ruft.length > 2 && t.was, t.id); }
+for (const a of Object.keys(ARTEN)) if (a !== "ahnen") for (const st of [3, 4]) assert(!/undefined|NaN/.test(drachenbild(a, st)), a);
 
 // Foto: Wer ist sie, und welches Team ist ihres?
 const fotoTeam = (l) => l.split(" ").map((champion) => ({ champion }));

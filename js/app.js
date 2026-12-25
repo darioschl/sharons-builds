@@ -11,7 +11,7 @@ import { oeffne } from "./blatt.js";
 import { einkaufSeite } from "./einkauf.js";
 import { alsNaechstes, laeuftSeit, lade, schlageAuf, stelleUhr, tafelSchule, tagestipp } from "./schule.js";
 import { fliegt, merkeStufe, oeffneZuhause, sage, streichle, tafelZuhause } from "./zuhause.js";
-import { drache } from "./drache.js";
+import { nest } from "./eier.js";
 import { AUF, ausgepackt, tippeAn } from "./geschenke.js";
 import { starteJahr } from "./jahr.js";
 import * as A from "./ansicht.js";
@@ -289,7 +289,7 @@ $("zuhause").onclick = (e) => {
     if (id === "ei") meldung = [{ titel: "Ein Ei!", text: "Halt es schön warm. Ich glaub, da drin schläft jemand." }];
     male();
   } });
-  if (f && "haustier" in f.dataset && drache(l).bereit) return oeffneZuhause("geburt", { runden, fertig: male });
+  if (f?.dataset.haustier === "ei" && nest(l).bereit) return oeffneZuhause("geburt", { runden, fertig: male });
   if (f) return streichle(f, ruhig, l);
   if (b?.dataset.seite === "jahr") return zeigeJahr();
   if (b) oeffneZuhause(b.dataset.seite, { runden, post, fertig: male });
