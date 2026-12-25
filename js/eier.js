@@ -42,7 +42,15 @@ export const TIERE = [
       <path fill="none" stroke-width="2.800" d="M41 178L44 184M50 179L52 186M182 176L184 180M190 170L194 174"/>
       <circle cx="26" cy="46" r="15" fill="${f}"/><circle cx="86" cy="44" r="15" fill="${f}"/><circle cx="26" cy="47" r="7.500" fill="${h}" stroke="none"/><circle cx="86" cy="45" r="7.500" fill="${h}" stroke="none"/>
       <path fill="${f}" d="M55 34C86 34 104 54 102 82C100 108 82 121 54 121C26 121 8 108 7 82C6 54 24 34 55 34Z"/><ellipse cx="49" cy="97" rx="25" ry="18" fill="${h}"/>${auge(32, 72, 7.5)}${auge(74, 72, 7.5)}${backen([17, 91], [87, 91])}
-      <path fill="${T}" d="M38 87C42 82 56 82 60 87C60 93 54 97 49 97C44 97 38 93 38 87Z"/>${mund(49, 97)}<path fill="none" d="M44 43C47 49 52 50 56 47M58 42C61 48 66 49 70 45"/>`; } }
+      <path fill="${T}" d="M38 87C42 82 56 82 60 87C60 93 54 97 49 97C44 97 38 93 38 87Z"/>${mund(49, 97)}<path fill="none" d="M44 43C47 49 52 50 56 47M58 42C61 48 66 49 70 45"/>`; } },
+  { id: "koalaberni", name: "Koalaberni", was: "ein Koala", ei: ["#ffd9e4", "#8e96a8"], ruft: ["Ich bin gar nicht müde. Gääähn.", "Ich halte mich einfach an dir fest.", "Berni und ich haben fast den gleichen Namen!", "Riecht es hier nach Eukalyptus?"],
+    bild: () => { const f = "#a3abbc", w = "#fffdf8", r = "#ffc2d2"; return `<path fill="${f}" d="M100 96C138 96 150 124 149 152C147 180 128 189 100 189C72 189 53 180 51 152C50 124 62 96 100 96Z"/><path fill="${w}" d="M100 108C124 108 133 128 131 150C129 170 117 179 100 179C83 179 71 170 69 150C67 128 76 108 100 108Z"/>
+      <ellipse cx="60" cy="177" rx="24" ry="20" fill="${f}" transform="rotate(-10 60 177)"/><ellipse cx="140" cy="177" rx="24" ry="20" fill="${f}" transform="rotate(10 140 177)"/>${sohle(59, 178, -10, "#5b6170")}${sohle(141, 178, 10, "#5b6170")}
+      <path fill="${f}" d="M60 114C38 124 38 152 56 158C72 163 88 156 94 146C98 136 88 130 78 134C74 135 72 134 72 130ZM140 114C162 124 162 152 144 158C128 163 112 156 106 146C102 136 112 130 122 134C126 135 128 134 128 130Z"/>
+      <path fill="${f}" d="M58 36C58 14 38 4 24 12C18 8 8 14 10 24C0 28 0 42 8 46C4 56 12 66 22 64C32 74 54 68 58 54ZM142 36C142 14 162 4 176 12C182 8 192 14 190 24C200 28 200 42 192 46C196 56 188 66 178 64C168 74 146 68 142 54Z"/>
+      <path fill="${r}" stroke="none" d="M50 38C48 24 36 18 28 24C18 26 16 40 22 46C24 58 42 60 50 52ZM150 38C152 24 164 18 172 24C182 26 184 40 178 46C176 58 158 60 150 52Z"/>
+      <path fill="${f}" d="M100 18C138 18 157 42 156 72C155 102 132 115 100 115C68 115 45 102 44 72C43 42 62 18 100 18Z"/><path fill="${w}" stroke="none" d="M100 113C80 113 66 107 57 97C68 90 84 92 100 98C116 92 132 90 143 97C134 107 120 113 100 113Z"/>${auge(71, 68, 7.5)}${auge(129, 68, 7.5)}${backen([57, 87], [143, 87])}
+      <path fill="#3b3542" d="M100 52C110 52 115 62 115 74C115 88 109 94 100 94C91 94 85 88 85 74C85 62 90 52 100 52Z"/><path fill="none" stroke="#fff" stroke-width="3.400" d="M93 66C94 61 97 59 100 59"/><path fill="none" d="M91 101C95 106 105 106 109 101M90 26C93 32 97 33 100 30M104 25C107 31 111 32 115 29"/>`; } }
 ];
 export const tierbild = (t) => gemalt("-4 -4 210 202", t.bild(), `tier ${t.id}`);
 
@@ -83,8 +91,8 @@ export function nestNeu(n, zuletzt = 0) {
   return [n.tiere.length ? { titel: "Noch ein Ei!", text: "Schau mal, was Twi gefunden hat." } : null, { titel: "Das Ei wackelt!", text: "Ich glaub, da drin bewegt sich was." }, { titel: "Ein Riss!", text: "Da schauen zwei Augen heraus." }][n.stufe];
 }
 const drachen = (n) => `${n} ${n === 1 ? "Drache" : "Drachen"}`;
-// In der Szene sitzen die drei Neuesten und daneben das Ei
-export const nestszene = (n) => { const l = [...n.tiere.slice(-3).map((t) => `<button type="button" class="haustier" data-haustier="${t.id}" aria-label="${t.name} streicheln">${tierbild(t)}</button>`), n.ei ? `<button type="button" class="haustier s${n.stufe}${n.bereit ? " bereit" : ""}" data-haustier="ei" aria-label="Das Ei streicheln">${eibild(Math.min(2, n.stufe), n.ei)}</button>` : ""].filter(Boolean); return `<div class="haustiere" style="--n:${l.length}">${l.join("")}</div>`; };
+// In der Szene sitzen die Neuesten, höchstens vier mit dem Ei
+export const nestszene = (n) => { const l = [...n.tiere.slice(n.ei ? -3 : -4).map((t) => `<button type="button" class="haustier" data-haustier="${t.id}" aria-label="${t.name} streicheln">${tierbild(t)}</button>`), n.ei ? `<button type="button" class="haustier s${n.stufe}${n.bereit ? " bereit" : ""}" data-haustier="ei" aria-label="Das Ei streicheln">${eibild(Math.min(2, n.stufe), n.ei)}</button>` : ""].filter(Boolean); return `<div class="haustiere" style="--n:${l.length}">${l.join("")}</div>`; };
 export function nestkarte(n, knopf = true) {
   const titel = !n.ei ? "Alle sind geschlüpft" : n.tiere.length ? `Ei Nummer ${n.tiere.length + 1}` : "Twis Ei";
   return `<section class="drachenkarte"><h3>${titel}</h3>${knopf ? '<button type="button" class="pille" data-seite="nest">Twis Nest</button>' : ""}

@@ -89,7 +89,7 @@ Der Dienst nimmt höchstens 60 Fotos und 60 Fragen am Tag an und speichert nicht
 
 ## Ausprobieren
 
-Hinter die Adresse der App `?vorschau` hängen, dann gehen die Geschenke sofort auf. Mit `?vorschau=8` schauen zwei Augen aus dem Ei, mit `12` schlüpft das erste Tier, mit `36` alle drei nacheinander. Gespeichert wird dabei nichts.
+Hinter die Adresse der App `?vorschau` hängen, dann gehen die Geschenke sofort auf. Mit `?vorschau=8` schauen zwei Augen aus dem Ei, mit `12` schlüpft das erste Tier, mit `48` alle vier nacheinander. Gespeichert wird dabei nichts.
 
 ## Lernpfad und Übungsplatz
 
