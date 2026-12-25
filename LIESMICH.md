@@ -19,7 +19,13 @@ Reine Webseite ohne Bauschritt: ES-Module, CSS und JSON-Dateien mit den Daten.
 | `js/ansicht.js`, `js/app.js`, `js/blatt.js`, `stil.css`, `bereiche.css`, `index.html` | Oberfläche und Bedienung |
 | `schule.json`, `js/schule.js`, `js/quiz.js` | Twis Schule: Hefte je Champion, Rundenplan, Gegner-Check, Quiz, Wörterbuch |
 | `lektionen.json`, `js/lernen.js`, `lernen.css` | Twis Lernpfad: 32 Lektionen in fünf Kapiteln mit Bildern und je einer Frage, dazu 24 Situationen für „Was machst du?“ |
-| `js/ueben.js` | Übungsplatz: Letzter Schlag, Zielen, Ausweichen, Kartenblick, Was machst du? |
+| `js/ueben.js` | Übungsplatz: Letzter Schlag, Zielen, Ausweichen, Kartenblick, Was machst du? und die Bunte Runde |
+| `js/kampf.js`, `js/missionen.js`, `js/mission.js` | Missionen: Spielfeld in Echtzeit, neun Szenen in drei Stufen, Zeichnung und Steuerung |
+| `js/kombos.js` | Kombo-Ecke: je Champion fünf Kombos und Rettungen als Clip, zum Mitmachen, allein und als Ernstfall |
+| `momente.json`, `js/echt.js`, `werkzeug/momente.mjs` | Aufgaben aus Sharons eigenen Runden. Bei jeder neuen Runde kommen automatisch neue dazu, nur mit Champions, ohne Namen |
+| `clips.json`, `js/clips.js` | YouTube-Clips mit Anhalten. Jede Szene hat Zeitmarke, Art und Beteiligte. Fällt ein Video weg, einfach den Eintrag löschen |
+| `aufgaben.json`, `js/denkspiele.js`, `js/karte.js` | Reihenfolgen, Suchbilder und Kombo-Videos, dazu Augen stellen, sichere Wege, Blitz merken, Rein oder raus |
+| `js/helfer.js`, `ueben.css` | Gemeinsames für alle Übungen |
 | `js/welle.js`, `js/wellenlabor.js` | Wellen-Labor: rechnet eine Lane mit Minions, Türmen und zwei Spielerinnen aus. Dieselbe Rechnung zeigt auch die kleinen Filme in den Lektionen |
 | `js/szenen.js` | Zeichnet Lane, Karte und Kampffeld für Lektionen und Übungen |
 | `champions.json`, `bilder/champions/`, `bilder/faehigkeiten/` | Fähigkeiten aller Champions auf Deutsch, Porträts und Symbole |

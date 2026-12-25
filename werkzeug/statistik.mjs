@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { CHAMPIONS } from "../js/champions.js";
 import { fasseZusammen } from "./woche.mjs";
+import { momenteAus, normal, waehle } from "./momente.mjs";
 
 const ort = (f) => new URL(`../${f}`, import.meta.url);
 const HOECHSTENS = 1500; // so viele Runden bleiben gespeichert
@@ -21,7 +22,7 @@ const klein = (n) => String(n).toLowerCase().replace(/[^a-z]/g, "");
 const ANDERS = { monkeyking: "Wukong", nunu: "Nunu & Willump", renata: "Renata Glasc" };
 const champion = (n) => ANDERS[klein(n)] || CHAMPIONS.find((c) => klein(c) === klein(n)) || n;
 const warte = (ms) => new Promise((ok) => setTimeout(ok, ms));
-const schreibe = (f, w) => writeFileSync(ort(f), f === "runden.json" ? `{"stand":${JSON.stringify(w.stand)},"runden":[\n${w.runden.map((r) => JSON.stringify(r)).join(",\n")}\n]}\n` : `${JSON.stringify(w, null, 2)}\n`);
+const schreibe = (f, w) => writeFileSync(ort(f), w.runden || w.momente ? `{"stand":${JSON.stringify(w.stand)},"${w.runden ? "runden" : "momente"}":[\n${(w.runden || w.momente).map((r) => JSON.stringify(r)).join(",\n")}\n]}\n` : `${JSON.stringify(w, null, 2)}\n`);
 const MODUS = { 420: "Rangliste", 440: "Flex", 400: "Normal", 430: "Normal", 480: "Normal", 490: "Normal", 700: "Clash" };
 
 async function riot(host, pfad, versuch = 0) {
@@ -76,7 +77,7 @@ export async function hole(alt = [], jetzt = Date.now()) {
   const { puuid } = await riot("europe", `/riot/account/v1/accounts/by-riot-id/${name}/${kuerzel}`);
   // Darios Account ist nur Beigabe. Fehlt er, läuft der Rest trotzdem.
   const duo = DUO.includes("#") ? await riot("europe", `/riot/account/v1/accounts/by-riot-id/${DUO.split("#").map((t) => encodeURIComponent(t.trim())).join("/")}`).then((x) => x.puuid, () => null) : null;
-  const da = new Map(alt.filter((r) => r.nr).map((r) => [r.nr, r])), neu = [];
+  const da = new Map(alt.filter((r) => r.nr).map((r) => [r.nr, r])), neu = [], frisch = [];
   // Die gemeinsamen Runden bis zum 23. Dezember 2026 wurden einmal nachgeschlagen
   for (const [nr, d] of Object.entries(ZUZWEIT)) { const r = da.get(nr); if (r && !r.weg) r.duo ||= d; }
   for (let start = 0; start < HOECHSTENS; start += 100) {
@@ -86,8 +87,16 @@ export async function hole(alt = [], jetzt = Date.now()) {
   }
   for (const [i, id] of neu.entries()) {
     try {
-      const { info } = await riot("europe", `/lol/match/v5/matches/${id}`);
-      da.set(kennung(id), kurz(kennung(id), info, puuid, duo));
+      const { info } = await riot("europe", `/lol/match/v5/matches/${id}`), nr = kennung(id), r = kurz(nr, info, puuid, duo);
+      // Der Verlauf bringt neue Aufgaben für den Übungsplatz und die Drachenarten. Fehlt er, zählt die Runde trotzdem.
+      if (!r.weg && !r.abgebrochen && i < 60) {
+        const verlauf = await riot("europe", `/lol/match/v5/matches/${id}/timeline`).catch((f) => { console.log(`::warning::Verlauf fehlt: ${f.message}`); return null; });
+        if (verlauf) {
+          try { frisch.push(...momenteAus(normal(info, verlauf, puuid), champion).map((m) => ({ ...m, nr }))); } catch (f) { console.log(`::warning::Keine Aufgaben aus dieser Runde: ${f.message}`); }
+          if (r.drachen > 0 && r.zeit >= DRACHEN_AB) r.arten = drachenarten(verlauf, puuid);
+        }
+      }
+      da.set(nr, r);
     } catch (f) {
       if (!i) throw f;
       console.log(`::warning::Nach ${i} von ${neu.length} neuen Runden abgebrochen, der Rest kommt beim nächsten Mal: ${f.message}`);
@@ -109,7 +118,7 @@ export async function hole(alt = [], jetzt = Date.now()) {
   const hoch = e && ["MASTER", "GRANDMASTER", "CHALLENGER"].includes(e.tier);
   const rang = e ? { rang: { rang: hoch ? STUFEN[e.tier] : `${STUFEN[e.tier]} ${STUFE[e.rank]}`, lp: e.leaguePoints, siege: e.wins, niederlagen: e.losses } } : {};
   const runden = [...da.values()].sort((x, y) => (y.zeit || 0) - (x.zeit || 0)).slice(0, HOECHSTENS), echte = runden.filter((r) => !r.weg);
-  return { neu: neu.length, woche: { ...fasseZusammen(echte, jetzt), ...rang }, runden: { stand: new Date(jetzt).toISOString(), runden } };
+  return { neu: neu.length, frisch, woche: { ...fasseZusammen(echte, jetzt), ...rang }, runden: { stand: new Date(jetzt).toISOString(), runden } };
 }
 
 // Bilder zu Items, die noch nicht dabei sind, kommen aus Riots Data Dragon
@@ -129,27 +138,31 @@ export async function holeBilder(runden) {
 }
 
 // Der Stand, der schon online ist. Er ist das Gedächtnis: Was dort steht, muss nicht noch einmal geholt werden.
+const holeDatei = async (f) => { const r = await fetch(`${SEITE.replace(/\/$/, "")}/${f}?${Date.now()}`); if (!r.ok) throw new Error(f); return r.json(); };
 async function online() {
-  const holeDatei = async (f) => { const r = await fetch(`${SEITE.replace(/\/$/, "")}/${f}?${Date.now()}`); if (!r.ok) throw new Error(f); return r.json(); };
   try { const [woche, runden] = await Promise.all([holeDatei("woche.json"), holeDatei("runden.json")]); return { woche, runden }; } catch { return null; }
 }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split(/[\\/]/).pop())) {
   const alt = (SEITE && (await online())) || { woche: JSON.parse(readFileSync(ort("woche.json"), "utf8")), runden: JSON.parse(readFileSync(ort("runden.json"), "utf8")) };
+  // Die Aufgaben aus ihren Runden sammeln sich genauso an
+  const momente = (SEITE && (await holeDatei("momente.json").catch(() => null))) || JSON.parse(readFileSync(ort("momente.json"), "utf8"));
   try {
     if (!RIOT_KEY || !RIOT_ID.includes("#")) throw new Error("RIOT_KEY oder RIOT_ID fehlt");
-    const { woche: w, runden, neu } = await hole(alt.runden.runden);
+    const { woche: w, runden, neu, frisch } = await hole(alt.runden.runden);
     // Der Rang vom Jahresende bleibt für „Dein Jahr 2026“ stehen, auch wenn Riot im Januar alle zurücksetzt
     const fahne = Date.now() < Date.UTC(2026, 11, 31, 23) ? w.rang?.rang : alt.woche.fahne || alt.woche.rang?.rang;
     if (fahne) w.fahne = fahne;
     schreibe("woche.json", w);
     schreibe("runden.json", runden);
+    schreibe("momente.json", { stand: runden.stand, momente: waehle([...frisch, ...momente.momente]) });
+    console.log(`Neue Aufgaben aus ihren Runden: ${frisch.length}`);
     console.log(`Neu: ${neu} Runden. Diese Woche ${w.spiele}, insgesamt ${runden.runden.filter((r) => !r.weg).length}.`);
     console.log(`Item-Bilder nachgeladen: ${await holeBilder(runden.runden).catch(() => 0)}`);
   } catch (f) {
     console.log(`::warning::Statistik nicht neu geholt: ${f.message}`);
     // Dann bleibt der Stand, der schon online ist. Beides muss zusammenpassen, deshalb nur gemeinsam
-    schreibe("woche.json", alt.woche); schreibe("runden.json", alt.runden);
+    schreibe("woche.json", alt.woche); schreibe("runden.json", alt.runden); schreibe("momente.json", momente);
     console.log("Der bisherige Stand bleibt.");
     await holeBilder(alt.runden.runden).catch(() => 0);
   }

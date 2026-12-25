@@ -54,12 +54,14 @@ function lane(roh, ich) {
 
 // ---------- Karte von oben, eure Basis unten links ----------
 const TUERME = [[16, 71], [24, 132], [94, 137], [81, 162], [169, 223], [111, 216]], TUERME2 = [[70, 16], [128, 24], [145, 103], [158, 77], [224, 167], [215, 107]];
-export const kartenGrund = () => `<rect class="wald" width="240" height="240"/>
+// seite 1: Ihr seid oben rechts. Eure Seite ist trotzdem immer blau.
+export const kartenGrund = (seite = 0) => grund(...(seite ? ["rot", "blau"] : ["blau", "rot"]));
+const grund = (unten, oben) => `<rect class="wald" width="240" height="240"/>
   <path class="fluss" d="M30 30C62 66 84 78 104 106S158 160 212 212"/><circle class="fluss2" cx="82" cy="72" r="15"/><circle class="fluss2" cx="159" cy="169" r="15"/>
   <path class="lanes" d="M22 200V40Q22 22 40 22H200M40 218H200Q218 218 218 200V40M46 194L194 46"/>
-  <path class="basis blau" d="M0 240V186A54 54 0 0 1 54 240z"/><path class="basis rot" d="M240 0V54A54 54 0 0 1 186 0z"/>
+  <path class="basis ${unten}" d="M0 240V186A54 54 0 0 1 54 240z"/><path class="basis ${oben}" d="M240 0V54A54 54 0 0 1 186 0z"/>
   <path class="gruen" d="M176 190h16M186 176v13M126 151l9 8M112 90l9 8M48 62v14M62 48h14M200 230h16M230 196v14M10 52v14M52 9h14"/>
-  ${TUERME.map(([x, y]) => `<circle class="t blau" cx="${x}" cy="${y}" r="4.500"/>`).join("")}${TUERME2.map(([x, y]) => `<circle class="t rot" cx="${x}" cy="${y}" r="4.500"/>`).join("")}`;
+  ${TUERME.map(([x, y]) => `<circle class="t ${unten}" cx="${x}" cy="${y}" r="4.500"/>`).join("")}${TUERME2.map(([x, y]) => `<circle class="t ${oben}" cx="${x}" cy="${y}" r="4.500"/>`).join("")}`;
 export const PLAETZE = { drache: [159, 169], baron: [82, 72] };
 function karte(b, ich) {
   const id = `m${++nummer}`, hell = [...(b.hell || []), ...(b.auge || []).map(([x, y]) => [x, y, 24]), ...(b.leute || []).filter((l) => !l[3]).map(([, x, y]) => [x, y, 26])];

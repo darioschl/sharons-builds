@@ -82,7 +82,7 @@
         ["Bevor du weggehst", "Schiebt die Welle erst zusammen nach vorne. Lässt du ihn mit einer Welle am eigenen Turm allein, wird es für ihn eng.", {"lane": {"b": [[78, 3, 3]], "adc": [54, 74], "du": [40, 98], "pf": [[34, 12, "b"]]}}]],
       "frage": ["Dein ADC macht nur den letzten Schlag. Was machst du?", ["Die Minions in Ruhe lassen", "Alles wegzaubern", "Ihm die Kanone klauen"], "Er hält die Welle wahrscheinlich mit Absicht fest."]},
 
-    {"id": "abstand", "kapitel": "lane", "titel": "Der richtige Abstand", "worte": ["abstand", "reichweite", "stehen", "haken", "hook"],
+    {"id": "abstand", "kapitel": "lane", "titel": "Der richtige Abstand", "ueben": "mission:haken", "worte": ["abstand", "reichweite", "stehen", "haken", "hook"],
       "merk": "Außerhalb der gegnerischen Reichweite stehen, gegen Haken hinter Minions, nach dem Zaubern einen Schritt zurück.",
       "karten": [
         ["Jeder hat einen Kreis", "Stell dir um jeden Gegner einen Kreis vor. So weit reicht er. Bleib draußen, bis du selbst etwas machen willst.", {"feld": {"kreis": [[230, 84, 74, "r"]], "leute": [["Draven", 230, 84, 1], ["du", 104, 90]], "t": [[96, 34, "hier bist du sicher"]]}}],
@@ -90,7 +90,7 @@
         ["Gezaubert? Einen Schritt zurück", "Hast du gerade alles benutzt, bist du kurz schwach. Ein paar Sekunden weiter hinten, dann bist du wieder gefährlich.", {"feld": {"leute": [["du", 90, 90], ["Leona", 250, 80, 1]], "pf": [[70, 90, 24, 90, "b"]], "t": [[110, 34, "gleich wieder bereit"]]}}]],
       "frage": ["Wo stehst du gegen Blitzcrank am besten?", ["Hinter deinen Minions", "Vor deinen Minions", "Ganz allein im Fluss"], "Sein Haken bleibt am ersten Minion hängen."]},
 
-    {"id": "tausch", "kapitel": "lane", "titel": "Kurz tauschen", "worte": ["trade", "traden", "tausch", "zuhauen"],
+    {"id": "tausch", "kapitel": "lane", "titel": "Kurz tauschen", "ueben": "kombos", "worte": ["trade", "traden", "tausch", "zuhauen"],
       "merk": "Zuhauen, wenn der Gegner gerade einen Minion holt, dann sofort zurück. Normale Schläge auf Champions machen seine Minions wütend.",
       "karten": [
         ["Zuhauen und wieder weg", "Ein Trade ist ein kurzer Schlagabtausch. Gut war er, wenn der andere mehr Leben verliert als du.", {"feld": {"leute": [["du", 100, 90, 0, 0.8], ["Draven", 220, 84, 1, 0.45]], "pf": [[126, 88, 192, 85, "g"]]}}],
@@ -108,7 +108,7 @@
         ["Sind die anderen schneller?", "Dann geh vorher einen Schritt zurück. Ein paar Sekunden später seid ihr auch so weit.", {"feld": {"leute": [["du", 84, 98], ["adc", 100, 60], ["Draven", 246, 66, 1], ["Leona", 226, 104, 1]], "pf": [[60, 98, 22, 98, "b"], [76, 60, 38, 60, "b"]]}}]],
       "frage": ["Ihr seid unten gerade Level 2, die anderen noch nicht. Was jetzt?", ["Angreifen", "Nach Hause gehen", "Ganz weit zurück"], "Ihr habt zwei Fähigkeiten, sie nur eine."]},
 
-    {"id": "turm", "kapitel": "lane", "titel": "Freund Turm, Feind Turm", "worte": ["turm", "tower", "dive", "platten"],
+    {"id": "turm", "kapitel": "lane", "titel": "Freund Turm, Feind Turm", "ueben": "mission:turm", "worte": ["turm", "tower", "dive", "platten"],
       "merk": "Nie ohne Minions unter den gegnerischen Turm. Wer dort einen Champion haut, wird sofort beschossen, und jeder Schuss tut mehr weh.",
       "karten": [
         ["Minions zuerst", "Der Turm schießt auf Minions, solange welche im Kreis sind. Geh also nie vor ihnen hinein.", {"lane": {"b": [[84, 3, 3]], "du": [58, 90], "pf": [[87, 79, "r", 36, 58]]}}],
@@ -126,7 +126,7 @@
         ["Acht Sekunden in Ruhe", "So lange dauert B. Versteck dich dafür hinter dem Turm oder im Gras. Wirst du getroffen, geht es von vorne los.", {"feld": {"turm": [[0, 200, 104, 0]], "leute": [["du", 128, 100]], "gras": [[104, 96], [150, 116]], "kreis": [[128, 100, 30]], "t": [[128, 40, "8 Sekunden"]]}}]],
       "frage": ["Du hast ganz wenig Leben, und die Gegner kommen näher. Was machst du?", ["Zum Turm laufen und dort B drücken", "Noch schnell einen Minion holen", "Mitten auf der Lane B drücken"], "Am Turm hast du acht Sekunden Ruhe."]},
 
-    {"id": "gank", "kapitel": "lane", "titel": "Der Jungler kommt", "worte": ["gank", "jungler", "besuch"],
+    {"id": "gank", "kapitel": "lane", "titel": "Der Jungler kommt", "ueben": "mission:flucht", "worte": ["gank", "jungler", "besuch"],
       "merk": "Beim eigenen Gank ruhig bleiben und erst festhalten, wenn der Jungler da ist. Fehlt der gegnerische Jungler, nicht weit vorne stehen.",
       "karten": [
         ["Euer Jungler kommt", "Bleib ganz ruhig und tu so, als wäre nichts. Erst wenn er da ist, hältst du den Gegner fest.", {"feld": {"leute": [["du", 90, 104], ["Draven", 200, 92, 1], ["Vi", 270, 30]], "pf": [[250, 44, 222, 72, "b"]], "gras": [[284, 26], [40, 30]]}}],
@@ -134,7 +134,7 @@
         ["Der andere Jungler kommt", "Er ist nicht auf der Karte, und eure Welle ist weit vorne? Dann geh lieber zurück. Ein Auge im Fluss verrät ihn früh genug.", {"karte": {"dunkel": 1, "leute": [["du", 206, 206, 0], ["adc", 192, 218, 0], ["Warwick", 178, 178, 1]], "auge": [[182, 180]], "wege": [[178, 160, 178, 168, "r"]], "t": [[120, 150, "erwischt!"]]}}]],
       "frage": ["Eure Welle ist ganz vorne, und der gegnerische Jungler ist nirgends zu sehen. Was machst du?", ["Näher an euren Turm gehen", "Noch weiter nach vorne", "Stehen bleiben und zaubern"], "Vielleicht ist er schon auf dem Weg zu euch."]},
 
-    {"id": "hinten", "kapitel": "lane", "titel": "Wenn es nicht läuft", "worte": ["verlieren", "hinten liegen", "feed", "sterbe", "schlecht"],
+    {"id": "hinten", "kapitel": "lane", "titel": "Wenn es nicht läuft", "ueben": "sicher", "worte": ["verlieren", "hinten liegen", "feed", "sterbe", "schlecht"],
       "merk": "Liegt man hinten: am Turm bleiben, sichere Minions holen, nicht nochmal sterben und dem Stärksten im Team helfen.",
       "karten": [
         ["Kein Stress", "Jede verliert mal eine Lane, auch die Profis. Ihr seid fünf, und bei einem läuft es bestimmt gut.", {"trio": ["twi", "berni", "polina"]}],
@@ -150,7 +150,7 @@
         ["Ganz leicht zu stellen", "Drück die 4 und klick ins Gras. Als Support bekommst du bald noch mehr Augen aus deinem Support-Item. Zu Hause füllen sie sich wieder auf.", {"feld": {"leute": [["du", 110, 104]], "gras": [[214, 78], [236, 88], [200, 92]], "auge": [[218, 78]], "pf": [[134, 98, 190, 84, "b"]]}}]],
       "frage": ["Was macht ein Auge?", ["Es zeigt, was in der Nähe passiert", "Es heilt dich", "Es schießt auf Gegner"], "Und alle in deinem Team sehen es mit."]},
 
-    {"id": "orte", "kapitel": "augen", "titel": "Wo Augen hingehören", "worte": ["wo auge", "augen stellen", "warden", "plätze"],
+    {"id": "orte", "kapitel": "augen", "titel": "Wo Augen hingehören", "ueben": "augen", "worte": ["wo auge", "augen stellen", "warden", "plätze"],
       "merk": "Auf der Lane: Gras und Fluss. Liegt ihr vorne, Augen im gegnerischen Wald, liegt ihr hinten, im eigenen.",
       "karten": [
         ["Auf der unteren Lane", "Der Fluss und das Gras neben der Lane sind am wichtigsten. Von dort kommen Besucher. Spielst du oben rechts, ist alles gespiegelt.", {"karte": {"auge": [[182, 182], [204, 228]], "leute": [["du", 184, 214, 0], ["adc", 168, 222, 0]]}}],
@@ -167,7 +167,7 @@
         ["Immer eins dabei", "Kauf bei jedem Einkauf eins. Ist deine Support-Aufgabe geschafft, kosten sie nur noch 40 Gold und haben einen eigenen Platz.", {"trio": ["polina", "berni"]}]],
       "frage": ["Was macht ein Kontroll-Auge mit gegnerischen Augen daneben?", ["Es schaltet sie aus", "Gar nichts", "Es macht sie stärker"], "Die Gegner sehen dort nichts mehr, bis es kaputt ist."]},
 
-    {"id": "drachenaugen", "kapitel": "augen", "titel": "Augen am Drachen", "worte": ["drache augen", "drachen warden", "linse"],
+    {"id": "drachenaugen", "kapitel": "augen", "titel": "Augen am Drachen", "ueben": "augen", "worte": ["drache augen", "drachen warden", "linse"],
       "merk": "Eine Minute vor dem Drachen Augen in Grube, Fluss und Zugang stellen, gegnerische Augen mit roter Linse oder Kontroll-Auge entfernen.",
       "karten": [
         ["Eine Minute vorher", "Stell die Augen auf, bevor der Drache kommt. Später stehen dort schon die Gegner.", {"karte": {"drache": 1, "leute": [["du", 146, 190, 0], ["adc", 132, 204, 0]], "wege": [[150, 200, 156, 190, "b"]], "t": [[70, 40, "noch 1 Minute"]]}}],
@@ -183,7 +183,7 @@
         ["Viele auf einer Seite", "Vier Gegner sind oben? Dann ist unten frei. Holt euch schnell den Drachen oder einen Turm.", {"karte": {"leute": [["Darius", 34, 40, 1], ["Lux", 62, 34, 1], ["Warwick", 76, 66, 1], ["Leona", 46, 66, 1]], "drache": 1, "t": [[150, 214, "hier ist frei"]]}}]],
       "frage": ["Vier Gegner sind oben zu sehen. Was macht ihr?", ["Unten den Drachen oder einen Turm holen", "In der Basis warten", "Einzeln nach oben laufen"], "Sie brauchen zu lange, um euch zu stören."]},
 
-    {"id": "drache", "kapitel": "ziele", "titel": "Rechtzeitig zum Drachen", "worte": ["drache", "dragon", "drachen", "seele"],
+    {"id": "drache", "kapitel": "ziele", "titel": "Rechtzeitig zum Drachen", "ueben": "mission:drache", "worte": ["drache", "dragon", "drachen", "seele"],
       "merk": "Der Drache kommt bei 5:00 und dann fünf Minuten nach jedem besiegten. 30 bis 40 Sekunden vorher zusammen da sein.",
       "karten": [
         ["Denk früh daran", "Der erste kommt bei 5:00. Danach dauert es immer fünf Minuten, nachdem einer besiegt wurde.", {"karte": {"drache": 1, "t": [[160, 206, "5:00, dann alle 5 Minuten"]]}}],
@@ -192,7 +192,7 @@
         ["Nicht um jeden Preis", "Ihr seid nur drei und sie fünf? Dann schenkt ihnen den Drachen und holt euch dafür oben einen Turm.", {"karte": {"drache": 1, "leute": [["Draven", 176, 150, 1], ["Leona", 182, 168, 1], ["Lux", 150, 146, 1], ["Zed", 166, 134, 1], ["Warwick", 192, 154, 1], ["du", 36, 34, 0], ["adc", 20, 50, 0]], "wege": [[48, 26, 62, 20, "b"]]}}]],
       "frage": ["Der Drache kommt in einer Minute. Was macht ihr zuerst?", ["Die Welle schieben und dann hinlaufen", "Bis zur letzten Sekunde weiterspielen", "Alle nach oben gehen"], "So sind die Gegner beschäftigt, und ihr seid zuerst da."]},
 
-    {"id": "roam", "kapitel": "ziele", "titel": "Woanders helfen", "worte": ["roam", "roamen", "helfen gehen", "mitte helfen"],
+    {"id": "roam", "kapitel": "ziele", "titel": "Woanders helfen", "ueben": "echt:knall", "worte": ["roam", "roamen", "helfen gehen", "mitte helfen"],
       "merk": "Roamen, wenn die eigene Welle am gegnerischen Turm ist. Klappt es nicht schnell, wieder zurück.",
       "karten": [
         ["Erst die Welle wegschieben", "Roamen heißt: kurz die Lane verlassen und woanders helfen. Der richtige Moment ist, wenn eure Welle am gegnerischen Turm ist.", {"karte": {"leute": [["adc", 214, 190, 0], ["du", 160, 186, 0], ["Ahri", 114, 134, 0], ["Lux", 134, 112, 1]], "wege": [[150, 174, 128, 146, "b"]]}}],
@@ -200,7 +200,7 @@
         ["Nicht zu lange bleiben", "Klappt es nicht gleich, geh wieder zurück. Dein ADC ist in der Zeit allein gegen zwei.", {"lane": {"b": [[24, 3, 0]], "r": [[32, 3, 4]], "adc": [8, 92], "g": [52, 70], "gs": [56, 104], "t": [[44, 134, "Kommst du bald wieder?"]]}}]],
       "frage": ["Wann ist ein guter Moment zum Roamen?", ["Wenn eure Welle am gegnerischen Turm ist", "Wenn euer Turm angegriffen wird", "Wenn dein ADC kaum Leben hat"], "Dann passiert auf deiner Lane kurz nichts Schlimmes."]},
 
-    {"id": "gewonnen", "kapitel": "ziele", "titel": "Kampf gewonnen! Und jetzt?", "worte": ["nach dem kampf", "gewonnen", "was jetzt"],
+    {"id": "gewonnen", "kapitel": "ziele", "titel": "Kampf gewonnen! Und jetzt?", "ueben": "folge", "worte": ["nach dem kampf", "gewonnen", "was jetzt"],
       "merk": "Nach einem gewonnenen Kampf sofort das nächste große Ding holen: Baron oder Drache, sonst Turm, danach heim und einkaufen.",
       "karten": [
         ["Sofort etwas holen", "Besiegte Gegner kommen bald wieder. Nutzt die Zeit für etwas, das bleibt: einen Turm oder einen Drachen.", {"feld": {"turm": [[1, 252, 104, 0]], "leute": [["du", 80, 104], ["adc", 104, 70], ["Vi", 140, 96]], "pf": [[164, 92, 224, 84, "b"]], "t": [[160, 28, "Jetzt schnell!"]]}}],
@@ -216,7 +216,7 @@
         ["Danach zusammenbleiben", "Lauft gemeinsam mit den starken Minions auf die Türme. Allein bringt euch der Baron fast nichts.", {"lane": {"b": [[78, 3, 3, 1]], "du": [44, 104], "adc": [52, 72], "jg": [60, 96], "pf": [[62, 74, "b", 60]]}}]],
       "frage": ["Wann fangt ihr mit dem Baron an?", ["Wenn zwei Gegner besiegt sind", "Wenn alle fünf Gegner fehlen", "Sobald jemand Lust hat"], "Fehlen alle fünf, stehen sie vielleicht schon daneben."]},
 
-    {"id": "zusammen", "kapitel": "ziele", "titel": "Nach der Lane", "worte": ["nach der lane", "midgame", "mid game", "gruppieren", "wohin"],
+    {"id": "zusammen", "kapitel": "ziele", "titel": "Nach der Lane", "ueben": "mission:schnapp", "worte": ["nach der lane", "midgame", "mid game", "gruppieren", "wohin"],
       "merk": "Nach der Lane-Phase mit dem Stärksten mitlaufen, die Mitte im Blick behalten und an der Seite nur stehen, wenn man die Gegner sieht.",
       "karten": [
         ["Alle fangen an zu wandern", "Fallen die ersten Türme, bleibt keiner mehr auf seiner Lane. Als Support gehst du mit dem Stärksten mit.", {"karte": {"leute": [["du", 118, 142, 0], ["adc", 106, 134, 0], ["Vi", 130, 156, 0]], "wege": [[190, 214, 140, 176, "b"]]}}],
@@ -240,7 +240,7 @@
         ["Blitz ist für die großen Sachen", "Er ist nur alle fünf Minuten da. Heb ihn für Fähigkeiten auf, die dich wirklich umhauen, zum Beispiel für einen Haken.", {"feld": {"leute": [["Blitzcrank", 276, 84, 1], ["du", 100, 128]], "pf": [[250, 84, 122, 84, "r"], [100, 66, 100, 98, "g"]], "t": [[56, 60, "Blitz!"]]}}]],
       "frage": ["Ein Schuss kommt genau auf dich zu. Wohin läufst du?", ["Zur Seite", "Gerade nach hinten", "Auf den Gegner zu"], "Ein kleiner Schritt zur Seite, und er fliegt vorbei."]},
 
-    {"id": "platz", "kapitel": "kampf", "titel": "Wo stehst du im Kampf?", "worte": ["teamkampf", "teamfight", "position", "wo stehen"],
+    {"id": "platz", "kapitel": "kampf", "titel": "Wo stehst du im Kampf?", "ueben": "mission:kampf", "worte": ["teamkampf", "teamfight", "position", "wo stehen"],
       "merk": "Neeko, Vex und Morgana stehen hinter den Tanks oder kommen von der Seite. Amumu geht vorne rein.",
       "karten": [
         ["Vorne und hinten", "Wer viel aushält, steht vorne. Wer viel Schaden macht, steht hinten. So kommen die Gegner nicht an die Wichtigen heran.", {"feld": {"leute": [["Garen", 176, 78], ["Vi", 170, 116], ["adc", 70, 70], ["du", 84, 112], ["Leona", 254, 92, 1]], "t": [[172, 32, "vorne"], [72, 32, "hinten"]]}}],
@@ -248,7 +248,7 @@
         ["Amumu", "Du bist der Tank, also darfst du als Erste rein. Schau vorher kurz, ob dein Team wirklich hinter dir ist.", {"feld": {"leute": [["Amumu", 172, 92], ["adc", 88, 66], ["Ahri", 76, 112], ["Draven", 252, 78, 1], ["Lux", 262, 116, 1]], "pf": [[198, 92, 226, 92, "b"]]}}]],
       "frage": ["Du spielst Neeko, und der Kampf geht los. Wo bist du?", ["Hinter den Tanks oder an der Seite", "Ganz vorne", "Weit weg im Wald"], "Dein Auftritt kommt, wenn alle abgelenkt sind."]},
 
-    {"id": "wen", "kapitel": "kampf", "titel": "Auf wen hauen wir?", "worte": ["fokus", "focus", "ziel", "wen angreifen"],
+    {"id": "wen", "kapitel": "kampf", "titel": "Auf wen hauen wir?", "ueben": "rein", "worte": ["fokus", "focus", "ziel", "wen angreifen"],
       "merk": "Den angreifen, den man sicher erreicht, und zwar alle zusammen denselben. Nicht hinterherlaufen.",
       "karten": [
         ["Den, den ihr erreicht", "Am liebsten den ADC oder Magier. Aber nur, wenn ihr hinkommt. Sonst nehmt den, der direkt vor euch steht.", {"feld": {"leute": [["du", 70, 104], ["adc", 60, 62], ["Leona", 176, 86, 1], ["Draven", 272, 70, 1]], "pf": [[96, 100, 148, 90, "g"], [86, 66, 148, 80, "g"]]}}],
@@ -256,7 +256,7 @@
         ["Nicht hinterherlaufen", "Ist jemand mit wenig Leben entwischt, lass ihn. Im dunklen Wald warten oft seine Freunde.", {"karte": {"dunkel": 1, "leute": [["du", 140, 130, 0], ["Draven", 158, 114, 1]], "wege": [[164, 106, 184, 88, "r"]], "t": [[180, 58, "lieber nicht"]]}}]],
       "frage": ["Der gegnerische ADC steht weit hinten, Leona direkt vor euch. Wen haut ihr?", ["Leona, und zwar alle zusammen", "Den ADC, egal wie", "Jeder jemand anderen"], "Der weite Weg nach hinten kostet euch den Kampf."]},
 
-    {"id": "peel", "kapitel": "kampf", "titel": "Deinen ADC beschützen", "worte": ["peel", "beschützen", "adc schützen", "schild"],
+    {"id": "peel", "kapitel": "kampf", "titel": "Deinen ADC beschützen", "ueben": "mission:rette", "worte": ["peel", "beschützen", "adc schützen", "schild"],
       "merk": "Festhalten für den aufheben, der auf den ADC springt. Morganas Schild kurz vor der wichtigen Fähigkeit geben.",
       "karten": [
         ["Wer springt auf ihn?", "Schau vor dem Kampf, wer im anderen Team gern springt. Auf den passt du besonders auf.", {"feld": {"leute": [["adc", 70, 92], ["du", 108, 114], ["Zed", 246, 66, 1]], "pf": [[222, 70, 96, 86, "r"]]}}],
@@ -264,7 +264,7 @@
         ["Schilde kurz vorher", "Morganas Schild hält nur ein paar Sekunden. Gib ihn genau dann, wenn der Haken oder die Betäubung kommt.", {"feld": {"leute": [["adc", 100, 86], ["Morgana", 60, 118], ["Thresh", 262, 78, 1]], "schild": [[100, 86]], "pf": [[236, 79, 140, 84, "r"]]}}]],
       "frage": ["Zed springt auf deinen ADC. Was machst du mit deinem Festhalten?", ["Sofort auf Zed", "Aufheben für später", "Auf einen anderen Gegner"], "Genau dafür hast du es aufgehoben."]},
 
-    {"id": "warten", "kapitel": "kampf", "titel": "Kurz warten lohnt sich", "worte": ["warten", "wann kämpfen", "kampf anfangen", "engage"],
+    {"id": "warten", "kapitel": "kampf", "titel": "Kurz warten lohnt sich", "ueben": "mission:ult", "worte": ["warten", "wann kämpfen", "kampf anfangen", "engage"],
       "merk": "Vor dem Kampf: Köpfe zählen, Ult prüfen, und nach einer verfehlten großen Fähigkeit der Gegner angreifen.",
       "karten": [
         ["Köpfe zählen", "Fünf gegen vier ist super. Vier gegen fünf ist fast immer verloren. Zähl kurz, bevor es losgeht.", {"feld": {"leute": [["du", 80, 116], ["adc", 60, 62], ["Vi", 118, 86], ["Leona", 216, 74, 1], ["Draven", 258, 104, 1]], "t": [[86, 26, "drei"], [238, 26, "zwei"]]}}],

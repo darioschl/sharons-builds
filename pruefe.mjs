@@ -18,6 +18,12 @@ import { kaufe, nachKauf } from "./js/einkauf.js";
 import { szene } from "./js/szenen.js";
 import { schritt, amTurm } from "./js/welle.js";
 import { AUFGABEN, neueAufgabe, stelleAuf } from "./js/wellenlabor.js";
+import { KIT, WER, schritt as rechne } from "./js/kampf.js";
+import { MISSIONEN, bauWelt } from "./js/missionen.js";
+// Diese Teile brauchen eine Seite. Zum Prüfen reicht eine leere Attrappe.
+const attrappe = { addEventListener() {}, querySelector: () => ({}), dataset: {} };
+globalThis.document ??= { getElementById: () => attrappe, addEventListener() {}, createElement: () => ({}) }; globalThis.localStorage ??= { getItem: () => null, setItem() {} };
+const { KOMBOS, bauKombo, pruefer, regie } = await import("./js/kombos.js"), { ART, REIHEN } = await import("./js/echt.js"), { DENKEN, reinRunde, sicherRunde } = await import("./js/denkspiele.js"), { clipFrage } = await import("./js/clips.js");
 
 const lies = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url), "utf8"));
 const D = lies("daten.json"), P = lies("spieler.json"), L = erzeugeLogik(D);
@@ -190,7 +196,7 @@ assert.equal(new Set(U.lektionen.map((l) => l.id)).size, U.lektionen.length);
 for (const l of U.lektionen) {
   assert(U.kapitel.some((k) => k.id === l.kapitel) && l.titel && l.merk && l.worte.length, l.id);
   assert(l.karten.length >= 3 && l.karten.length <= 4, `${l.id}: ${l.karten.length} Karten`);
-  assert(!l.ueben || ["letzter", "zielen", "ausweichen", "karte"].includes(l.ueben) || AUFGABEN[l.ueben.replace("wellen:", "")], `${l.id}: Übung ${l.ueben}`);
+  assert(!l.ueben || ["letzter", "zielen", "ausweichen", "karte", "kombos"].includes(l.ueben) || AUFGABEN[l.ueben.replace("wellen:", "")] || DENKEN[l.ueben] || MISSIONEN[l.ueben.replace("mission:", "")] || REIHEN[l.ueben.replace("echt:", "")], `${l.id}: Übung ${l.ueben}`);
   for (const [t, x, b] of l.karten) { const bild = szene(b, "Morgana"); assert(t && x && bild, `${l.id}: ${t}`); heil(bild, `${l.id}: ${t}`); }
   const [f, a, d] = l.frage; assert(f && d && a.length === 3 && new Set(a).size === 3, l.id);
 }
@@ -205,6 +211,33 @@ for (const saat of [7, 99, 1234, 5, 31]) {
   assert(spiele("slow", saat, "fern") === 3 && ["last", "alles", "nichts"].every((t) => spiele("slow", saat, t) < 2), `Slow Push ${saat}`);
   assert(spiele("heim", saat, "alles") >= 2 && spiele("zurueck", saat, "last") === 3 && spiele("zurueck", saat, "alles") === 0, `Heim und zurück ${saat}`);
 }
+
+// ---------- Missionen, Kombos, eigene Runden, Clips ----------
+const T2 = lies("aufgaben.json"), MO = lies("momente.json"), CL = lies("clips.json"), wuerfel = (n) => () => (n = (n * 16807) % 2147483647) / 2147483647;
+for (const f of ["aufgaben.json", "momente.json", "clips.json", "ueben.css"]) assert(da(f) && sw2.includes(`"${f}"`), f);
+for (const f of readdirSync(new URL("js", import.meta.url))) assert(sw2.includes(`"js/${f}"`), `js/${f} fehlt in sw.js`);
+for (const c of Object.keys(KIT)) assert(KOMBOS[c]?.length === 5 && KOMBOS[c].filter((k) => k.retten).length >= 1, `Kombos: ${c}`);
+for (const n of Object.keys(WER)) assert(CHAMPIONS.includes(n) && da(`bilder/champions/${n.toLowerCase().replace(/[^a-z]/g, "")}.webp`), n);
+for (const [id, m] of Object.entries(MISSIONEN)) for (const stufe of [1, 2, 3]) {
+  assert(m.titel && m.ziel && m.tipp.alle && m.noetig <= m.runden, id);
+  let geschafft = 0;
+  for (let n = 1; n <= 6; n++) { const w = bauWelt(id, ["Neeko", "Vex", "Amumu", "Morgana"][n % 4], stufe, wuerfel(n * 977 + stufe)); let e = null; while (!e && w.t < 80) { rechne(w, 1 / 30); e = m.laeuft(w, 1 / 30); m.zeig(w); } assert(e?.text, `${id} ${stufe} hört nicht auf`); assert(w.leute.every((x) => Number.isFinite(x.x + x.y + x.leben)), id); geschafft += e.gut; }
+  if (stufe > 1) assert(geschafft < 6, `${id} ${stufe}: geht auch ohne etwas zu tun`);
+}
+// Jeder Kombo-Clip zeigt die ganze Kombo, und jede Fähigkeit trifft
+for (const [c, l] of Object.entries(KOMBOS)) for (const k of l) for (const n of [3, 71, 4021]) {
+  const w = bauKombo(c, k, "film", wuerfel(n)), r = regie(k), p2 = pruefer(c, k); let e = null;
+  for (let i = 0; i < 60 * 40 && !e; i++) { const d = r(w, 1 / 60, () => {}); if (d) rechne(w, d / 60); e = p2.laeuft(w, d / 60); }
+  assert(e?.gut, `Kombo ${c} ${k.id}: ${e?.text || "läuft nicht durch"}`);
+}
+assert(MO.momente.length >= 60 && !/puuid|summoner|riotId|#/i.test(JSON.stringify(MO)));
+for (const m of MO.momente) { assert(["jagd", "knall", "kampf", "ziel", "spur", "fang", "tab"].includes(m.a) && /^\d{4}-\d\d-\d\d$/.test(m.tag) && CHAMPIONS.includes(m.c), JSON.stringify(m).slice(0, 80)); const bild = ART[m.a](m).html(); heil(bild, `${m.a} ${m.t}`); for (const x of [...(m.w || []), ...(m.g || [])]) assert(CHAMPIONS.includes(x[0]), x[0]); }
+for (const [f, l, d] of T2.folge) assert(f && d && l.length === 4 && new Set(l).size === 4, f);
+for (const [f, b, l, d] of T2.fehler) { heil(szene(b, "Vex"), f); assert(l.length && d && l.every((x) => x.length === 4), f); }
+for (const v of CL) { assert(/^[\w-]{11}$/.test(v.id) && [...v.blau, ...v.rot].every((n) => CHAMPIONS.includes(n)), v.id); for (const s of v.szenen) for (const i of [0, 1, 2]) { const q = clipFrage(v, s, i); assert(q.wahl.filter((x) => x[1]).length === 1 && new Set(q.wahl.map((x) => x[0])).size === q.wahl.length && q.wahl.length > 1 && !/undefined/.test(JSON.stringify(q)), `${v.id} ${s}`); } }
+for (const [c, l] of Object.entries(T2.videos)) { assert(KIT[c], c); for (const v of l) assert(/^[\w-]{11}$/.test(v.id) && v.bis > v.von && v.titel && v.kanal, c); }
+for (let i = 0; i < 60; i++) { const a = sicherRunde(), b = reinRunde(); assert(a && a.orte.some((o) => o.sicher) && a.orte.some((o) => !o.sicher)); assert(b.warum && b.sie.length); }
+assert(!/Zhonya/i.test(JSON.stringify([T2, CL])));
 
 // ---------- Einkaufen ----------
 for (const [n, id] of Object.entries(X.builds)) {

@@ -359,6 +359,7 @@ mark{background:var(--k);color:var(--t)}
 @media(min-width:900px){
   .schule{max-width:760px}
   .schule .hefte:not(.drei){grid-template-columns:repeat(4,minmax(0,1fr))}
+  .schule .hefte .heft.breit[data-seite=quiz]{grid-column:span 2}
   .heft{min-height:170px}
   .zuhause{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:20px 30px;max-width:1040px}
   .szene{grid-column:1;grid-row:1/3;margin:0;height:auto;aspect-ratio:4/3;border-radius:34px 34px 0 0}

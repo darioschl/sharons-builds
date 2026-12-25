@@ -5,48 +5,66 @@ import { portraet } from "./bilder.js";
 import { heft, zeichen } from "./zeichen.js";
 import { szene, minion, kopf, kartenGrund, auge } from "./szenen.js";
 import { AUFGABEN, KNOEPFE, buehne, kommentar, laufe, neueAufgabe, stelleAuf } from "./wellenlabor.js";
-import { merkeSterne, sterne, sternzeile } from "./lernen.js";
+import { sterne, sternzeile } from "./lernen.js";
+import { ergebnis, misch, punkte, serie, suche, takt, vorher, zufall } from "./helfer.js";
+import { missionsAufgabe, missionsListe, missionsSeite, missionsSterne } from "./mission.js";
+import { echteAufgabe, echteListe, echteReihe, echteSterne } from "./echt.js";
+import { DENKEN, denkAufgabe, denkReihe } from "./denkspiele.js";
+import { clipAufgabe, clipReihe } from "./clips.js";
+import { komboEcke, komboSterne } from "./kombos.js";
 import { oeffne, neu, inhaltVon } from "./blatt.js";
 
-const misch = (l) => { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const zufall = (a, b) => a + Math.random() * (b - a), suche = (s) => inhaltVon().querySelector(s);
 // Welche Fähigkeit geübt wird. durch: fliegt durch Minions durch
 const SCHUSS = { Neeko: ["e", true], Vex: ["q", true], Amumu: ["q", false], Morgana: ["q", false] };
-export const UEBUNGEN = [
-  ["wellen", "Wellen-Labor", "Freeze und Co. selbst machen", "minze", "blatt"], ["letzter", "Letzter Schlag", "Tipp im richtigen Moment", "butter", "blitz"],
-  ["zielen", "Zielen", "Triff den, der wegläuft", "beere", "stern"], ["ausweichen", "Ausweichen", "Lass alles vorbeifliegen", "pfirsich", "fluegel"],
-  ["karte", "Kartenblick", "Wer hat da gefehlt?", "lila", "auge"], ["lagen", "Was machst du?", "Echte Situationen aus der Runde", "eis", "herz"]
+// [id, Titel, Text, Farbe, Zeichen]. Mit Text gibt es ein großes Heft, ohne ein kleines
+export const GRUPPEN = [
+  ["Selbst spielen", [["kombos", "Kombo-Ecke", "Clip anschauen, mitmachen", "lila", "stern"], ["missionen", "Missionen", "Steuere deinen Champion", "beere", "krone"], ["wellen", "Wellen-Labor", "", "minze", "blatt"], ["zielen", "Zielen", "", "eis", "stern"], ["ausweichen", "Auswei\u00adchen", "", "pfirsich", "fluegel"], ["letzter", "Letzter Schlag", "", "butter", "blitz"]]],
+  ["Echte Runden", [["echt", "Aus deinen Runden", "Das ist dir passiert", "eis", "uhr"], ["clips", "Clips", "Was passiert gleich?", "beere", "auge"]]],
+  ["Karte und Kopf", [["augen", "Augen stellen", "", "lila", "auge"], ["sicher", "Wo ist es sicher?", "", "minze", "herz"], ["rein", "Rein oder raus?", "", "beere", "blitz"], ["blitz", "Blitz merken", "", "butter", "uhr"], ["karte", "Karten\u00adblick", "", "eis", "auge"], ["lagen", "Was machst du?", "", "pfirsich", "herz"], ["folge", "Was kommt zuerst?", "", "minze", "blatt"], ["fehler", "Finde die Fehler", "", "butter", "krone"]]]
 ];
-export const alleSterne = () => [...Object.keys(AUFGABEN).filter((a) => a !== "frei").map((a) => `wellen:${a}`), ...UEBUNGEN.slice(1).map(([id]) => id)];
+export const UEBUNGEN = GRUPPEN.flatMap(([, l]) => l);
+const wellen = () => Object.keys(AUFGABEN).filter((a) => a !== "frei").map((a) => `wellen:${a}`), MEHR = { wellen, missionen: missionsSterne, echt: echteSterne, kombos: () => [...komboSterne(), "kombo"] };
+export const alleSterne = () => ["bunt", ...UEBUNGEN.flatMap(([id]) => MEHR[id]?.() || [id])];
 export const sterneGesamt = () => alleSterne().reduce((n, id) => n + sterne(id), 0);
-const wellenSterne = () => Math.floor(Object.keys(AUFGABEN).filter((a) => a !== "frei").reduce((n, a) => n + sterne(`wellen:${a}`), 0) / 4);
+const fuer = (id) => { const l = MEHR[id]?.() || [id]; return Math.floor(l.reduce((n, x) => n + sterne(x), 0) / l.length); };
 
 export function uebungsSeite(p) {
+  const gibts = ([id]) => (id !== "echt" || p.M) && (id !== "clips" || p.C);
   return { titel: "Übungsplatz", farbe: "pfirsich", zu: () => p.fertig?.(),
     male: () => `<div class="merke">${figur("berni")}<p><b>Hier darfst du alles falsch machen</b>Für jeden neuen Stern gibt es fünf Herzen. Du hast schon ${sterneGesamt()} von ${alleSterne().length * 3}.</p></div>
-      <div class="hefte uebungen">${UEBUNGEN.map(([id, titel, text, farbe, z]) => heft({ id: `ueben:${id}`, titel, text, farbe, bild: `${zeichen(z)}${sternzeile(id === "wellen" ? wellenSterne() : sterne(id))}` })).join("")}</div>`,
+      <button type="button" class="heft pfad bunt" data-seite="ueben:bunt" data-c="lila"><span class="h-bild">${["krone", "auge", "blitz", "uhr", "stern"].map((z) => zeichen(z)).join("")}</span><span class="h-schild"><b>Bunte Runde</b><small>Acht Aufgaben, jedes Mal andere</small>${sternzeile(sterne("bunt"))}</span></button>
+      ${GRUPPEN.map(([g, l]) => `<h3>${g}</h3><div class="hefte uebungen">${l.filter(gibts).map(([id, titel, text, farbe, z]) => (text ? heft({ id: `ueben:${id}`, titel, text, farbe, bild: `${zeichen(z)}${sternzeile(fuer(id))}` }) : `<button type="button" class="heft klein" data-seite="ueben:${id}" data-c="${farbe}"><span class="h-bild">${zeichen(z)}</span><span class="h-schild"><b>${titel}</b>${sternzeile(fuer(id))}</span></button>`)).join("")}</div>`).join("")}`,
     klick: (b) => { if (b?.dataset.seite) starte(p, b.dataset.seite.slice(6)); } };
 }
 export function starte(p, id) {
+  const zurueck = () => oeffne(uebungsSeite(p));
+  if (id === "bunt") return oeffne(bunteRunde(p, zurueck));
+  if (id === "kombos" || id.startsWith("kombos:")) return oeffne(komboEcke(p, id.slice(7), zurueck));
+  if (id === "missionen") return oeffne(missionsListe(p, zurueck));
+  if (id.startsWith("mission:")) return oeffne(missionsSeite(p, id.slice(8), zurueck));
+  if (id === "echt" && p.M) return oeffne(echteListe(p, zurueck));
+  if (id.startsWith("echt:") && p.M) return oeffne(echteReihe(p, id.slice(5), zurueck));
+  if (id === "clips" && p.C) return oeffne(clipReihe(p, zurueck));
+  if (DENKEN[id] && (p.A || !["folge", "fehler", "sicher"].includes(id))) return oeffne(denkReihe(p, id, zurueck));
   if (id === "wellen") return oeffne(laborListe(p));
   if (id.startsWith("wellen:")) return oeffne(labor(p, id.slice(7)));
-  return oeffne({ letzter, zielen: (q) => schussfeld(q, false), ausweichen: (q) => schussfeld(q, true), karte: kartenblick, lagen }[id](p));
+  return oeffne(({ letzter, zielen: (q) => schussfeld(q, false), ausweichen: (q) => schussfeld(q, true), karte: kartenblick, lagen }[id] || uebungsSeite)(p));
 }
 
-// ---------- Gemeinsames ----------
-const vorher = (wer, titel, text, knopf = "Los!") => `<div class="q-ende vorher">${figur(wer)}<b class="klein">${esc(titel)}</b><p>${esc(text)}</p><button type="button" class="haupt" data-u="los">${knopf}</button></div>`;
-function ergebnis(wer, id, n, zahl, text) {
-  const plus = merkeSterne(id, n);
-  return `<div class="q-ende">${figur(wer)}${sternzeile(n)}${zahl ? `<b>${zahl}</b>` : ""}<p>${esc(text)}</p>${plus ? `<p class="plus">${zeichen("herz")} ${plus} Herzen für dich</p>` : ""}<button type="button" class="haupt" data-u="los">Nochmal</button><button type="button" class="leise" data-u="liste">Andere Übung</button></div>`;
+// ---------- Bunte Runde: acht Aufgaben, bunt gemischt ----------
+const KURZ = ["rette", "schnapp", "turm", "ult"]; // Missionen, die schnell vorbei sind
+function bunteRunde(p, zurueck) {
+  let plan = [];
+  const neuerPlan = () => {
+    const m = misch(KURZ).slice(0, 3).map((id) => () => missionsAufgabe(p, id, sterne(`mission:${id}`) ? 2 : 1)), k = misch(Object.keys(DENKEN).filter((id) => p.A || !["folge", "fehler", "sicher"].includes(id))).map((id) => () => denkAufgabe(p, id));
+    const e = p.M ? misch(["jagd", "knall", "spur", "kampf", "tab"]).slice(0, 2).map((a) => () => echteAufgabe(p.M, [a])) : [], c = p.C ? [() => clipAufgabe(p)] : [];
+    const rest = misch([...e, ...c, ...k.slice(0, 5 - e.length - c.length)]);
+    // Nie zwei Missionen hintereinander
+    return [rest[0], m[0], rest[1], rest[2], m[1], rest[3], rest[4], m[2]];
+  };
+  return serie({ id: "bunt", titel: "Bunte Runde", farbe: "lila", wer: "berni", start: ["Von allem etwas", "Acht Aufgaben, bunt gemischt: selbst spielen, Karte lesen, Szenen aus deinen Runden und ein Clip. Jedes Mal andere."], N: 8, marken: [7, 5, 3], lob: ["Unglaublich, du kannst einfach alles!", "Richtig stark, quer durch alles.", "Schön bunt gemischt! Weiter so.", "Such dir eine Übung davon aus, dann läuft es gleich besser."],
+    zieh: (i) => { if (!i) plan = neuerPlan(); return plan[i](); }, zurueck, zu: () => p.fertig?.() });
 }
-function takt(fn) {
-  let an = true, zuletzt = null;
-  const bild = (t) => { if (!an) return; const dt = Math.min(0.05, zuletzt === null ? 0 : (t - zuletzt) / 1000); zuletzt = t; fn(dt); if (an) requestAnimationFrame(bild); };
-  requestAnimationFrame(bild);
-  return () => { an = false; };
-}
-// Punktleiste: grün getroffen, orange daneben
-const punkte = (l, n) => `<div class="q-stand" role="img" aria-label="${l.filter(Boolean).length} von ${n}">${Array.from({ length: n }, (_, i) => `<i class="${i < l.length ? (l[i] ? "ok" : "ne") : i === l.length ? "da" : ""}"></i>`).join("")}</div>`;
 
 // ---------- Wellen-Labor ----------
 function laborListe(p) {

@@ -28,8 +28,9 @@ function einstieg(L, runden) {
 
 export function tafelSchule({ champions, L, runden }) {
   return `<div class="schule">${KANN_FRAGEN ? `<form class="fragfeld" id="fragfeld"><label for="fragtext">Frag Twi, was du wissen willst</label><div><input id="fragtext" type="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Zum Beispiel: Was ist ein Gank?"><button aria-label="Fragen">${zeichen("herz")}</button></div></form>` : ""}
-    <div class="hefte">${L ? `${einstieg(L, runden)}${heft({ id: "ueben", titel: "Übungsplatz", text: `${sterneGesamt()} von ${alleSterne().length * 3} Sternen`, farbe: "pfirsich", bild: zeichen("blitz") })}` : ""}
-      ${heft({ id: "quiz", titel: "Quiz", text: "Fünf Fragen, fünf Herzen", farbe: "butter", bild: zeichen("stern") })}</div>
+    <div class="hefte">${L ? `${einstieg(L, runden)}${heft({ id: "ueben", titel: "Übungsplatz", text: `${sterneGesamt()} von ${alleSterne().length * 3} Sternen`, farbe: "pfirsich", bild: zeichen("blitz") })}
+      ${heft({ id: "ueben:kombos", titel: "Kombo-Ecke", text: "Clips, mitmachen, retten", farbe: "lila", bild: zeichen("stern") })}` : ""}
+      ${heft({ id: "quiz", titel: "Quiz", text: "Fünf Fragen, fünf Herzen", farbe: "butter", bild: zeichen("krone"), breit: true })}</div>
     <h3>So spielst du</h3><div class="hefte vier">${champions.map((c) => heft({ id: `champion:${c}`, titel: c, farbe: c, bild: `<img src="bilder/riot/gross-${c.toLowerCase()}.webp" alt="">` })).join("")}</div>
     <h3>Zum Nachschlagen</h3><div class="hefte drei">
       ${heft({ id: "plan", titel: "Runden\u00adplan", farbe: "butter", bild: zeichen("uhr") })}
@@ -40,15 +41,16 @@ export function tafelSchule({ champions, L, runden }) {
 
 // ---------- So spielst du deinen Champion ----------
 const taste = (t, klein) => `<kbd${klein ? ' class="klein"' : ""}>${t}</kbd>`;
-function championSeite(S, start, setups) {
+function championSeite(S, start, setups, zuKombos) {
   let name = start;
   const c = setups[start].champion, rollen = Object.keys(setups).filter((k) => setups[k].champion === c), bild = (t) => `<img src="bilder/faehigkeiten/${c.toLowerCase()}-${t.toLowerCase()}.webp" alt="" width="52" height="52">`;
   const zug = (t) => `<span class="zug">${bild(t)}${taste(t, 1)}</span>`, liste = (l) => `<ul class="punkte">${l.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
-  return { titel: `So spielst du ${c}`, farbe: c, klick: (b) => { if (b?.dataset.rolle) { name = b.dataset.rolle; neu(); } },
+  return { titel: `So spielst du ${c}`, farbe: c, klick: (b) => { if (b?.dataset.rolle) { name = b.dataset.rolle; neu(); } else if (b?.dataset.kombos) zuKombos(b.dataset.kombos); },
     male: () => { const g = S.guides[name]; return `${rollen.length > 1 ? `<div class="schalter" style="--n:${rollen.length};--i:${rollen.indexOf(name)}" role="group" aria-label="Rolle">${rollen.map((k) => `<button type="button" data-rolle="${k}" data-fokus="${k}" aria-pressed="${k === name}">${esc(k.slice(c.length + 1))}</button>`).join("")}</div>` : ""}<p class="aufgabe">${esc(g.aufgabe)}</p>
     <h3>Deine Fähigkeiten</h3><ul class="koennen">${S.champions[c].map(([t, n, was, trick]) => `<li>${bild(t)}<div><b>${taste(t === "P" ? "Passiv" : t)} ${esc(n)}</b><p>${esc(was)}</p><p class="trick">${esc(trick)}</p></div></li>`).join("")}</ul>
     <h3>Was du zuerst lernst</h3><div class="reihe">${[...g.start].map(zug).join("<i></i>")}</div><p>So startest du auf Level 1, 2 und 3. Danach machst du zuerst ${taste(g.voll[0])} voll, dann ${taste(g.voll[1])}, dann ${taste(g.voll[2])}. Deine Ult ${taste("R")} nimmst du auf Level 6, 11 und 16.</p>
     <h3>Deine Kombos</h3>${g.kombos.map(([z, t]) => `<div class="kombo"><div class="reihe">${z.split(" ").map(zug).join("<i></i>")}</div><p>${esc(t)}</p></div>`).join("")}
+    <button type="button" class="haupt" data-kombos="${c}">Kombos anschauen und üben</button>
     <h3>Auf der Lane</h3>${liste(g.lane)}<h3>Im Teamkampf</h3>${liste(g.kampf)}
     <div class="merke">${figur("twi")}<p><b>Twis Geheimtipp</b>${esc(g.trick)}</p></div>`; } };
 }
@@ -185,15 +187,16 @@ export async function schlageAuf(id, p, erste) {
   if (id.startsWith("champion:")) {
     // Rolle beibehalten, wenn es sie bei dem Champion gibt
     const namen = Object.keys(p.daten.setups).filter((k) => p.daten.setups[k].champion === id.slice(9));
-    return oeffne(championSeite(S, namen.find((k) => p.daten.setups[k].rolle === p.setup.rolle) || namen[0], p.daten.setups));
+    return oeffne(championSeite(S, namen.find((k) => p.daten.setups[k].rolle === p.setup.rolle) || namen[0], p.daten.setups, (c) => schlageAuf(`ueben:kombos:${c}`, p)));
   }
   if (id === "plan") return oeffne(planSeite(S, p.setup));
   if (id === "woerter") return oeffne(woerterSeite(S));
   const L = await lade("lektionen.json").catch(() => null);
-  if (id === "pfad" || id === "ueben") {
+  if (id === "pfad" || id === "ueben" || id.startsWith("ueben:")) {
     if (!L) return fehlt();
-    const q = { ...p, L, ueben: (u) => starte(q, u) };
-    return oeffne(id === "pfad" ? pfadSeite(q) : uebungsSeite(q));
+    const [A, M, C] = await Promise.all(["aufgaben.json", "momente.json", "clips.json"].map((f) => lade(f).catch(() => null)));
+    const q = { ...p, L, A, M: M?.momente?.length ? M : null, C, ueben: (u) => starte(q, u) };
+    return id.startsWith("ueben:") ? starte(q, id.slice(6)) : oeffne(id === "pfad" ? pfadSeite(q) : uebungsSeite(q));
   }
   const wissen = await lade("champions.json").catch(() => null);
   if (id === "frage") return oeffne(fragSeite(async (text) => wissenFuer({ ...p, L, wissen, frage: text }), erste));
