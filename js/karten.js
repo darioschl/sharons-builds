@@ -38,8 +38,8 @@ export async function starteKarten(x) {
 }
 const schlossknopf = () => (!K && schild?.schluessel && (schild.an || zeig) ? `<button type="button" class="packknopf" data-seite="schloss">${packbild()}<span><b>Kuschelkarten freischalten</b><small role="status">Gib einmal den Zugangscode ein, dann gehört das Album dir.</small></span></button>` : "");
 
-// ---------- Zufall, der bei jedem Öffnen gleich ausfällt ----------
-// Neu laden bringt also keine besseren Karten, und nach einem Handywechsel kommen dieselben wieder.
+// ---------- Wann das nächste Pack kommt ----------
+// Fest ausgewürfelt, damit sich der Punktestand beim Neuladen nicht ändert.
 export function wuerfel(saat) { let a = saat >>> 0; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 // So viele Punkte braucht das n-te Pack. Die ersten (pack.frei) sind ein Geschenk.
 export function grenze(n, p = K.pack) { let s = 0; for (let i = p.frei || 1; i <= n; i++) s += p.von + Math.floor(wuerfel(SAAT + i * 7919)() * (p.bis - p.von + 1)); return s; }
@@ -61,8 +61,10 @@ export function nimm(z, k, stufen) {
   return { id: k.id, neu: false, level: levelVon(vorher + 1), auf: levelVon(vorher + 1) > levelVon(vorher), kekse: stufen[k.stufe].kekse };
 }
 // Zieht ein Pack: nach Chancen, nie zweimal dieselbe Karte, die letzte ist mindestens selten
-export function ziehe(z, daten) {
-  const w = wuerfel(SAAT * 3 + z.auf * 104729), l = daten.karten.filter((k) => k.stufe < 4), st = daten.stufen, zug = [];
+// Ausgelost wird erst beim Aufreißen und sofort gespeichert, neu laden bringt also nichts
+const echterZufall = () => crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296;
+export function ziehe(z, daten, w = echterZufall) {
+  const l = daten.karten.filter((k) => k.stufe < 4), st = daten.stufen, zug = [];
   for (let i = 0; i < daten.pack.karten; i++) {
     const letzte = i === daten.pack.karten - 1;
     let r = letzte ? st[0].chance + w() * (100 - st[0].chance) : w() * 100, stufe = 3;

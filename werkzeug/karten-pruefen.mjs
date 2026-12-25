@@ -1,7 +1,7 @@
 // Prüft, ob die Kuschelkarten vollständig, fair und ohne Lücken sind. karten-packen.mjs prüft damit die echten Karten,
 // pruefe.mjs das Muster unten, denn die echten liegen verschlüsselt auf der Seite.
 import assert from "node:assert/strict";
-import { grenze, karte, nimm, setzeKarten, ziehe } from "../js/karten.js";
+import { grenze, karte, nimm, setzeKarten, wuerfel, ziehe } from "../js/karten.js";
 import { DINGE } from "../js/requisiten.js";
 
 export function pruefeKarten(D) {
@@ -22,9 +22,11 @@ export function pruefeKarten(D) {
   assert.equal(D.stufen.slice(0, 4).reduce((s, x) => s + x.chance, 0), 100);
   const frei = D.pack.frei || 1; assert.equal(grenze(frei - 1), 0); for (let n = frei; n < 80; n++) { const d = grenze(n) - grenze(n - 1); assert(d >= D.pack.von && d <= D.pack.bis, String(n)); }
   const z = { auf: 0, hab: {}, kekse: 0, ohne: 0, stern: {}, neu: [] }; let laenge = 0, laengste = 0;
-  assert.deepEqual(ziehe(structuredClone(z), D), ziehe(structuredClone(z), D)); // gleiches Pack, gleiche Karten
-  for (let i = 0; i < 600; i++) {
-    const zug = ziehe(z, D), a = zug.map((x) => l.find((k) => k.id === x.id));
+  const zwei = [0, 1].map(() => { const x = structuredClone(z); return JSON.stringify(Array.from({ length: 6 }, () => ziehe(x, D).map((k) => k.id))); });
+  assert.notEqual(zwei[0], zwei[1], "Packs müssen jedes Mal anders sein");
+  const w = wuerfel(7); // hier fest, damit die Prüfung immer gleich ausfällt
+  for (let i = 0; i < 900; i++) {
+    const zug = ziehe(z, D, w), a = zug.map((x) => l.find((k) => k.id === x.id));
     assert(zug.length === D.pack.karten && new Set(zug.map((x) => x.id)).size === zug.length && a.some((k) => k.stufe > 0) && a.every((k) => k.stufe < 4), String(i));
     laenge = a.some((k) => k.stufe === 3) ? 0 : laenge + 1; laengste = Math.max(laengste, laenge);
   }
