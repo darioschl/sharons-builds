@@ -19,7 +19,7 @@ geheim-bild{display:block}geheim-bild img{display:block;width:100%;height:100%;o
 .packknopf small{font-size:inherit}
 .k-figur{position:absolute;left:6%;bottom:3%;width:74%;height:90%;display:flex;align-items:flex-end}
 .k-figur>.figur{width:100%}.k-figur>.gemalt{width:100%;height:100%}
-.k-figur.twi{width:66%;left:5%}.k-figur.berni{width:80%;left:2%}
+.k-figur.twi{width:66%;left:5%}.k-figur.berni{width:80%;left:2%}.k-figur.teddy{height:98%;bottom:-6%;width:84%;left:-12%}.k-figur.teddy:not(:has(+.k-ding)){height:122%;bottom:-33%;width:112%;left:-16%}
 .k-ding{position:absolute;right:2%;bottom:3%;width:43%}.k-ding svg{width:100%;height:auto}
 .k-alle{position:absolute;inset:4% 3% 3%;display:grid;grid-template-columns:repeat(12,1fr);align-content:end;align-items:end}
 .k-alle>.figur{grid-column:span 4;width:118%;margin-left:-9%}.k-alle>.gemalt{grid-column:span 3;width:100%;height:auto;margin-top:-14%;position:relative}

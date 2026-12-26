@@ -18,14 +18,8 @@ const sohle = (x, y, w, farbe) => `<g transform="translate(${x} ${y}) rotate(${w
 export const TIERE = [
   { id: "pandoria", name: "Pandoria", was: "ein Panda", ei: ["#fffdf8", S], ruft: ["Hello! Do you have some bamboo?", "I cheer for you. Lying down.", "Black and white goes with everything, darling.", "Good game! Cuddle time now?"],
     foto: [459, 760] },
-  { id: "teddy", name: "Teddy", was: "ein Teddybär", ei: ["#ffe6bf", "#a4693a"], ruft: ["Hallo! Ich winke dir schon die ganze Zeit.", "Ich halte dir den Platz warm.", "Du schaffst das, ich hab ein gutes Gefühl.", "Wer hat gewonnen? Egal, komm her!"],
-    bild: () => { const f = "#a4693a", h = "#ecca9c"; return `<circle cx="54" cy="36" r="20" fill="${f}"/><circle cx="146" cy="36" r="20" fill="${f}"/><circle cx="54" cy="37" r="10.500" fill="${h}" stroke="none"/><circle cx="146" cy="37" r="10.500" fill="${h}" stroke="none"/>
-      <path fill="${f}" d="M62 118C42 122 20 112 10 92C2 74 22 62 34 76C44 90 60 98 78 104Z"/><g fill="${h}" stroke="none"><ellipse cx="21" cy="84" rx="7.500" ry="8.500" transform="rotate(-30 21 84)"/></g>
-      <path fill="${f}" d="M100 94C138 94 151 124 149 152C147 180 128 189 100 189C72 189 53 180 51 152C49 124 62 94 100 94Z"/><ellipse cx="100" cy="150" rx="31" ry="32" fill="${h}"/><path fill="none" stroke-width="2.600" stroke-dasharray="5 6" d="M100 122V178"/>
-      <path fill="${f}" d="M138 112C162 118 172 144 160 158C148 167 132 152 127 132Z"/>
-      <ellipse cx="59" cy="176" rx="25" ry="21" fill="${f}" transform="rotate(-10 59 176)"/><ellipse cx="141" cy="176" rx="25" ry="21" fill="${f}" transform="rotate(10 141 176)"/>${sohle(58, 177, -10, h)}${sohle(142, 177, 10, h)}
-      <path fill="${f}" d="M100 17C140 17 160 42 157 74C154 103 132 115 100 115C68 115 46 103 43 74C40 42 60 17 100 17Z"/><ellipse cx="100" cy="88" rx="28" ry="20" fill="${h}"/>${auge(74, 63)}${auge(126, 63)}${backen([57, 85], [143, 85])}
-      <path fill="${T}" d="M88 77C92 72 108 72 112 77C113 84 106 88 100 88C94 88 87 84 88 77Z"/>${mund(100, 88)}<path fill="none" d="M86 27C90 33 94 34 98 32M102 25C105 31 110 32 114 29M62 130C66 134 68 138 68 143"/>`; } },
+  { id: "teddy", name: "Teddy", was: "ein Teddybär", ei: ["#ffe6bf", "#a4693a"], ruft: ["Na, gefällt dir mein Strickpulli?", "Ich halte dir den Platz warm.", "Du schaffst das, ich hab ein gutes Gefühl.", "Wer hat gewonnen? Egal, komm her!"],
+    foto: [502, 760] },
   { id: "brownie", name: "Brownie", was: "ein Braunbär auf vier Pfoten", ei: ["#d8f0e2", "#74452a"], ruft: ["Ich renne schon mal vor!", "Auf vier Pfoten bin ich schneller als jeder Minion.", "Wo geht's lang? Ach egal, los!", "Hast du zufällig Honig gekauft?"],
     bild: () => { const f = "#7d4b2d", d = "#643a22", h = "#d9ab7c"; return `<path fill="${d}" d="M96 132L112 168C116 180 104 188 92 184C84 182 82 174 82 166L74 140ZM150 134L134 166C128 178 136 188 148 186C158 184 162 178 164 170L176 140Z"/>
       <circle cx="187" cy="96" r="10" fill="${f}"/>

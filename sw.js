@@ -1,12 +1,12 @@
 // Macht die App offline nutzbar. Eigene Dateien kommen immer frisch aus dem Netz,
 // ohne Netz aus dem Speicher.
-const SPEICHER = "sharons-builds-31";
+const SPEICHER = "sharons-builds-32";
 const DATEIEN = [
   "./", "stil.css", "bereiche.css", "lernen.css", "ueben.css", "karten.css", "graphen.css", "konfig.js", "daten.json", "schule.json", "lektionen.json", "aufgaben.json", "momente.json", "clips.json", "karten.json", "champions.json", "laden.json", "spieler.json",
   "woche.json", "runden.json", "post.json", "manifest.json", "js/ansicht.js", "js/app.js", "js/auftrag.js", "js/bilder.js",
   "js/blatt.js", "js/champions.js", "js/clips.js", "js/denkspiele.js", "js/dienst.js", "js/drache.js", "js/eier.js", "js/echt.js", "js/einkauf.js", "js/figuren.js", "js/foto.js", "js/frage.js", "js/geschenke.js", "js/helfer.js", "js/jahr.js", "js/kampf.js", "js/karten.js", "js/requisiten.js", "js/schloss.js", "js/graphen.js", "js/karte.js", "js/kombos.js", "js/lernen.js", "js/live.js",
   "js/logik.js", "js/mission.js", "js/missionen.js", "js/portraits.js", "js/quiz.js", "js/runden.js", "js/schule.js", "js/symbole.js", "js/szenen.js", "js/ueben.js", "js/vorschau.js", "js/welle.js", "js/wellenlabor.js", "js/woche.js", "js/zeichen.js",
-  "js/ziele.js", "js/zuhause.js", "bilder/portraits.json", "bilder/berni.webp", "bilder/twi.webp", "bilder/polina.webp", "bilder/pandoria.webp",
+  "js/ziele.js", "js/zuhause.js", "bilder/portraits.json", "bilder/berni.webp", "bilder/twi.webp", "bilder/polina.webp", "bilder/pandoria.webp", "bilder/teddy.webp",
   "bilder/icon-192.png", "schrift/gabarito.woff2", "bilder/faehigkeiten/amumu-e.webp", "bilder/faehigkeiten/amumu-p.webp",
   "bilder/faehigkeiten/amumu-q.webp", "bilder/faehigkeiten/amumu-r.webp", "bilder/faehigkeiten/amumu-w.webp",
   "bilder/faehigkeiten/neeko-e.webp", "bilder/faehigkeiten/neeko-p.webp", "bilder/faehigkeiten/neeko-q.webp",
