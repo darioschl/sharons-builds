@@ -284,4 +284,15 @@ assert(P.lp >= 0 && P.zuletzt.siege <= P.zuletzt.spiele);
   for (const f of ordner) assert(/^[0-9a-f]{12}\.bin$/.test(f) && !["RIFF", "\x89PNG", "{\""].some((a) => readFileSync(new URL(`bilder/karten/${f}`, import.meta.url)).subarray(0, 4).toString("latin1").startsWith(a)), `${f} ist nicht verschlüsselt`);
   assert.deepEqual(Object.keys(S), ["hinweis", "an", "ab", "schluessel", "inhalt"]);
 }
+// Graphen in den Stats: Jeder Vergleich lässt sich mit den echten Runden zeichnen, auch mit wenigen
+{
+  const G = await import("./js/graphen.js"), { echte } = await import("./js/ziele.js"), alle = lies("runden.json").runden.filter((r) => !r.weg).map((r) => ({ ...r, abgebrochen: r.abgebrochen || r.dauer < 300 }));
+  for (const l of [alle, alle.slice(0, 60), alle.slice(0, 21), alle.slice(0, 3), []]) {
+    const h = G.vergleich(l) + G.form(echte(l)) + G.monate(echte(l));
+    assert(!/undefined|NaN|Infinity|\[object/.test(h), `Graph mit ${l.length} Runden`);
+  }
+  assert.equal((G.vergleich(alle).match(/<section/g) || []).length, 6, "Es fehlt ein Vergleich");
+  assert.equal(G.rangweg([]), ""); const v = [[1, "Silber 3", 90], [2, "Silber 2", 5], [3, "Gold 4", 0], [4, "Gold 4", 20]].map(([t, ...x]) => [Date.UTC(2027, 0, t), ...x]);
+  assert(/330 LP|230 LP/.test(G.rangweg(v)) && !/NaN|undefined/.test(G.rangweg(v)));
+}
 console.log("Alles in Ordnung.");

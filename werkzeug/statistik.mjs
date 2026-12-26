@@ -153,6 +153,9 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split(/[\\/]/).p
     // Der Rang vom Jahresende bleibt für „Dein Jahr 2026“ stehen, auch wenn Riot im Januar alle zurücksetzt
     const fahne = Date.now() < Date.UTC(2026, 11, 31, 23) ? w.rang?.rang : alt.woche.fahne || alt.woche.rang?.rang;
     if (fahne) w.fahne = fahne;
+    // Riot verrät nur den Rang von jetzt. Jede Änderung kommt dazu, daraus wird der Graph „Dein Weg nach oben“.
+    const weg = alt.woche.rangverlauf || [], [, letzter, lp] = weg.at(-1) || [];
+    w.rangverlauf = w.rang && (w.rang.rang !== letzter || w.rang.lp !== lp) ? [...weg, [Date.now(), w.rang.rang, w.rang.lp]].slice(-400) : weg;
     schreibe("woche.json", w);
     schreibe("runden.json", runden);
     schreibe("momente.json", { stand: runden.stand, momente: waehle([...frisch, ...momente.momente]) });

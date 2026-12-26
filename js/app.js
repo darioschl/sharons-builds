@@ -6,6 +6,7 @@ import { liesPortraits } from "./portraits.js";
 import { starteLive } from "./live.js";
 import { starteWoche } from "./woche.js";
 import { stand, rundenSeite } from "./runden.js";
+import { waehleGraph, zeigeMonat } from "./graphen.js";
 import { figur } from "./figuren.js";
 import { oeffne } from "./blatt.js";
 import { einkaufSeite } from "./einkauf.js";
@@ -45,6 +46,7 @@ let z = neuerStand("Neeko Support"), ansicht = "zuhause", teil = "build", stoppe
 // runde: Nummer der laufenden Runde. Bleibt, auch wenn Sharon zwischendurch woanders hinschaut.
 let runde = null, live = {};
 let nur = null; // Champion, nach dem die Match History gefiltert ist
+let statsteil = "ueberblick"; // Reiter in den Stats: ueberblick, vergleich oder runden
 try {
   const alt = JSON.parse(localStorage.getItem("sharon-builds"));
   if (alt && SETUPS[alt.setup]) {
@@ -88,7 +90,7 @@ function hinweise() {
 function male() {
   if (laeuft()) teil = "build";
   const s = setup(), fokus = document.activeElement?.dataset?.item;
-  const p = { setup: s, liste: liste(), hat: z.hat, laeuft: laeuft(), logik, namen: daten.namen, spieler, daten, live, woche, runden, nur };
+  const p = { setup: s, liste: liste(), hat: z.hat, laeuft: laeuft(), logik, namen: daten.namen, spieler, daten, live, woche, runden, nur, statsteil };
   document.documentElement.dataset.champion = s.champion;
   document.documentElement.dataset.bereich = ansicht;
   $("app").dataset.ansicht = ansicht;
@@ -309,16 +311,25 @@ $("kaufknopf").onclick = () => oeffne(einkaufSeite({
 }));
 
 // Tipp auf einen Champion filtert seine Runden, nochmal tippen zeigt wieder alle
+for (const art of ["pointerdown", "pointermove"]) $("stats").addEventListener(art, (e) => { if (art === "pointerdown" || e.pointerType === "mouse" || e.buttons) zeigeMonat(e); });
 $("stats").onclick = (e) => {
+  const reiter = e.target.closest("[data-reiter]"), wahl = e.target.closest("[data-g]");
+  if (wahl) return waehleGraph(wahl, runden.runden);
+  if (reiter) {
+    if (reiter.dataset.reiter === statsteil) return;
+    statsteil = reiter.dataset.reiter; nur = null;
+    return uebergang(() => { male(); document.querySelector("#stats .reiter [aria-pressed=true]").focus({ preventScroll: true }); });
+  }
   const einzeln = e.target.closest("[data-runde]");
   if (einzeln) { const r = runden.runden.find((x) => x.zeit === Number(einzeln.dataset.runde)); return r && oeffne(rundenSeite(r, runden.runden)); }
   const b = e.target.closest("[data-champ]");
   if (!b) return;
   const c = b.dataset.champ;
   nur = c && c !== nur ? c : null;
+  statsteil = "runden";
   male();
-  document.querySelector(`#stats [data-champ="${CSS.escape(c || "Neeko")}"]`)?.focus({ preventScroll: true });
-  if (nur) document.querySelector("#stats .verlauf")?.scrollIntoView({ block: "start", behavior: ruhig.matches ? "auto" : "smooth" });
+  document.querySelector("#stats .reiter [aria-pressed=true]")?.focus({ preventScroll: true });
+  if (nur) document.querySelector("#stats .reiter")?.scrollIntoView({ block: "start", behavior: ruhig.matches ? "auto" : "smooth" });
 };
 const neuesSpiel = () => { stopper?.abort(); stelleUhr(null); aendere(() => { z = neuerStand(z.setup); }); };
 document.querySelector("[data-neu]").onclick = neuesSpiel;

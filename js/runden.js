@@ -59,7 +59,7 @@ export function verlauf(daten, nur, jetzt = Date.now()) {
   const heute = tag(jetzt), gestern = tag(jetzt - 864e5), tage = new Map();
   for (const r of l) { const t = tag(r.zeit); tage.set(t, [...(tage.get(t) || []), r]); }
   const name = (t) => (t === heute ? "Heute" : t === gestern ? "Gestern" : t);
-  return `<div class="verlauf"><div class="v-kopf"><h3>${nur ? `Runden mit ${esc(nur)}` : "Deine Saison"}</h3>${nur ? '<button type="button" data-champ="">Alle zeigen</button>' : ""}</div>
+  return `<div class="verlauf ganz"><div class="v-kopf"><h3>${nur ? `Runden mit ${esc(nur)}` : "Deine Saison"}</h3>${nur ? '<button type="button" data-champ="">Alle zeigen</button>' : ""}</div>
     ${l.length ? `<dl class="kacheln">${z.map(([w, t]) => `<div><dt>${esc(t)}</dt><dd>${esc(w)}</dd></div>`).join("")}</dl>
     ${[...tage].map(([t, rs]) => `<section><h4>${esc(name(t))}</h4><ul class="runden-liste">${rs.map(karte).join("")}</ul></section>`).join("")}` : `<p class="leer">In dieser Saison war ${esc(nur)} nicht dabei.</p>`}</div>`;
 }

@@ -36,6 +36,7 @@ Reine Webseite ohne Bauschritt: ES-Module, CSS und JSON-Dateien mit den Daten.
 | `js/geschenke.js`, `js/jahr.js` | Die zwei Geschenke in Zuhause (gehen am 24. Dezember 2026 um 16 Uhr auf) und „Dein Jahr 2026“ |
 | `js/eier.js` | Twis Nest. Zählt Drachen ab dem 24. Dezember 2026, alle 12 Drachen schlüpft ein Kuscheltier. Neue Kuscheltiere kommen in die Liste `TIERE`, vor die Lane-Bande |
 | `js/karten.js`, `karten.json`, `js/requisiten.js` | Kuschelkarten: Punkte, Booster-Packs, Karten, Kekse und Album |
+| `js/graphen.js`, `graphen.css` | Graphen in den Stats: Überblick, Vergleich und Rangverlauf. Gerechnet wird mit `runden.json`, der Rangverlauf steht in `woche.json` |
 | `js/schloss.js`, `bilder/karten/` | Bilder, Texte und Werte der Karten, verschlüsselt. Geöffnet werden sie nur mit dem Zugangscode |
 | `js/drache.js` | Die Drachenarten aus dem Spiel, für das Nest und die Missionen |
 | `werkzeug/duo.json` | Runden bis zum 23. Dezember 2026, in denen Dario mitgespielt hat. Neue erkennt die Statistik selbst über `DUO` in `seite.yml` |
