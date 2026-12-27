@@ -18,6 +18,7 @@ Reine Webseite ohne Bauschritt: ES-Module, CSS und JSON-Dateien mit den Daten.
 | `js/woche.js`, `js/wochenzahlen.js`, `js/runden.js` | Wochenrückblick, die Rechnung dazu und Match History |
 | `js/frisch.js` | Hält die Runden frisch: schaut beim Öffnen, beim Zurückkommen in die App und alle drei Minuten nach. Mit `RIOT_KEY` und `RIOT_ID` bei Cloudflare ist eine Runde etwa eine Minute nach dem Ende da |
 | `dienst/runde.mjs` | Macht aus Riots Antwort eine Runde. Dieselbe Datei nutzen GitHub und der Dienst |
+| `js/stand.js`, `js/start.js`, `js/wer.js`, `dienst/stand.mjs` | Ein Spielstand für alle Geräte. Sharons Handy sichert ihn beim Dienst, Dario sieht ihn beim Öffnen und kann nichts daran ändern. Von jedem Tag bleibt einen Monat lang eine Sicherung im Speicher bei Cloudflare |
 | `js/ansicht.js`, `js/app.js`, `js/blatt.js`, `stil.css`, `bereiche.css`, `index.html` | Oberfläche und Bedienung |
 | `schule.json`, `js/schule.js`, `js/quiz.js` | Twis Schule: Hefte je Champion, Rundenplan, Gegner-Check, Quiz, Wörterbuch |
 | `lektionen.json`, `js/lernen.js`, `lernen.css` | Twis Lernpfad: 32 Lektionen in fünf Kapiteln mit Bildern und je einer Frage, dazu 24 Situationen für „Was machst du?“ |

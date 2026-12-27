@@ -11,11 +11,13 @@ import { albumSeite, freischalten, kartenstand, packknopf, packSeite } from "./k
 import { ausgepackt, geschenkGruss, pakete } from "./geschenke.js";
 import { paketJahr } from "./jahr.js";
 import { probe } from "./vorschau.js";
+import { schautNur, sichere } from "./stand.js";
+import { gastzeile, standzeile, werSeite } from "./wer.js";
 
 // ---------- Was sie schon gesehen hat, damit Neues auffällt ----------
 let gesehen = null;
-try { gesehen = JSON.parse(localStorage.getItem("sharon-gesehen")); } catch {}
-const merke = (g) => { gesehen = g; try { localStorage.setItem("sharon-gesehen", JSON.stringify(g)); } catch {} };
+try { const x = JSON.parse(localStorage.getItem("sharon-gesehen")); if (x && !Array.isArray(x)) gesehen = x; } catch {}
+const merke = (g) => { gesehen = g; sichere("sharon-gesehen", g); };
 
 export function lage(runden, jetzt = Date.now()) {
   const l = runden?.runden || [], h = herzen(l, quizHerzen() + lernHerzen(), jetzt), st = sticker(l);
@@ -37,6 +39,7 @@ const SPRUECHE = {
 };
 const zuletzt = {};
 function gruss(g, d, jetzt) {
+  if (schautNur()) return { titel: "Hallo Dario!", text: "So sieht es gerade bei Sharon aus." };
   const schenk = geschenkGruss(jetzt), wuchs = d && nestNeu(d, gesehen?.ei);
   // Hat sie das Ei schon, geht es vor. Sonst sind erst die Geschenke dran.
   if (schenk && !(d && wuchs)) return schenk;
@@ -74,10 +77,10 @@ export function tafelZuhause({ runden, meldung, post, jetzt = Date.now() }) {
   const brief = post?.text ? `<button type="button" class="brief${gesehen?.post === post.text ? "" : " neu"}" data-seite="post"><svg viewBox="0 0 40 30" aria-hidden="true"><rect x="1.500" y="1.500" width="37" height="27" rx="4"/><path d="M2 4l18 13L38 4"/><path class="siegel" transform="translate(12.500 9) scale(.62)" d="${HERZ}"/></svg><span>Post von ${esc(post.von || "Dario")}</span></button>` : "";
   return `<div class="zuhause"><div class="szene">${zimmer(jetzt)}<div class="sprech" id="sprech" role="status"><b>${esc(w.titel)}</b>${w.text ? ` ${esc(w.text)}` : ""}</div>${brief}
       <div class="trio">${["twi", "berni", "polina"].map((f) => `<button type="button" class="kuschel" data-figur="${f}" aria-label="${FIGUREN[f].name} streicheln">${figur(f)}</button>`).join("")}</div>${pakete()}${d ? nestszene(d) : ""}</div>
-    ${packknopf(k)}<div class="herzkonto"><span class="level">${zeichen("herz")}<b>${h.level}</b></span><div><p><b>Level ${h.level}</b><span>${zahl(h.herzen)} Herzen</span></p><span class="leiste"><i style="width:${Math.max(4, Math.round(h.anteil * 100))}%"></i></span><p class="klein">Noch ${h.rest} bis Level ${h.level + 1}${n ? n.ab === h.level + 1 ? `, dann gibt es: ${esc(n.name)}` : `. ${esc(n.name)} gibt es ab Level ${n.ab}` : ""}.</p></div></div>
+    ${gastzeile()}${packknopf(k)}<div class="herzkonto"><span class="level">${zeichen("herz")}<b>${h.level}</b></span><div><p><b>Level ${h.level}</b><span>${zahl(h.herzen)} Herzen</span></p><span class="leiste"><i style="width:${Math.max(4, Math.round(h.anteil * 100))}%"></i></span><p class="klein">Noch ${h.rest} bis Level ${h.level + 1}${n ? n.ab === h.level + 1 ? `, dann gibt es: ${esc(n.name)}` : `. ${esc(n.name)} gibt es ab Level ${n.ab}` : ""}.</p></div></div>
     ${d ? nestkarte(d) : ""}<section class="wochenziele"><h3>Diese Woche</h3><ul>${g.ziele.map((z) => `<li class="${z.fertig ? "fertig" : ""}"><span class="kreis" style="--p:${(z.wert / z.ziel).toFixed(3)}">${z.fertig ? zeichen("herz") : `<b>${z.wert}</b>`}</span><div><b>${esc(z.text)}</b><span>${z.fertig ? "Geschafft! 25 Herzen extra" : `${z.wert} von ${z.ziel}`}</span></div></li>`).join("")}</ul></section>
     <div class="hefte">${heft({ id: "album", titel: "Stickeralbum", text: `${da} von ${g.sticker.length}${g.neueSticker.length ? ", neu!" : ""}`, farbe: "lila", bild: zeichneSticker(g.neueSticker[0] || g.sticker.filter((s) => s.da).at(-1) || g.sticker[0]) })}${heft({ id: "schrank", titel: "Kleiderschrank", text: `${frei} von ${SACHEN.length}${g.neueSachen.length ? ", neu!" : ""}`, farbe: "rosa", bild: zeichnung((g.neueSachen[0] || SACHEN.filter((x) => x.ab <= h.level).at(-1)).id) })}${k ? heft({ id: "karten", titel: "Kartenalbum", text: `${k.da} von ${k.von} Karten${k.neu ? ", neu!" : ""}`, farbe: "lila", bild: '<span class="k-stapel"><i></i><i></i><i></i></span>', breit: true }) : ""}${ausgepackt("jahr") ? heft({ id: "jahr", titel: "Dein Jahr 2026", text: "Nochmal ansehen", farbe: "pfirsich", bild: paketJahr(), breit: true }) : ""}</div>
-    <p class="quelle">Für jede Runde gibt es 5 Herzen, für jeden Assist eins und für einen Sieg 10. Ein Wochenziel bringt 25, jede Lektion und jeder neue Stern beim Üben bringt 5, jede richtige Antwort im Quiz eins.</p></div>`;
+    <p class="quelle">Für jede Runde gibt es 5 Herzen, für jeden Assist eins und für einen Sieg 10. Ein Wochenziel bringt 25, jede Lektion und jeder neue Stern beim Üben bringt 5, jede richtige Antwort im Quiz eins.</p>${standzeile()}</div>`;
 }
 
 // ---------- Streicheln ----------
@@ -116,12 +119,14 @@ function schrank(g, fertig) {
   const neue = new Set(g.neueSachen.map((x) => x.id)), ART = { kopf: "Für den Kopf", augen: "Brillen", hals: "Für den Hals" };
   return { titel: "Kleiderschrank", farbe: "rosa", zu: fertig,
     male: () => { const trae = an(wer); return `<div class="probe"><div class="schalter" style="--n:3;--i:${Object.keys(FIGUREN).indexOf(wer)}" role="group" aria-label="Wen anziehen">${Object.entries(FIGUREN).map(([id, f]) => `<button type="button" data-wer="${id}" data-fokus="${id}" aria-pressed="${id === wer}">${f.name}</button>`).join("")}</div>
-      <div class="spiegel">${figur(wer)}</div></div>
+      <div class="spiegel">${figur(wer)}</div></div>${schautNur() ? '<p class="mitte">Umziehen kann sie nur Sharon.</p>' : ""}
       ${Object.entries(ART).map(([art, t]) => `<h3>${t}</h3><div class="sachen">${SACHEN.filter((x) => x.art === art).map((x) => (x.ab <= g.h.level ? `<button type="button" data-ding="${x.id}" data-fokus="${x.id}" aria-pressed="${trae.includes(x.id)}">${zeichnung(x.id)}${neue.has(x.id) ? "<mark>Neu</mark>" : ""}<span>${esc(x.name)}</span></button>` : `<div class="zu">${zeichnung(x.id)}<span>Ab Level ${x.ab}</span></div>`)).join("")}</div>`).join("")}`; },
-    klick: (b) => { if (b?.dataset.wer) wer = b.dataset.wer; else if (b?.dataset.ding) zieheAn(wer, b.dataset.ding); else return; neu(); if (b.dataset.ding) inhaltVon().querySelector(".spiegel .figur")?.animate?.([{ transform: "scale(.96)" }, { transform: "scale(1.03)" }, { transform: "none" }], { duration: 260 }); } };
+    klick: (b) => { if (b?.dataset.wer) wer = b.dataset.wer; else if (b?.dataset.ding && !schautNur()) zieheAn(wer, b.dataset.ding); else return; neu(); if (b.dataset.ding) inhaltVon().querySelector(".spiegel .figur")?.animate?.([{ transform: "scale(.96)" }, { transform: "scale(1.03)" }, { transform: "none" }], { duration: 260 }); } };
 }
 
 export function oeffneZuhause(id, { runden, post, fertig }) {
+  if (schautNur() && ["pack", "geburt"].includes(id)) return sage("Psst!", "Das darf nur Sharon aufmachen.");
+  if (id === "wer") return oeffne(werSeite(fertig));
   const g = lage(runden);
   if (id === "album") { oeffne({ ...album(g), zu: fertig }); merke({ ...gesehen, sticker: g.sticker.filter((s) => s.da).map((s) => s.id) }); }
   if (id === "schrank") { oeffne(schrank(g, fertig)); merke({ ...gesehen, level: g.h.level }); }

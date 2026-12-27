@@ -7,6 +7,7 @@ import { TIERE, tierbild } from "./eier.js";
 import { hatCode } from "./dienst.js";
 import { figur } from "./figuren.js";
 import { requisit } from "./requisiten.js";
+import { schautNur, sichere } from "./stand.js";
 import { holeInhalt, schliesseAuf } from "./schloss.js";
 import { probe, vorschau } from "./vorschau.js";
 import { zeichen } from "./zeichen.js";
@@ -48,7 +49,7 @@ export function grenze(n, p = K.pack) { let s = 0; for (let i = p.frei || 1; i <
 const LEER = { auf: 0, hab: {}, kekse: 0, ohne: 0, stern: {}, neu: [] };
 let S = structuredClone(LEER);
 try { const alt = !probe && JSON.parse(localStorage.getItem("sharon-karten")); if (alt && typeof alt === "object") S = { ...S, ...alt }; } catch {}
-const merke = () => { if (!probe) try { localStorage.setItem("sharon-karten", JSON.stringify(S)); } catch {} };
+const merke = () => sichere("sharon-karten", S);
 export const levelVon = (n) => Math.min(HOECHSTES, n || 0);
 const level = (k) => levelVon(S.hab[k.id]), sammelbar = () => K.karten.filter((k) => k.stufe < 4);
 
@@ -116,7 +117,7 @@ const nochPunkte = (s) => `Noch ${s.fehlt} ${s.fehlt === 1 ? "Punkt" : "Punkte"}
 const rundenRest = (s) => (s.rest === 1 ? "Das schaffst du in etwa einer Runde." : `Das schaffst du in etwa ${["", "", "zwei", "drei", "vier"][s.rest] || s.rest} Runden.`);
 const weg = (s) => `<i class="k-weg" aria-hidden="true"><i style="width:${Math.max(3, Math.round((s.punkte / s.brauch) * 100))}%"></i></i>`;
 // Im Album selbst ist die Anzeige kein Knopf, dort führt sie nirgendwohin
-export const packknopf = (s, art = 'button type="button"') => (!s ? schlossknopf() : s.packs ? `<button type="button" class="packknopf" data-seite="pack">${packbild()}<span><b>${s.packs === 1 ? "Ein Booster-Pack!" : `${s.packs} Booster-Packs!`}</b>Tipp drauf und reiß es auf.</span></button>` : `<${art} class="packknopf warten" data-seite="karten">${packbild()}<span><b>${nochPunkte(s)}</b>bis zum nächsten Booster-Pack. ${rundenRest(s)}${weg(s)}</span></${art.split(" ")[0]}>`);
+export const packknopf = (s, art = 'button type="button"') => (!s ? schlossknopf() : s.packs && schautNur() ? `<div class="packknopf warten">${packbild()}<span><b>${s.packs === 1 ? "Ein Pack" : `${s.packs} Packs`} zum Aufreißen</b>Das darf nur Sharon.</span></div>` : s.packs ? `<button type="button" class="packknopf" data-seite="pack">${packbild()}<span><b>${s.packs === 1 ? "Ein Booster-Pack!" : `${s.packs} Booster-Packs!`}</b>Tipp drauf und reiß es auf.</span></button>` : `<${art} class="packknopf warten" data-seite="karten">${packbild()}<span><b>${nochPunkte(s)}</b>bis zum nächsten Booster-Pack. ${rundenRest(s)}${weg(s)}</span></${art.split(" ")[0]}>`);
 
 // Das ganze Bild ohne Kartenrahmen
 function grossesBild(k) {
@@ -125,7 +126,7 @@ function grossesBild(k) {
   d.onclick = () => d.close(); d.onclose = () => d.remove(); document.body.append(d); d.showModal();
 }
 const WERTFRAGE = (k) => `<div class="k-wahl"><p><b>Level ${HOECHSTES}!</b> Such dir einen Extra-Stern aus:</p><div>${Object.entries(K.werte).filter(([id]) => k.werte[id] < 5).map(([id, n]) => `<button type="button" class="pille" data-stern="${id}">${n}</button>`).join("")}</div></div>`;
-const brauchtStern = (k) => level(k) >= HOECHSTES && !S.stern[k.id] && Object.keys(K.werte).some((id) => k.werte[id] < 5);
+const brauchtStern = (k) => !schautNur() && level(k) >= HOECHSTES && !S.stern[k.id] && Object.keys(K.werte).some((id) => k.werte[id] < 5);
 const finde = (id) => K.karten.find((k) => k.id === id);
 
 export function packSeite(runden, { ruhig, fertig }) {
@@ -171,13 +172,13 @@ export function albumSeite(runden, ctx) {
       ${Object.entries(K.figuren).map(([id, f]) => `<section class="k-reihe"><h3>${esc(f.name)}</h3><p>${esc(f.art)}</p><div>${K.karten.filter((k) => k.figur === id).map(mini).join("")}</div></section>`).join("")}
       <section class="k-reihe geheim"><h3>Geheime Karte</h3><p>Die gibt es nur, wenn alle anderen im Album sind.</p><div>${K.karten.filter((k) => k.stufe === 4).map(mini).join("")}</div></section>
       <h3>So geht's</h3><ul class="k-regeln"><li>Jeder Kill und jeder Assist ist ein Punkt. Alle ${K.pack.von} bis ${K.pack.bis} Punkte gibt es ein Booster-Pack, der Abstand ist jedes Mal anders.</li><li>Neue Runden zählen, sobald die App sie geholt hat. Das dauert meistens etwa eine Stunde.</li><li>Eine doppelte Karte steigt ein Level auf, bis Level ${HOECHSTES}. Dazu gibt es Kekse.</li><li>Mit Keksen holst du dir eine Karte, die dir fehlt, oder fütterst eine hoch.</li><li>So oft sind sie im Pack: ${chancen.map((x) => `${x.name} ${String(x.chance).replace(".", ",")}\u00a0%`).join(", ")}. Die dritte Karte ist mindestens selten, und spätestens im ${K.pack.sicher}. Pack ist eine legendäre dabei.</li></ul>`,
-    klick: (b) => { if (b?.dataset.karte) oeffne(kartenSeite(finde(b.dataset.karte), runden, ctx)); else if (b?.dataset.seite === "pack") oeffne(packSeite(runden, ctx)); } };
+    klick: (b) => { if (b?.dataset.karte) oeffne(kartenSeite(finde(b.dataset.karte), runden, ctx)); else if (b?.dataset.seite === "pack" && !schautNur()) oeffne(packSeite(runden, ctx)); } };
 }
 function kartenSeite(k, runden, ctx) {
   const st = K.stufen[k.stufe], f = K.figuren[k.figur];
   S.neu = S.neu.filter((x) => x !== k.id); merke();
   const male = () => {
-    const l = level(k), kann = st.preis && l < HOECHSTES, genug = S.kekse >= st.preis;
+    const l = level(k), kann = st.preis && l < HOECHSTES && !schautNur(), genug = S.kekse >= st.preis;
     return `${l && k.gross ? `<button type="button" class="k-einzeln" data-k="gross" aria-label="${esc(k.titel)}: ganzes Bild ansehen">${karte(k)}</button>` : `<div class="k-einzeln">${l ? karte(k) : ruecken(st)}</div>`}${l ? "" : `<p class="mitte"><b>${k.stufe === 4 ? "Die geheime Karte." : `${esc(f.name)}, ${st.name.toLowerCase()}.`}</b> ${k.stufe === 4 ? "Sammel alle anderen, dann kommt sie von selbst." : "Diese Karte fehlt dir noch."}</p>`}
       ${l && brauchtStern(k) ? WERTFRAGE(k) : ""}${l && kann ? `<p class="mitte">Noch ${HOECHSTES - l === 1 ? "eine doppelte" : `${HOECHSTES - l} doppelte`} bis Level ${HOECHSTES}.</p>` : ""}
       ${kann ? `<button type="button" class="haupt" data-k="keks" ${genug ? "" : "disabled"}>${genug ? `${l ? "Füttern" : "Holen"} für ${st.preis} Kekse` : `${l ? "Füttern" : "Holen"} kostet ${st.preis} Kekse, du hast ${S.kekse}`}</button>` : ""}<button type="button" class="leise" data-k="album">Zum Album</button>`;

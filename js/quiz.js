@@ -6,6 +6,7 @@ import { figur } from "./figuren.js";
 import { zeichen } from "./zeichen.js";
 import { oeffne, neu, schliesse } from "./blatt.js";
 import { tag } from "./ziele.js";
+import { sichere } from "./stand.js";
 
 const klein = (n) => n.toLowerCase().replace(/[^a-z]/g, "");
 const misch = (l) => { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -18,7 +19,7 @@ function gutschrift(n) {
   if (konto.tag !== h) konto = { ...konto, tag: h, heute: 0 };
   const plus = Math.max(0, Math.min(n, AM_TAG - konto.heute));
   konto = { ...konto, heute: konto.heute + plus, herzen: konto.herzen + plus };
-  try { localStorage.setItem("sharon-quiz", JSON.stringify(konto)); } catch {}
+  sichere("sharon-quiz", konto);
   return plus;
 }
 

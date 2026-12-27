@@ -1,6 +1,7 @@
 // Zwei Geschenke in Zuhause: von Polina „Dein Jahr 2026“, von Twi ein Ei. Aufmachen geht ab Heiligabend, 16 Uhr.
 import { gemalt } from "./zeichen.js";
 import { probe, vorschau } from "./vorschau.js";
+import { sichere } from "./stand.js";
 import { tag } from "./ziele.js";
 
 export const AUF = probe ? 0 : Date.parse("2026-12-24T16:00:00+01:00");
@@ -12,7 +13,7 @@ let auf = String(vorschau || "").startsWith("karten") ? { ei: 1, jahr: 1 } : {};
 try { const alt = !probe && JSON.parse(localStorage.getItem("sharon-geschenke")); if (alt && typeof alt === "object") auf = alt; } catch {}
 export const ausgepackt = (id) => !!auf[id];
 export const offene = () => GESCHENKE.filter((g) => !auf[g.id]);
-function packeAus(id) { auf = { ...auf, [id]: Date.now() }; if (!probe) try { localStorage.setItem("sharon-geschenke", JSON.stringify(auf)); } catch {} }
+function packeAus(id) { auf = { ...auf, [id]: Date.now() }; sichere("sharon-geschenke", auf); }
 
 const paket = (g) => gemalt("-6 -14 104 104", `<g class="kasten"><rect x="8" y="38" width="76" height="46" rx="5" fill="${g.papier}"/><path fill="${g.band}" d="M38 38H54V84H38Z"/></g><g class="deckel"><path fill="${g.band}" d="M46 24C16 -8 2 12 18 24ZM46 24C76 -8 90 12 74 24Z"/><rect x="3" y="23" width="86" height="18" rx="6" fill="${g.papier}"/><path fill="${g.band}" d="M38 23H54V41H38Z"/></g>`, "paket");
 export const pakete = () => offene().map((g) => `<button type="button" class="geschenk ${g.id}" data-geschenk="${g.id}" aria-label="Geschenk von ${g.von}">${paket(g)}<span>${g.von}</span></button>`).join("");

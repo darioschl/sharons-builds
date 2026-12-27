@@ -83,6 +83,11 @@ geheim-bild{display:block}geheim-bild img{display:block;width:100%;height:100%;o
 .packknopf>span:last-child>b{display:block;font-size:20px;font-weight:800}
 .packknopf .pack{rotate:-6deg;animation:wippen 2.600s ease-in-out infinite}
 #seiteInhalt .packknopf{margin-bottom:16px}
+.gast{margin:0;padding:12px 18px;border-radius:20px;background:#3a1a55;color:#fff;line-height:1.35}
+.standzeile button{font:inherit;font-weight:700;text-decoration:underline;color:inherit;padding:6px 4px}
+.werwahl{display:grid;gap:12px;margin:18px 0 10px}
+.werwahl button{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center;width:100%;padding:12px 18px 12px 14px;border-radius:26px;background:linear-gradient(110deg,#ffd0e2,#dccbff);color:#3a1150;text-align:left;line-height:1.3}
+.werwahl button b{display:block;font-size:20px;font-weight:800}.werwahl .figur{width:76px;height:76px}
 .packknopf.warten .pack{animation:none;filter:saturate(.55) opacity(.8)}
 .k-weg{display:block;height:12px;margin-top:9px;border-radius:99px;background:#fffdf8b3;overflow:hidden}.k-weg i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff7fae,#8a5fe0)}
 #seiteInhalt .k-danach{margin:0 0 18px;font-size:16px}.k-danach .k-weg{background:color-mix(in oklab,var(--c) 40%,var(--blase))}
@@ -104,6 +109,6 @@ geheim-bild{display:block}geheim-bild img{display:block;width:100%;height:100%;o
 .mini.l3>.k-punkte b{background:#ffc93d}
 .mini mark{position:absolute;top:-6px;right:-4px;padding:1px 8px 2px;border-radius:99px;background:#ff5d8f;color:#fff;font-size:14px;font-weight:800;line-height:1.25}
 .k-regeln{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.35}.k-regeln li+li{margin-top:6px}
-@media(min-width:900px){.zuhause>.packknopf{grid-column:2}}
+@media(min-width:900px){.zuhause>.packknopf,.zuhause>.gast{grid-column:2}}
 @media(prefers-reduced-motion:reduce){.l2 .k-glanz,.l3 .k-glanz,.s-legendaer .k-glanz,.s-geheim .k-glanz,.karte.sonder .k-glanz{background-position:52% 0}}
 .k-stapel{position:relative}.k-stapel i{position:absolute;left:50%;top:50%;width:38px;height:54px;border-radius:7px;border:3px solid #fffdf8;background:#8a5fe0;translate:-50% -50%;box-shadow:0 0 0 1.500px #2f1a24}.k-stapel i:first-child{rotate:-16deg;background:#4fa9e0;margin-left:-20px}.k-stapel i:last-child{rotate:15deg;background:#ffc93d;margin-left:20px}

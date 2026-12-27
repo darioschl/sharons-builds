@@ -6,6 +6,7 @@ import { kopf, PLAETZE } from "./szenen.js";
 import { auswahl, eins, misch, serie, sterne, sternzeile } from "./helfer.js";
 import { gegend, kartenbild, koepfe, nadelAufgabe } from "./karte.js";
 import { oeffne } from "./blatt.js";
+import { sichere } from "./stand.js";
 
 const TAG = new Intl.DateTimeFormat("de-DE", { day: "numeric", month: "long", timeZone: "UTC" });
 const minute = (t) => `Minute ${Math.max(1, Math.round(t / 60))}`;
@@ -74,11 +75,12 @@ function detektiv(m) {
 
 // ---------- Auswählen, ohne dass sich etwas wiederholt ----------
 let gesehen = [];
-try { const g = JSON.parse(localStorage.getItem("sharon-gesehen")); if (Array.isArray(g)) gesehen = g.filter((x) => typeof x === "string").slice(-160); } catch {}
+// Früher lag das im selben Fach wie die gesehenen Sticker, eine Liste dort stammt also von hier
+try { const g = JSON.parse(localStorage.getItem("sharon-momente")) || JSON.parse(localStorage.getItem("sharon-gesehen")); if (Array.isArray(g)) gesehen = g.filter((x) => typeof x === "string").slice(-160); } catch {}
 const key = (m) => `${m.nr}${m.a}${m.t}`;
 export function echteAufgabe(M, arten) {
   const passt = M.momente.filter((m) => arten.includes(m.a) && ART[m.a]), art = eins([...new Set(passt.map((m) => m.a))]), l = passt.filter((m) => m.a === art), neu = l.filter((m) => !gesehen.includes(key(m))), m = eins(neu.length ? neu : l);
-  gesehen = [...gesehen, key(m)].slice(-160); try { localStorage.setItem("sharon-gesehen", JSON.stringify(gesehen)); } catch {}
+  gesehen = [...gesehen, key(m)].slice(-160); sichere("sharon-momente", gesehen);
   return ART[m.a](m);
 }
 

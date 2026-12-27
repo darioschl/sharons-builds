@@ -6,6 +6,7 @@ import { szene } from "./szenen.js";
 import { filme } from "./wellenlabor.js";
 import { oeffne, neu, inhaltVon } from "./blatt.js";
 import { echte } from "./ziele.js";
+import { sichere } from "./stand.js";
 
 export const FUER_LEKTION = 5, FUER_STERN = 5; // Herzen
 const misch = (l) => { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -13,7 +14,7 @@ const misch = (l) => { const a = [...l]; for (let i = a.length - 1; i > 0; i--) 
 // ---------- Was sie schon kann ----------
 let konto = { gelernt: [], sterne: {} };
 try { const k = JSON.parse(localStorage.getItem("sharon-lernen")); if (Array.isArray(k?.gelernt) && k.sterne && typeof k.sterne === "object") konto = { gelernt: k.gelernt.filter((x) => typeof x === "string"), sterne: Object.fromEntries(Object.entries(k.sterne).filter(([, n]) => [1, 2, 3].includes(n))) }; } catch {}
-const merke = () => { try { localStorage.setItem("sharon-lernen", JSON.stringify(konto)); } catch {} };
+const merke = () => sichere("sharon-lernen", konto);
 export const gelernt = (id) => konto.gelernt.includes(id);
 export const sterne = (id) => konto.sterne[id] || 0;
 export const lernHerzen = () => konto.gelernt.length * FUER_LEKTION + Object.values(konto.sterne).reduce((a, b) => a + b, 0) * FUER_STERN;

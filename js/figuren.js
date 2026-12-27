@@ -1,5 +1,6 @@
 // Berni, Twi und Polina mit allem, was sie anziehen können. Die Sachen sind gezeichnet und liegen als SVG
 // über dem Bild. Was sie gerade tragen, merkt sich das Gerät.
+import { sichere } from "./stand.js";
 export const FIGUREN = {
   berni: { name: "Berni", b: 779, h: 760, kopf: [618, 66, 47, 0.82], hals: [497, 300, 8, 0.96], augen: null },
   twi: { name: "Twi", b: 750, h: 760, kopf: [372, 88, 0, 1.42], hals: [368, 668, 0, 1.42], augen: [363, 420, 0, 1.35] },
@@ -64,7 +65,7 @@ export const an = (figur) => (Array.isArray(traegt[figur]) ? traegt[figur] : [])
 export function zieheAn(figur, id) {
   const neu = SACHEN.find((x) => x.id === id), da = an(figur);
   traegt[figur] = da.includes(id) ? da.filter((x) => x !== id) : [...da.filter((x) => SACHEN.find((s) => s.id === x).art !== neu.art), id];
-  try { localStorage.setItem("sharon-anziehen", JSON.stringify(traegt)); } catch {}
+  sichere("sharon-anziehen", traegt);
 }
 
 export function figur(id, sachen = an(id), alt = "") {

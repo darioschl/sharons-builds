@@ -11,6 +11,7 @@ import { seiten, titel } from "./js/woche.js";
 import { verlauf, rundenSeite } from "./js/runden.js";
 import { rueckblick, jahresseiten } from "./js/jahr.js";
 import { ARTEN, drachenbild } from "./js/drache.js";
+import { vereine } from "./dienst/stand.mjs";
 import { eibild, JE, nest, nestkarte, nestszene, tierbild, TIERE } from "./js/eier.js";
 import * as Z from "./js/ziele.js";
 import { SACHEN, FIGUREN, figur, zeichnung } from "./js/figuren.js";
@@ -295,4 +296,7 @@ assert(P.lp >= 0 && P.zuletzt.siege <= P.zuletzt.spiele);
   assert.equal(G.rangweg([]), ""); const v = [[1, "Silber 3", 90], [2, "Silber 2", 5], [3, "Gold 4", 0], [4, "Gold 4", 20]].map(([t, ...x]) => [Date.UTC(2027, 0, t), ...x]);
   assert(/330 LP|230 LP/.test(G.rangweg(v)) && !/NaN|undefined/.test(G.rangweg(v)));
 }
+// Gemeinsamer Spielstand: je Fach gilt der neuere, geöffnete Packs gehen nie verloren
+{ const K = (auf, z) => ({ w: JSON.stringify({ auf }), z }), f = "sharon-karten", auf = (x) => JSON.parse(x[f].w).auf;
+  assert.deepEqual([auf(vereine({ [f]: K(5, 10) }, { [f]: K(3, 20) })), auf(vereine({ [f]: K(5, 10) }, { [f]: K(6, 20) })), auf(vereine({ [f]: K(5, 30) }, { [f]: K(6, 20) })), auf(vereine({ [f]: K(5, 30) }, { [f]: K(2, 20) }, true))], [5, 6, 5, 2]); }
 console.log("Alles in Ordnung.");

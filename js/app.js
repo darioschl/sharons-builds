@@ -17,6 +17,8 @@ import { nest } from "./eier.js";
 import { kartenstand, starteKarten } from "./karten.js";
 import { AUF, ausgepackt, tippeAn } from "./geschenke.js";
 import { starteJahr } from "./jahr.js";
+import { schautNur, schauStand } from "./stand.js";
+import { fragWer } from "./wer.js";
 import * as A from "./ansicht.js";
 
 const $ = (id) => document.getElementById(id);
@@ -30,13 +32,13 @@ const [wochenzahlen, alleRunden, laden, post] = await Promise.all(["woche.json",
 // roh und rohWoche: so, wie sie von GitHub kamen. runden und woche: aufgeräumt und mit allem, was danach noch dazukam.
 let roh = alleRunden, rohWoche = wochenzahlen, { runden, woche } = fertig(roh, rohWoche);
 let S = null, L = null; // Inhalte der Schule, kommen gleich nach
-lade("karten.json").then((x) => starteKarten(x).then(() => { if (ansicht === "zuhause") male(); }), () => {});
+lade("karten.json").then((x) => starteKarten(x).then(() => { if (ansicht !== "zuhause") return; male(); setTimeout(() => ansicht === "zuhause" && fragWer(male), 900); }), () => {});
 lade("schule.json").then((x) => { S = x; male(); }, () => {});
 lade("lektionen.json").then((x) => { L = x; if (ansicht === "schule") schuleNeu(); }, () => {});
 const logik = erzeugeLogik(daten);
 const SETUPS = daten.setups, CHAMPIONS = [...new Set(Object.values(SETUPS).map((s) => s.champion))];
 const NUR_FUER = `Ich habe nur Builds für ${CHAMPIONS.slice(0, -1).join(", ")} und ${CHAMPIONS.at(-1)}.`;
-const TITEL = { schule: "Twis Schule", zuhause: "Hallo Sharon!", stats: "Deine Stats" };
+const TITEL = { schule: "Twis Schule", zuhause: schautNur() ? "Bei Sharon" : "Hallo Sharon!", stats: schautNur() ? "Sharons Stats" : "Deine Stats" };
 const ruhig = matchMedia("(prefers-reduced-motion: reduce)"), breit = matchMedia("(min-width: 900px)");
 
 // ---------- Zustand, gemerkt auf diesem Gerät ----------
@@ -290,6 +292,7 @@ $("schule").onclick = (e) => { const b = e.target.closest("[data-seite]"); if (b
 $("schule").onsubmit = (e) => { e.preventDefault(); const f = $("fragtext"), t = f.value.trim(); f.value = ""; f.blur(); schlageAuf("frage", fuerSchule(), t); };
 $("zuhause").onclick = (e) => {
   const f = e.target.closest("[data-figur],[data-haustier]"), b = e.target.closest("[data-seite]"), g = e.target.closest("[data-geschenk]"), l = runden?.runden || [];
+  if (g && schautNur()) return sage("Psst!", "Das darf nur Sharon aufmachen.");
   if (g) return tippeAn(g, { ruhig, sage, herzen: fliegt, danach: (id) => {
     if (id === "jahr" && zeigeJahr()) return;
     if (id === "ei") meldung = [{ titel: "Ein Ei!", text: "Halt es schön warm. Ich glaub, da drin schläft jemand." }];
@@ -385,7 +388,7 @@ function uebernimm(neuRoh, neuWoche) {
   // Zuhause sagen die drei gleich, was es Neues gibt
   if (r && ansicht === "zuhause" && !r.abgebrochen) {
     const viele = (n, was) => `${n}\u00a0${n === 1 ? was : `${was}s`}`, pack = kartenstand(runden.runden)?.packs;
-    meldung = [{ titel: neue.length > 1 ? `${neue.length} neue Runden!` : r.sieg ? "Gewonnen!" : "Deine Runde ist da!", text: `${viele(r.k, "Kill")} und ${viele(r.a, "Assist")}${neue.length > 1 ? " in der letzten" : ""}.${pack ? " Und ein Booster-Pack wartet auf dich!" : ""}` }];
+    meldung = [{ titel: neue.length > 1 ? `${neue.length} neue Runden!` : r.sieg ? "Gewonnen!" : "Deine Runde ist da!", text: `${viele(r.k, "Kill")} und ${viele(r.a, "Assist")}${neue.length > 1 ? " in der letzten" : ""}.${pack && !schautNur() ? " Und ein Booster-Pack wartet auf dich!" : ""}` }];
   }
   if (document.querySelector("dialog[open]")) faellig = true;
   else uebergang(() => { male(); if (r && ansicht === "zuhause" && !ruhig.matches) document.querySelectorAll("#zuhause .kuschel").forEach((b) => fliegt(b, 5)); });
@@ -396,7 +399,7 @@ const schauNach = starteFrisch({ hole, lies: () => ({ roh, woche: rohWoche }), s
 $("frisch").onclick = async (e) => {
   const b = e.currentTarget; if (b.getAttribute("aria-busy")) return;
   b.setAttribute("aria-busy", "true");
-  const [n] = await Promise.all([schauNach(true), new Promise((ok) => setTimeout(ok, 600))]);
+  const [n] = await Promise.all([schauNach(true), schauStand(), new Promise((ok) => setTimeout(ok, 600))]);
   b.removeAttribute("aria-busy");
   if (!n && ansicht === "zuhause" && !document.querySelector("dialog[open]")) sage("Alles aktuell.", "Eine neue Runde ist noch nicht dabei.");
 };

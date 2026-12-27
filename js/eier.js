@@ -5,6 +5,7 @@ import { esc } from "./ansicht.js";
 import { probe, vorschau } from "./vorschau.js";
 import { gemalt } from "./zeichen.js";
 import { echte, tag } from "./ziele.js";
+import { sichere } from "./stand.js";
 
 export const AB = "2026-12-24", JE = 12; // ab hier zählen die Drachen, so viele braucht jedes Ei. Das erste ist ein Geschenk und schlüpft sofort.
 const T = "#2a1712", S = "#3b3542", ROSA = "#ff9cc0";
@@ -98,7 +99,7 @@ export function eibild(stufe, t) {
 // ---------- Zählen ----------
 let da = []; // Kennungen von allen, die schon geschlüpft sind
 try { const alt = !probe && JSON.parse(localStorage.getItem("sharon-tiere")); da = Array.isArray(alt) ? alt.filter((id) => TIERE.some((t) => t.id === id)) : alt > 0 ? TIERE.slice(0, alt).map((t) => t.id) : []; } catch {}
-function schluepf(id) { if (da.includes(id)) return; da = [...da, id]; if (!probe) try { localStorage.setItem("sharon-tiere", JSON.stringify(da)); } catch {} }
+function schluepf(id) { if (da.includes(id)) return; da = [...da, id]; sichere("sharon-tiere", da); }
 
 export function nest(runden, schon = da) {
   const arten = {};

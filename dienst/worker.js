@@ -4,6 +4,7 @@
 // Der Zähler-Speicher ZAEHLER und DUO (mit wem Sharon oft spielt) kommen aus wrangler.jsonc.
 // Aufrufen dürfen ihn nur Seiten auf github.io, bei eigener Domain zusätzlich die Variable SEITE.
 import { kurz as rundeKurz } from "./runde.mjs";
+import { MAX_STAND, spielstand } from "./stand.mjs";
 
 const LIMIT = 60;          // Fotos pro Tag
 const FRAGEN = 60;         // Fragen an Twi pro Tag
@@ -252,6 +253,11 @@ export default {
       if (!env.RIOT_KEY || !env.RIOT_ID?.includes("#")) return antwort(501, { fehler: "Live-Daten nicht eingerichtet" });
       try { return antwort(200, url.pathname === "/neu" ? await neueRunden(env, (await req.json().catch(() => null)) || {}) : await live(env, url.searchParams.has("alles"))); }
       catch (f) { return antwort(502, { fehler: f.message }); }
+    }
+    if (url.pathname === "/stand") {
+      const roh = await req.text(); let j = null;
+      try { j = roh.length < MAX_STAND ? JSON.parse(roh) : null; } catch {}
+      return j && typeof j === "object" ? antwort(200, await spielstand(env, j, tag)) : antwort(400, { fehler: "Stand" });
     }
     if (url.pathname === "/album") {
       try { return antwort(200, { schluessel: await packeAus(await env.ZAEHLER.get("schloss", "json"), (await req.json()).paket) }); }
