@@ -7,5 +7,6 @@
   "workers_dev": true,
   "preview_urls": false,
   "keep_vars": true,
+  "vars": { "DUO": "DAMPEX#EUW" },
   "kv_namespaces": [{ "binding": "ZAEHLER" }]
 }

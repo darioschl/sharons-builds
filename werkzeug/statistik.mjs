@@ -5,7 +5,8 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { CHAMPIONS } from "../js/champions.js";
-import { fasseZusammen } from "./woche.mjs";
+import { kurz as rundeKurz } from "../dienst/runde.mjs";
+import { fasseZusammen } from "../js/wochenzahlen.js";
 import { momenteAus, normal, waehle } from "./momente.mjs";
 
 const ort = (f) => new URL(`../${f}`, import.meta.url);
@@ -23,7 +24,6 @@ const ANDERS = { monkeyking: "Wukong", nunu: "Nunu & Willump", renata: "Renata G
 const champion = (n) => ANDERS[klein(n)] || CHAMPIONS.find((c) => klein(c) === klein(n)) || n;
 const warte = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const schreibe = (f, w) => writeFileSync(ort(f), w.runden || w.momente ? `{"stand":${JSON.stringify(w.stand)},"${w.runden ? "runden" : "momente"}":[\n${(w.runden || w.momente).map((r) => JSON.stringify(r)).join(",\n")}\n]}\n` : `${JSON.stringify(w, null, 2)}\n`);
-const MODUS = { 420: "Rangliste", 440: "Flex", 400: "Normal", 430: "Normal", 480: "Normal", 490: "Normal", 700: "Clash" };
 
 async function riot(host, pfad, versuch = 0) {
   const r = await fetch(`https://${host}.api.riotgames.com${pfad}`, { headers: { "x-riot-token": RIOT_KEY } });
@@ -36,29 +36,8 @@ async function riot(host, pfad, versuch = 0) {
 
 // Kurze Kennung statt der echten Spielnummer. Sie reicht, um eine Runde nicht doppelt zu holen.
 const kennung = (id) => createHash("sha256").update(id).digest("hex").slice(0, 10);
-const ROLLE = { TOP: "top", JUNGLE: "jungle", MIDDLE: "mid", BOTTOM: "adc", UTILITY: "support" }, REIHE = Object.values(ROLLE);
-const rund = (x, stellen = 0) => (typeof x === "number" && Number.isFinite(x) ? Math.round(x * 10 ** stellen) / 10 ** stellen : undefined);
 
-// Alles, was die App über eine Runde wissen will. Von anderen Spielern kommen nur die Champions mit, keine Namen.
-// duo: Darios Account. Spielt er in ihrem Team, kommen sein Champion und seine Zahlen dazu.
-export function kurz(nr, info, puuid, duo) {
-  const s = info.participants.find((p) => p.puuid === puuid);
-  // Nur Runden auf der Kluft der Beschwörer (Karte 11). Eigene Spiele (Modus 0) darf man laut Riot nicht öffentlich zeigen
-  if (!s || info.mapId !== 11 || info.queueId === 0) return { nr, weg: true };
-  const c = s.challenges || {}, mein = info.participants.filter((p) => p.teamId === s.teamId), andere = info.participants.filter((p) => p.teamId !== s.teamId);
-  const liste = (l) => [...l].sort((x, y) => REIHE.indexOf(ROLLE[x.teamPosition]) - REIHE.indexOf(ROLLE[y.teamPosition])).map((p) => champion(p.championName));
-  const kills = (l) => l.reduce((n, p) => n + p.kills, 0), er = duo && mein.find((p) => p.puuid === duo);
-  return {
-    ...(er ? { duo: { champion: champion(er.championName), rolle: ROLLE[er.teamPosition] || "", k: er.kills, d: er.deaths, a: er.assists } } : {}),
-    nr, zeit: info.gameStartTimestamp, modus: MODUS[info.queueId] || "Andere", champion: champion(s.championName), rolle: ROLLE[s.teamPosition] || "", sieg: s.win, abgebrochen: !!s.gameEndedInEarlySurrender, dauer: info.gameDuration,
-    k: s.kills, d: s.deaths, a: s.assists, beteiligung: rund(c.killParticipation, 2), mehr: s.largestMultiKill, mehrfach: s.doubleKills + s.tripleKills + s.quadraKills + s.pentaKills,
-    items: [s.item0, s.item1, s.item2, s.item3, s.item4, s.item5].filter((i) => i > 0), stand: [kills(mein), kills(andere)],
-    team: liste(mein), gegner: liste(andere),
-    cs: s.totalMinionsKilled + s.neutralMinionsKilled, sicht: s.visionScore, wards: s.wardsPlaced, kontroll: s.detectorWardsPlaced, wardsWeg: s.wardsKilled,
-    schaden: rund(c.teamDamagePercentage, 2), cc: s.timeCCingOthers, fest: rund(c.enemyChampionImmobilizations), schutz: rund((s.totalDamageShieldedOnTeammates || 0) + (s.totalHealsOnTeammates || 0)),
-    gerettet: rund(c.saveAllyFromDeath), ausgewichen: rund(c.skillshotsDodged), getroffen: rund(c.skillshotsHit), drachen: rund(c.dragonTakedowns), tuerme: rund(c.turretTakedowns), lebt: s.longestTimeSpentLiving, knapp: rund(c.survivedSingleDigitHpCount)
-  };
-}
+export const kurz = (nr, info, puuid, duo) => rundeKurz(nr, info, puuid, duo, (p) => champion(p.championName));
 
 // Bei welchen Drachen war sie dabei? Das steht nur im Verlauf der Runde, und den gibt es einzeln.
 const ART = { FIRE_DRAGON: "hoelle", WATER_DRAGON: "ozean", AIR_DRAGON: "wolke", EARTH_DRAGON: "berg", HEXTECH_DRAGON: "hextech", CHEMTECH_DRAGON: "chemtech", ELDER_DRAGON: "ahnen" };

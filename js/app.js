@@ -4,6 +4,7 @@ import { bilder } from "./bilder.js";
 import { verkleinere, werteAus, FEHLER } from "./foto.js";
 import { liesPortraits } from "./portraits.js";
 import { starteLive } from "./live.js";
+import { fertig, starteFrisch } from "./frisch.js";
 import { starteWoche } from "./woche.js";
 import { stand, rundenSeite } from "./runden.js";
 import { waehleGraph, zeigeMonat } from "./graphen.js";
@@ -13,7 +14,7 @@ import { einkaufSeite } from "./einkauf.js";
 import { alsNaechstes, laeuftSeit, lade, schlageAuf, stelleUhr, tafelSchule, tagestipp } from "./schule.js";
 import { fliegt, merkeStufe, oeffneZuhause, sage, streichle, tafelZuhause } from "./zuhause.js";
 import { nest } from "./eier.js";
-import { starteKarten } from "./karten.js";
+import { kartenstand, starteKarten } from "./karten.js";
 import { AUF, ausgepackt, tippeAn } from "./geschenke.js";
 import { starteJahr } from "./jahr.js";
 import * as A from "./ansicht.js";
@@ -25,10 +26,9 @@ const [daten, spieler] = await Promise.all([hole("daten.json"), hole("spieler.js
   throw f;
 });
 // Fehlt eine davon, gibt es nur keinen Rückblick oder keine Match History
-const [woche, runden, laden, post] = await Promise.all(["woche.json", "runden.json", "laden.json", "post.json"].map((f) => hole(f).catch(() => null)));
-// weg: Runden auf anderen Karten. Sie stehen nur drin, damit sie nicht noch einmal geholt werden.
-// Was nach weniger als fünf Minuten vorbei ist, war ein Remake und zählt wie abgebrochen.
-if (runden) { runden.runden = runden.runden.filter((r) => !r.weg); for (const r of runden.runden) r.abgebrochen ||= r.dauer < 300; }
+const [wochenzahlen, alleRunden, laden, post] = await Promise.all(["woche.json", "runden.json", "laden.json", "post.json"].map((f) => hole(f).catch(() => null)));
+// roh und rohWoche: so, wie sie von GitHub kamen. runden und woche: aufgeräumt und mit allem, was danach noch dazukam.
+let roh = alleRunden, rohWoche = wochenzahlen, { runden, woche } = fertig(roh, rohWoche);
 let S = null, L = null; // Inhalte der Schule, kommen gleich nach
 lade("karten.json").then((x) => starteKarten(x).then(() => { if (ansicht === "zuhause") male(); }), () => {});
 lade("schule.json").then((x) => { S = x; male(); }, () => {});
@@ -250,6 +250,7 @@ function liveDaten(a) {
   if (wartet && live.letzte?.id === wartet) {
     const l = live.letzte;
     wartet = null;
+    schauNach(true);
     if (!laeuft() && !z.phase) meldung = [{ ergebnis: true, wer: l.champion, titel: l.abgebrochen ? "Abgebrochen" : l.sieg ? "Gewonnen!" : "Kopf hoch!", text: `Deine Runde: ${l.k}\u00a0Kills, ${l.d}\u00a0Tode, ${l.a}\u00a0Assists.` }];
   } else if (wartet && ++versuche > 8) { wartet = null; meldung = null; }
   merke(); zeige(); bleibWach();
@@ -257,7 +258,8 @@ function liveDaten(a) {
 }
 
 // ---------- Bedienung ----------
-$("stand").textContent = runden?.stand ? `Stand ${stand(runden.stand)}` : "";
+const zeigeStand = (iso = runden?.stand) => { $("stand").textContent = iso ? `Stand ${stand(iso)}` : ""; };
+zeigeStand();
 $("champions").innerHTML = CHAMPIONS.map((c) => `<button type="button" data-c="${A.esc(c)}">${A.esc(c)}</button>`).join("");
 function waehle(name) {
   if (name === z.setup || !SETUPS[name]) return;
@@ -371,8 +373,37 @@ document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (
 document.addEventListener("error", (e) => { if (e.target?.dataset && "klein" in e.target.dataset) return e.target.remove(); const n = e.target?.dataset?.bild; if (n && bilder[n]) { delete bilder[n]; male(); } }, true);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => male());
 
+// ---------- Neue Runden, während die App offen ist ----------
+let faellig = false; // Ein Fenster ist offen, gezeichnet wird, wenn es zugeht
+function uebernimm(neuRoh, neuWoche) {
+  const vorher = new Set((runden?.runden || []).map((r) => r.zeit)), alterStand = runden?.stand;
+  roh = neuRoh; rohWoche = neuWoche;
+  ({ runden, woche } = fertig(roh, rohWoche));
+  const neue = runden.runden.filter((r) => !vorher.has(r.zeit)), r = neue[0];
+  zeigeStand(neue.length ? new Date().toISOString() : undefined);
+  if (!neue.length && alterStand === runden.stand) return 0;
+  // Zuhause sagen die drei gleich, was es Neues gibt
+  if (r && ansicht === "zuhause" && !r.abgebrochen) {
+    const viele = (n, was) => `${n}\u00a0${n === 1 ? was : `${was}s`}`, pack = kartenstand(runden.runden)?.packs;
+    meldung = [{ titel: neue.length > 1 ? `${neue.length} neue Runden!` : r.sieg ? "Gewonnen!" : "Deine Runde ist da!", text: `${viele(r.k, "Kill")} und ${viele(r.a, "Assist")}${neue.length > 1 ? " in der letzten" : ""}.${pack ? " Und ein Booster-Pack wartet auf dich!" : ""}` }];
+  }
+  if (document.querySelector("dialog[open]")) faellig = true;
+  else uebergang(() => { male(); if (r && ansicht === "zuhause" && !ruhig.matches) document.querySelectorAll("#zuhause .kuschel").forEach((b) => fliegt(b, 5)); });
+  return neue.length;
+}
+document.addEventListener("close", () => { if (faellig && !document.querySelector("dialog[open]")) { faellig = false; male(); } }, true);
+const schauNach = starteFrisch({ hole, lies: () => ({ roh, woche: rohWoche }), setze: uebernimm });
+$("frisch").onclick = async (e) => {
+  const b = e.currentTarget; if (b.getAttribute("aria-busy")) return;
+  b.setAttribute("aria-busy", "true");
+  const [n] = await Promise.all([schauNach(true), new Promise((ok) => setTimeout(ok, 600))]);
+  b.removeAttribute("aria-busy");
+  if (!n && ansicht === "zuhause" && !document.querySelector("dialog[open]")) sage("Alles aktuell.", "Eine neue Runde ist noch nicht dabei.");
+};
+
 male();
 bleibWach();
 starteLive(liveDaten);
+setTimeout(schauNach, 1500);
 // Offline nutzbar, sobald die App auf einer eigenen Adresse liegt
 if (!window.claude && "serviceWorker" in navigator) navigator.serviceWorker.register(new URL("../sw.js", import.meta.url)).catch(() => {});

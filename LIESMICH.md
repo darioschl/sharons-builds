@@ -15,7 +15,9 @@ Reine Webseite ohne Bauschritt: ES-Module, CSS und JSON-Dateien mit den Daten.
 | `woche.json`, `runden.json` | Zahlen für „Deine Woche“ und die Match History, holt GitHub jede halbe Stunde neu |
 | `konfig.js` | Adresse des Dienstes für Fotos und laufende Runden |
 | `js/logik.js` | Regeln für Schuhe, nächstes Item und Hinweise |
-| `js/woche.js`, `js/runden.js` | Wochenrückblick und Match History |
+| `js/woche.js`, `js/wochenzahlen.js`, `js/runden.js` | Wochenrückblick, die Rechnung dazu und Match History |
+| `js/frisch.js` | Hält die Runden frisch: schaut beim Öffnen, beim Zurückkommen in die App und alle drei Minuten nach. Mit `RIOT_KEY` und `RIOT_ID` bei Cloudflare ist eine Runde etwa eine Minute nach dem Ende da |
+| `dienst/runde.mjs` | Macht aus Riots Antwort eine Runde. Dieselbe Datei nutzen GitHub und der Dienst |
 | `js/ansicht.js`, `js/app.js`, `js/blatt.js`, `stil.css`, `bereiche.css`, `index.html` | Oberfläche und Bedienung |
 | `schule.json`, `js/schule.js`, `js/quiz.js` | Twis Schule: Hefte je Champion, Rundenplan, Gegner-Check, Quiz, Wörterbuch |
 | `lektionen.json`, `js/lernen.js`, `lernen.css` | Twis Lernpfad: 32 Lektionen in fünf Kapiteln mit Bildern und je einer Frage, dazu 24 Situationen für „Was machst du?“ |
@@ -77,7 +79,7 @@ Nur nötig für die Foto-Auswertung, „Frag Twi“ und das Erkennen laufender R
 3. Im Worker unter Settings > Variables and Secrets als Secret eintragen:
    - `ZUGANGSCODE`: ein selbst gewählter, langer Code für Sharons Handy
    - `ANTHROPIC_API_KEY`: für Fotos und Fragen, aus der Claude Console (platform.claude.com). Dort auch ein Ausgabenlimit setzen.
-   - `RIOT_KEY` und `RIOT_ID`: wie bei GitHub, für laufende Runden
+   - `RIOT_KEY` und `RIOT_ID`: wie bei GitHub, für laufende Runden und dafür, dass eine Runde gleich nach dem Spiel in der App ist
 4. Die Adresse des Workers in `konfig.js` bei `DIENST` eintragen (seit dem 22.12.2026 erledigt).
 5. Beim ersten Foto oder der ersten Frage an Twi fragt die App nach dem Zugangscode und merkt ihn sich.
 

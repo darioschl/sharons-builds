@@ -106,7 +106,7 @@ svg.strich{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;s
 @container (max-width:330px){.runen{gap:0 8px;font-size:15px}.runen li{gap:7px}.runen .bild{width:36px}.runen li.kern{font-size:16px;gap:7px}.runen li.kern .bild{width:50px}}
 
 /* Stats */
-#titel,#stand{display:none}
+#titel,#stand,#frisch{display:none}
 .stats{width:100cqw;display:grid;gap:clamp(22px,3.4svh,34px)}
 .ueberblick{display:grid;gap:clamp(18px,2.6svh,26px);align-content:start}
 .rang{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px 12px}
@@ -159,6 +159,12 @@ svg.strich{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;s
 #app:not([data-ansicht=build]) #titel{display:block;min-height:52px;font-size:clamp(30px,10.4vw,46px);line-height:52px;font-weight:800;letter-spacing:-.025em}
 #app:not([data-ansicht=build],[data-ansicht=stats]) .zeile{display:none}
 [data-ansicht=stats] #stand{display:block;color:var(--leise);font-weight:600}
+header{position:relative}
+:is([data-ansicht=zuhause],[data-ansicht=stats]) #frisch{display:grid;place-items:center;position:absolute;right:0;top:4px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:inherit}
+#frisch svg{width:26px;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}
+#frisch[aria-busy=true] svg{animation:dreh 1s linear infinite}
+@keyframes dreh{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){#frisch[aria-busy=true] svg{animation:none;opacity:.5}}
 [data-ansicht=zuhause] #coach{display:none}
 @media(max-width:899.9px){
   #app:not([data-ansicht=build]){grid-template-rows:auto auto 1fr auto}

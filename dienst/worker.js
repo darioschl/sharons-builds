@@ -1,8 +1,10 @@
 // Dienst für Sharons Builds (Cloudflare Worker): wertet Fotos aus, beantwortet Fragen und fragt Riot nach der laufenden Runde.
 // Geheimnisse in den Cloudflare-Einstellungen: ZUGANGSCODE, ANTHROPIC_API_KEY für Fotos und Fragen,
 // RIOT_KEY und RIOT_ID (Form: Name#Kürzel) für die Live-Daten.
-// Der Zähler-Speicher ZAEHLER kommt aus wrangler.jsonc.
+// Der Zähler-Speicher ZAEHLER und DUO (mit wem Sharon oft spielt) kommen aus wrangler.jsonc.
 // Aufrufen dürfen ihn nur Seiten auf github.io, bei eigener Domain zusätzlich die Variable SEITE.
+import { kurz as rundeKurz } from "./runde.mjs";
+
 const LIMIT = 60;          // Fotos pro Tag
 const FRAGEN = 60;         // Fragen an Twi pro Tag
 const VERSUCHE = 20;       // falsche Codes pro Tag und Anschluss, danach ist dort Schluss
@@ -162,23 +164,49 @@ function ausRunde(g, ich) {
   return { id: `${g.platformId}_${g.gameId}`, dauer: Math.max(0, g.gameLength || 0), ich: { champion: CHAMPIONS[s.championId] || "" }, team: liste(true), gegner: liste(false) };
 }
 
-async function live(env, alles) {
+async function verbinde(env) {
   const riot = (host, pfad) => fetch(`https://${host}.api.riotgames.com${pfad}`, { headers: { "x-riot-token": env.RIOT_KEY.trim() } });
   const hole = async (host, pfad) => { const r = await riot(host, pfad); if (!r.ok) throw new Error(`Riot ${r.status}`); return r.json(); };
+  const nummer = async (id) => (await hole("europe", `/riot/account/v1/accounts/by-riot-id/${id.split("#").map((t) => encodeURIComponent(t.trim())).join("/")}`)).puuid;
   const wer = `${env.RIOT_KEY} ${env.RIOT_ID}`;
-  if (konto.wer !== wer) {
-    const [name, kuerzel] = env.RIOT_ID.split("#").map((t) => encodeURIComponent(t.trim()));
-    konto = { wer, puuid: (await hole("europe", `/riot/account/v1/accounts/by-riot-id/${name}/${kuerzel}`)).puuid };
-  }
-  const ich = konto.puuid, aus = { runde: null };
+  if (konto.wer !== wer) konto = { wer, puuid: await nummer(env.RIOT_ID) };
+  return { riot, hole, nummer, ich: konto.puuid };
+}
+const rangVon = (l) => {
+  const e = l.find((x) => x.queueType === "RANKED_SOLO_5x5");
+  return e && { rang: ["MASTER", "GRANDMASTER", "CHALLENGER"].includes(e.tier) ? STUFEN[e.tier] : `${STUFEN[e.tier]} ${STUFE[e.rank]}`, lp: e.leaguePoints, siege: e.wins, niederlagen: e.losses };
+};
+
+// Runden, die die App noch nicht kennt, direkt nach dem Spiel. da: Kennungen der letzten Runden auf ihrem Handy.
+// Höchstens drei auf einmal, damit der Dienst im kostenlosen Rahmen bleibt. mehr sagt, dass noch welche warten.
+const JE_ABRUF = 3;
+const kennung = async (id) => [...(await summe(id)).subarray(0, 5)].map((v) => v.toString(16).padStart(2, "0")).join("");
+async function neueRunden(env, { da, seit }) {
+  const { hole, nummer, ich } = await verbinde(env), kennt = new Set(Array.isArray(da) ? da : []);
+  // Zwei Stunden Luft, falls eine Runde vor der letzten fehlt
+  const ab = Math.max(0, Math.floor((Number(seit) || Date.now() - 864e5) / 1000) - 7200);
+  const ids = await hole("europe", `/lol/match/v5/matches/by-puuid/${ich}/ids?startTime=${ab}&count=20`), fehlen = [];
+  for (const id of ids) { const nr = await kennung(id); if (!kennt.has(nr)) fehlen.push([nr, id]); }
+  if (!fehlen.length) return { runden: [], mehr: false };
+  if (konto.duo === undefined) konto.duo = env.DUO?.includes("#") ? await nummer(env.DUO).catch(() => null) : null;
+  const jetzt = fehlen.slice(0, JE_ABRUF);
+  const [runden, rang] = await Promise.all([
+    Promise.all(jetzt.map(async ([nr, id]) => rundeKurz(nr, (await hole("europe", `/lol/match/v5/matches/${id}`)).info, ich, konto.duo, (p) => CHAMPIONS[p.championId] || p.championName))),
+    hole("euw1", `/lol/league/v4/entries/by-puuid/${ich}`).then(rangVon, () => null)
+  ]);
+  return { runden, mehr: fehlen.length > jetzt.length, ...(rang ? { rang } : {}) };
+}
+
+async function live(env, alles) {
+  const { riot, hole, ich } = await verbinde(env), aus = { runde: null };
   const r = await riot("euw1", `/lol/spectator/v5/active-games/by-summoner/${ich}`);
   if (r.ok) aus.runde = ausRunde(await r.json(), ich);
   // 404 heißt „nicht im Spiel“, außer Riot filtert die Antwort
   else if (r.status !== 404 || (await r.text()).includes("filtered")) aus.gesperrt = true;
   if (!alles) return aus;
   const rang = async () => {
-    const e = (await hole("euw1", `/lol/league/v4/entries/by-puuid/${ich}`)).find((x) => x.queueType === "RANKED_SOLO_5x5");
-    if (e) aus.rang = { rang: ["MASTER", "GRANDMASTER", "CHALLENGER"].includes(e.tier) ? STUFEN[e.tier] : `${STUFEN[e.tier]} ${STUFE[e.rank]}`, lp: e.leaguePoints };
+    const e = rangVon(await hole("euw1", `/lol/league/v4/entries/by-puuid/${ich}`));
+    if (e) aus.rang = e;
   };
   const letzte = async () => {
     const [id] = await hole("europe", `/lol/match/v5/matches/by-puuid/${ich}/ids?count=1`);
@@ -220,9 +248,9 @@ export default {
       await zaehle(falsch, VERSUCHE);
       return antwort(401, { fehler: "Code" });
     }
-    if (url.pathname === "/live") {
+    if (url.pathname === "/live" || url.pathname === "/neu") {
       if (!env.RIOT_KEY || !env.RIOT_ID?.includes("#")) return antwort(501, { fehler: "Live-Daten nicht eingerichtet" });
-      try { return antwort(200, await live(env, url.searchParams.has("alles"))); }
+      try { return antwort(200, url.pathname === "/neu" ? await neueRunden(env, (await req.json().catch(() => null)) || {}) : await live(env, url.searchParams.has("alles"))); }
       catch (f) { return antwort(502, { fehler: f.message }); }
     }
     if (url.pathname === "/album") {

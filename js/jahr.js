@@ -10,7 +10,7 @@ const summe = (l, f) => l.reduce((n, r) => n + (Number(f(r)) || 0), 0);
 const amTag = (ms) => new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "numeric", month: "long" }).format(ms);
 const zahl = (n) => n.toLocaleString("de-DE");
 const komma = (n) => n.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-// Dieselbe Rechnung wie in werkzeug/woche.mjs
+// Dieselbe Rechnung wie in wochenzahlen.js
 const wert = (r) => (r.sieg ? 3 : 0) + (r.k + r.a) / Math.max(1, r.d);
 const hoechste = (l, f) => l.reduce((b, r) => (!b || f(r) > f(b) ? r : b), null);
 
