@@ -347,4 +347,10 @@ assert(P.lp >= 0 && P.zuletzt.siege <= P.zuletzt.spiele);
   }
   const l = Array.from({ length: 9 }, (_, i) => ({ zeit: LOS + (9 - i) * 1000 })); assert.deepEqual([0, 1, 4, 5, 9].map((n) => erschienen(l.slice(0, n))), [0, 1, 1, 2, 3]);
 }
+// Jedes Modul steht in index.html zum Vorladen. Sonst holt der Browser sie Stufe für Stufe, und der Start dauert
+{
+  const html = readFileSync(new URL("./index.html", import.meta.url), "utf8"), alle = new Set(), offen = ["app.js", "stand.js"];
+  while (offen.length) { const f = offen.pop(); if (alle.has(f)) continue; alle.add(f); offen.push(...[...readFileSync(new URL(`./js/${f}`, import.meta.url), "utf8").matchAll(/^(?:import|export)[^"]*?from "\.\/([\w-]+\.js)"/gm)].map((m) => m[1])); }
+  assert.deepEqual([...html.matchAll(/modulepreload" href="js\/([\w-]+\.js)"/g)].map((m) => m[1]).sort(), [...alle].sort(), "Vorladen in index.html passt nicht zu den Modulen");
+}
 console.log("Alles in Ordnung.");

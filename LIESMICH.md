@@ -39,6 +39,17 @@ Reine Webseite ohne Bauschritt: ES-Module, CSS und JSON-Dateien mit den Daten.
 | `js/geschenke.js`, `js/jahr.js` | Die zwei Geschenke in Zuhause (gehen am 24. Dezember 2026 um 16 Uhr auf) und „Dein Jahr 2026“ |
 | `js/eier.js` | Twis Nest. Zählt Drachen ab dem 24. Dezember 2026, alle 12 Drachen schlüpft ein Kuscheltier. Neue Kuscheltiere kommen in die Liste `TIERE`, vor die Lane-Bande |
 | `js/karten.js`, `karten.json`, `js/requisiten.js` | Kuschelkarten: Punkte, Booster-Packs, Karten, Kekse und Album |
+| `js/alltag.js`, `beutel.css` | Was rund ums Spielen passiert ist und was davon schon geöffnet wurde. Zählt Runden ab dem 28. Dezember 2026, 5 Uhr |
+| `js/beutel.js`, `js/funde.js`, `js/fund.js` | Der Beutel nach jeder Runde und der eine Platz im Zimmer, an dem immer höchstens eine Sache wartet: erst der Beutel, dann Feier, Gericht, Tagebuch, Comic |
+| `js/puppen.js`, `bilder/puppen/`, `js/buehne.js` | Die Kuscheltiere mit gemalten Gesichtern und Hüten und die Bühne für Gericht und Comics |
+| `js/leben.js` | Das lebendige Zimmer: 21 kleine Auftritte je nach Tageszeit. Ein Tipp ins Zimmer erwischt sie dabei |
+| `js/gluecksbringer.js`, `js/orakel.js` | Wer in die Runde mitkommt, mit Siegquote, und Polinas Spruch vor jeder Runde |
+| `js/regal.js` | Bernis Regal: Tagebuch, Comics, Zeugnis, Glücksbringer und das Jahr 2026 |
+| `js/tagebuch.js`, `js/tagebuchtexte.js`, `js/kritzel.js` | Bernis Tagebuch: nach jedem Spielabend eine Seite aus 221 Texten, mit Kritzelei |
+| `js/koala.js`, `js/koalatexte.js` | Koalabernis Zeugnis: 117 Dinge, eins je Runde, danach eine Abschlussfeier |
+| `js/gericht.js`, `js/gerichtstexte.js` | Das Kuschelgericht. Es tagt nur, wenn der Abend mit einer Niederlage aufhört |
+| `js/serie.js`, `js/serientexte.js` | „Berni und Twi“: 40 Comics mit vier Bildern, alle vier Runden einer |
+| `js/umarmung.js` | Umarmung von Darios Handy und der Schalter für 5 Karten pro Pack |
 | `js/graphen.js`, `graphen.css` | Graphen in den Stats: Überblick, Vergleich und Rangverlauf. Gerechnet wird mit `runden.json`, der Rangverlauf steht in `woche.json` |
 | `js/schloss.js`, `bilder/karten/` | Bilder, Texte und Werte der Karten, verschlüsselt. Geöffnet werden sie nur mit dem Zugangscode |
 | `js/drache.js` | Die Drachenarten aus dem Spiel, für das Nest und die Missionen |
@@ -97,6 +108,16 @@ Der Dienst nimmt höchstens 60 Fotos und 60 Fragen am Tag an und speichert nicht
 
 Hinter die Adresse der App `?vorschau` hängen, dann gehen die Geschenke sofort auf. Das erste Ei schlüpft sofort. Mit `?vorschau=8` schauen beim zweiten zwei Augen heraus, mit `12` schlüpft es, mit `96` alle neun nacheinander. Gespeichert wird dabei nichts.
 
+Weitere Vorschauen: `beutel` (eine Runde im Beutel), `beutel3` (drei Runden), `umarmung`, `karten-mehr` (5 Karten pro Pack) und `leben-NAME` für einen Auftritt im Zimmer, zum Beispiel `leben-wach`. Die Namen stehen in `js/leben.js`.
+
+## Umarmung und 5 Karten pro Pack
+
+Beides steht nur auf Darios Handy, ganz unten in Zuhause. Der Schalter gilt ab dem nächsten Pack und lässt sich jederzeit zurückstellen. Gemerkt wird das im Speicher des Dienstes unter `dario`.
+
+## Neue Module
+
+Jede neue Datei in `js/` kommt in die Liste in `sw.js` und als `modulepreload` in `index.html`. `pruefe.mjs` sagt, wenn dort etwas fehlt. Bei jedem Hochladen die Zahl hinter `sharons-builds-` in `sw.js` um eins erhöhen.
+
 ## Lernpfad und Übungsplatz
 
 Was Sharon gelernt hat, steht nur auf ihrem Handy (`sharon-lernen` im Speicher des Browsers). Jede Lektion bringt 5 Herzen, jeder neue Stern beim Üben auch 5. Der Vorschlag ganz oben richtet sich nach ihren letzten zehn Runden, zum Beispiel wenn darin kaum Kontroll-Augen standen. Neue Lektionen kommen einfach in `lektionen.json` dazu, `pruefe.mjs` sagt, wenn etwas nicht passt. Im Wellen-Labor ist alles vereinfacht: Leben und Schaden der Minions sind gerundet, damit man das Prinzip in einer halben Minute sieht.
@@ -141,7 +162,7 @@ Ansehen, ohne dass etwas gespeichert wird: `?vorschau=karten` (drei Packs wie be
 Karten ändern oder neue Bilder aufnehmen:
 
 1. Ein Ordner außerhalb des Repositorys enthält `karten.json` (Texte, Werte, Chancen), `bilder/` und `schluessel.txt`. Zu jeder Karte mit Bild gehören drei Dateien: `name.webp` (816 × 684), `name-klein.webp` (270 × 360) und `name-gross.webp`.
-2. `node werkzeug/karten-packen.mjs <ordner> <ordner>/schluessel.txt <offener Teil>` prüft alles und schreibt die verschlüsselten Dateien. Den offenen Teil zeigt der Dienst unter `/schloss`.
+2. `node werkzeug/karten-packen.mjs <ordner> <ordner>/schluessel.txt` prüft alles und schreibt die verschlüsselten Dateien. Ausgeschnittene Figuren für Comics und Zimmer liegen im Ordner unter `extra/`. Nur wenn der Dienst ein neues Schloss hat, kommt als dritte Angabe der offene Teil dazu, den er unter `/schloss` zeigt.
 3. `node pruefe.mjs` passt auf, dass in `bilder/karten/` nichts Unverschlüsseltes liegt.
 
 In `karten.json` steht nur, ob die Karten an sind (`an`), ab wann Punkte zählen (`ab`) und der verpackte Schlüssel. Das Schloss selbst liegt im Speicher des Dienstes. Wird dieser Speicher gelöscht, legt `/schloss?neu` ein neues an, danach einmal neu packen.
