@@ -98,16 +98,16 @@ function bild(k, klein) {
 }
 const nummer = (k) => String(K.karten.indexOf(k) + 1).padStart(2, "0"), punkte = (n) => `<i class="k-punkte" aria-hidden="true">${"<b></b>".repeat(n)}</i>`;
 export function karte(k, l = Math.max(1, level(k))) {
-  const f = K.figuren[k.figur], st = K.stufen[k.stufe], en = f?.englisch ? ' lang="en"' : "", w = { ...k.werte }, plus = S.stern[k.id];
+  const f = K.figuren[k.figur], st = K.stufen[k.stufe], en = k.englisch || f?.englisch ? ' lang="en"' : "", w = { ...k.werte }, plus = S.stern[k.id];
   if (plus && l >= HOECHSTES) w[plus] = Math.min(5, w[plus] + 1);
-  return `<article class="karte s-${st.id} l${l}"><div class="k-innen"><h3${en}${k.titel.length > 20 ? ' class="lang"' : ""}>${esc(k.titel)}</h3><div class="k-bild">${bild(k)}<i class="k-glanz"></i></div>
+  return `<article class="karte s-${st.id} l${l}${k.sonder ? " sonder" : ""}"><div class="k-innen"><h3${en}${k.titel.length > 20 ? ' class="lang"' : ""}>${esc(k.titel)}</h3><div class="k-bild">${bild(k)}<i class="k-glanz"></i>${k.sonder ? '<b class="k-sonder">Sonderedition</b>' : ""}</div>
     <p class="k-stufe"><b>${st.name}</b>${punkte(k.stufe + 1)}</p>
     <dl>${Object.entries(K.werte).map(([id, name]) => `<div><dt>${name}</dt><dd>${sterne(w[id], plus === id && l >= HOECHSTES)}</dd></div>`).join("")}</dl>
     <p class="k-text"${en}><b>${esc(k.faehigkeit)}${/[.!?]$/.test(k.faehigkeit) ? "" : "."}</b> ${esc(k.text)}</p>
     <p class="k-fuss"><span>${nummer(k)} von ${K.karten.length}</span>${k.stufe < 4 ? `<span>Level ${l}</span>` : ""}</p></div></article>`;
 }
 const ruecken = (st) => `<div class="karte ruecken s-${st.id}"><div class="k-innen">${zeichen("herz")}<b>Kuschelkarten</b></div></div>`;
-const mini = (k) => { const l = level(k), st = K.stufen[k.stufe]; return `<button type="button" class="mini s-${st.id} l${l}${l ? "" : " fehlt"}" data-karte="${k.id}" aria-label="${l ? `${esc(k.titel)}, ${st.name}, Level ${l}` : `Fehlt noch: ${st.name}`}"><span class="k-bild">${l ? bild(k, true) : "<b>?</b>"}</span>${l && k.stufe < 4 ? punkte(l) : ""}${S.neu.includes(k.id) ? "<mark>Neu</mark>" : ""}</button>`; };
+const mini = (k) => { const l = level(k), st = K.stufen[k.stufe]; return `<button type="button" class="mini s-${st.id} l${l}${k.sonder ? " sonder" : ""}${l ? "" : " fehlt"}" data-karte="${k.id}" aria-label="${l ? `${esc(k.titel)}, ${st.name}, Level ${l}` : `Fehlt noch: ${k.sonder ? "Sonderedition, " : ""}${st.name}`}"><span class="k-bild">${l ? bild(k, true) : "<b>?</b>"}</span>${l && k.stufe < 4 ? punkte(l) : ""}${S.neu.includes(k.id) ? "<mark>Neu</mark>" : ""}</button>`; };
 
 // ---------- Das Pack ----------
 export const packbild = () => `<span class="pack" aria-hidden="true"><i class="p-oben"></i><span class="p-vorn"><b>Kuschelkarten</b><span class="p-figuren">${BANDE.map((f) => figur(f, [])).join("")}</span><small>3 Karten</small></span></span>`;
