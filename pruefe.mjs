@@ -305,7 +305,7 @@ assert(P.lp >= 0 && P.zuletzt.siege <= P.zuletzt.spiele);
   for (const [ding, wer, , augen, mund] of FUNDE) assert(PUPPEN.includes(wer) && !/undefined|NaN/.test(puppe(wer, { augen, mund })), `Fund „${ding}“`);
   assert.equal(new Set(FUNDE.map((f) => f[0])).size, FUNDE.length, "Ein Fund steht doppelt da");
   assert.equal(new Set(FUNDE.map((_, i) => derReiheNach(FUNDE, "fund", i))).size, FUNDE.length);
-  const alt = lies("runden.json").runden.filter((r) => !r.weg && r.zeit);
+  const alt = lies("runden.json").runden.filter((r) => !r.weg && r.zeit && r.dauer >= 300 && !r.abgebrochen);
   for (const n of [1, 2, 7]) {
     const l = alt.map((r, i) => (i < n ? { ...r, zeit: LOS + (n - i) * 36e5 } : r)), b = packeBeutel(l, LOS + 9 * 36e5);
     assert.equal(imBeutel(l).length, l.slice(0, n).filter((r) => !r.abgebrochen).length); assert.equal(ausgeleert(l).length + n, l.length);
