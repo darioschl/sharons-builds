@@ -30,6 +30,8 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   let summe = 0;
   const packe = async (name, daten) => { const n = deckname(name), b = await verschluessle(roh, n, daten); writeFileSync(new URL(n, ziel), b); summe += b.length; return n; };
   for (const k of D.karten) if (k.bild) { const b = k.bild; for (const [feld, zusatz] of [["bild", ""], ["klein", "-klein"], ["gross", "-gross"]]) k[feld] = await packe(b + zusatz, readFileSync(`${ordner}/bilder/${b}${zusatz}.webp`)); }
+  // Menschen und Kater für die Comics, sie gehören nicht offen ins Repository
+  if (existsSync(`${ordner}/extra`)) { D.extra = {}; for (const f of readdirSync(`${ordner}/extra`).filter((x) => x.endsWith(".webp")).sort()) D.extra[f.slice(0, -5)] = await packe(`extra-${f}`, readFileSync(`${ordner}/extra/${f}`)); }
   (await import("./karten-pruefen.mjs")).pruefeKarten(D);
   S.inhalt = await packe("inhalt", new TextEncoder().encode(JSON.stringify(D)));
   if (offen) S.schluessel = await verpacke(roh, offen);

@@ -327,4 +327,24 @@ assert(P.lp >= 0 && P.zuletzt.siege <= P.zuletzt.spiele);
   assert(tage.length > 60 && new Set(schon).size === schon.length, `Tagebuch wiederholt sich: ${tage.length} Abende, ${new Set(schon).size} Texte`);
   for (const r of l.slice(0, 200)) { const o = aufgeloest(l, r); assert(!o || !/undefined|NaN|\{n/.test(o.text + o.fazit)); } assert(orakel(l).text);
 }
+// Kuschelgericht und Koalabernis Zeugnis: jeder Text kommt ohne Lücken heraus, und keine Sitzung gleicht der anderen
+{
+  const { fall } = await import("./js/gericht.js"), { stand, dazugelernt } = await import("./js/koala.js"), { GELERNT, FAECHER } = await import("./js/koalatexte.js"), { LOS } = await import("./js/alltag.js"), { szene, GRUND } = await import("./js/buehne.js");
+  const alt = lies("runden.json").runden.filter((r) => !r.weg && r.zeit && r.dauer >= 300 && !r.abgebrochen), schuld = new Set();
+  for (const [i, r] of alt.filter((r) => !r.sieg).slice(0, 80).entries()) { const f = fall(r, i); assert(!/undefined|NaN|\{\w+\}/.test(JSON.stringify(f)), JSON.stringify(f)); assert(f.verdacht.length === 3 && new Set(f.verdacht.map((x) => x[0])).size === 3); if (i < 40) schuld.add(f.schuld[0]); }
+  assert.equal(schuld.size, 40, "Es war zu oft derselbe");
+  for (const [f, t] of GELERNT) assert(FAECHER[f] && t.length < 110, t);
+  const l = alt.slice(0, GELERNT.length + 5).map((r, i) => ({ ...r, zeit: LOS + (9999 - i) * 1000 })), s = stand(l), v = stand(l.slice(0, GELERNT.length - 1));
+  assert(s.jahr === 1 && s.im === 5 && new Set(v.gelernt.map((x) => x[1])).size === GELERNT.length - 1 && dazugelernt(l.slice(0, GELERNT.length), 1)[0] === GELERNT.at(-1)[1]);
+  for (const g of Object.keys(GRUND)) assert(!/undefined|NaN/.test(szene({ grund: g, figuren: [{ wer: "twi", x: 50, b: 30, hut: "helm" }] })), g);
+}
+// Comics: vier Bilder je Folge, jede Figur, jeder Hut und jeder Ort ist bekannt
+{
+  const { FOLGEN } = await import("./js/serientexte.js"), { lies: liesBild, folge, erschienen } = await import("./js/serie.js"), { GRUND } = await import("./js/buehne.js"), { HUETE, PUPPEN } = await import("./js/puppen.js"), { KRITZEL } = await import("./js/kritzel.js"), { DINGE } = await import("./js/requisiten.js"), { LOS } = await import("./js/alltag.js");
+  for (const [i, [titel, ...bilder]] of FOLGEN.entries()) {
+    assert.equal(bilder.length, 4, titel); assert(!/undefined|NaN/.test(folge(i)), titel);
+    for (const b of bilder) { const s = liesBild(b); assert(GRUND[s.grund] && s.figuren.every((f) => (PUPPEN.includes(f.wer) || ["dario", "sharon", "fred", "duff"].includes(f.wer)) && f.x > 0 && (!f.hut || HUETE.includes(f.hut))) && s.dinge.every((d) => (DINGE.includes(d.was) || KRITZEL.includes(d.was)) && d.b > 0) && s.blasen.every((x) => (x.f || x.art === "text") && x.t.length < 90), `${titel}: ${b}`); }
+  }
+  const l = Array.from({ length: 9 }, (_, i) => ({ zeit: LOS + (9 - i) * 1000 })); assert.deepEqual([0, 1, 4, 5, 9].map((n) => erschienen(l.slice(0, n))), [0, 1, 1, 2, 3]);
+}
 console.log("Alles in Ordnung.");

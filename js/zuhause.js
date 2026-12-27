@@ -19,6 +19,9 @@ import { fuerSharon } from "./umarmung.js";
 import { gluecksSeite, vorDerRunde } from "./gluecksbringer.js";
 import { regalheft, regalSeite } from "./regal.js";
 import { tagebuchSeite } from "./tagebuch.js";
+import { gerichtSeite } from "./gericht.js";
+import { serienSeite } from "./serie.js";
+import { feierSeite, zeugnisSeite } from "./koala.js";
 
 // ---------- Was sie schon gesehen hat, damit Neues auffällt ----------
 let gesehen = null;
@@ -134,7 +137,7 @@ function schrank(g, fertig) {
 }
 
 export function oeffneZuhause(id, { runden, post, fertig, jahr }) {
-  if (schautNur() && ["pack", "geburt", "beutel"].includes(id)) return sage("Psst!", "Das darf nur Sharon aufmachen.");
+  if (schautNur() && ["pack", "geburt", "beutel", "gericht", "feier"].includes(id)) return sage("Psst!", "Das darf nur Sharon aufmachen.");
   if (id === "wer") return oeffne(werSeite(fertig));
   const alle = runden?.runden || [], ruhig = matchMedia("(prefers-reduced-motion: reduce)"), weiter = (naechste) => oeffneZuhause(naechste, { runden, post, fertig, jahr });
   if (id === "jahr") return jahr?.();
@@ -142,6 +145,10 @@ export function oeffneZuhause(id, { runden, post, fertig, jahr }) {
   const g = lage({ runden: ausgeleert(alle) });
   if (id === "regal") return oeffne(regalSeite(g.l, { fertig, weiter }));
   if (id === "tagebuch" || id === "buch") return oeffne(tagebuchSeite(g.l, { ruhig, fertig, ganz: id === "buch" }));
+  if (id === "serie" || id === "comics") return oeffne(serienSeite(g.l, { ruhig, fertig, ganz: id === "comics" }));
+  if (id === "gericht") return oeffne(gerichtSeite(g.l, { ruhig, fertig }));
+  if (id === "zeugnis") return oeffne(zeugnisSeite(g.l, { ruhig, fertig }));
+  if (id === "feier") return oeffne(feierSeite({ ruhig, fertig, l: g.l }));
   if (id === "glueck") return oeffne(gluecksSeite(g.l, { fertig }));
   if (id === "album") { oeffne({ ...album(g), zu: fertig }); merke({ ...gesehen, sticker: g.sticker.filter((s) => s.da).map((s) => s.id) }); }
   if (id === "schrank") { oeffne(schrank(g, fertig)); merke({ ...gesehen, level: g.h.level }); }

@@ -12,7 +12,23 @@ const P = {
 };
 export const PUPPEN = Object.keys(P);
 export const NAMEN = { berni: "Berni", twi: "Twi", polina: "Polina", pandoria: "Pandoria", teddy: "Teddy", koalaberni: "Koalaberni", brownie: "Brownie", jamescharlie: "James Charlie" };
-export const kopfVon = (wer) => P[wer].kopf;
+// Kopfbedeckungen, Raster: 0/0 ist die Stirnmitte, 400 breit
+const HUT = {
+  peruecke: () => '<path fill="#fff" d="M-190 170C-230 0 -160 -150 0 -150C160 -150 230 0 190 170L130 160C150 40 100 -20 0 -20C-100 -20 -150 40 -130 160Z"/>' + [[-160, 60], [-160, 130], [160, 60], [160, 130], [-90, -90], [0, -120], [90, -90]].map(([x, y]) => kreis(x, y, 30, "#f1eee6")).join(""),
+  helm: () => '<path fill="#cfd8ea" d="M-170 60V-60C-170 -200 -90 -250 0 -250C90 -250 170 -200 170 -60V60Q0 110 -170 60Z"/><path fill="#9fb0cf" d="M-190 -60H190V0H-190Z"/><path fill="#e0304f" d="M0 -250C-30 -330 60 -390 120 -360C80 -340 70 -300 20 -250Z"/>',
+  zylinder: () => '<path fill="#3a2d4d" d="M-130 0V-240Q0 -280 130 -240V0Z"/><path fill="#ff5d6e" d="M-130 -70V0H130V-70Z"/><path fill="#3a2d4d" d="M-220 -10Q0 40 220 -10V30Q0 80 -220 30Z"/>',
+  cowboy: () => '<path fill="#b8743f" d="M-170 0C-240 -10 -330 -60 -340 -110C-250 -60 -190 -70 -150 -80C-140 -240 -100 -260 -40 -240Q0 -220 40 -240C100 -260 140 -240 150 -80C190 -70 250 -60 340 -110C330 -60 240 -10 170 0Q0 40 -170 0Z"/><path fill="#7a3a1e" d="M-152 -84Q0 -50 152 -84L156 -46Q0 -10 -156 -46Z"/>',
+  koch: () => '<path fill="#fff" d="M-130 20V-70C-230 -70 -230 -200 -120 -200C-90 -280 90 -280 120 -200C230 -200 230 -70 130 -70V20Q0 60 -130 20Z"/><path fill="none" d="M-130 -40Q0 0 130 -40" stroke-width="8"/>',
+  muetze: () => '<path fill="#8fc2ff" d="M-170 10C-160 -140 -60 -230 60 -230C160 -230 230 -160 240 -60C190 -90 170 -80 170 10Q0 60 -170 10Z"/><path fill="#fff" d="M-190 -20Q0 40 190 -20V50Q0 110 -190 50Z"/><circle cx="244" cy="-40" r="40" fill="#ffd257"/>',
+  party: () => '<path fill="#ff8fb5" d="M0 -300L120 20Q0 60 -120 20Z"/><path fill="#ffd257" d="M-40 -190L62 -140L82 -86L-64 -130ZM-88 -66L104 -22L118 20L-104 -22Z"/><circle cy="-306" r="34" fill="#7fd6ff"/>',
+  krone: () => '<path fill="#ffc93c" d="M-160 30L-190 -150L-90 -60L0 -200L90 -60L190 -150L160 30Q0 80 -160 30Z"/><circle cy="-10" r="24" fill="#ff5d8f"/><circle cx="-90" cy="-14" r="17" fill="#7fd6ff"/><circle cx="90" cy="-14" r="17" fill="#7fd6ff"/>',
+  detektiv: () => '<path fill="#a5764a" d="M-170 10C-170 -150 -80 -230 0 -230C80 -230 170 -150 170 10Q0 60 -170 10Z"/><path fill="#8a5f38" d="M-170 0Q-290 40 -300 80Q-180 90 -90 30ZM170 0Q290 40 300 80Q180 90 90 30Z"/><path fill="none" stroke="#7a4f2a" stroke-width="7" d="M0 -230V40M-150 -80H150M-110 -170L110 30M110 -170L-110 30"/>',
+  pirat: () => '<path fill="#2b2440" d="M-250 20C-240 -120 -120 -230 0 -230C120 -230 240 -120 250 20Q120 -50 0 -50Q-120 -50 -250 20Z"/><circle cy="-130" r="38" fill="#fff"/><path fill="none" stroke="#fff" stroke-width="16" d="M-50 -80L50 -30M50 -80L-50 -30"/>',
+  doktor: () => '<path fill="#6a5cc4" d="M-150 -40V50Q0 110 150 50V-40Z"/><path fill="#4a3f94" d="M0 -170L270 -70L0 30L-270 -70Z"/><path fill="none" stroke="#ffd257" stroke-width="16" d="M0 -70L200 -30V70"/><circle cx="200" cy="86" r="22" fill="#ffd257"/>',
+  super: () => ""
+};
+export const HUETE = Object.keys(HUT);
+const hut = (wer, art) => { const [x, y, b] = P[wer].kopf; return HUT[art] ? `<g transform="translate(${x} ${y + 34}) rotate(${wer === "polina" ? 40 : 0}) scale(${z(b / 400)})">${HUT[art]()}</g>` : ""; };
 const T = "#1d1322", z = (n) => Math.round(n * 10) / 10;
 const kreis = (x, y, r, f, e = "") => `<circle cx="${z(x)}" cy="${z(y)}" r="${z(r)}" fill="${f}" ${e}/>`;
 const oval = (x, y, a, b, f, e = "") => `<ellipse cx="${z(x)}" cy="${z(y)}" rx="${z(a)}" ry="${z(b)}" fill="${f}" ${e}/>`;
@@ -66,7 +82,7 @@ function gesicht(wer, augen, mu, blick) {
   return `<g transform="translate(${mx} ${my}) rotate(${F.w})">${al ? auge(-q, 0, F.r, al, true, F.f, blick) + auge(q, 0, F.r, ar, false, F.f, blick) : ""}${mu ? mund(ux * c - uy * s, ux * s + uy * c, F.mb, mu, F.f2) : ""}</g>`;
 }
 // puppe("berni", { augen: "wut", mund: "schrei" }), mit nah: true nur der Kopf. Ohne Augen und Mund sieht das Tier aus wie in echt.
-export function puppe(wer, { augen = "", mund: mu = "", blick = [0, 0], klasse = "", dazu = "", nah = false } = {}) {
+export function puppe(wer, { augen = "", mund: mu = "", blick = [0, 0], klasse = "", dazu = "", hut: kopf = "", nah = false } = {}) {
   const F = P[wer], [kx, ky, kb] = F.kopf, feld = nah ? `${kx - kb * 0.72} ${ky - kb * 0.12} ${kb * 1.44} ${kb * 1.44}` : `0 0 1000 ${F.h}`;
-  return `<svg class="puppe ${wer} ${klasse}${nah ? " nah" : ""}" viewBox="${feld}" aria-hidden="true" stroke="${T}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">${augen || mu ? '<filter id="pw" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>' : ""}<image href="bilder/puppen/${wer}.webp" width="1000" height="${F.h}"/><g class="gesicht">${gesicht(wer, augen, mu, blick)}</g>${dazu}</svg>`;
+  return `<svg class="puppe ${wer} ${klasse}${nah ? " nah" : ""}" viewBox="${feld}" aria-hidden="true" stroke="${T}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">${augen || mu ? '<filter id="pw" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>' : ""}<image href="bilder/puppen/${wer}.webp" width="1000" height="${F.h}"/><g class="gesicht">${gesicht(wer, augen, mu, blick)}</g>${kopf ? hut(wer, kopf) : ""}${dazu}</svg>`;
 }

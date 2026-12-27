@@ -14,6 +14,7 @@ import { quizHerzen } from "./quiz.js";
 import { gemalt, sticker as zeichneSticker, zeichen } from "./zeichen.js";
 import { herzen, sticker, wochennummer, wochenziele } from "./ziele.js";
 import { FUNDE } from "./funde.js";
+import { dazugelernt } from "./koala.js";
 import { bilanz, mitIn, urteil } from "./gluecksbringer.js";
 import { aufgeloest } from "./orakel.js";
 
@@ -49,9 +50,11 @@ export function packeBeutel(runden, jetzt = Date.now()) {
   const o = aufgeloest(runden, neue.at(-1)), mit = mitIn(r), x = mit && bilanz(runden)[mit];
   if (o) aus.push(zeile(puppe("polina", { augen: o.recht ? "stern" : "schiel", mund: "lach", nah: true }), o.recht ? "Polina hatte recht!" : "Polina hatte irgendwie recht", `Sie hat gesagt: „${esc(o.text)}“ ${esc(o.fazit)}`, "", "fund"));
   if (x?.n) aus.push(zeile(puppe(mit, { augen: r.sieg ? "froh" : "traurig", mund: mit === "teddy" ? "" : r.sieg ? "lach" : "sad", nah: true }), `${NAMEN[mit]} war dabei`, `Zusammen ${x.s} von ${x.n} gewonnen. ${esc(urteil(mit, x))}`, "", "fund"));
-  // Ganz unten liegt immer noch irgendein Quatsch
+  const g = dazugelernt(runden, neue.length);
+  if (g.length) aus.push(zeile(puppe("koalaberni", { augen: "stern", mund: "o", nah: true }), "Koalaberni hat was gelernt", `${esc(g[0])}${g.length > 1 ? ` Und noch ${g.length === 2 ? "etwas" : `${g.length - 1} Sachen`}, steht im Zeugnis.` : ""}`, "", "fund"));
+  // Ganz unten liegt jedes zweite Mal noch irgendein Quatsch
   const f = derReiheNach(FUNDE, "fund", alltag().funde || 0);
-  if (!aus.at(-1)?.includes("war dabei") || (alltag().funde || 0) % 2 === 0) aus.push(zeile(puppe(f[1], { augen: f[3] || "gross", mund: f[4] ?? "lach", nah: true }), `Ganz unten: ${esc(f[0])}`, f[2].startsWith("(") ? `${NAMEN[f[1]]} ${esc(f[2])}` : `${NAMEN[f[1]]}: „${esc(f[2])}“`, "", "fund"));
+  if ((alltag().funde || 0) % 2 === 0) aus.push(zeile(puppe(f[1], { augen: f[3] || "gross", mund: f[4] ?? "lach", nah: true }), `Ganz unten: ${esc(f[0])}`, f[2].startsWith("(") ? `${NAMEN[f[1]]} ${esc(f[2])}` : `${NAMEN[f[1]]}: „${esc(f[2])}“`, "", "fund"));
   const titel = neue.length > 1 ? siege ? `${neue.length} Runden, ${mal(siege, "Sieg", "Siege")}` : `${neue.length} Runden geschafft!` : r.sieg ? `Sieg mit ${r.champion}!` : waehle(["Kopf hoch!", "Nächstes Mal!", "Macht nichts!", "Trotzdem was drin!"], String(r.zeit));
   return { titel, runden: neue, aus, packs: nach.k?.packs || 0, bereit: nach.n?.bereit };
 }

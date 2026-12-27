@@ -92,6 +92,9 @@ export function kartenstand(runden) {
   return { punkte: punkte - letzte, brauch: grenze(n) - letzte, fehlt: grenze(n) - punkte, rest: Math.max(1, Math.round((grenze(n) - punkte) / (schnitt || 10))), packs: n - S.auf, da: K.karten.filter((k) => S.hab[k.id]).length, von: K.karten.length, kekse: S.kekse, neu: S.neu.length };
 }
 
+// Dario, Sharon und die Kater für Gericht und Comics. Ist das Schloss zu, gibt es eine Strichzeichnung.
+export const darstellerBild = (wer) => (K?.extra?.[wer] ? `<geheim-bild sofort n="${K.extra[wer]}"></geheim-bild>` : "");
+
 // ---------- Eine Karte ----------
 const sterne = (n, plus) => `<span class="k-sterne" role="img" aria-label="${n} von 5" style="--w:${n}">${plus ? "<i></i>" : ""}</span>`;
 const BANDE = ["twi", "berni", "polina"];
