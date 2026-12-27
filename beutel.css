@@ -99,7 +99,7 @@
 .szenchen .s-blase.denkt{border-radius:50%/60%;padding:3cqw 5cqw}.s-blase.denkt::before,.s-blase.denkt::after{border-radius:50%;clip-path:none;width:3cqw;height:3cqw;top:calc(100% + .6cqw);border:.6cqw solid #1d1322;background:#fff}.s-blase.denkt::after{width:1.800cqw;height:1.800cqw;top:calc(100% + 4.400cqw);left:calc(50% - 3cqw)}
 .s-pult{position:absolute;left:50%;bottom:0;width:44%;translate:-50% 0;z-index:2}
 .wackelt>span{animation:s-wackel .5s ease-in-out infinite}@keyframes s-wackel{50%{transform:rotate(6deg)}}
-.held>span{animation:s-huepf 1.1s ease-in-out infinite}@keyframes s-huepf{50%{transform:translateY(-7%)}}
+.huepft>span{animation:s-huepf 1.1s ease-in-out infinite}@keyframes s-huepf{50%{transform:translateY(-7%)}}
 .konfetti{position:absolute;top:0;width:9px;height:14px;border-radius:2px;z-index:6;pointer-events:none}
 #seiteInhalt .ge-text{padding:12px 16px;border-radius:18px;background:color-mix(in oklab,var(--c) 34%,var(--blase));line-height:1.35;font-size:17px;color:var(--tinte)}
 .ge-wahl{display:grid;gap:10px}
@@ -113,7 +113,7 @@
 .z-leiste{display:block;height:12px;border-radius:6px;background:var(--flaeche);overflow:hidden}.z-leiste i{display:block;height:100%;background:light-dark(#3f9fd8,var(--c))}
 .z-liste{display:grid;gap:8px;margin:0;padding:0;list-style:none}.z-liste li{position:relative;padding:10px 16px;border-radius:16px;background:color-mix(in oklab,var(--c) 26%,var(--blase));line-height:1.3}.z-liste b{display:block;font-size:14px;font-weight:700;opacity:.75}.z-liste mark{position:absolute;right:12px;top:8px;padding:1px 9px;border-radius:99px;background:#ff5d8f;color:#fff;font-size:14px;font-weight:800}
 #seiteInhalt .z-dr{margin:8px 0 0;font-size:30px;text-align:center}
-@media(prefers-reduced-motion:reduce){.wackelt>span,.held>span{animation:none}}
+@media(prefers-reduced-motion:reduce){.wackelt>span,.huepft>span{animation:none}}
 /* Comics */
 .comic header{margin-bottom:10px}.comic header small{font-size:16px;font-weight:700;opacity:.8}#seiteInhalt .comic h3{margin:0;font-size:28px}
 .c-bilder{display:grid;gap:10px}.c-bilder .szenchen{border-radius:8px;border-width:4px}
@@ -121,3 +121,21 @@
 @media(min-width:900px){.c-bilder{grid-template-columns:1fr 1fr}}
 .c-bilder .szenchen{aspect-ratio:6/5}.s-decke{position:absolute;left:0;bottom:0;width:100%;height:36%;z-index:2}
 .s-ding .kritzel{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
+/* Zuhause lebt */
+.leben{position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none}
+.l-fig{position:absolute;left:0;display:block;transform-origin:0 100%}.l-fig>span:first-child{display:block;transform-origin:50% 92%}.l-fig.twi>span:first-child{transform-origin:50% 54%}
+.l-fig svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 3px 3px #4a0a2b33)}.l-fig geheim-bild img{height:auto}
+.l-ding{position:absolute;display:block}.l-ding svg{display:block;width:100%;height:auto;overflow:visible}
+.l-zaun{position:absolute;left:-34%;bottom:6%;width:92%}.l-zaun svg{filter:none}
+.l-blase{position:absolute;z-index:2;max-width:72%;padding:7px 13px 8px;border:2.500px solid #1d1322;border-radius:16px;background:#fff;color:#1d1322;font-size:16px;font-weight:700;line-height:1.18;text-align:center;text-wrap:balance}
+.l-blase::after{content:"";position:absolute;left:var(--spitze);top:100%;width:16px;height:11px;translate:-50% 0;background:#1d1322;clip-path:polygon(0 0,100% 0,50% 100%)}
+.l-blase::before{content:"";position:absolute;z-index:1;left:var(--spitze);top:calc(100% - 2px);width:10px;height:8px;translate:-50% 0;background:#fff;clip-path:polygon(0 0,100% 0,50% 100%)}
+.l-blase.laut{background:#ffe07a;font-size:19px;font-weight:800}.l-blase.laut::before{background:#ffe07a}
+.l-schlaeft{position:absolute;transform-origin:50% 31%}.l-schlaeft geheim-bild img{height:auto}.l-muetze{position:absolute;left:-2%;top:-25.500%;width:104%!important;filter:none!important}.l-fig.dario>span:first-child{position:relative}
+.l-disco{position:absolute;inset:0;background:conic-gradient(from 0deg at 50% 0,transparent 40%,#ff6fb055 43% 47%,transparent 49%,#7fd6ff55 51% 55%,transparent 57%,#ffd25755 59% 63%,transparent 66%),#2a0f4f55;animation:l-disco .9s ease-in-out infinite alternate}@keyframes l-disco{to{filter:hue-rotate(160deg)}}
+.l-funke{position:absolute;width:9px;height:9px;border-radius:50%}
+.falter .fl{transform-box:fill-box;transform-origin:100% 50%;animation:l-falter .18s linear infinite alternate}.falter .fl.r{transform-origin:0 50%}@keyframes l-falter{to{transform:scaleX(.3)}}
+.leben .flugherz{position:absolute}
+/* Sie atmen */
+@media(prefers-reduced-motion:no-preference){.trio .kuschel .figur{animation:atmet 4.200s ease-in-out infinite;transform-origin:50% 100%}.trio .kuschel:nth-child(2) .figur{animation-delay:-1.400s}.trio .kuschel:nth-child(3) .figur{animation-delay:-2.700s}}
+@keyframes atmet{50%{transform:scale(1.008,1.022)}}

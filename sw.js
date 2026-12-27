@@ -1,9 +1,9 @@
 // Macht die App offline nutzbar. Eigene Dateien kommen immer frisch aus dem Netz,
 // ohne Netz aus dem Speicher.
-const SPEICHER = "sharons-builds-43";
+const SPEICHER = "sharons-builds-44";
 const DATEIEN = [
   "./", "stil.css", "bereiche.css", "lernen.css", "ueben.css", "karten.css", "beutel.css", "graphen.css", "konfig.js", "daten.json", "schule.json", "lektionen.json", "aufgaben.json", "momente.json", "clips.json", "karten.json", "champions.json", "laden.json", "spieler.json",
-  "woche.json", "runden.json", "post.json", "manifest.json", "js/alltag.js", "js/beutel.js", "js/fund.js", "js/funde.js", "js/puppen.js", "js/orakel.js", "js/gluecksbringer.js", "js/regal.js", "js/tagebuch.js", "js/tagebuchtexte.js", "js/kritzel.js", "js/buehne.js", "js/koala.js", "js/koalatexte.js", "js/gericht.js", "js/gerichtstexte.js", "js/serie.js", "js/serientexte.js", "js/umarmung.js", "js/ansicht.js", "js/app.js", "js/auftrag.js", "js/bilder.js",
+  "woche.json", "runden.json", "post.json", "manifest.json", "js/alltag.js", "js/beutel.js", "js/fund.js", "js/funde.js", "js/puppen.js", "js/orakel.js", "js/gluecksbringer.js", "js/regal.js", "js/tagebuch.js", "js/tagebuchtexte.js", "js/kritzel.js", "js/buehne.js", "js/koala.js", "js/koalatexte.js", "js/gericht.js", "js/gerichtstexte.js", "js/serie.js", "js/leben.js", "js/serientexte.js", "js/umarmung.js", "js/ansicht.js", "js/app.js", "js/auftrag.js", "js/bilder.js",
   "js/blatt.js", "js/champions.js", "js/clips.js", "js/denkspiele.js", "js/dienst.js", "js/drache.js", "js/eier.js", "js/echt.js", "js/einkauf.js", "js/figuren.js", "js/foto.js", "js/frage.js", "js/frisch.js", "js/geschenke.js", "js/helfer.js", "js/jahr.js", "js/kampf.js", "js/karten.js", "js/requisiten.js", "js/schloss.js", "js/stand.js", "js/start.js", "js/wer.js", "js/graphen.js", "js/karte.js", "js/kombos.js", "js/lernen.js", "js/live.js",
   "js/logik.js", "js/mission.js", "js/missionen.js", "js/portraits.js", "js/quiz.js", "js/runden.js", "js/schule.js", "js/symbole.js", "js/szenen.js", "js/ueben.js", "js/vorschau.js", "js/welle.js", "js/wellenlabor.js", "js/woche.js", "js/wochenzahlen.js", "js/zeichen.js",
   "js/ziele.js", "js/zuhause.js", "bilder/portraits.json", "bilder/berni.webp", "bilder/twi.webp", "bilder/polina.webp", "bilder/pandoria.webp", "bilder/teddy.webp", "bilder/jamescharlie.webp",
