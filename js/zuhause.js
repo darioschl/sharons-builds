@@ -33,9 +33,9 @@ const fehlt = (s) => { const n = s.ziel - s.wert; return `${zahl(n)} ${n === 1 ?
 
 // ---------- Was die drei sagen ----------
 const SPRUECHE = {
-  berni: ["Komm her, lass dich drücken!", "Ich bin groß und kuschelig, aber beim Drachen helfe ich trotzdem.", "Egal wie es ausgeht, du bist mein Lieblingsmensch zum Zocken.", "Hast du heute schon genug getrunken?", "Meine Arme sind extra breit, damit ihr alle reinpasst."],
-  twi: ["Ich kann mich einrollen. Vex nennt das auch „Abstand halten“.", "Hihi, das kitzelt!", "Weißt du noch nicht alles? Macht nichts, komm in meine Schule.", "Ich habe viele Stacheln und noch mehr Tipps.", "Pssst: Kontroll-Augen kosten nur 75 Gold."],
-  polina: ["Brrr, bei mir ist immer Winter. Kuscheln wir?", "Ich zähle deine Herzen. Es werden immer mehr.", "Leg den Kopf auch mal so schief wie ich. Dann sieht alles lustiger aus.", "Neue Runde, neues Glück!", "Ich hab dir einen Platz neben mir frei gehalten."]
+  berni: ["Mama, komm her, lass dich drücken!", "Mama, was ist eine Lane? Kann man die essen?", "Ich kann bis drei zählen. Eins, zwei, Mama!", "Dario ist auch da? Na gut. Aber nur wegen dir, Mama.", "Ich helfe beim Drachen! Wo wohnt der?", "Wenn ich den Kopf schüttel, hört man was.", "Ich glaub, du gewinnst gleich, Mama. Oder ich hab Hunger.", "Twi ist mein Mann. Ich hab ihn ausgesucht, weil er piekst.", "Der Nexus ist kaputt? Hast du mal aus und wieder an gemacht?"],
+  twi: ["Hihi, das kitzelt, Mama!", "Berni sucht seit gestern ihre Pfoten. Sag nichts.", "Ich habe viele Stacheln und noch mehr Tipps.", "Pssst: Kontroll-Augen kosten nur 75 Gold.", "Ich kann mich einrollen. Vex nennt das auch „Abstand halten“.", "Weißt du noch nicht alles? Macht nichts, Mama, komm in meine Schule.", "Berni ist die Schönste. Ich bin der mit den Stacheln."],
+  polina: ["Pau, pau, pau!", "Pau? (Twi übersetzt: Kuscheln wir?)", "Pau. (Das war bestimmt sehr klug.)", "Pau, pau! (Twi übersetzt: Neue Runde, neues Glück!)", "Pau, pau, pau, pau. (Das war ein ganzer Witz. Sie lacht noch.)"]
 };
 const zuletzt = {};
 function gruss(g, d, jetzt) {

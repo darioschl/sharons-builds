@@ -259,7 +259,7 @@ function lagen(p) {
   const zieh = () => { const frei = p.L.lagen.map((_, i) => i).filter((i) => !zuletzt.includes(i)), nimm = misch(frei).slice(0, N); zuletzt = [...zuletzt, ...nimm].slice(-(p.L.lagen.length - N)); karten = nimm.map((i) => ({ ...p.L.lagen[i], wahl: misch(p.L.lagen[i].wahl) })); };
   return { titel: "Was machst du?", farbe: "eis", zu: () => p.fertig?.(),
     male: () => {
-      if (stand === "vor") return vorher("berni", "Fünf Situationen", "So etwas passiert in jeder Runde. Such dir aus, was du machen würdest. Berni sagt dir, ob das klug war.");
+      if (stand === "vor") return vorher("berni", "Fünf Situationen", "So etwas passiert in jeder Runde. Such dir aus, was du machen würdest. Berni feuert dich an, und Twi sagt dir, ob das klug war.");
       if (stand === "aus") { const n = l.filter(Boolean).length; return ergebnis("berni", "lagen", n === N ? 3 : n === N - 1 ? 2 : n >= 3 ? 1 : 0, `${n} von ${N}`, n === N ? "Du denkst schon wie ein Profi!" : n >= 3 ? "Richtig gute Entscheidungen dabei." : "Halb so wild, jetzt weißt du es für die nächste Runde."); }
       const k = karten[gewaehlt === null ? l.length : l.length - 1], g = gewaehlt === null ? null : k.wahl.find((w) => w[0] === gewaehlt);
       return `${punkte(gewaehlt === null ? l : l.slice(0, -1), N)}${szene(k.bild, p.setup.champion)}<h3 class="q-frage links">${esc(k.frage)}</h3><div class="q-wahl">${k.wahl.map(([t, gut]) => `<button type="button" data-w="${esc(t)}"${g ? ` disabled class="${gut ? "ok" : t === gewaehlt ? "ne" : ""}"` : ""}>${esc(t)}</button>`).join("")}</div>

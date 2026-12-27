@@ -119,7 +119,8 @@ function male() {
   const wer = polina ? "polina" : !meldung && (ansicht === "schule" || (z.foto?.bild === "champselect" && !laeuft())) ? "twi" : "berni";
   const bild = figur(wer, undefined, wer[0].toUpperCase() + wer.slice(1));
   if ($("figur").innerHTML !== bild) { $("figur").className = wer; $("figur").innerHTML = bild; }
-  const text = A.blase(stopper ? [{ titel: "Ich schau mir dein Foto an", text: "Das kann einen Moment dauern." }] : hinweise());
+  const pau = (l) => (polina && l[0] ? [{ ...l[0], titel: "Pau, pau, pau!", text: `Twi übersetzt: ${l[0].titel}${l[0].text ? ` ${l[0].text}` : ""}` }, ...l.slice(1)] : l); // Polina kann nur Pau
+  const text = A.blase(stopper ? [{ titel: "Ich schau mir dein Foto an", text: "Das kann einen Moment dauern." }] : pau(hinweise()));
   if ($("text").innerHTML !== text) $("text").innerHTML = text;
   // Im Spiel braucht sie weder Rolle noch Runen, dafür Einkaufen, Teams und Neues Spiel
   const imBuild = ansicht === "build" && !stopper, spielt = ansicht === "build" && laeuft();

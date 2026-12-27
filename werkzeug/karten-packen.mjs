@@ -13,8 +13,9 @@ export async function verpacke(roh, offen) {
   const k = await subtle.deriveKey({ name: "HKDF", hash: "SHA-256", salt: mein, info: new TextEncoder().encode("kuschelkarten") }, stoff, { name: "AES-GCM", length: 256 }, false, ["encrypt"]);
   return Buffer.concat([mein, iv, new Uint8Array(await subtle.encrypt({ name: "AES-GCM", iv }, k, roh))]).toString("base64");
 }
+// Der Startwert kommt aus Schlüssel, Name und Inhalt. Unveränderte Bilder ergeben so dieselbe Datei und verschieben im Repository nichts.
 export async function verschluessle(roh, name, daten) {
-  const iv = randomBytes(12), k = await subtle.importKey("raw", roh, "AES-GCM", false, ["encrypt"]);
+  const iv = createHmac("sha256", roh).update(name).update(daten).digest().subarray(0, 12), k = await subtle.importKey("raw", roh, "AES-GCM", false, ["encrypt"]);
   return Buffer.concat([iv, new Uint8Array(await subtle.encrypt({ name: "AES-GCM", iv, additionalData: new TextEncoder().encode(name) }, k, daten))]);
 }
 
