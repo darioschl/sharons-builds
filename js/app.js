@@ -18,6 +18,7 @@ import { starteKarten } from "./karten.js";
 import { AUF, ausgepackt, tippeAn } from "./geschenke.js";
 import { ausgeleert, imBeutel } from "./alltag.js";
 import { darioKlick, umarme } from "./umarmung.js";
+import { nimmMit } from "./gluecksbringer.js";
 import { starteJahr } from "./jahr.js";
 import { schautNur, schauStand } from "./stand.js";
 import * as A from "./ansicht.js";
@@ -134,6 +135,8 @@ function male() {
   $("erkanntknopf").textContent = z.foto?.live ? "Live-Runde ansehen" : "Teams ansehen";
   $("erkanntknopf").hidden = !imBuild || spielt || !z.foto || !!meldung;
   $("fotoknopf").querySelector("input").setAttribute("aria-label", laeuft() || z.phase ? "Spielstand fotografieren" : "Champ Select oder Ladebildschirm fotografieren");
+  // Der gewählte Glücksbringer bleibt in der Reihe sichtbar
+  const mit = ansicht === "zuhause" && document.querySelector(".v-reihe [aria-pressed=true]"); if (mit) mit.parentElement.scrollLeft = mit.offsetLeft - mit.parentElement.offsetLeft - mit.parentElement.clientWidth / 2 + mit.offsetWidth / 2;
   document.querySelector("meta[name=theme-color]").content = getComputedStyle(document.body).backgroundColor;
   if (fokus) document.querySelector(`[data-item="${CSS.escape(fokus)}"]`)?.focus({ preventScroll: true });
 }
@@ -293,7 +296,8 @@ function schuleNeu() { if (!$("fragtext")?.value) $("schule").lastElementChild.i
 $("schule").onclick = (e) => { const b = e.target.closest("[data-seite]"); if (b) schlageAuf(b.dataset.seite, fuerSchule()); };
 $("schule").onsubmit = (e) => { e.preventDefault(); const f = $("fragtext"), t = f.value.trim(); f.value = ""; f.blur(); schlageAuf("frage", fuerSchule(), t); };
 $("zuhause").onclick = (e) => {
-  const d = e.target.closest("[data-dario]");
+  const d = e.target.closest("[data-dario]"), mit = e.target.closest("[data-mit]");
+  if (mit) { nimmMit(mit.dataset.mit); meldung = null; male(); document.querySelector(`[data-mit="${mit.dataset.mit}"]`)?.focus({ preventScroll: true }); return; }
   if (d) return darioKlick(d.dataset.dario, () => { if (ansicht === "zuhause") male(); });
   const f = e.target.closest("[data-figur],[data-haustier]"), b = e.target.closest("[data-seite]"), g = e.target.closest("[data-geschenk]"), l = ausgeleert(runden?.runden || []);
   if (g && schautNur()) return sage("Psst!", "Das darf nur Sharon aufmachen.");
@@ -305,7 +309,7 @@ $("zuhause").onclick = (e) => {
   if (f?.dataset.haustier === "ei" && nest(l).bereit) return oeffneZuhause("geburt", { runden, fertig: male });
   if (f) return streichle(f, ruhig, l);
   if (b?.dataset.seite === "jahr") return zeigeJahr();
-  if (b) oeffneZuhause(b.dataset.seite, { runden, post, fertig: male });
+  if (b) oeffneZuhause(b.dataset.seite, { runden, post, fertig: male, jahr: zeigeJahr });
 };
 // Die Fahne vom Jahresende bleibt, auch wenn der Rang im Januar neu anfängt
 const zeigeJahr = () => starteJahr({ runden: runden?.runden, fahne: woche?.fahne || woche?.rang?.rang || spieler.rang, ruhig, fertig: male });

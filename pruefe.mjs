@@ -317,4 +317,14 @@ assert(P.lp >= 0 && P.zuletzt.siege <= P.zuletzt.spiele);
   const { vonDario } = await import("./dienst/stand.mjs"), a = vonDario(null, { umarmung: true }, 10000), b = vonDario(a, { umarmung: true }, 11000), c = vonDario(b, { umarmung: true, mehr: true }, 20000);
   assert.deepEqual([a.n, b.n, c.n, c.mehr, vonDario(c, { mehr: "ja" }, 1).mehr, vonDario(c, { mehr: false }, 1).mehr], [1, 1, 2, true, true, false]);
 }
+// Bernis Tagebuch: über ein Jahr hinweg passt jeder Text, alle Zahlen sind da, und solange es geht, wiederholt sich nichts
+{
+  const { TEXTE } = await import("./js/tagebuchtexte.js"), { KRITZEL } = await import("./js/kritzel.js"), { abende, blattSeite, waehleText } = await import("./js/tagebuch.js"), { LOS } = await import("./js/alltag.js"), { aufgeloest, orakel } = await import("./js/orakel.js");
+  const texte = Object.values(TEXTE).flat(); assert.equal(new Set(texte).size, texte.length, "Ein Text steht doppelt im Tagebuch");
+  for (const t of texte) { const [text, bild] = t.split(" #"); assert(KRITZEL.includes(bild) && text.length < 190, t); }
+  const alt = lies("runden.json").runden.filter((r) => !r.weg && r.zeit && r.dauer >= 300 && !r.abgebrochen), schieb = LOS + 864e5 - alt.at(-1).zeit, l = alt.map((r) => ({ ...r, zeit: r.zeit + schieb })), tage = abende(l).reverse(), schon = [];
+  for (const x of tage) { const k = waehleText(x, schon), [id, i] = k.split("."), [text, bild] = TEXTE[id][i].split(" #"); schon.push(k); const s = blattSeite({ ...x, text: text.replace(/\{(\w+)\}/g, (_, f) => { assert(x[f] !== undefined && x[f] !== "" && !Number.isNaN(x[f]), `${k}: ${f}`); return x[f]; }), bild, ps: "" }); assert(!/undefined|NaN|\{/.test(s), k); }
+  assert(tage.length > 60 && new Set(schon).size === schon.length, `Tagebuch wiederholt sich: ${tage.length} Abende, ${new Set(schon).size} Texte`);
+  for (const r of l.slice(0, 200)) { const o = aufgeloest(l, r); assert(!o || !/undefined|NaN|\{n/.test(o.text + o.fazit)); } assert(orakel(l).text);
+}
 console.log("Alles in Ordnung.");

@@ -1,0 +1,18 @@
+// Bernis Regal: alles, was sich mit der Zeit füllt, an einem Ort, damit Zuhause übersichtlich bleibt.
+import { ausgepackt } from "./geschenke.js";
+import { paketJahr } from "./jahr.js";
+import { puppe } from "./puppen.js";
+import { heft } from "./zeichen.js";
+import { buchbild, seiten } from "./tagebuch.js";
+
+const faecher = (runden) => [
+  { id: "buch", titel: "Bernis Tagebuch", text: ((n) => (n ? `${n} ${n === 1 ? "Seite" : "Seiten"}` : "Noch leer"))(seiten(runden).length), farbe: "rosa", bild: buchbild() },
+  { id: "glueck", titel: "Glücksbringer", text: "Wer bringt dir Glück?", farbe: "pfirsich", bild: puppe("jamescharlie", { augen: "froh", mund: "smile", nah: true }) },
+  ausgepackt("jahr") && { id: "jahr", titel: "Dein Jahr 2026", text: "Nochmal ansehen", farbe: "beere", bild: paketJahr() }
+].filter(Boolean);
+export const regalheft = () => heft({ id: "regal", titel: "Bernis Regal", text: "Hier sammelt sich einiges an", farbe: "minze", bild: `<span class="regalbild">${["berni", "koalaberni", "twi"].map((w) => puppe(w, { augen: w === "twi" ? "gross" : "froh", mund: "smile", nah: true })).join("")}</span>`, breit: true });
+export function regalSeite(runden, { fertig, weiter }) {
+  let danach = "";
+  return { titel: "Bernis Regal", farbe: "minze", zu: () => (danach ? weiter(danach) : fertig()), male: () => `<div class="hefte">${faecher(runden).map(heft).join("")}</div>`,
+    klick: (b) => { if (b?.dataset.seite) { danach = b.dataset.seite; document.getElementById("seite").close(); } } };
+}

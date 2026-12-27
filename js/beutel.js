@@ -14,6 +14,8 @@ import { quizHerzen } from "./quiz.js";
 import { gemalt, sticker as zeichneSticker, zeichen } from "./zeichen.js";
 import { herzen, sticker, wochennummer, wochenziele } from "./ziele.js";
 import { FUNDE } from "./funde.js";
+import { bilanz, mitIn, urteil } from "./gluecksbringer.js";
+import { aufgeloest } from "./orakel.js";
 
 // ---------- Der Beutel selbst ----------
 const HERZCHEN = "M12 20.500C5 15.500 2 11.800 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 3.800-3 7.500-10 12.500z";
@@ -30,7 +32,7 @@ const zeile = (bild, titel, text = "", mehr = "", art = "") => `<li class="b-zei
 function stand(l, jetzt) {
   return { h: herzen(l, quizHerzen() + lernHerzen(), jetzt), k: kartenstand(l), n: ausgepackt("ei") ? nest(l) : null, st: sticker(l).filter((s) => s.da), z: wochenziele(l, wochennummer(jetzt)) };
 }
-export function packeBeutel(runden, jetzt = Date.now(), dazu = []) {
+export function packeBeutel(runden, jetzt = Date.now()) {
   const neue = imBeutel(runden), vor = stand(ausgeleert(runden), jetzt), nach = stand(runden, jetzt), aus = [], r = neue[0], siege = neue.filter((x) => x.sieg).length;
   if (nach.k) {
     const p = nach.k.packs - (vor.k?.packs || 0), punkte = neue.reduce((s, x) => s + (x.k || 0) + (x.a || 0), 0);
@@ -43,17 +45,20 @@ export function packeBeutel(runden, jetzt = Date.now(), dazu = []) {
   if (nach.n?.ei && !vor.n.bereit && nach.n.warm > vor.n.warm) { const d = nach.n.zahl - vor.n.zahl; aus.push(zeile(eibild(Math.min(2, nach.n.stufe), nach.n.ei), nach.n.bereit ? "Da will jemand raus!" : `${mal(d, "Drache", "Drachen")} für das Ei`, nach.n.bereit ? "Tipp in Zuhause auf das Ei." : `Noch ${12 - nach.n.warm}, dann schlüpft jemand`, balken(vor.n.warm / 12, nach.n.warm / 12))); }
   for (const s of nach.st.filter((s) => !vor.st.some((x) => x.id === s.id)).slice(0, 2)) aus.push(zeile(zeichneSticker(s), `Sticker „${esc(s.titel)}“`, esc(s.was)));
   for (const z of nach.z.filter((z) => z.fertig && !vor.z.find((x) => x.id === z.id)?.fertig)) aus.push(zeile(zeichen("stern"), "Wochenziel geschafft!", `${esc(z.text)}. Das gibt 25 Herzen extra.`, "", "stern"));
-  aus.push(...dazu);
+  // Der Spruch, den sie vor der ersten dieser Runden gesehen hat, und wer beim letzten Mal dabei war
+  const o = aufgeloest(runden, neue.at(-1)), mit = mitIn(r), x = mit && bilanz(runden)[mit];
+  if (o) aus.push(zeile(puppe("polina", { augen: o.recht ? "stern" : "schiel", mund: "lach", nah: true }), o.recht ? "Polina hatte recht!" : "Polina hatte irgendwie recht", `Sie hat gesagt: „${esc(o.text)}“ ${esc(o.fazit)}`, "", "fund"));
+  if (x?.n) aus.push(zeile(puppe(mit, { augen: r.sieg ? "froh" : "traurig", mund: mit === "teddy" ? "" : r.sieg ? "lach" : "sad", nah: true }), `${NAMEN[mit]} war dabei`, `Zusammen ${x.s} von ${x.n} gewonnen. ${esc(urteil(mit, x))}`, "", "fund"));
   // Ganz unten liegt immer noch irgendein Quatsch
   const f = derReiheNach(FUNDE, "fund", alltag().funde || 0);
-  aus.push(zeile(puppe(f[1], { augen: f[3] || "gross", mund: f[4] ?? "lach", nah: true }), `Ganz unten: ${esc(f[0])}`, f[2].startsWith("(") ? `${NAMEN[f[1]]} ${esc(f[2])}` : `${NAMEN[f[1]]}: „${esc(f[2])}“`, "", "fund"));
+  if (!aus.at(-1)?.includes("war dabei") || (alltag().funde || 0) % 2 === 0) aus.push(zeile(puppe(f[1], { augen: f[3] || "gross", mund: f[4] ?? "lach", nah: true }), `Ganz unten: ${esc(f[0])}`, f[2].startsWith("(") ? `${NAMEN[f[1]]} ${esc(f[2])}` : `${NAMEN[f[1]]}: „${esc(f[2])}“`, "", "fund"));
   const titel = neue.length > 1 ? siege ? `${neue.length} Runden, ${mal(siege, "Sieg", "Siege")}` : `${neue.length} Runden geschafft!` : r.sieg ? `Sieg mit ${r.champion}!` : waehle(["Kopf hoch!", "Nächstes Mal!", "Macht nichts!", "Trotzdem was drin!"], String(r.zeit));
   return { titel, runden: neue, aus, packs: nach.k?.packs || 0, bereit: nach.n?.bereit };
 }
 const kopf = (b) => `<div class="b-runden">${b.runden.slice(0, 6).map((r) => `<span class="${r.sieg ? "sieg" : ""}">${portraet(r.champion)}<b>${r.k}/${r.d}/${r.a}</b></span>`).join("")}${b.runden.length > 6 ? `<span class="mehr">und ${b.runden.length - 6} mehr</span>` : ""}</div>`;
 
-export function beutelSeite(runden, { ruhig, fertig, dazu, weiter }) {
-  const b = packeBeutel(runden, Date.now(), dazu?.(imBeutel(runden)) || []);
+export function beutelSeite(runden, { ruhig, fertig, weiter }) {
+  const b = packeBeutel(runden);
   leere(runden); merkeAlltag({ funde: (alltag().funde || 0) + 1 });
   let danach = "";
   return { titel: b.titel, farbe: "rosa", zu: () => (danach ? weiter(danach) : fertig()),
