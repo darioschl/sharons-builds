@@ -299,4 +299,17 @@ assert(P.lp >= 0 && P.zuletzt.siege <= P.zuletzt.spiele);
 // Gemeinsamer Spielstand: je Fach gilt der neuere, geöffnete Packs gehen nie verloren
 { const K = (auf, z) => ({ w: JSON.stringify({ auf }), z }), f = "sharon-karten", auf = (x) => JSON.parse(x[f].w).auf;
   assert.deepEqual([auf(vereine({ [f]: K(5, 10) }, { [f]: K(3, 20) })), auf(vereine({ [f]: K(5, 10) }, { [f]: K(6, 20) })), auf(vereine({ [f]: K(5, 30) }, { [f]: K(6, 20) })), auf(vereine({ [f]: K(5, 30) }, { [f]: K(2, 20) }, true))], [5, 6, 5, 2]); }
+// Beutel: Was hineinpasst, fällt vollständig heraus, und danach ist er leer
+{
+  const { packeBeutel } = await import("./js/beutel.js"), { FUNDE } = await import("./js/funde.js"), { PUPPEN, puppe } = await import("./js/puppen.js"), { LOS, imBeutel, ausgeleert, derReiheNach } = await import("./js/alltag.js");
+  for (const [ding, wer, , augen, mund] of FUNDE) assert(PUPPEN.includes(wer) && !/undefined|NaN/.test(puppe(wer, { augen, mund })), `Fund „${ding}“`);
+  assert.equal(new Set(FUNDE.map((f) => f[0])).size, FUNDE.length, "Ein Fund steht doppelt da");
+  assert.equal(new Set(FUNDE.map((_, i) => derReiheNach(FUNDE, "fund", i))).size, FUNDE.length);
+  const alt = lies("runden.json").runden.filter((r) => !r.weg && r.zeit);
+  for (const n of [1, 2, 7]) {
+    const l = alt.map((r, i) => (i < n ? { ...r, zeit: LOS + (n - i) * 36e5 } : r)), b = packeBeutel(l, LOS + 9 * 36e5);
+    assert.equal(imBeutel(l).length, l.slice(0, n).filter((r) => !r.abgebrochen).length); assert.equal(ausgeleert(l).length + n, l.length);
+    assert(b.aus.length >= 2 && !/undefined|NaN|\[object/.test(b.titel + b.aus.join("")), `Beutel aus ${n} Runden`);
+  }
+}
 console.log("Alles in Ordnung.");

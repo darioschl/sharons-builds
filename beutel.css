@@ -1,0 +1,39 @@
+/* Der Beutel und alles, was in Zuhause auf sie wartet */
+.fundstueck{position:absolute;z-index:4;right:4cqw;bottom:6px;width:min(27cqw,132px,36cqh);transform-origin:50% 100%;filter:drop-shadow(0 5px 6px #4a0a2b40)}
+.fundstueck svg{width:100%;transform-origin:50% 100%;animation:fundhuepf 2.6s ease-in-out infinite}
+.fundstueck::before{content:"";position:absolute;inset:-14% -14% -4%;border-radius:50%;background:radial-gradient(#fff6c8,#fff6c800 68%);animation:fundschein 2.6s ease-in-out infinite}
+.fundstueck svg{position:relative}
+@keyframes fundhuepf{0%,56%,100%{transform:none}62%{transform:scale(1.08,.9)}72%{transform:translateY(-13%) rotate(-7deg)}80%{transform:translateY(-6%) rotate(6deg)}88%{transform:scale(1.06,.93)}}
+@keyframes fundschein{50%{opacity:.35}}
+/* Liegt etwas da, rücken die Tiere nach links */
+.szene:has(.fundstueck) .haustiere{right:33cqw;justify-content:flex-start}
+.szene:has(.fundstueck) .haustier{flex-basis:min(18cqw,96px,24cqh)}
+.szene:has(.fundstueck):has(.geschenk) .fundstueck{width:min(22cqw,110px,30cqh);right:1cqw}
+.beutelbild.gross{width:148px;margin:0 auto;display:block;overflow:visible}
+.beutelbild .b-hals,.beutelbild .b-schleife{transform-box:fill-box;transform-origin:50% 100%}
+.beutelbild .b-hals{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.beutelbild .b-schleife{transition:opacity .15s}
+.beutelbild.offen .b-hals{transform:scale(1.25,.55)}.beutelbild.offen .b-schleife{opacity:0}
+.b-buehne{display:grid;justify-items:center;gap:8px;margin:-6px 0 14px}
+.b-runden{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px}
+.b-runden span{display:flex;align-items:center;gap:7px;padding:4px 13px 4px 4px;border-radius:99px;background:color-mix(in oklab,var(--tinte) 8%,var(--blase));font-variant-numeric:tabular-nums}
+.b-runden .mehr{padding:4px 13px}
+.b-runden .sieg{background:#ffd257;color:#3a1d00}
+.b-runden .portraet{--p:30px;border-radius:50%}
+.b-liste{display:grid;gap:9px;margin:0 0 18px;padding:0;list-style:none}
+.b-zeile{display:grid;grid-template-columns:62px minmax(0,1fr);gap:13px;align-items:center;min-height:74px;padding:8px 16px 8px 10px;border-radius:22px;background:color-mix(in oklab,var(--c) 30%,var(--blase));line-height:1.25}
+.b-zeile>div>b{display:block;font-size:18px;font-weight:800}
+.b-zeile>div>span{display:block}
+.b-bild{position:relative;display:grid;place-items:center;width:62px;height:58px}
+.b-bild>svg{max-width:62px;max-height:62px;width:100%;height:100%}
+.b-bild>.zeichen{width:44px;height:44px;fill:#ff4f86;stroke:#4a0a2b;stroke-width:1.500}
+.b-zeile.stern .zeichen{fill:#ffc93c}
+.b-bild .pack{width:46px}
+.b-zeile .k-stapel{width:62px;height:58px;display:block;scale:.72}
+.b-zeile .leiste{display:block;height:10px;margin-top:6px;border-radius:6px;background:color-mix(in oklab,var(--tinte) 13%,transparent);overflow:hidden}
+.b-zeile .leiste i{display:block;height:100%;border-radius:6px;background:var(--k);width:var(--bis);animation:fuellt .8s var(--wann,0ms) backwards cubic-bezier(.3,.8,.3,1)}
+@keyframes fuellt{from{width:var(--von)}}
+.b-zeile.gross{background:linear-gradient(110deg,#ffd0e2,#dccbff);color:#3a1150}
+.puppe{display:block;overflow:visible}.puppe.nah{overflow:hidden;border-radius:50%;background:color-mix(in oklab,var(--c) 70%,#fff)}
+.puppe .auge{transform-box:fill-box;transform-origin:50% 50%;animation:blinzel 4.7s infinite}
+@keyframes blinzel{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+@media(prefers-reduced-motion:reduce){.fundstueck svg,.fundstueck::before,.b-zeile .leiste i,.puppe .auge{animation:none}}

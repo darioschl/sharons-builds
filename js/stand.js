@@ -4,7 +4,7 @@
 import { AN, hatCode, rufe } from "./dienst.js";
 import { probe } from "./vorschau.js";
 
-const KENNT = ["karten", "tiere", "anziehen", "gesehen", "momente", "geschenke", "lernen", "quiz"].map((x) => `sharon-${x}`);
+const KENNT = ["karten", "tiere", "anziehen", "gesehen", "momente", "geschenke", "lernen", "quiz", "alltag"].map((x) => `sharon-${x}`);
 const MERK = "sharon-stand", PAUSE = 15000;
 const lies = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const schreib = (k, w) => { try { w === null ? localStorage.removeItem(k) : localStorage.setItem(k, w); } catch {} };

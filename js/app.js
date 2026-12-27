@@ -14,8 +14,9 @@ import { einkaufSeite } from "./einkauf.js";
 import { alsNaechstes, laeuftSeit, lade, schlageAuf, stelleUhr, tafelSchule, tagestipp } from "./schule.js";
 import { fliegt, merkeStufe, oeffneZuhause, sage, streichle, tafelZuhause } from "./zuhause.js";
 import { nest } from "./eier.js";
-import { kartenstand, starteKarten } from "./karten.js";
+import { starteKarten } from "./karten.js";
 import { AUF, ausgepackt, tippeAn } from "./geschenke.js";
+import { ausgeleert, imBeutel } from "./alltag.js";
 import { starteJahr } from "./jahr.js";
 import { schautNur, schauStand } from "./stand.js";
 import * as A from "./ansicht.js";
@@ -275,7 +276,7 @@ function waehleChampion(c) {
 }
 $("champions").onclick = (e) => { const b = e.target.closest("button"); if (b) waehleChampion(b.textContent); };
 $("rollen").onclick = (e) => { const b = e.target.closest("[data-setup]"); if (b) waehle(b.dataset.setup); };
-const gehZu = (neu) => { if (ansicht === "zuhause") merkeStufe(runden?.runden || []); ansicht = neu; meldung = null; nur = null; uebergang(() => { male(); scrollTo(0, 0); $("buehne").scrollTop = 0; }); };
+const gehZu = (neu) => { if (ansicht === "zuhause") merkeStufe(ausgeleert(runden?.runden || [])); ansicht = neu; meldung = null; nur = null; uebergang(() => { male(); scrollTo(0, 0); $("buehne").scrollTop = 0; }); };
 $("ansichten").onclick = (e) => {
   const b = e.target.closest("button");
   if (!b) return;
@@ -291,7 +292,7 @@ function schuleNeu() { if (!$("fragtext")?.value) $("schule").lastElementChild.i
 $("schule").onclick = (e) => { const b = e.target.closest("[data-seite]"); if (b) schlageAuf(b.dataset.seite, fuerSchule()); };
 $("schule").onsubmit = (e) => { e.preventDefault(); const f = $("fragtext"), t = f.value.trim(); f.value = ""; f.blur(); schlageAuf("frage", fuerSchule(), t); };
 $("zuhause").onclick = (e) => {
-  const f = e.target.closest("[data-figur],[data-haustier]"), b = e.target.closest("[data-seite]"), g = e.target.closest("[data-geschenk]"), l = runden?.runden || [];
+  const f = e.target.closest("[data-figur],[data-haustier]"), b = e.target.closest("[data-seite]"), g = e.target.closest("[data-geschenk]"), l = ausgeleert(runden?.runden || []);
   if (g && schautNur()) return sage("Psst!", "Das darf nur Sharon aufmachen.");
   if (g) return tippeAn(g, { ruhig, sage, herzen: fliegt, danach: (id) => {
     if (id === "jahr" && zeigeJahr()) return;
@@ -387,8 +388,8 @@ function uebernimm(neuRoh, neuWoche) {
   if (!neue.length && alterStand === runden.stand) return 0;
   // Zuhause sagen die drei gleich, was es Neues gibt
   if (r && ansicht === "zuhause" && !r.abgebrochen) {
-    const viele = (n, was) => `${n}\u00a0${n === 1 ? was : `${was}s`}`, pack = kartenstand(runden.runden)?.packs;
-    meldung = [{ titel: neue.length > 1 ? `${neue.length} neue Runden!` : r.sieg ? "Gewonnen!" : "Deine Runde ist da!", text: `${viele(r.k, "Kill")} und ${viele(r.a, "Assist")}${neue.length > 1 ? " in der letzten" : ""}.${pack && !schautNur() ? " Und ein Booster-Pack wartet auf dich!" : ""}` }];
+    const viele = (n, was) => `${n}\u00a0${n === 1 ? was : `${was}s`}`, beutel = !schautNur() && imBeutel(runden.runden).length;
+    meldung = [{ titel: neue.length > 1 ? `${neue.length} neue Runden!` : r.sieg ? "Gewonnen!" : "Deine Runde ist da!", text: `${viele(r.k, "Kill")} und ${viele(r.a, "Assist")}${neue.length > 1 ? " in der letzten" : ""}.${beutel ? " Und da liegt ein Beutel für dich!" : ""}` }];
   }
   if (document.querySelector("dialog[open]")) faellig = true;
   else uebergang(() => { male(); if (r && ansicht === "zuhause" && !ruhig.matches) document.querySelectorAll("#zuhause .kuschel").forEach((b) => fliegt(b, 5)); });

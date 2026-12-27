@@ -13,6 +13,9 @@ import { paketJahr } from "./jahr.js";
 import { probe } from "./vorschau.js";
 import { schautNur, sichere } from "./stand.js";
 import { gastzeile, standzeile, werSeite } from "./wer.js";
+import { ausgeleert } from "./alltag.js";
+import { beutelSeite } from "./beutel.js";
+import { fundknopf, wartet } from "./fund.js";
 
 // ---------- Was sie schon gesehen hat, damit Neues auffällt ----------
 let gesehen = null;
@@ -38,13 +41,15 @@ const SPRUECHE = {
   polina: ["Pau, pau, pau!", "Pau? (Twi übersetzt: Kuscheln wir?)", "Pau. (Das war bestimmt sehr klug.)", "Pau, pau! (Twi übersetzt: Neue Runde, neues Glück!)", "Pau, pau, pau, pau. (Das war ein ganzer Witz. Sie lacht noch.)"]
 };
 const zuletzt = {};
-function gruss(g, d, jetzt) {
+function gruss(g, d, jetzt, fund) {
   if (schautNur()) return { titel: "Hallo Dario!", text: "So sieht es gerade bei Sharon aus." };
   const schenk = geschenkGruss(jetzt), wuchs = d && nestNeu(d, gesehen?.ei);
   // Hat sie das Ei schon, geht es vor. Sonst sind erst die Geschenke dran.
   if (schenk && !(d && wuchs)) return schenk;
+  if (fund?.vor) return fund;
   if (wuchs) return wuchs;
   if (kartenstand(g.l)?.packs) return { titel: "Ein Booster-Pack!", text: "Reiß es schnell auf, ich will sehen, wer drin ist." };
+  if (fund) return fund;
   const s = stunde(jetzt), r = g.l[0], heute = r && tag(r.zeit) === tag(jetzt), reihe = g.l.slice(0, 3);
   if (g.neueSachen.length) return { titel: `Level ${g.h.level}!`, text: `Im Kleiderschrank liegt etwas Neues: ${g.neueSachen.map((x) => x.name).join(" und ")}.` };
   if (g.neueSticker.length) return { titel: g.neueSticker.length > 1 ? `${g.neueSticker.length} neue Sticker!` : "Ein neuer Sticker!", text: `${g.neueSticker.map((x) => `„${x.titel}“`).slice(0, 2).join(" und ")} klebt jetzt in deinem Album.` };
@@ -72,11 +77,12 @@ function zimmer(jetzt) {
 }
 
 export function tafelZuhause({ runden, meldung, post, jetzt = Date.now() }) {
-  const d = ausgepackt("ei") ? nest(runden?.runden || []) : null, k = kartenstand(runden?.runden || []);
-  const g = lage(runden, jetzt), { h } = g, w = meldung || gruss(g, d, jetzt), n = naechste(h.level), da = g.sticker.filter((s) => s.da).length, frei = SACHEN.filter((x) => x.ab <= h.level).length;
+  // Was noch im Beutel steckt, zählt hier erst, wenn sie ihn aufgemacht hat
+  const alle = runden?.runden || [], l = ausgeleert(alle), fund = wartet(alle), d = ausgepackt("ei") ? nest(l) : null, k = kartenstand(l);
+  const g = lage({ runden: l }, jetzt), { h } = g, w = meldung || gruss(g, d, jetzt, fund), n = naechste(h.level), da = g.sticker.filter((s) => s.da).length, frei = SACHEN.filter((x) => x.ab <= h.level).length;
   const brief = post?.text ? `<button type="button" class="brief${gesehen?.post === post.text ? "" : " neu"}" data-seite="post"><svg viewBox="0 0 40 30" aria-hidden="true"><rect x="1.500" y="1.500" width="37" height="27" rx="4"/><path d="M2 4l18 13L38 4"/><path class="siegel" transform="translate(12.500 9) scale(.62)" d="${HERZ}"/></svg><span>Post von ${esc(post.von || "Dario")}</span></button>` : "";
   return `<div class="zuhause"><div class="szene">${zimmer(jetzt)}<div class="sprech" id="sprech" role="status"><b>${esc(w.titel)}</b>${w.text ? ` ${esc(w.text)}` : ""}</div>${brief}
-      <div class="trio">${["twi", "berni", "polina"].map((f) => `<button type="button" class="kuschel" data-figur="${f}" aria-label="${FIGUREN[f].name} streicheln">${figur(f)}</button>`).join("")}</div>${pakete()}${d ? nestszene(d) : ""}</div>
+      <div class="trio">${["twi", "berni", "polina"].map((f) => `<button type="button" class="kuschel" data-figur="${f}" aria-label="${FIGUREN[f].name} streicheln">${figur(f)}</button>`).join("")}</div>${pakete()}${d ? nestszene(d) : ""}${fundknopf(fund)}</div>
     ${gastzeile()}${packknopf(k)}<div class="herzkonto"><span class="level">${zeichen("herz")}<b>${h.level}</b></span><div><p><b>Level ${h.level}</b><span>${zahl(h.herzen)} Herzen</span></p><span class="leiste"><i style="width:${Math.max(4, Math.round(h.anteil * 100))}%"></i></span><p class="klein">Noch ${h.rest} bis Level ${h.level + 1}${n ? n.ab === h.level + 1 ? `, dann gibt es: ${esc(n.name)}` : `. ${esc(n.name)} gibt es ab Level ${n.ab}` : ""}.</p></div></div>
     ${d ? nestkarte(d) : ""}<section class="wochenziele"><h3>Diese Woche</h3><ul>${g.ziele.map((z) => `<li class="${z.fertig ? "fertig" : ""}"><span class="kreis" style="--p:${(z.wert / z.ziel).toFixed(3)}">${z.fertig ? zeichen("herz") : `<b>${z.wert}</b>`}</span><div><b>${esc(z.text)}</b><span>${z.fertig ? "Geschafft! 25 Herzen extra" : `${z.wert} von ${z.ziel}`}</span></div></li>`).join("")}</ul></section>
     <div class="hefte">${heft({ id: "album", titel: "Stickeralbum", text: `${da} von ${g.sticker.length}${g.neueSticker.length ? ", neu!" : ""}`, farbe: "lila", bild: zeichneSticker(g.neueSticker[0] || g.sticker.filter((s) => s.da).at(-1) || g.sticker[0]) })}${heft({ id: "schrank", titel: "Kleiderschrank", text: `${frei} von ${SACHEN.length}${g.neueSachen.length ? ", neu!" : ""}`, farbe: "rosa", bild: zeichnung((g.neueSachen[0] || SACHEN.filter((x) => x.ab <= h.level).at(-1)).id) })}${k ? heft({ id: "karten", titel: "Kartenalbum", text: `${k.da} von ${k.von} Karten${k.neu ? ", neu!" : ""}`, farbe: "lila", bild: '<span class="k-stapel"><i></i><i></i><i></i></span>', breit: true }) : ""}${ausgepackt("jahr") ? heft({ id: "jahr", titel: "Dein Jahr 2026", text: "Nochmal ansehen", farbe: "pfirsich", bild: paketJahr(), breit: true }) : ""}</div>
@@ -125,14 +131,16 @@ function schrank(g, fertig) {
 }
 
 export function oeffneZuhause(id, { runden, post, fertig }) {
-  if (schautNur() && ["pack", "geburt"].includes(id)) return sage("Psst!", "Das darf nur Sharon aufmachen.");
+  if (schautNur() && ["pack", "geburt", "beutel"].includes(id)) return sage("Psst!", "Das darf nur Sharon aufmachen.");
   if (id === "wer") return oeffne(werSeite(fertig));
-  const g = lage(runden);
+  const alle = runden?.runden || [], ruhig = matchMedia("(prefers-reduced-motion: reduce)"), weiter = (naechste) => oeffneZuhause(naechste, { runden, post, fertig });
+  if (id === "beutel") return oeffne(beutelSeite(alle, { ruhig, fertig, weiter }));
+  const g = lage({ runden: ausgeleert(alle) });
   if (id === "album") { oeffne({ ...album(g), zu: fertig }); merke({ ...gesehen, sticker: g.sticker.filter((s) => s.da).map((s) => s.id) }); }
   if (id === "schrank") { oeffne(schrank(g, fertig)); merke({ ...gesehen, level: g.h.level }); }
   if (id === "nest") { oeffne({ ...nestbuch(g.l), zu: fertig }); merkeStufe(g.l); }
-  if (id === "pack" || id === "karten") oeffne((id === "pack" ? packSeite : albumSeite)(g.l, { ruhig: matchMedia("(prefers-reduced-motion: reduce)"), fertig }));
+  if (id === "pack" || id === "karten") oeffne((id === "pack" ? packSeite : albumSeite)(g.l, { ruhig, fertig }));
   if (id === "schloss") freischalten(document.querySelector('[data-seite="schloss"]')).then((auf) => auf && fertig());
-  if (id === "geburt") oeffne(geburt(g.l, { ruhig: matchMedia("(prefers-reduced-motion: reduce)"), fertig, schliesse }));
+  if (id === "geburt") oeffne(geburt(g.l, { ruhig, fertig, schliesse }));
   if (id === "post") { oeffne({ titel: `Post von ${post.von || "Dario"}`, farbe: "rosa", zu: fertig, male: () => `<div class="briefpapier">${post.text.split(/\n+/).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` }); merke({ ...gesehen, post: post.text }); }
 }

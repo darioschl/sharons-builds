@@ -9,7 +9,7 @@ export const GESCHENKE = [
   { id: "ei", von: "Twi", papier: "#cbb9ff", band: "#ff8bb2" },
   { id: "jahr", von: "Polina", papier: "#8fd3f4", band: "#fffdf8" }
 ];
-let auf = String(vorschau || "").startsWith("karten") ? { ei: 1, jahr: 1 } : {};
+let auf = /^[a-z]/.test(vorschau || "") ? { ei: 1, jahr: 1 } : {};
 try { const alt = !probe && JSON.parse(localStorage.getItem("sharon-geschenke")); if (alt && typeof alt === "object") auf = alt; } catch {}
 export const ausgepackt = (id) => !!auf[id];
 export const offene = () => GESCHENKE.filter((g) => !auf[g.id]);
