@@ -42,7 +42,7 @@ Reine Webseite ohne Bauschritt: ES-Module, CSS und JSON-Dateien mit den Daten.
 | `js/graphen.js`, `graphen.css` | Graphen in den Stats: Überblick, Vergleich und Rangverlauf. Gerechnet wird mit `runden.json`, der Rangverlauf steht in `woche.json` |
 | `js/schloss.js`, `bilder/karten/` | Bilder, Texte und Werte der Karten, verschlüsselt. Geöffnet werden sie nur mit dem Zugangscode |
 | `js/drache.js` | Die Drachenarten aus dem Spiel, für das Nest und die Missionen |
-| `werkzeug/duo.json` | Runden bis zum 23. Dezember 2026, in denen Dario mitgespielt hat. Neue erkennt die Statistik selbst über `DUO` in `seite.yml` |
+| `werkzeug/duo.json` | Runden bis zum 23. Dezember 2026, in denen Dario mitgespielt hat. Neue erkennt die Statistik selbst über `DUO` in `seite.yml`, mehrere Accounts mit Komma getrennt |
 | `post.json` | Eine Nachricht an Sharon. Steht bei `text` etwas, liegt Zuhause ein Brief. Achtung: Das Repository ist öffentlich, jeder kann sie lesen. |
 | `werkzeug/wissen_*`, `.github/workflows/wissen.yml` | Holt Fähigkeiten, Items und Preise nach einem Patch neu und baut sie ein |
 | `js/foto.js`, `js/auftrag.js` | Foto verkleinern und auswerten, Aufträge an Claude |

@@ -189,7 +189,7 @@ async function neueRunden(env, { da, seit }) {
   const ids = await hole("europe", `/lol/match/v5/matches/by-puuid/${ich}/ids?startTime=${ab}&count=20`), fehlen = [];
   for (const id of ids) { const nr = await kennung(id); if (!kennt.has(nr)) fehlen.push([nr, id]); }
   if (!fehlen.length) return { runden: [], mehr: false };
-  if (konto.duo === undefined) konto.duo = env.DUO?.includes("#") ? await nummer(env.DUO).catch(() => null) : null;
+  if (konto.duo === undefined) konto.duo = (await Promise.all((env.DUO || "").split(",").filter((x) => x.includes("#")).map((x) => nummer(x).catch(() => null)))).filter(Boolean);
   const jetzt = fehlen.slice(0, JE_ABRUF);
   const [runden, rang] = await Promise.all([
     Promise.all(jetzt.map(async ([nr, id]) => rundeKurz(nr, (await hole("europe", `/lol/match/v5/matches/${id}`)).info, ich, konto.duo, (p) => CHAMPIONS[p.championId] || p.championName))),

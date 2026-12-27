@@ -18,7 +18,6 @@ import { kartenstand, starteKarten } from "./karten.js";
 import { AUF, ausgepackt, tippeAn } from "./geschenke.js";
 import { starteJahr } from "./jahr.js";
 import { schautNur, schauStand } from "./stand.js";
-import { fragWer } from "./wer.js";
 import * as A from "./ansicht.js";
 
 const $ = (id) => document.getElementById(id);
@@ -32,7 +31,7 @@ const [wochenzahlen, alleRunden, laden, post] = await Promise.all(["woche.json",
 // roh und rohWoche: so, wie sie von GitHub kamen. runden und woche: aufgeräumt und mit allem, was danach noch dazukam.
 let roh = alleRunden, rohWoche = wochenzahlen, { runden, woche } = fertig(roh, rohWoche);
 let S = null, L = null; // Inhalte der Schule, kommen gleich nach
-lade("karten.json").then((x) => starteKarten(x).then(() => { if (ansicht !== "zuhause") return; male(); setTimeout(() => ansicht === "zuhause" && fragWer(male), 900); }), () => {});
+lade("karten.json").then((x) => starteKarten(x).then(() => { if (ansicht === "zuhause") male(); }), () => {});
 lade("schule.json").then((x) => { S = x; male(); }, () => {});
 lade("lektionen.json").then((x) => { L = x; if (ansicht === "schule") schuleNeu(); }, () => {});
 const logik = erzeugeLogik(daten);

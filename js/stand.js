@@ -66,8 +66,21 @@ function ladeNeu() {
 }
 const darf = () => AN && !probe && m.wer && hatCode() && navigator.onLine;
 
+// Ohne Nachfrage: Ein Gerät mit Code, das niemand umgestellt hat, ist Sharons. Liegt dort schon ein anderer Stand,
+// gilt der mit mehr geöffneten Packs. Der andere bleibt auf dem Gerät unter sharon-vorher liegen.
+const LOS = Date.parse("2026-12-28T12:00:00+01:00"); // vorher hat Dario Zeit, sein Handy umzustellen
+async function vonSelbst() {
+  let r = await werde("sharon");
+  if (r.konflikt) {
+    const { hier, dort } = r.konflikt;
+    r = await werde("sharon", hier.packs > dort.packs || (hier.packs === dort.packs && hier.karten > dort.karten) ? "hier" : "dort");
+  }
+  if (r.neu && laeuft) ladeNeu();
+}
+
 // Vor dem Start der App. Ist das Netz langsam, geht es nach kurzer Zeit mit dem gemerkten Stand los.
 export async function bereit() {
+  if (AN && !probe && !m.wer && hatCode() && navigator.onLine && Date.now() >= LOS) await Promise.race([vonSelbst().catch(() => {}), new Promise((ok) => setTimeout(ok, 6000))]);
   if (darf()) await Promise.race([gleicheAb().catch(() => {}), new Promise((ok) => setTimeout(ok, m.wer === "dario" ? 5000 : 1800))]);
   laeuft = true;
   if (!AN || probe) return;

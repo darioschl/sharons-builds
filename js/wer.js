@@ -1,4 +1,4 @@
-// Fragt einmal, wem das Gerät gehört: Sharon sammelt, Dario schaut bei ihr rein.
+// Jedes Handy mit Zugangscode gehört erst mal Sharon, niemand wird gefragt. Dario stellt seins einmal ganz unten in Zuhause um.
 import { oeffne, neu, schliesse } from "./blatt.js";
 import { hatCode } from "./dienst.js";
 import { figur } from "./figuren.js";
@@ -29,11 +29,5 @@ export function werSeite(danach) {
       wartet = false; neu();
     } };
 }
-// Beim Start, sobald der Zugangscode da ist, aber höchstens einmal je Besuch
-let gefragt = false;
-export function fragWer(danach) {
-  if (gefragt || wer() || !kannTeilen() || !hatCode() || !navigator.onLine || document.querySelector("dialog[open]")) return;
-  gefragt = true; oeffne(werSeite(danach));
-}
 export const gastzeile = () => (schautNur() ? `<p class="gast"><span><b>Sharons Spielstand</b> ${standZeit() ? `von ${uhrzeit(standZeit())}. Du schaust nur zu.` : "ist noch nicht da. Er kommt, sobald sie die App öffnet."}</span></p>` : "");
-export const standzeile = () => (!kannTeilen() || !hatCode() ? "" : `<p class="quelle standzeile">${wer() === "sharon" ? `Dein Spielstand ist gesichert${standZeit() ? `, zuletzt ${uhrzeit(standZeit())}` : ""}.` : wer() ? "Auf diesem Handy schaut Dario rein." : "Dein Spielstand liegt nur auf diesem Handy."} <button type="button" data-seite="wer">Ändern</button></p>`);
+export const standzeile = () => (!kannTeilen() || !hatCode() ? "" : `<p class="quelle standzeile">${schautNur() ? 'Auf diesem Handy schaut Dario rein. <button type="button" data-seite="wer">Ändern</button>' : `${standZeit() ? `Dein Spielstand ist gesichert, zuletzt ${uhrzeit(standZeit())}. ` : ""}<button type="button" data-seite="wer">Ich bin Dario</button>`}</p>`);

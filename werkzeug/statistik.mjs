@@ -54,8 +54,9 @@ export function drachenarten(verlauf, puuid) {
 export async function hole(alt = [], jetzt = Date.now()) {
   const [name, kuerzel] = RIOT_ID.split("#").map((t) => encodeURIComponent(t.trim()));
   const { puuid } = await riot("europe", `/riot/account/v1/accounts/by-riot-id/${name}/${kuerzel}`);
-  // Darios Account ist nur Beigabe. Fehlt er, läuft der Rest trotzdem.
-  const duo = DUO.includes("#") ? await riot("europe", `/riot/account/v1/accounts/by-riot-id/${DUO.split("#").map((t) => encodeURIComponent(t.trim())).join("/")}`).then((x) => x.puuid, () => null) : null;
+  // Darios Accounts sind nur Beigabe. Fehlt einer, läuft der Rest trotzdem.
+  const duo = [];
+  for (const id of DUO.split(",").filter((x) => x.includes("#"))) await riot("europe", `/riot/account/v1/accounts/by-riot-id/${id.split("#").map((t) => encodeURIComponent(t.trim())).join("/")}`).then((x) => duo.push(x.puuid), (f) => console.log(`::warning::Darios Account fehlt: ${f.message}`));
   const da = new Map(alt.filter((r) => r.nr).map((r) => [r.nr, r])), neu = [], frisch = [];
   // Die gemeinsamen Runden bis zum 23. Dezember 2026 wurden einmal nachgeschlagen
   for (const [nr, d] of Object.entries(ZUZWEIT)) { const r = da.get(nr); if (r && !r.weg) r.duo ||= d; }
@@ -92,6 +93,24 @@ export async function hole(alt = [], jetzt = Date.now()) {
       try { r.arten = drachenarten(await riot("europe", `/lol/match/v5/matches/${nummern.get(nr)}/timeline`), puuid); } catch (f) { console.log(`::warning::Drachenarten fehlen noch: ${f.message}`); break; }
       await warte(60);
     }
+  }
+  // Ältere Runden, bei denen noch nicht feststeht, ob Dario dabei war. null heißt: nachgesehen, er war nicht dabei.
+  const offen = new Map([...da.entries()].filter(([, r]) => !r.weg && r.duo === undefined));
+  if (duo.length && offen.size) {
+    const treffer = [];
+    let alle = true;
+    for (const d of duo) for (let start = 0; start < HOECHSTENS; start += 100) {
+      const ids = await riot("europe", `/lol/match/v5/matches/by-puuid/${d}/ids?startTime=${SAISON}&start=${start}&count=100`).catch(() => { alle = false; return []; });
+      treffer.push(...ids.filter((id) => offen.has(kennung(id))));
+      if (ids.length < 100) break;
+    }
+    for (const id of treffer.slice(0, 80)) {
+      const r = offen.get(kennung(id));
+      try { r.duo = kurz(r.nr, (await riot("europe", `/lol/match/v5/matches/${id}`)).info, puuid, duo).duo || null; } catch (f) { console.log(`::warning::Gemeinsame Runden fehlen noch: ${f.message}`); alle = false; break; }
+      await warte(60);
+    }
+    if (alle && treffer.length <= 80) for (const r of offen.values()) r.duo ??= null;
+    console.log(`${treffer.length} Runden mit Dario nachgetragen`);
   }
   const e = (await riot("euw1", `/lol/league/v4/entries/by-puuid/${puuid}`)).find((x) => x.queueType === "RANKED_SOLO_5x5");
   const hoch = e && ["MASTER", "GRANDMASTER", "CHALLENGER"].includes(e.tier);
