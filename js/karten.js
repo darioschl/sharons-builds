@@ -7,7 +7,7 @@ import { TIERE, tierbild } from "./eier.js";
 import { hatCode } from "./dienst.js";
 import { figur } from "./figuren.js";
 import { requisit } from "./requisiten.js";
-import { schautNur, sichere } from "./stand.js";
+import { schautNur, sichere, vonDario } from "./stand.js";
 import { holeInhalt, schliesseAuf } from "./schloss.js";
 import { probe, vorschau } from "./vorschau.js";
 import { zeichen } from "./zeichen.js";
@@ -16,6 +16,9 @@ import { echte } from "./ziele.js";
 export const HOECHSTES = 3, SAAT = 20261225;
 const zeig = String(vorschau || "").startsWith("karten"), ALLE = vorschau === "karten-alle";
 let K = null, schild = null;
+// Drei Karten im Pack. Legt Dario auf seinem Handy den Schalter um, sind es fünf.
+const MEHR = 5, proPack = () => (vonDario().mehr || vorschau === "karten-mehr" ? MEHR : K?.pack.karten || 3);
+const ZAHL = ["", "Eine", "Zwei", "Drei", "Vier", "Fünf"];
 export function setzeKarten(x) { K = x; }
 // Holt die Karten, sobald das Gerät einmal freigeschaltet ist. Mit fragen kommt vorher die Frage nach dem Zugangscode.
 export async function holeKarten(x = schild, fragen = false) {
@@ -64,16 +67,14 @@ export function nimm(z, k, stufen) {
 // Zieht ein Pack: nach Chancen, nie zweimal dieselbe Karte, die letzte ist mindestens selten
 // Ausgelost wird erst beim Aufreißen und sofort gespeichert, neu laden bringt also nichts
 const echterZufall = () => crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296;
-export function ziehe(z, daten, w = echterZufall) {
-  // Die letzte Karte ist immer eine Sonderedition, sobald es welche gibt
-  const l = daten.karten.filter((k) => k.stufe < 4), st = daten.stufen, zug = [], extra = daten.pack.sonder;
-  for (let i = 0; i < daten.pack.karten; i++) {
-    const letzte = i === daten.pack.karten - 1;
-    const chance = letzte && extra ? extra : st.map((x) => x.chance);
-    let r = letzte && !extra ? st[0].chance + w() * (100 - st[0].chance) : w() * 100, stufe = 3;
-    for (let j = 0, a = 0; j < 4; j++) { a += chance[j]; if (r < a) { stufe = j; break; } }
+export function ziehe(z, daten, w = echterZufall, anzahl = daten.pack.karten) {
+  const l = daten.karten.filter((k) => k.stufe < 4), st = daten.stufen, zug = [];
+  for (let i = 0; i < anzahl; i++) {
+    const letzte = i === anzahl - 1;
+    let r = letzte ? st[0].chance + w() * (100 - st[0].chance) : w() * 100, stufe = 3;
+    for (let j = 0, a = 0; j < 4; j++) { a += st[j].chance; if (r < a) { stufe = j; break; } }
     if (letzte && z.ohne >= daten.pack.sicher - 1 && !zug.some((k) => k.stufe === 3)) stufe = 3;
-    const frei = l.filter((k) => k.stufe === stufe && !zug.includes(k) && (!extra || !!k.sonder === letzte));
+    const frei = l.filter((k) => k.stufe === stufe && !zug.includes(k));
     zug.push(frei[Math.floor(w() * frei.length)]);
   }
   z.auf++; z.ohne = zug.some((k) => k.stufe === 3) ? 0 : z.ohne + 1;
@@ -113,7 +114,7 @@ const ruecken = (st) => `<div class="karte ruecken s-${st.id}"><div class="k-inn
 const mini = (k) => { const l = level(k), st = K.stufen[k.stufe]; return `<button type="button" class="mini s-${st.id} l${l}${k.sonder ? " sonder" : ""}${l ? "" : " fehlt"}" data-karte="${k.id}" aria-label="${l ? `${esc(k.titel)}, ${st.name}, Level ${l}` : `Fehlt noch: ${k.sonder ? "Sonderedition, " : ""}${st.name}`}"><span class="k-bild">${l ? bild(k, true) : "<b>?</b>"}</span>${l && k.stufe < 4 ? punkte(l) : ""}${S.neu.includes(k.id) ? "<mark>Neu</mark>" : ""}</button>`; };
 
 // ---------- Das Pack ----------
-export const packbild = () => `<span class="pack" aria-hidden="true"><i class="p-oben"></i><span class="p-vorn"><b>Kuschelkarten</b><span class="p-figuren">${BANDE.map((f) => figur(f, [])).join("")}</span><small>3 Karten</small></span></span>`;
+export const packbild = () => `<span class="pack" aria-hidden="true"><i class="p-oben"></i><span class="p-vorn"><b>Kuschelkarten</b><span class="p-figuren">${BANDE.map((f) => figur(f, [])).join("")}</span><small>${proPack()} Karten</small></span></span>`;
 // Wie weit es noch bis zum nächsten Pack ist
 const nochPunkte = (s) => `Noch ${s.fehlt} ${s.fehlt === 1 ? "Punkt" : "Punkte"}`;
 const rundenRest = (s) => (s.rest === 1 ? "Das schaffst du in etwa einer Runde." : `Das schaffst du in etwa ${["", "", "zwei", "drei", "vier"][s.rest] || s.rest} Runden.`);
@@ -132,14 +133,14 @@ const brauchtStern = (k) => !schautNur() && level(k) >= HOECHSTES && !S.stern[k.
 const finde = (id) => K.karten.find((k) => k.id === id);
 
 export function packSeite(runden, { ruhig, fertig }) {
-  let zug = null, i = 0, offen = false;
+  let zug = null, i = 0, offen = false, dreht = false;
   const pack = () => kartenstand(runden).packs;
   const satz = (z, k) => (z.neu ? "<b>Neu!</b> Die kommt direkt ins Album." : z.auf ? `<b>Doppelt, also Level ${z.level}!</b> ${z.level === 2 ? "Sie glitzert jetzt." : "Sie hat jetzt einen goldenen Rand."}` : "<b>Doppelt!</b> Mehr Level geht nicht, aber Kekse gehen immer.") + (z.kekse ? ` Dazu gibt es ${z.kekse} ${z.kekse === 1 ? "Keks" : "Kekse"}.` : "") + (k.stufe === 4 ? " Du hast alle zusammen!" : "");
   const male = () => {
-    if (!zug) return `<button type="button" class="p-gross" data-p="auf" aria-label="Pack aufreißen">${packbild()}</button><p class="mitte"><b>Tipp auf das Pack!</b> Drei Karten sind drin, ${K.pack.sonder ? "eine davon ist immer eine Sonderedition" : "eine davon ist mindestens selten"}.</p>`;
+    if (!zug) return `<button type="button" class="p-gross" data-p="auf" aria-label="Pack aufreißen">${packbild()}</button><p class="mitte"><b>Tipp auf das Pack!</b> ${ZAHL[proPack()]} Karten sind drin, eine davon ist mindestens selten.</p>`;
     if (i >= zug.length) { const n = pack(); return `<div class="k-fertig">${zug.map((z) => mini(finde(z.id))).join("")}</div><p class="mitte">${zug.some((z) => z.neu) ? `Du hast jetzt <b>${kartenstand(runden).da} von ${K.karten.length}</b> Karten.` : `Alles doppelt? Dafür hast du jetzt <b>${S.kekse} Kekse</b>.`}</p>${n ? `<button type="button" class="haupt" data-p="noch">${n === 1 ? "Noch ein Pack" : `Noch ${n} Packs`}</button>` : `<p class="mitte k-danach"><b>${nochPunkte(kartenstand(runden))}</b> bis zum nächsten Pack.${weg(kartenstand(runden))}</p>`}<button type="button" class="${n ? "leise" : "haupt"}" data-p="album">Zum Album</button>`; }
     const z = zug[i], k = finde(z.id), st = K.stufen[k.stufe];
-    return `<div class="k-zug s-${st.id}${offen ? " offen" : ""}"><button type="button" class="k-dreh" data-p="dreh" aria-label="${offen ? esc(k.titel) : "Karte umdrehen"}"><span class="k-hinten">${ruecken(st)}</span><span class="k-vorn">${offen ? karte(k, z.level) : ""}</span></button></div>
+    return `<div class="k-zug s-${st.id}${offen ? " offen" : ""}">${k.stufe > 1 ? '<i class="k-strahl"></i>' : ""}<button type="button" class="k-dreh" data-p="dreh" aria-label="${offen ? esc(k.titel) : "Karte umdrehen"}"><span class="k-hinten">${ruecken(st)}</span><span class="k-vorn">${offen ? karte(k, z.level) : ""}</span></button></div>
       <p class="mitte k-satz" role="status">${offen ? satz(z, k) : `Karte ${i + 1} von ${zug.length}. Tipp zum Umdrehen.`}</p>${offen ? `${z.auf && z.level === HOECHSTES && brauchtStern(k) ? WERTFRAGE(k) : ""}<button type="button" class="haupt" data-p="weiter">${i + 1 < zug.length ? "Nächste Karte" : "Fertig"}</button>` : ""}`;
   };
   return { titel: "Booster-Pack", farbe: "lila", zu: fertig, male, klick: async (b) => {
@@ -147,16 +148,47 @@ export function packSeite(runden, { ruhig, fertig }) {
     if (b?.dataset.stern) { const k = finde(zug[i].id); S.stern[k.id] = b.dataset.stern; merke(); return neu(); }
     if (b?.dataset.karte) return oeffne(kartenSeite(finde(b.dataset.karte), runden, { ruhig, fertig }));
     if (p === "auf" && !zug && pack()) {
-      zug = ziehe(S, K); const x = bonus(); if (x) zug.push(x); merke(); // gleich sichern, dann geht beim Neuladen nichts verloren
+      zug = ziehe(S, K, undefined, proPack()); const x = bonus(); if (x) zug.push(x); merke(); // gleich sichern, dann geht beim Neuladen nichts verloren
       if (!ruhig.matches) { b.classList.add("reisst"); await new Promise((r) => setTimeout(r, 900)); if (!el.contains(b)) return; }
       i = 0; offen = false; return neu(false);
     }
     if (p === "dreh" && offen && finde(zug[i].id).gross) return grossesBild(finde(zug[i].id));
-    if (p === "dreh" && !offen) { offen = true; neu(); if (!ruhig.matches) { const d = el.querySelector(".k-dreh"); d.animate([{ transform: "rotateY(180deg) scale(.92)" }, { transform: "rotateY(0) scale(1.04)", offset: 0.75 }, { transform: "none" }], { duration: 620, easing: "cubic-bezier(.3,.8,.4,1)" }); if (finde(zug[i].id).stufe > 1) funkel(el.querySelector(".k-zug"), finde(zug[i].id).stufe * 8); } return; }
+    if (p === "dreh" && !offen) {
+      if (dreht) return;
+      const stufe = finde(zug[i].id).stufe;
+      if (!ruhig.matches && stufe > 1) { dreht = true; await spannung(el.querySelector(".k-zug"), stufe); dreht = false; if (!el.contains(b)) return; }
+      offen = true; neu();
+      return ruhig.matches ? undefined : enthuelle(el.querySelector(".k-zug"), stufe);
+    }
     if (p === "weiter") { i++; offen = false; return neu(false); }
     if (p === "noch") { zug = null; i = 0; return neu(false); }
     if (p === "album") oeffne(albumSeite(runden, { ruhig, fertig }));
   } };
+}
+// Je seltener, desto größer der Auftritt: gewöhnlich klappt um, selten glitzert, episch zittert erst, bei legendär geht das Licht aus.
+const brumm = (l) => { try { navigator.vibrate?.(l); } catch {} };
+async function spannung(z, stufe) {
+  const d = z.querySelector(".k-dreh"), n = stufe === 3 ? 16 : 8;
+  z.classList.add("spannung"); if (stufe === 3) z.closest("dialog")?.classList.add("dunkel");
+  brumm(stufe === 3 ? [20, 60, 20, 50, 30, 40, 40, 30, 90] : [20, 50, 40]);
+  await d.animate(Array.from({ length: n + 1 }, (_, i) => { const w = (i / n) * (stufe === 3 ? 7 : 4) * (i % 2 ? 1 : -1); return { transform: `translateX(${(w * 0.9).toFixed(1)}px) rotate(${(w * 0.55).toFixed(2)}deg) scale(${(1 - (i / n) * 0.09).toFixed(3)})` }; }), { duration: stufe === 3 ? 1150 : 560, easing: "linear" }).finished.catch(() => {});
+}
+function enthuelle(z, stufe) {
+  const d = z.querySelector(".k-dreh"), runden = [0, 0, 1, 2][stufe], dauer = [520, 640, 900, 1300][stufe], blatt = z.closest("dialog");
+  z.classList.add("dreht");
+  d.animate([{ transform: `rotateY(${180 + runden * 360}deg) scale(${stufe > 1 ? 0.8 : 0.92})` }, { transform: `rotateY(0) scale(${1.03 + stufe * 0.02})`, offset: 0.8 }, { transform: "none" }], { duration: dauer, easing: "cubic-bezier(.22,.75,.3,1)" }).onfinish = () => { z.classList.remove("dreht"); blatt?.classList.remove("dunkel"); };
+  if (!stufe) return;
+  setTimeout(() => {
+    if (!z.isConnected) return;
+    const ring = document.createElement("i"); ring.className = "k-ring"; z.append(ring);
+    ring.animate([{ transform: "translate(-50%,-50%) scale(.3)", opacity: 1 }, { transform: `translate(-50%,-50%) scale(${1.5 + stufe * 0.5})`, opacity: 0 }], { duration: 700 + stufe * 120, easing: "ease-out", fill: "both" }).onfinish = () => ring.remove();
+    funkel(z, [0, 10, 26, 54][stufe]);
+    if (stufe === 3) {
+      brumm(120);
+      const w = document.createElement("b"); w.className = "k-ruf"; w.textContent = "Legendär!"; z.append(w);
+      w.animate([{ transform: "translate(-50%,0) rotate(-6deg) scale(2.4)", opacity: 0 }, { transform: "translate(-50%,0) rotate(-6deg) scale(.94)", opacity: 1, offset: 0.25 }, { transform: "translate(-50%,0) rotate(-6deg)", opacity: 1, offset: 0.8 }, { transform: "translate(-50%,-14px) rotate(-6deg)", opacity: 0 }], { duration: 1900, easing: "ease-out", fill: "both" }).onfinish = () => w.remove();
+    }
+  }, dauer * 0.62);
 }
 function funkel(el, n) {
   for (let j = 0; j < n; j++) {
@@ -174,9 +206,9 @@ export function albumSeite(runden, ctx) {
   return { titel: "Kartenalbum", farbe: "lila", zu: () => { S.neu = []; merke(); ctx.fertig(); },
     male: () => `${packknopf(s, "div")}<div class="k-konto"><p><b>${s.da}/${s.von}</b>Karten</p><p><b>${S.kekse}</b>${S.kekse === 1 ? "Keks" : "Kekse"}</p></div>${s.packs ? `<p class="k-danach"><b>${nochPunkte(s)}</b> bis zum nächsten Pack danach.${weg(s)}</p>` : ""}
       ${extra ? `<div class="schalter albumteil" style="--n:2;--i:${teil === "sonder" ? 1 : 0}" role="group" aria-label="Welche Karten">${[["unsere", "Unsere Karten"], ["sonder", "Sondereditionen"]].map(([id, n]) => `<button type="button" data-teil="${id}" data-fokus="teil-${id}" aria-pressed="${id === teil}">${n}${id !== teil && S.neu.some((x) => !!finde(x)?.sonder === (id === "sonder")) ? "<i></i>" : ""}</button>`).join("")}</div><p class="mitte klein">${da(teil === "sonder")}</p>` : ""}
-      ${Object.entries(K.figuren).filter(([id]) => !extra || (id === "sonder") === (teil === "sonder")).map(([id, f]) => `<section class="k-reihe"><h3>${esc(f.name)}</h3><p>${esc(f.art)}</p><div>${K.karten.filter((k) => k.figur === id).map(mini).join("")}</div></section>`).join("")}
+      ${extra && teil === "sonder" ? chancen.map((x, i) => [x, K.karten.filter((k) => k.sonder && k.stufe === i)]).filter(([, l]) => l.length).reverse().map(([x, l]) => `<section class="k-reihe"><h3>${x.name}</h3><p>${l.filter((k) => S.hab[k.id]).length} von ${l.length}</p><div>${l.map(mini).join("")}</div></section>`).join("") : ""}${Object.entries(K.figuren).filter(([id]) => !extra || (id !== "sonder" && teil !== "sonder")).map(([id, f]) => `<section class="k-reihe"><h3>${esc(f.name)}</h3><p>${esc(f.art)}</p><div>${K.karten.filter((k) => k.figur === id).map(mini).join("")}</div></section>`).join("")}
       ${extra && teil === "sonder" ? "" : `<section class="k-reihe geheim"><h3>Geheime Karte</h3><p>Die gibt es nur, wenn alle anderen im Album sind.</p><div>${K.karten.filter((k) => k.stufe === 4).map(mini).join("")}</div></section>`}
-      <h3>So geht's</h3><ul class="k-regeln"><li>Jeder Kill und jeder Assist ist ein Punkt. Alle ${K.pack.von} bis ${K.pack.bis} Punkte gibt es ein Booster-Pack, der Abstand ist jedes Mal anders.</li><li>Neue Runden zählen, sobald die App sie geholt hat. Das dauert meistens etwa eine Stunde.</li><li>Eine doppelte Karte steigt ein Level auf, bis Level ${HOECHSTES}. Dazu gibt es Kekse.</li><li>Mit Keksen holst du dir eine Karte, die dir fehlt, oder fütterst eine hoch.</li><li>So oft sind sie im Pack: ${chancen.map((x) => `${x.name} ${proz(x.chance)}`).join(", ")}. ${K.pack.sonder ? `Die dritte Karte ist immer eine Sonderedition: ${chancen.slice(1).map((x, i) => `${x.name} ${proz(K.pack.sonder[i + 1])}`).join(", ")}.` : "Die dritte Karte ist mindestens selten."} Spätestens im ${K.pack.sicher}. Pack ist eine legendäre dabei.</li></ul>`,
+      <h3>So geht's</h3><ul class="k-regeln"><li>Jeder Kill und jeder Assist ist ein Punkt. Alle ${K.pack.von} bis ${K.pack.bis} Punkte gibt es ein Booster-Pack, der Abstand ist jedes Mal anders.</li><li>Neue Runden zählen, sobald die App sie geholt hat. Das dauert meistens etwa eine Stunde.</li><li>Eine doppelte Karte steigt ein Level auf, bis Level ${HOECHSTES}. Dazu gibt es Kekse.</li><li>Mit Keksen holst du dir eine Karte, die dir fehlt, oder fütterst eine hoch.</li><li>So oft sind sie im Pack: ${chancen.map((x) => `${x.name} ${proz(x.chance)}`).join(", ")}. Ob es eine normale Karte oder eine Sonderedition ist, entscheidet der Zufall. Eine Karte je Pack ist mindestens selten, spätestens im ${K.pack.sicher}. Pack ist eine legendäre dabei.</li></ul>`,
     klick: (b) => { if (b?.dataset.teil) { teil = b.dataset.teil; neu(); } else if (b?.dataset.karte) oeffne(kartenSeite(finde(b.dataset.karte), runden, ctx)); else if (b?.dataset.seite === "pack" && !schautNur()) oeffne(packSeite(runden, ctx)); } };
 }
 function kartenSeite(k, runden, ctx) {

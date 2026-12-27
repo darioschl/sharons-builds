@@ -17,6 +17,7 @@ import { nest } from "./eier.js";
 import { starteKarten } from "./karten.js";
 import { AUF, ausgepackt, tippeAn } from "./geschenke.js";
 import { ausgeleert, imBeutel } from "./alltag.js";
+import { darioKlick, umarme } from "./umarmung.js";
 import { starteJahr } from "./jahr.js";
 import { schautNur, schauStand } from "./stand.js";
 import * as A from "./ansicht.js";
@@ -292,6 +293,8 @@ function schuleNeu() { if (!$("fragtext")?.value) $("schule").lastElementChild.i
 $("schule").onclick = (e) => { const b = e.target.closest("[data-seite]"); if (b) schlageAuf(b.dataset.seite, fuerSchule()); };
 $("schule").onsubmit = (e) => { e.preventDefault(); const f = $("fragtext"), t = f.value.trim(); f.value = ""; f.blur(); schlageAuf("frage", fuerSchule(), t); };
 $("zuhause").onclick = (e) => {
+  const d = e.target.closest("[data-dario]");
+  if (d) return darioKlick(d.dataset.dario, () => { if (ansicht === "zuhause") male(); });
   const f = e.target.closest("[data-figur],[data-haustier]"), b = e.target.closest("[data-seite]"), g = e.target.closest("[data-geschenk]"), l = ausgeleert(runden?.runden || []);
   if (g && schautNur()) return sage("Psst!", "Das darf nur Sharon aufmachen.");
   if (g) return tippeAn(g, { ruhig, sage, herzen: fliegt, danach: (id) => {
@@ -406,6 +409,10 @@ $("frisch").onclick = async (e) => {
 };
 
 male();
+// Wartet eine Umarmung von Dario, geht sie vor. Mitten im Spiel nicht.
+const schauUmarmung = () => { if (ansicht === "zuhause" && !document.hidden) umarme(ruhig, male); };
+setTimeout(schauUmarmung, 900);
+addEventListener("vondario", () => { if (ansicht === "zuhause" && !document.querySelector("dialog[open]")) male(); schauUmarmung(); });
 bleibWach();
 starteLive(liveDaten);
 setTimeout(schauNach, 1500);

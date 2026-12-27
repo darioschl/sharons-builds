@@ -312,4 +312,9 @@ assert(P.lp >= 0 && P.zuletzt.siege <= P.zuletzt.spiele);
     assert(b.aus.length >= 2 && !/undefined|NaN|\[object/.test(b.titel + b.aus.join("")), `Beutel aus ${n} Runden`);
   }
 }
+// Was Dario schickt: Umarmungen zählen hoch, aber nicht im Sekundentakt, und der Schalter kennt nur an und aus
+{
+  const { vonDario } = await import("./dienst/stand.mjs"), a = vonDario(null, { umarmung: true }, 10000), b = vonDario(a, { umarmung: true }, 11000), c = vonDario(b, { umarmung: true, mehr: true }, 20000);
+  assert.deepEqual([a.n, b.n, c.n, c.mehr, vonDario(c, { mehr: "ja" }, 1).mehr, vonDario(c, { mehr: false }, 1).mehr], [1, 1, 2, true, true, false]);
+}
 console.log("Alles in Ordnung.");

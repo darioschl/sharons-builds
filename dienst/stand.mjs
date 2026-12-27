@@ -18,8 +18,19 @@ export function vereine(alt = {}, neu, ganz) {
   }
   return aus;
 }
-export async function spielstand(env, { stand, ganz }, tag) {
-  const alt = await env.ZAEHLER.get("stand", "json"), jetzt = Date.now();
+// Was Dario von seinem Handy aus schickt: Umarmungen (n Stück, die letzte zu z) und ob ein Pack mehr Karten hat
+export function vonDario(alt, neu, jetzt) {
+  const aus = { mehr: !!alt?.mehr, n: alt?.n || 0, z: alt?.z || 0 };
+  if (typeof neu?.mehr === "boolean") aus.mehr = neu.mehr;
+  if (neu?.umarmung === true && jetzt - aus.z > 3000) { aus.n++; aus.z = jetzt; }
+  return aus;
+}
+export async function spielstand(env, { stand, ganz, dario }, tag) {
+  const [alt, vorher] = await Promise.all([env.ZAEHLER.get("stand", "json"), env.ZAEHLER.get("dario", "json")]), jetzt = Date.now(), von = vonDario(vorher, dario, jetzt);
+  if (dario && JSON.stringify(von) !== JSON.stringify(vorher)) await env.ZAEHLER.put("dario", JSON.stringify(von));
+  return { ...(await merkeStand(env, stand, ganz, tag, alt, jetzt)), dario: von };
+}
+async function merkeStand(env, stand, ganz, tag, alt, jetzt) {
   if (!stand) return { stand: alt?.stand || {}, zeit: alt?.zeit || 0 };
   const neu = vereine(alt?.stand, leseStand(stand, jetzt), ganz === true);
   if (JSON.stringify(neu) === JSON.stringify(alt?.stand)) return { stand: neu, zeit: alt.zeit };

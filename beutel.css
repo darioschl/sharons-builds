@@ -37,3 +37,20 @@
 .puppe .auge{transform-box:fill-box;transform-origin:50% 50%;animation:blinzel 4.7s infinite}
 @keyframes blinzel{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
 @media(prefers-reduced-motion:reduce){.fundstueck svg,.fundstueck::before,.b-zeile .leiste i,.puppe .auge{animation:none}}
+/* Umarmung von Dario */
+.umarmung{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:radial-gradient(circle at 50% 60%,#ffd9e6,#ff8fb5);overflow:hidden}.umarmung::backdrop{background:none}
+.umarmung button{position:relative;display:grid;place-items:center;width:100%;height:100%;padding:0;overflow:hidden}
+.u-berni{width:min(78vw,46vh);translate:0 7vh;transform-origin:50% 42%}.u-berni svg{width:100%;filter:drop-shadow(0 12px 14px #7a143044)}
+.u-blase{position:absolute;left:50%;top:max(7vh,env(safe-area-inset-top));translate:-50% 0;width:min(86vw,440px);padding:18px 22px 20px;border-radius:28px;background:#fffdf8;color:#3a1024;font-size:22px;line-height:1.25;text-align:center;text-wrap:balance;z-index:2}
+.u-blase::after{content:"";position:absolute;left:50%;top:calc(100% - 1px);width:28px;height:18px;translate:-50% 0;background:inherit;clip-path:polygon(0 0,100% 0,50% 100%)}
+.u-herzen i{position:absolute;left:calc(var(--x)*1%);bottom:-60px;width:var(--g);animation:u-steigt 4.6s var(--v) linear infinite}.u-herzen .zeichen{width:100%;fill:#fff;opacity:.75}.umarmung.viel .u-herzen .zeichen{fill:#ff3f73;opacity:1}
+@keyframes u-steigt{to{transform:translateY(calc(-100vh - 120px)) rotate(40deg)}}
+.fuersharon{display:grid;gap:10px;padding:16px;border-radius:26px;background:color-mix(in oklab,var(--c,#ffd0e2) 0%,var(--blase))}
+.fuersharon h3{margin:0;font-size:20px;font-weight:800}.fuersharon .klein{margin:-8px 0 0}
+.u-knopf,.u-schalter{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;width:100%;padding:10px 16px 10px 12px;border-radius:22px;background:color-mix(in oklab,var(--tinte) 8%,var(--blase));text-align:left;line-height:1.3}
+.u-knopf b,.u-schalter b{display:block;font-size:18px;font-weight:800}.u-knopf .puppe{width:58px;height:58px;background:#ffb3cb}
+.u-schalter{grid-template-columns:minmax(0,1fr) 58px;padding:12px 14px 12px 18px}
+.u-schalter i{position:relative;width:58px;height:34px;border-radius:99px;background:color-mix(in oklab,var(--tinte) 26%,transparent);transition:background .2s}.u-schalter i::after{content:"";position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:translate .2s}
+.u-schalter[aria-checked=true] i{background:#2a9d5f}.u-schalter[aria-checked=true] i::after{translate:24px 0}
+.u-knopf:disabled,.u-schalter:disabled{opacity:.6}
+@media(prefers-reduced-motion:reduce){.u-herzen i{animation:none;bottom:calc(var(--x)*.8%)}}

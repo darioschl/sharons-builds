@@ -22,6 +22,15 @@ export const sichere = (k, w) => { if (!probe && !schautNur()) schreib(k, JSON.s
 // Wann der Stand zuletzt gesichert wurde, beim Zuschauen: von wann er ist
 export const standZeit = () => (m.wer === "dario" ? m.von : m.sicher);
 
+// Was Dario geschickt hat: { mehr, n, z }. mehr: fünf Karten im Pack. n: wie viele Umarmungen bisher.
+export const vonDario = () => m.dario || {};
+function hoere(r) {
+  if (!r.dario || JSON.stringify(r.dario) === JSON.stringify(m.dario)) return;
+  m.dario = r.dario; merke();
+  if (laeuft) dispatchEvent(new Event("vondario"));
+}
+export async function schicke(x) { const r = await frage({ dario: x }); hoere(r); return r.dario; }
+
 // ---------- Abgleich ----------
 let offen = false, unterwegs = null, laeuft = false, zuletzt = 0;
 function schauDurch() {
@@ -52,8 +61,8 @@ async function gleicheAb() {
   zuletzt = Date.now();
   return (unterwegs = (async () => {
     let anders;
-    if (m.wer === "dario") { const r = await frage({}); anders = nimm(r.stand, true); m.von = r.zeit; }
-    else { schauDurch(); offen = false; try { const r = await frage({ stand: meins() }); anders = nimm(r.stand); m.sicher = Date.now(); } catch (f) { offen = true; throw f; } }
+    if (m.wer === "dario") { const r = await frage({}); anders = nimm(r.stand, true); m.von = r.zeit; hoere(r); }
+    else { schauDurch(); offen = false; try { const r = await frage({ stand: meins() }); anders = nimm(r.stand); m.sicher = Date.now(); hoere(r); } catch (f) { offen = true; throw f; } }
     merke();
     if (anders && laeuft) ladeNeu();
     return anders;
