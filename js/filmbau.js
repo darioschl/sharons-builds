@@ -41,8 +41,10 @@ function blase({ text, laut, leise }, x, y, zx, zy) {
   const tx = Math.max(x - b / 2 + 70, Math.min(x + b / 2 - 70, zx)), unten = y + h / 2, lang = Math.max(50, Math.min(260, zy - unten)), ex = tx + (zx - tx) * 0.5;
   let form;
   if (laut) {
-    const n = 22, p = Array.from({ length: n * 2 }, (_, i) => { const w = (Math.PI * i) / n, q = i % 2 ? 1 : 1.2 + 0.1 * Math.sin(i * 2.7); return `${r1(x + Math.cos(w) * (b / 2 + 14) * q)} ${r1(y + Math.sin(w) * (h / 2 + 20) * q)}`; });
-    form = `<path d="M${tx - 44} ${r1(unten - 4)}L${r1(ex)} ${r1(unten + lang)}L${tx + 44} ${r1(unten - 4)}Z" fill="#fff"/><path d="M${p.join("L")}Z" fill="#fff"/><path d="M${tx - 40} ${r1(unten - 8)}H${tx + 40}" stroke="#fff" stroke-width="22" fill="none"/>`;
+    // Die unterste Zacke neben dem Sprecher wird zur Spitze der Blase
+    const n = 22, p = Array.from({ length: n * 2 }, (_, i) => { const w = (Math.PI * i) / n, q = i % 2 ? 1 : 1.2 + 0.1 * Math.sin(i * 2.7); return [x + Math.cos(w) * (b / 2 + 14) * q, y + Math.sin(w) * (h / 2 + 20) * q]; });
+    let k = 10; for (let i = 4; i <= 18; i += 2) if (Math.abs(p[i][0] - tx) < Math.abs(p[k][0] - tx)) k = i; p[k] = [ex, unten + lang];
+    form = `<path d="M${p.map((q) => `${r1(q[0])} ${r1(q[1])}`).join("L")}Z" fill="#fff"/>`;
   } else {
     const f = leise ? "#fff3a8" : "#fff", q = 26, o = y - h / 2, li = x - b / 2, re = x + b / 2;
     form = `<path fill="${f}" d="M${r1(li + q)} ${r1(o)}H${r1(re - q)}Q${r1(re)} ${r1(o)} ${r1(re)} ${r1(o + q)}V${r1(unten - q)}Q${r1(re)} ${r1(unten)} ${r1(re - q)} ${r1(unten)}H${r1(tx + 26)}L${r1(ex)} ${r1(unten + lang)}L${r1(tx - 26)} ${r1(unten)}H${r1(li + q)}Q${r1(li)} ${r1(unten)} ${r1(li)} ${r1(unten - q)}V${r1(o + q)}Q${r1(li)} ${r1(o)} ${r1(li + q)} ${r1(o)}Z"/>`;
