@@ -48,7 +48,9 @@ Reine Webseite ohne Bauschritt: ES-Module, CSS und JSON-Dateien mit den Daten.
 | `js/puppen.js`, `bilder/puppen/`, `js/buehne.js` | Die Kuscheltiere mit gemalten Gesichtern und Hüten und die Bühne für Gericht und Comics |
 | `js/leben.js` | Das lebendige Zimmer: 20 kleine Auftritte je nach Tageszeit. Ein Tipp ins Zimmer erwischt sie dabei |
 | `js/gluecksbringer.js`, `js/orakel.js` | Wer in die Runde mitkommt, mit Siegquote, und Polinas Spruch vor jeder Runde |
-| `js/regal.js` | Bernis Regal: Tagebuch, Comics, Zeugnis, Glücksbringer und das Jahr 2026 |
+| `js/kurier.js`, `js/kuriertexte.js`, `kurier.css`, `zeitung/` | Die Tageszeitung. Jeden Tag schreibt eine geplante Aufgabe eine Ausgabe nach `zeitung/JJJJ-MM-TT.json`, siehe `werkzeug/zeitung/ANLEITUNG.md`. Fehlt sie, baut die App selbst eine aus den Runden vom Vortag |
+| `js/filmbau.js`, `bilder/kulissen/` | Macht aus einem Drehbuch in einer Ausgabe den kleinen Film, den `js/mythisch.js` abspielt |
+| `js/regal.js` | Bernis Regal: Tagebuch, Comics, Zeitungen, Zeugnis, Glücksbringer und das Jahr 2026 |
 | `js/tagebuch.js`, `js/tagebuchtexte.js`, `js/kritzel.js` | Bernis Tagebuch: nach jedem Spielabend eine Seite aus 221 Texten, mit Kritzelei |
 | `js/koala.js`, `js/koalatexte.js` | Koalabernis Zeugnis: 117 Dinge, eins je Runde, danach eine Abschlussfeier |
 | `js/gericht.js`, `js/gerichtstexte.js` | Das Kuschelgericht. Es tagt nur, wenn der Abend mit einer Niederlage aufhört |

@@ -1,0 +1,51 @@
+{
+  "tag": "2026-12-28",
+  "titel": "Mama siegt nachts um zwei, Twi außer sich",
+  "von": "Twi",
+  "preis": "26 Assists",
+  "bildtext": "1:42 Uhr. Einer schläft, eine spielt, einer schreit.",
+  "text": [
+    "WAS?! DIE WAR NOCH WACH?! Um 1:42 Uhr ist Mama nochmal in die Kluft, mit Morgana, und hat 26-mal geholfen. SECHSUNDZWANZIG!!! Vierzig Minuten später war der Nexus kaputt und Mama sehr zufrieden.",
+    "Davor gab es schon sechs andere Runden. Macht zusammen fünf Siege. Berni hat keinen davon gesehen, sagt aber, sie hat sie gefühlt."
+  ],
+  "film": {
+    "kulisse": [[0, "nacht"], [7.6, "redaktion"]],
+    "dauer": 14,
+    "standbild": 5,
+    "blenden": [7.6],
+    "figuren": [
+      { "wer": "sharon", "x": 1060, "y": 1560, "b": 430, "von": 0, "bis": 7.6, "gesten": [[0, 7.6, "wackel", 0.3]] },
+      { "wer": "berni", "x": 480, "y": 1460, "b": 370, "von": 0, "bis": 7.6, "gesicht": [[0, "zu|smile"], [3.1, "schock|o", [0.7, 0]], [5.6, "halb|schief", [-0.6, 0]]], "gesten": [[0, 2.9, "schlaf"], [3.1, 5.2, "zitter"]] },
+      { "wer": "koala", "x": 740, "y": 1500, "b": 250, "von": 0, "bis": 7.6, "gesicht": [[0, "zu|smile"]], "gesten": [[0, 7.6, "schlaf"]] },
+      { "wer": "twi", "name": "twi1", "x": -260, "y": 1540, "b": 330, "von": 0, "bis": 7.6, "vorne": true, "gesicht": [[0, "schock|schrei", [0.7, -0.2]]], "weg": [[0], [2.4], [3, { "x": 210 }, "b"]], "gesten": [[3.1, 5.3, "schrei", 1.3]] },
+      { "wer": "twi", "name": "twi2", "x": 420, "y": 1450, "b": 400, "von": 7.6, "bis": 14, "gesicht": [[7.6, "stern|lach", [0.5, 0]], [10.6, "stern|schrei"]], "gesten": [[7.8, 10.2, "tipp", 1.4], [10.6, 13.6, "jubel"]] },
+      { "wer": "berni", "name": "berni2", "x": 1060, "y": 1470, "b": 380, "von": 7.6, "bis": 14, "gesicht": [[7.6, "gross|smile", [-0.7, 0]], [10.8, "froh|zunge"]], "gesten": [[10.8, 13.6, "iss", 1.4]] }
+    ],
+    "dinge": [
+      { "was": "text", "text": "1:42", "x": 700, "y": 640, "b": 170, "von": 0.4, "bis": 2.8 },
+      { "was": "text", "text": "26 ASSISTS", "x": 700, "y": 700, "b": 130, "von": 5.4, "bis": 7.5 },
+      { "was": "buch", "x": 700, "y": 1180, "b": 230, "von": 7.6, "bis": 10.8, "weg": [[7.6], [10.3], [10.8, { "x": 960, "y": 1130, "s": 0.5 }, "i"]], "gesten": [[7.8, 10.2, "zitter", 0.8]] }
+    ],
+    "sagt": [
+      { "von": 3.1, "bis": 5.2, "wer": "twi1", "text": "WAS?! DU BIST NOCH WACH?!", "laut": true, "x": 460, "y": 640 },
+      { "von": 8.2, "bis": 10.3, "wer": "twi2", "text": "Das kommt auf Seite eins!" },
+      { "von": 10.8, "bis": 13.4, "wer": "berni2", "text": "Lecker. Hatte die Zeitung noch Seiten?" }
+    ],
+    "effekte": [
+      { "art": "zzz", "r": [690, 860, 80, 230], "von": 0, "bis": 7.5 },
+      { "art": "stern", "bei": 5.5, "x": 980, "y": 900 },
+      { "art": "herzen", "von": 5.5, "bis": 7.5 },
+      { "art": "fetzen", "bei": 10.8, "x": 1000, "y": 1150, "farben": ["#fff", "#f0e2cc"], "v": 420, "n": 14 },
+      { "art": "fetzen", "bei": 11.8, "x": 1000, "y": 1150, "farben": ["#fff", "#f0e2cc"], "v": 420, "n": 14 }
+    ],
+    "beben": [[3, 5.2, 0.6]]
+  },
+  "extra": [{ "titel": "In eigener Sache", "text": "Das hier ist Ausgabe Nummer eins. Ab jetzt liegt jeden Morgen eine neue da. Berni hat versprochen, sie erst nach dem Lesen aufzuessen." }],
+  "wetter": "Night: suspiciously bright. Somebody was gaming. Morning: naps, all of them, until noon.",
+  "polina": "Pau pau, pau pau pau. Um halb drei! Pau. Und dann noch so gute Laune. Pau.",
+  "horoskop": { "Morgana": "Du hältst heute alles fest: Gegner, Laune, Bettdecke. Lass wenigstens eins davon los." },
+  "koala": "Koalaberni erklärt die Nacht: Da macht einer das Licht aus und vergisst, wo der Schalter ist.",
+  "teddy": "kakao",
+  "anzeigen": [["Suche Vorhänge,", "die auch gegen Twi helfen. B."], ["Zu verkaufen:", "ein Nexus, frisch zerlegt. Nur Abholung."], ["Wer hat Dario geweckt?", "Bitte wieder hinlegen. J. C."], ["Biete Nachtschicht.", "ICH BIN EH WACH!!! Twi"]],
+  "tipp": "Morganas schwarzes Schild (E) hilft am meisten, bevor es knallt. Solange es hält, kann deinen Mitspieler nichts festhalten."
+}

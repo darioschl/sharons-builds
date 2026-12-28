@@ -96,6 +96,8 @@ export function kartenstand(runden) {
   return { punkte: punkte - letzte, brauch: grenze(n) - letzte, fehlt: grenze(n) - punkte, rest: Math.max(1, Math.round((grenze(n) - punkte) / (schnitt || 10))), packs: n - S.auf, da: K.karten.filter((k) => S.hab[k.id]).length, von: K.karten.length, kekse: S.kekse, neu: S.neu.length };
 }
 
+// Verschlüsselte Bilder von Menschen und Katern für die Filme der Zeitung. Ohne Zugangscode gibt es sie nicht.
+export const extraBilder = () => K?.extra || null;
 // Für die Sticker: wie viele Karten sie hat
 export function kartenzahlen() {
   if (!K || !(K.an || zeig)) return {};

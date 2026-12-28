@@ -36,12 +36,15 @@ jobs:
           RIOT_ID: ${{ secrets.RIOT_ID }}
           DUO: "DAMPEX#EUW,Wheirer#EUW"
           SEITE: ${{ steps.pages.outputs.base_url }}
+      - name: Der Vortag in Zahlen
+        run: node werkzeug/zeitung/gestern.mjs || true
       - name: Daten prüfen
         run: node pruefe.mjs
       - name: Dateien der App zusammenstellen
         run: |
           mkdir _site
-          cp -r *.html *.css *.json konfig.js sw.js js bilder schrift _site/
+          cp -r *.html *.css *.json konfig.js sw.js js bilder schrift zeitung _site/
+          node werkzeug/zeitung/neu.mjs --sieb _site/zeitung
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

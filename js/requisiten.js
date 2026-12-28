@@ -27,4 +27,5 @@ const D = {
   stirnband: `<path fill="#ef5b52" d="M72 46L98 30L102 44L84 52L104 62L96 74L72 56Z"/><path fill="#ef5b52" d="M0 36C26 26 54 26 78 36V60C54 52 26 52 0 60Z"/><path fill="none" stroke="#fff" stroke-width="3.400" d="M10 44C30 38 50 38 68 43"/><path fill="#c9b5ff" d="${zacken(28, 84, 9, 21, 4)}"/><circle cx="28" cy="84" r="4" fill="#fff"/>`
 };
 export const DINGE = Object.keys(D);
+export const dingsvg = (id) => D[id] || "";
 export const requisit = (id) => (D[id] ? gemalt("-12 -20 130 136", D[id], "ding") : "");

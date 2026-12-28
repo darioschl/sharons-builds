@@ -314,29 +314,36 @@ const stern = (c, s) => { c.beginPath(); for (let i = 0; i < 8; i++) { const r =
 
 // <mythos-film film="…"> spielt den Film, solange er zu sehen ist. Darunter liegt das Standbild, bis alles geladen ist.
 // Wer Bewegung im Gerät abgestellt hat, sieht auf der Karte das Standbild und den Film erst im großen Bild.
-const FILME = new Map();
-if (globalThis.customElements) {
-  customElements.define("mythos-film", class extends HTMLElement {
-    async connectedCallback() {
-      if (this.buehne) return this.los();
-      if (matchMedia("(prefers-reduced-motion:reduce)").matches && !this.hasAttribute("gross")) return;
-      const name = this.getAttribute("film");
-      if (!FILME.has(name)) FILME.set(name, holeInhalt(name).catch((f) => { FILME.delete(name); throw f; }));
-      try {
-        const d = await FILME.get(name); if (!this.isConnected) return;
-        this.buehne = el("m-buehne"); this.append(this.buehne);
-        this.film = new Film(this.buehne, structuredClone(d), bildAdresse); await this.film.fertig;
-      } catch { this.buehne?.remove(); this.buehne = null; return; } // dann bleibt das Standbild
-      this.seh = new ResizeObserver(() => { this.film.groesse(); this.film.zeige(this.t || 0); });
-      this.t = 0; this.los();
-      this.film.zeige(0); this.classList.add("laeuft"); this.buehne.animate([{ opacity: 0 }, { opacity: 1 }], 200);
-    }
-    los() {
-      if (this.lauf || !this.isConnected) return;
-      this.seh.observe(this.buehne); let vor = 0;
-      const schritt = (jetzt) => { if (vor) this.t = (this.t + min(0.1, (jetzt - vor) / 1000)) % this.film.d.d; vor = jetzt; this.film.zeige(this.t); this.lauf = requestAnimationFrame(schritt); };
-      this.lauf = requestAnimationFrame(schritt); // im Hintergrund hält der Browser das von selbst an
-    }
-    disconnectedCallback() { cancelAnimationFrame(this.lauf); this.lauf = 0; this.seh?.disconnect(); }
-  });
+const FILME = new Map(), Basis = globalThis.HTMLElement || class {};
+export class FilmElement extends Basis {
+  // Woher der Film und seine Bilder kommen
+  hole() {
+    const name = this.getAttribute("film");
+    if (!FILME.has(name)) FILME.set(name, holeInhalt(name).catch((f) => { FILME.delete(name); throw f; }));
+    return FILME.get(name);
+  }
+  adresse(name) { return bildAdresse(name); }
+  async connectedCallback() {
+    if (this.buehne) return this.los();
+    const ruhig = matchMedia("(prefers-reduced-motion:reduce)").matches && !this.hasAttribute("gross");
+    if (ruhig && !this.standbild) return;
+    try {
+      const d = await this.hole(); if (!this.isConnected) return;
+      this.buehne = el("m-buehne"); this.append(this.buehne);
+      this.film = new Film(this.buehne, structuredClone(d), (n) => this.adresse(n)); await this.film.fertig;
+    } catch { this.buehne?.remove(); this.buehne = null; return; } // dann bleibt das Standbild
+    this.seh = new ResizeObserver(() => { this.film.groesse(); this.film.zeige(this.t || 0); });
+    this.sicht = new IntersectionObserver((l) => { this.weg = !l.at(-1).isIntersecting; });
+    this.t = ruhig ? d0(this.film) : 0; if (ruhig) this.seh.observe(this.buehne); else this.los();
+    this.film.zeige(this.t); this.classList.add("laeuft"); this.buehne.animate([{ opacity: 0 }, { opacity: 1 }], 200);
+  }
+  los() {
+    if (this.lauf || !this.isConnected) return;
+    this.seh.observe(this.buehne); this.sicht.observe(this.buehne); let vor = 0;
+    const schritt = (jetzt) => { if (vor && !this.weg) { this.t = (this.t + min(0.1, (jetzt - vor) / 1000)) % this.film.d.d; this.film.zeige(this.t); } vor = jetzt; this.lauf = requestAnimationFrame(schritt); };
+    this.lauf = requestAnimationFrame(schritt); // im Hintergrund hält der Browser das von selbst an
+  }
+  disconnectedCallback() { cancelAnimationFrame(this.lauf); this.lauf = 0; this.seh?.disconnect(); this.sicht?.disconnect(); }
 }
+const d0 = (f) => f.d.p || 0;
+if (globalThis.customElements) customElements.define("mythos-film", FilmElement);

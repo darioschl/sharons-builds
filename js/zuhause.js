@@ -23,6 +23,7 @@ import { tagebuchSeite } from "./tagebuch.js";
 import { gerichtSeite } from "./gericht.js";
 import { serienSeite } from "./serie.js";
 import { feierSeite, zeugnisSeite } from "./koala.js";
+import { kurierArchiv, kurierknopf, kurierSeite } from "./kurier.js";
 
 // ---------- Was sie schon gesehen hat, damit Neues auffällt ----------
 let gesehen = null;
@@ -90,7 +91,7 @@ export function tafelZuhause({ runden, meldung, post, jetzt = Date.now() }) {
   const brief = post?.text ? `<button type="button" class="brief${gesehen?.post === post.text ? "" : " neu"}" data-seite="post"><svg viewBox="0 0 40 30" aria-hidden="true"><rect x="1.500" y="1.500" width="37" height="27" rx="4"/><path d="M2 4l18 13L38 4"/><path class="siegel" transform="translate(12.500 9) scale(.62)" d="${HERZ}"/></svg><span>Post von ${esc(post.von || "Dario")}</span></button>` : "";
   return `<div class="zuhause"><div class="szene">${zimmer(jetzt)}<div class="sprech" id="sprech" role="status"><b>${esc(w.titel)}</b>${w.text ? ` ${esc(w.text)}` : ""}</div>${brief}
       <div class="trio">${["twi", "berni", "polina"].map((f) => `<button type="button" class="kuschel" data-figur="${f}" aria-label="${FIGUREN[f].name} streicheln">${figur(f)}</button>`).join("")}</div>${pakete()}${d ? nestszene(d) : ""}${fundknopf(fund)}</div>
-    ${gastzeile()}${fuerSharon()}${packknopf(k)}${vorDerRunde(l, jetzt)}<div class="herzkonto"><span class="level">${zeichen("herz")}<b>${h.level}</b></span><div><p><b>Level ${h.level}</b><span>${zahl(h.herzen)} Herzen</span></p><span class="leiste"><i style="width:${Math.max(4, Math.round(h.anteil * 100))}%"></i></span><p class="klein">Noch ${h.rest} bis Level ${h.level + 1}${n ? n.ab === h.level + 1 ? `, dann gibt es: ${esc(n.name)}` : `. ${esc(n.name)} gibt es ab Level ${n.ab}` : ""}.</p></div></div>
+    ${gastzeile()}${fuerSharon()}${kurierknopf(l, jetzt)}${packknopf(k)}${vorDerRunde(l, jetzt)}<div class="herzkonto"><span class="level">${zeichen("herz")}<b>${h.level}</b></span><div><p><b>Level ${h.level}</b><span>${zahl(h.herzen)} Herzen</span></p><span class="leiste"><i style="width:${Math.max(4, Math.round(h.anteil * 100))}%"></i></span><p class="klein">Noch ${h.rest} bis Level ${h.level + 1}${n ? n.ab === h.level + 1 ? `, dann gibt es: ${esc(n.name)}` : `. ${esc(n.name)} gibt es ab Level ${n.ab}` : ""}.</p></div></div>
     ${d ? nestkarte(d) : ""}<section class="wochenziele"><h3>Diese Woche</h3><ul>${g.ziele.map((z) => `<li class="${z.fertig ? "fertig" : ""}"><span class="kreis" style="--p:${(z.wert / z.ziel).toFixed(3)}">${z.fertig ? zeichen("herz") : `<b>${z.wert}</b>`}</span><div><b>${esc(z.text)}</b><span>${z.fertig ? "Geschafft! 25 Herzen extra" : `${z.wert} von ${z.ziel}`}</span></div></li>`).join("")}</ul></section>
     <div class="hefte">${heft({ id: "album", titel: "Stickeralbum", text: `${da} von ${g.sticker.length}${g.neueSticker.length ? ", neu!" : ""}`, farbe: "lila", bild: zeichneSticker(g.neueSticker[0] || g.sticker.filter((s) => s.da).at(-1) || g.sticker[0]) })}${heft({ id: "schrank", titel: "Kleiderschrank", text: `${frei} von ${SACHEN.length}${g.neueSachen.length ? ", neu!" : ""}`, farbe: "rosa", bild: zeichnung((g.neueSachen[0] || SACHEN.filter((x) => x.ab <= h.level).at(-1)).id) })}${k ? heft({ id: "karten", titel: "Kartenalbum", text: `${k.da} von ${k.von} Karten${k.neu ? ", neu!" : ""}`, farbe: "lila", bild: '<span class="k-stapel"><i></i><i></i><i></i></span>', breit: true }) : ""}${regalheft()}</div>
     <p class="quelle">Für jede Runde gibt es 5 Herzen, für jeden Assist eins und für einen Sieg 10. Ein Wochenziel bringt 25, jede Lektion und jeder neue Stern beim Üben bringt 5, jede richtige Antwort im Quiz eins.</p>${standzeile()}</div>`;
@@ -158,6 +159,9 @@ export function oeffneZuhause(id, { runden, post, fertig, jahr }) {
   if (id === "tagebuch" || id === "buch") return oeffne(tagebuchSeite(g.l, { ruhig, fertig, ganz: id === "buch" }));
   if (id === "serie" || id === "comics") return oeffne(serienSeite(g.l, { ruhig, fertig, ganz: id === "comics" }));
   if (id === "gericht") return oeffne(gerichtSeite(g.l, { ruhig, fertig }));
+  if (id.startsWith("kurier:")) return oeffne(kurierSeite(alle, { fertig: () => weiter("kurierarchiv"), tag: id.slice(7), alt: true }));
+  if (id === "kurier") return oeffne(kurierSeite(alle, { fertig }));
+  if (id === "kurierarchiv") return oeffne(kurierArchiv({ fertig: () => weiter("regal"), weiter }));
   if (id === "zeugnis") return oeffne(zeugnisSeite(g.l, { ruhig, fertig }));
   if (id === "feier") return oeffne(feierSeite({ ruhig, fertig, l: g.l }));
   if (id === "glueck") return oeffne(gluecksSeite(g.l, { fertig }));

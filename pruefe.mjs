@@ -347,6 +347,12 @@ assert(P.lp >= 0 && P.zuletzt.siege <= P.zuletzt.spiele);
   }
   const l = Array.from({ length: 9 }, (_, i) => ({ zeit: LOS + (9 - i) * 1000 })); assert.deepEqual([0, 1, 4, 5, 9].map((n) => erschienen(l.slice(0, n))), [0, 1, 1, 2, 3]);
 }
+// Tageszeitung: Fehlt die geschriebene Ausgabe, baut die App selbst eine. Jede davon muss genauso stimmen, auch an Tagen ohne Runde
+{
+  const { pruefeAusgabe } = await import("./werkzeug/zeitung/pruefen.mjs"), { selbstGemacht, gestern } = await import("./js/kurier.js"), { FILME } = await import("./js/kuriertexte.js"), { runden } = lies("runden.json"), titel = new Set(), g = { n: 4, s: 3, a: 41, k: 9, d: 22, dr: 7, a1: 24, d1: "14-mal", b: "twi", c: "polina", champ: "vex" };
+  for (let i = 0; i < 400; i++) { const tag = new Date(Date.parse("2026-01-10") + i * 864e5).toISOString().slice(0, 10), a = selbstGemacht(runden, tag); titel.add(a.titel); assert.deepEqual(pruefeAusgabe(a), [], tag); assert(!/undefined|NaN|\{\w+\}/.test(JSON.stringify(a)), tag); }
+  assert(titel.size > 20 && gestern([], "2026-12-28").n === 0); for (const [k, l] of Object.entries(FILME)) for (const f of l) assert(f(g).sagt.length, k);
+}
 // Jedes Modul steht in index.html zum Vorladen. Sonst holt der Browser sie Stufe für Stufe, und der Start dauert
 {
   const html = readFileSync(new URL("./index.html", import.meta.url), "utf8"), alle = new Set(), offen = ["app.js", "stand.js"];

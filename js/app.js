@@ -20,6 +20,7 @@ import { ausgeleert, imBeutel } from "./alltag.js";
 import { darioKlick, umarme } from "./umarmung.js";
 import { nimmMit } from "./gluecksbringer.js";
 import { starteLeben } from "./leben.js";
+import { starteKurier } from "./kurier.js";
 import { starteJahr } from "./jahr.js";
 import { ladeNeu, schautNur, schauStand } from "./stand.js";
 import * as A from "./ansicht.js";
@@ -36,6 +37,8 @@ const [wochenzahlen, alleRunden, laden, post] = await Promise.all(["woche.json",
 let roh = alleRunden, rohWoche = wochenzahlen, { runden, woche } = fertig(roh, rohWoche);
 let S = null, L = null; // Inhalte der Schule, kommen gleich nach
 lade("karten.json").then((x) => starteKarten(x).then(() => { if (ansicht === "zuhause") male(); }), () => {});
+const schauKurier = () => starteKurier().then((neu) => { if (neu && ansicht === "zuhause" && !document.querySelector("dialog[open]")) male(); });
+schauKurier(); document.addEventListener("visibilitychange", () => { if (!document.hidden) schauKurier(); });
 lade("schule.json").then((x) => { S = x; male(); }, () => {});
 lade("lektionen.json").then((x) => { L = x; if (ansicht === "schule") schuleNeu(); }, () => {});
 const logik = erzeugeLogik(daten);

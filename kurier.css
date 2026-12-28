@@ -1,0 +1,35 @@
+/* Der Kuschelkurier */
+[data-c=papier]{--c:#f3dcc6;--ct:#241019}[data-c=butter]{--c:#ffe08a}
+.kurierknopf{display:grid;grid-template-columns:58px minmax(0,1fr);gap:16px;align-items:center;width:100%;padding:13px 18px 13px 16px;border-radius:26px;background:#fff1e6;color:#241019;text-align:left;line-height:1.2;box-shadow:inset 0 0 0 2px #e9cdb8}
+.kurierknopf small{display:block;font-size:14px;font-weight:600;color:#6b4636}
+.kurierknopf>span:last-child>b{display:block;font-size:19px;font-weight:800;text-wrap:balance}
+.kk-blatt{display:block;padding:7px 6px 8px;background:#fffaf4;border:2px solid #241019;border-radius:3px;rotate:-6deg;box-shadow:4px 4px 0 #e9cdb8;transform-origin:50% 100%;animation:flattert 3.200s ease-in-out infinite}
+.kk-blatt b{display:block;margin-bottom:4px;font-size:12px;font-weight:900;text-align:center;border-bottom:2px solid #241019}
+.kk-blatt i{display:block;height:3px;margin:4px 0;border-radius:2px;background:#241019;opacity:.35}.kk-blatt i:last-child{width:60%}
+@keyframes flattert{0%,70%,100%{transform:none}78%{transform:skewX(-5deg) translateY(-2px)}86%{transform:skewX(4deg)}}
+dialog[data-c=papier]{background:#f3dcc6}
+.kurier{margin:0 -4px;padding:16px 14px 20px;background:#fff1e6;color:#241019;border-radius:4px;box-shadow:0 2px 0 #dbbba4,0 10px 26px #4a0a2b26}
+#seiteInhalt .kurier h2{margin:0;font-size:clamp(33px,10.400vw,58px);line-height:.95;text-align:center;font-weight:900;letter-spacing:-.02em;color:inherit}
+.ku-zeile{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;margin:9px 0 13px;padding:5px 2px;border-block:3px double #241019;font-size:14px;font-weight:600}
+#seiteInhalt .kurier h3{margin:0 0 10px;font-size:clamp(27px,8vw,44px);line-height:1;font-weight:900;text-wrap:balance;color:inherit}
+#seiteInhalt .kurier h4{margin:0 0 3px;font-size:19px;line-height:1.1;font-weight:800;color:inherit}
+#seiteInhalt .kurier p{margin:0 0 8px;font-size:17px;line-height:1.36;color:inherit;hyphens:auto;hyphenate-limit-chars:9 4 4;-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:4}
+.ku-film{position:relative;aspect-ratio:7/6;overflow:hidden;border:2.500px solid #241019;border-radius:6px;background:#e6d3c2}
+.ku-film kurier-film{position:absolute;left:0;top:-27.500%;width:100%;aspect-ratio:14/17;display:block}
+.ku-film .m-buehne{position:absolute;inset:0}
+#seiteInhalt .kurier .ku-unter{margin:6px 0 12px;font-size:15px;font-style:italic;line-height:1.25}
+.ku-text .puppe{float:right;width:84px;height:84px;margin:0 -4px 2px 10px}
+.ku-extra{margin:12px 0;padding:11px 14px 6px;background:#ffdfe9;border-radius:5px;rotate:-.6deg}
+#seiteInhalt .kurier .ku-sport{margin-top:14px;padding-top:9px;border-top:2.500px solid #241019}
+.ku-zahlen{display:grid;grid-template-columns:repeat(4,1fr);margin:6px 0 8px;text-align:center}.ku-zahlen b{display:block;font-size:29px;font-weight:900;line-height:1}.ku-zahlen span{font-size:14px;font-weight:600}
+.ku-runden{display:grid;grid-template-columns:repeat(4,1fr);gap:9px 4px;list-style:none;margin:10px 0 14px;padding:0;text-align:center;font-size:13px;line-height:1.2}
+.ku-runden li>:first-child{display:block;width:44px;height:44px;margin:0 auto 3px;border-radius:50%;filter:grayscale(1);opacity:.75}.ku-runden .sieg>:first-child{filter:none;opacity:1;box-shadow:0 0 0 3px #fff1e6,0 0 0 5.500px #e8a823}.ku-runden b{display:block;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.ku-spalten{display:grid;grid-template-columns:1fr 1fr;gap:14px 14px}.ku-spalten section{padding-top:8px;border-top:2.500px solid #241019;min-width:0}
+.ku-spalten section:last-child:nth-child(odd){grid-column:1/-1}
+.ku-spalten .puppe{float:right;width:46px;height:46px;margin:0 -3px 2px 6px}#seiteInhalt .kurier .ku-spalten p{font-size:16px;line-height:1.3}
+.ku-leer{display:grid;place-items:center;min-height:74px;margin-top:6px;background:#fff;border:2px dashed #cba992;border-radius:4px}.ku-leer svg{width:60px;height:60px;margin:8px;fill:none}
+.ku-anzeigen{margin-top:16px;padding:12px 14px 5px;border:2.500px solid #241019;border-radius:5px}.ku-anzeigen ul{list-style:none;margin:4px 0 0;padding:0}.ku-anzeigen li{padding:7px 0;font-size:16px;line-height:1.3}.ku-anzeigen li+li{border-top:1.500px solid #d9bfae}
+#seiteInhalt .kurier .ku-tipp{margin:14px 0 0;padding:10px 13px;background:#d8f3e2;border-radius:5px}
+.ku-archiv{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ku-archiv button{width:100%;padding:12px 16px 13px;border-radius:14px;background:#fff1e6;color:#241019;text-align:left;line-height:1.2}.ku-archiv small{display:block;font-size:14px;font-weight:600;color:#6b4636}.ku-archiv b{font-size:18px;font-weight:800}
+@media(min-width:900px){.zuhause>.kurierknopf{grid-column:2}}
+@media(prefers-reduced-motion:reduce){.kk-blatt{animation:none}}

@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><base href="../../"><link rel="stylesheet" href="stil.css"><link rel="stylesheet" href="karten.css"><style>body{display:block;height:auto;overflow:visible;margin:0;background:#888}#w{position:relative;width:420px;height:360px;overflow:hidden}#w>div{position:absolute;left:0;top:-99px;width:420px;height:510px}</style>
+<div id="w"><div class="m-buehne" id="b"></div></div><div id="seite" hidden></div>
+<script type="module">
+import { baueFilm } from "./js/filmbau.js"; import { Film } from "./js/mythisch.js";
+window.lade = async (D) => { const f = baueFilm(D); window.f = new Film(document.getElementById("b"), f, (n) => new URL(`bilder/${n}.webp`, document.baseURI).href); await window.f.fertig; window.f.groesse(); return f.d; };
+window.bereit = true;
+</script>

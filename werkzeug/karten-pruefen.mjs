@@ -57,7 +57,7 @@ export function pruefeFilm(f, name) {
     const l = spur(e.f, { x: e.x ?? e.p?.[0], y: e.y ?? e.p?.[1], r: e.r ?? 0, w: e.fl ?? 1 });
     for (let j = 1; j < l.length; j++) assert(l[j].t >= l[j - 1].t, `${wo}: Zeiten durcheinander`);
     for (let t = 0; t < f.d; t += 0.25) { const p = lies(l, t), h = haltung(e, t, f.d, true); assert([p.x, p.y, p.s, p.r, p.o, p.w, h.x, h.y, h.kopf].every(Number.isFinite), `${wo} bei ${t}`); }
-    if (e.von !== undefined && !(e.von <= 0 && e.bis >= f.d)) return;
+    if ((e.von !== undefined && !(e.von <= 0 && e.bis >= f.d)) || f.bl?.some(([t]) => t === 0)) return;
     const a = lies(l, 0), z = lies(l, f.d), weg = (p) => p.o < 0.02 || p.x < -200 || p.x > 1600 || p.y < -200 || p.y > 2100;
     if (weg(a) && weg(z)) return;
     assert(Math.abs(a.x - z.x) % 1400 < 3 || Math.abs(a.x - z.x) % 560 < 3 || Math.abs(a.x - z.x) % 300 < 3 || Math.abs(a.x - z.x) % 350 < 3, `${wo}: springt am Ende von ${z.x} nach ${a.x}`);
