@@ -14,7 +14,7 @@
     "standbild": 5,
     "blenden": [7.6],
     "figuren": [
-      { "wer": "sharon", "x": 1060, "y": 1560, "b": 430, "von": 0, "bis": 7.6, "gesten": [[0, 7.6, "wackel", 0.3]] },
+      { "posen": [[3.15, "schnute", 430, 0, 60], [5.4, "lehnt", 470]], "wer": "sharon", "x": 1060, "y": 1560, "b": 430, "von": 0, "bis": 7.6, "gesten": [[0, 7.6, "wackel", 0.3]] },
       { "wer": "berni", "x": 480, "y": 1460, "b": 370, "von": 0, "bis": 7.6, "gesicht": [[0, "zu|smile"], [3.1, "schock|o", [0.7, 0]], [5.6, "halb|schief", [-0.6, 0]]], "gesten": [[0, 2.9, "schlaf"], [3.1, 5.2, "zitter"]] },
       { "wer": "koala", "x": 740, "y": 1500, "b": 250, "von": 0, "bis": 7.6, "gesicht": [[0, "zu|smile"]], "gesten": [[0, 7.6, "schlaf"]] },
       { "wer": "twi", "name": "twi1", "x": -260, "y": 1540, "b": 330, "von": 0, "bis": 7.6, "vorne": true, "gesicht": [[0, "schock|schrei", [0.7, -0.2]]], "weg": [[0], [2.4], [3, { "x": 210 }, "b"]], "gesten": [[3.1, 5.3, "schrei", 1.3]] },

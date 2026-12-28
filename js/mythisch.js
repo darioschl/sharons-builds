@@ -82,6 +82,9 @@ export const GESTEN = {
   hechel(z, t, k) { const a = sin(t * TAU * 5); z.sy += 0.012 * a * k; z.kopf += 1.6 * a * k; z.schwanz += 24 * sin(t * TAU * 3.6) * k; },
   stampf(z, t, k) { const w = t * TAU * 1.8, a = sin(w); z.r += 5 * a * k; z.sy -= 0.03 * abs(cos(w)) * k; beine(z, 12 * a * k, cos(w) * 0.3 * k); z.arml -= 6 * k; z.armr += 6 * k; },
   strampel(z, t, k) { const w = t * TAU * 3.2, a = sin(w); beine(z, 28 * a * k, cos(w) * 0.3 * k); hoch(z, (26 + 22 * a) * k, (26 - 22 * a) * k); z.r += 4 * sin(w * 0.5) * k; },
+  schunkel(z, t, k) { const a = sin(t * TAU * 0.9), b = abs(cos(t * TAU * 0.9)); z.r += 3.5 * a * k; z.kopf += 13 * a * k; z.y -= 0.022 * b * k; z.sy += 0.02 * b * k; },
+  kicher(z, t, k) { const a = sin(t * TAU * 5); z.sy -= 0.022 * abs(a) * k; z.r += 1.4 * sin(t * TAU * 2.5) * k; z.kopf += 4 * sin(t * TAU * 1.2) * k; },
+  stups(z, t, k) { const a = Math.exp(-((t * 1.4) % 1) * 5); z.r += 9 * a * k; z.kopf += 10 * a * k; z.x += 0.03 * a * k; },
   klopf(z, t, k) { const a = max(0, sin(t * TAU * 2.6)); z.armr -= (18 + 22 * a) * k; z.x += 0.012 * a * k; }
 };
 const TEILLISTE = ["kopf", "arml", "armr", "bein", "beinl", "beinr", "beinvl", "beinhr", "beinvr", "beinhl", "ohrl", "ohrr", "schwanz"];
@@ -105,6 +108,12 @@ export function haltung(e, t, dauer, lebt, weg) {
         if (c > 0 && c < 0.2) { const q = k * sin((c / 0.2) * Math.PI); z.sy -= 0.13 * q; z.sx += 0.09 * q; hoch(z, -14 * q); }
       }
     }
+  }
+  // Neues Bild derselben Person: kurz zusammenducken, dann mit Schwung auseinander
+  for (const [an] of (e.po || []).slice(1)) {
+    const d = t - an;
+    if (d >= 0 && d < 0.55) { const q = Math.exp(-d * 8) * cos(d * 22); z.sy += 0.17 * q; z.sx -= 0.11 * q; z.r += 3 * Math.exp(-d * 7) * sin(d * 26); }
+    else if (d < 0 && d > -0.13) { const q = sin(((d + 0.13) / 0.13) * (Math.PI / 2)); z.sy -= 0.16 * q; z.sx += 0.11 * q; }
   }
   for (const [von, bis, art, k = 1] of e.a || []) {
     if (t < von || t > bis) continue;
@@ -215,10 +224,13 @@ export class Film {
   baue_bild(e) {
     const o = el("m-t", `width:${proz((e.b / B) * 100)};aspect-ratio:${e.v[0]}/${e.v[1]}`), i = el("m-i");
     const f = el("m-g"), hh = (e.b * e.v[1]) / e.v[0], [l, ob, br] = e.rund || [0, 0, 100]; // rund: Ausschnitt im Kreis, etwa hinter einem Fenster
-    this.bild(e.n, (u) => f.append(this.foto(u, `left:${l}%;top:${ob}%;width:${br}%;height:${e.rund ? "auto" : "100%"}`)));
+    let posen = null;
+    if (e.po) { // mehrere Bilder derselben Person, unten bündig, jedes in seiner eigenen Größe
+      posen = e.po.map(([ab, n, v, b, dx = 0, dy = 0]) => { const h = el("m-g", `inset:auto;left:${proz(50 + ((dx - b / 2) / e.b) * 100)};width:${proz((b / e.b) * 100)};height:auto;aspect-ratio:${v[0]}/${v[1]};bottom:${proz((-dy / hh) * 100)};display:none`); this.bild(n, (u) => h.append(this.foto(u, "left:0;top:0;width:100%;height:100%"))); f.append(h); return { ab, h }; });
+    } else this.bild(e.n, (u) => f.append(this.foto(u, `left:${l}%;top:${ob}%;width:${br}%;height:${e.rund ? "auto" : "100%"}`)));
     if (e.rund) f.style.cssText = "border-radius:50%;overflow:hidden;background:#ffe9f2";
     i.append(f); o.append(i); this.anbauen(e, [0, 0, 1000, (1000 * e.v[1]) / e.v[0]], 9, () => i);
-    return { o, i, g: {}, lebt: true, bb: e.b, hh };
+    return { o, i, g: {}, lebt: true, bb: e.b, hh, posen, neigt: !e.rund };
   }
   // Ein Champion: Riots Modell, zerlegt in Kopf, Arme, Beine, Flügel und Schwanz. x und y ist seine Körpermitte.
   baue_champ(e) {
@@ -297,7 +309,8 @@ export class Film {
       const x = p.x + fern + z.x * T.bb, y = p.y + z.y * T.bb, ox = T.dx ?? -(T.br || T.bb) / 2, oy = T.dy ?? (T.mitte ? -T.hh / 2 : -T.hh);
       setze(T.o, "transform", `translate(${r1((x + ox) * u)}px,${r1((y + oy) * u)}px) rotate(${r1(p.r)}deg) scale(${r3(p.w * s)},${r3(s)})`);
       setze(T.o, "opacity", String(r1(max(0, p.o * da))));
-      if (T.i) setze(T.i, "transform", `rotate(${r1(z.r)}deg) scale(${r3(z.sx)},${r3(z.sy)})`);
+      if (T.posen) T.posen.forEach((q, i) => setze(q.h, "display", t >= q.ab && !(t >= T.posen[i + 1]?.ab) ? "block" : "none"));
+      if (T.i) setze(T.i, "transform", `rotate(${r1(z.r)}deg)${T.neigt ? ` skewX(${r1(grenz(z.kopf * -0.32, -5, 5))}deg)` : ""} scale(${r3(z.sx)},${r3(z.sy)})`);
       for (const n in T.g) if (n !== "rumpf") { const [a, b] = ENG[e.w]?.[n] || WEIT[n], w = r1(grenz(z[n] || 0, a, b)); setze(T.g[n], "transform", n === "kopf" ? `translate(${proz(z.kx * 100)},${proz(z.ky * 100)}) rotate(${w}deg)` : `rotate(${w}deg)`); }
       if (T.sch) { const fuss = T.fuss ? T.fuss * p.s : 0, unten = (e.bo ?? p.boden ?? p.y) + (e.bo === undefined ? fuss : 0), hoehe = max(0, unten - (y + fuss)), g = p.s / (1 + hoehe / 420); setze(T.sch, "transform", `translate(${r1(x * u)}px,${r1((unten - 4) * u)}px) translate(-50%,-50%) scale(${r3(g)})`); setze(T.sch, "opacity", String(r1((max(0, p.o) * da) / (1 + hoehe / 260)))); }
     }

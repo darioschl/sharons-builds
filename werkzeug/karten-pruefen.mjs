@@ -52,6 +52,7 @@ export function pruefeFilm(f, name) {
     if (e.k === "tier" && e.teile) for (const t of GELENKE[e.w].t) assert(e.teile[t.n], `${wo}: Teil ${t.n} fehlt`);
     else if (e.k === "tier") { for (const t of GELENKE[e.w].t) da(`puppen/teile/${e.w}-${t.n}`); for (const [, a, m, b] of e.ge) { const x = a.includes("+") ? a.split("+") : a; assert(!/NaN|undefined/.test(gesicht(e.w, x, m, b)) && gesicht(e.w, x, "").length > 50 && gesicht(e.w, "", m).length > 50, `${wo}: Gesicht ${a} ${m}`); } }
     if (e.k === "champ") { for (const [, n] of e.c) da(`champs/${n}`); for (const a of [e.arme].flat()) assert(!a || a in ARM, `${wo}: Arm ${a}`); assert(!e.beine || e.beine in BEIN, `${wo}: Beine ${e.beine}`); }
+    if (e.po) assert(e.po[0][0] === 0 && e.po.every(([t, n, v, b], j) => n && v.every((x) => x > 0) && b > 0 && t < f.d && (!j || t > e.po[j - 1][0])), `${wo}: Posen durcheinander`);
     if (e.k === "svg") assert(e.bb.every(Number.isFinite) && e.p.every(Number.isFinite), wo);
     if (e.k === "teilchen") return;
     const l = spur(e.f, { x: e.x ?? e.p?.[0], y: e.y ?? e.p?.[1], r: e.r ?? 0, w: e.fl ?? 1 });
@@ -61,6 +62,7 @@ export function pruefeFilm(f, name) {
     const a = lies(l, 0), z = lies(l, f.d), weg = (p) => p.o < 0.02 || p.x < -200 || p.x > 1600 || p.y < -200 || p.y > 2100;
     if (weg(a) && weg(z)) return;
     assert(Math.abs(a.x - z.x) % 1400 < 3 || Math.abs(a.x - z.x) % 560 < 3 || Math.abs(a.x - z.x) % 300 < 3 || Math.abs(a.x - z.x) % 350 < 3, `${wo}: springt am Ende von ${z.x} nach ${a.x}`);
+    if (e.po) assert(e.po[0][1] === e.po.at(-1)[1] && e.po[0][3] === e.po.at(-1)[3], `${wo}: endet in einer anderen Pose, als es anfängt`);
     assert(Math.abs(a.y - z.y) < 3 && Math.abs(a.s - z.s) < 0.02 && Math.abs(a.r - z.r) % 360 < 1 && a.w === z.w && Math.abs(a.o - z.o) < 0.02, `${wo}: Schleife schließt nicht`);
   });
 }

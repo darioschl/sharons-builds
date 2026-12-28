@@ -11,9 +11,12 @@ export const CHAMPS = { neeko: "froh lacht wow wut spaeht traum backt normal", v
 for (const n in CHAMPS) CHAMPS[n] = CHAMPS[n].split(" ");
 // Menschen und Kater gibt es nur auf Geräten mit Zugangscode, ihre Bilder liegen verschlüsselt bei den Karten
 export const LEUTE = { sharon: [584, 1011], dario: [584, 1250] }, KATER = ["fred", "duff"];
-// Weitere Bilder von Sharon. Steht im Drehbuch keins dabei, wechseln sich vier davon ab, immer gleich hoch.
-export const BILD_SHARON = { stand: LEUTE.sharon, ganz: [444, 881], sitzt: [584, 784], boden: [664, 633], park: [524, 550], treppe: [724, 650], schal: [584, 721], pelz: [544, 696], kappe: [624, 731], blick: [584, 601], hand: [624, 824], handr: [624, 824] };
-const DATEI = { stand: "m-sharon", schal: "m-szug", kappe: "m-scap", handr: "m-shandr" }, WECHSEL = ["stand", "ganz", "sitzt", "boden"];
+// Mehrere Bilder derselben Person. Steht im Drehbuch keins dabei, wechseln sich vier davon ab, immer gleich hoch.
+export const BILD_SHARON = { stand: LEUTE.sharon, ganz: [444, 881], sitzt: [584, 784], boden: [664, 633], park: [524, 550], treppe: [724, 650], schal: [584, 721], pelz: [544, 696], kappe: [624, 731], blick: [584, 601], hand: [624, 824], handr: [624, 824], zunge: [564, 665], peace: [504, 719], haengt: [624, 834], lehnt: [564, 757], schnute: [584, 621], bowling: [504, 817] };
+export const BILD_DARIO = { stand: LEUTE.dario, jacke: [424, 836], hocke: [484, 886], bus: [564, 882] };
+export const POSEN = { sharon: BILD_SHARON, dario: BILD_DARIO };
+const DATEI = { sharon: { stand: "m-sharon", schal: "m-szug", kappe: "m-scap" }, dario: { stand: "m-dario", jacke: "m-dsteht" } }, WECHSEL = { sharon: ["stand", "ganz", "sitzt", "boden"], dario: ["stand", "jacke", "hocke"] };
+const datei = (w, n) => DATEI[w][n] || `m-${w[0]}${n}`;
 const streu = (t) => [...t].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7);
 const KURZ = { koala: "koalaberni", charlie: "jamescharlie", james: "jamescharlie", "duffduff": "duff" };
 export const AUGEN = ["gross", "wut", "halb", "traurig", "traene", "schock", "schiel", "herz", "stern", "froh", "zu", "kneif", "wirr"];
@@ -71,10 +74,12 @@ export function baueFilm(D, extra = null) {
       x = nimm({ k: "champ", c, q, arme: f.arme || "runter", beine, sp: [], ...(f.stumm ? { stumm: 1 } : {}), ...grund, y: grund.y - fuss, f: weg(f.weg).map(([t, z, a]) => [t, "y" in z ? { ...z, y: z.y - fuss } : z, a]) });
       h = hoehe;
     } else if (LEUTE[w]) {
-      const selbst = w === "sharon" && !f.bild ? WECHSEL[streu(JSON.stringify(D.sagt || [])) % WECHSEL.length] : f.bild, da = w === "sharon" && extra?.[DATEI[selbst] || `m-s${selbst}`], bild = da || extra?.[`m-${w}`];
+      const P = POSEN[w], selbst = P[f.bild] ? f.bild : WECHSEL[w][streu(JSON.stringify(D.sagt || [])) % WECHSEL[w].length], da = extra?.[datei(w, selbst)], bild = da || extra?.[`m-${w}`];
       if (!bild) continue;
-      const v = da ? BILD_SHARON[selbst] : LEUTE[w], g = f.b || 440, br = da && !f.bild ? Math.min(640, (g * LEUTE.sharon[1] * v[0]) / LEUTE.sharon[0] / v[1]) : g;
-      x = nimm({ k: "bild", n: bild, v, b: Math.round(br), ...grund, sch: undefined }); h = (br * v[1]) / v[0];
+      const v = da ? P[selbst] : LEUTE[w], g = f.b || 440, br = da && !f.bild ? Math.min(640, (g * LEUTE[w][1] * v[0]) / LEUTE[w][0] / v[1]) : g;
+      // posen: [[3, "zunge", 480], …] wechselt das Bild mitten im Film
+      const po = (f.posen || []).filter(([, n]) => P[n] && extra?.[datei(w, n)]).map(([t, n, b, dx = 0, dy = 0]) => [t, extra[datei(w, n)], P[n], b || Math.round(br), dx, dy]);
+      x = nimm({ k: "bild", n: bild, v, b: Math.round(br), ...(po.length ? { po: [[0, bild, v, Math.round(br)], ...po] } : {}), ...grund, sch: undefined }); h = (br * v[1]) / v[0];
     } else if (KATER.includes(w)) {
       if (!extra?.[`m-${w}-kopf`]) continue;
       x = nimm({ k: "tier", w, teile: Object.fromEntries(GELENKE[w].t.map((t) => [t.n, extra[`m-${w}-${t.n}`]])), b: f.b || 380, ge: [[0, "", ""]], ...grund }); h = ((f.b || 380) * GELENKE[w].h) / 1000;
@@ -126,7 +131,8 @@ export function pruefeDrehbuch(D) {
       if (!ok(t)) sag(`${wo}: Gesicht bei ${t}`);
       if (CHAMPS[w]) { if (!CHAMPS[w].includes(s)) sag(`${wo}: Bild „${s}“ gibt es nicht`); } else if (PUPPEN.includes(w)) { const [a, m = ""] = String(s).split("|"); if (!AUGEN.includes(a) || (m && !MUENDER.includes(m))) sag(`${wo}: Gesicht „${s}“ gibt es nicht`); } else sag(`${wo} behält immer das echte Gesicht`);
     }
-    if (x.bild && (w !== "sharon" || !BILD_SHARON[x.bild])) sag(`${wo}: Bild „${x.bild}“ gibt es nicht`);
+    if (x.bild && !POSEN[w]?.[x.bild]) sag(`${wo}: Bild „${x.bild}“ gibt es nicht`);
+    (x.posen || []).forEach(([t, n, b], i, l) => { if (!POSEN[w]?.[n]) sag(`${wo}: Pose „${n}“ gibt es nicht`); if (!ok(t) || !(t > (i ? l[i - 1][0] : 0)) || (b !== undefined && !(b > 60 && b < 1000))) sag(`${wo}: Pose „${n}“ hat eine falsche Zeit oder Breite`); });
     if (x.hut && (!HUETE.includes(x.hut) || !PUPPEN.includes(w))) sag(`${wo}: Hut „${x.hut}“ geht nicht`);
     for (const a of [x.arme].flat()) if (a && !(a in ARM)) sag(`${wo}: Arme „${a}“ gibt es nicht`);
     if (x.beine && !(x.beine in BEIN)) sag(`${wo}: Beine „${x.beine}“ gibt es nicht`);

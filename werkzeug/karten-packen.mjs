@@ -38,7 +38,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     const f = JSON.parse(readFileSync(`${ordner}/filme/${k.film}.json`, "utf8")); pruefeFilm(f, k.film);
     const grund = (g) => packe(g, readFileSync(`${ordner}/filme/${g}.webp`));
     if (Array.isArray(f.g)) for (const g of f.g) g[1] = await grund(g[1]); else f.g = await grund(f.g);
-    for (const e of f.e) { if (e.k === "bild") e.n = D.extra[e.n]; if (e.teile) for (const n in e.teile) e.teile[n] = D.extra[e.teile[n]]; }
+    for (const e of f.e) { if (e.k === "bild") { e.n = D.extra[e.n]; for (const q of e.po || []) { if (!D.extra[q[1]]) throw new Error(`Bild ${q[1]} fehlt`); q[1] = D.extra[q[1]]; } } if (e.teile) for (const n in e.teile) e.teile[n] = D.extra[e.teile[n]]; }
     k.film = await packe(`film-${k.film}.json`, new TextEncoder().encode(JSON.stringify(f)));
   }
   pruefeKarten(D);
