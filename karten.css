@@ -143,6 +143,7 @@ mythos-film{position:absolute;inset:0;overflow:hidden}
 .m-welt,.m-grund,.m-i,.m-g{position:absolute;inset:0}.m-welt{transform-origin:0 0;will-change:transform}
 .m-grund{background:center/100% 100% no-repeat}
 .m-t{position:absolute;left:0;top:0;transform-origin:50% 100%;will-change:transform,opacity}.m-c{transform-origin:50% 50%}.m-n{width:100%;height:100%;will-change:auto}
+.m-sch{position:absolute;left:0;top:0;aspect-ratio:5/1;border-radius:50%;background:radial-gradient(closest-side,#1d1322 0 35%,transparent);opacity:.3;will-change:transform,opacity}.m-iris{position:absolute;inset:0;z-index:9000}
 .m-i{transform-origin:50% 100%}.m-c>.m-i{transform-origin:50% 62%}
 .m-buehne img{position:absolute;max-width:none;max-height:none;object-fit:fill}.m-buehne svg{display:block;width:100%;height:100%;overflow:visible}.m-buehne .auge{transform-box:fill-box;transform-origin:50% 50%}
 .m-c img.kreis{border-radius:50%;object-fit:cover}.m-c img.eck{border-radius:4%;object-fit:cover}

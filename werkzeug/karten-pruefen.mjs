@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { geheime, grenze, karte, nimm, setzeKarten, wuerfel, ziehe } from "../js/karten.js";
 import { GELENKE } from "../js/gelenke.js";
-import { GESTEN, haltung, lies, spur } from "../js/mythisch.js";
+import { ARM, BEIN, GESTEN, haltung, lies, spur } from "../js/mythisch.js";
 import { gesicht } from "../js/puppen.js";
 import { DINGE } from "../js/requisiten.js";
 
@@ -43,21 +43,24 @@ export function pruefeKarten(D) {
 // Ein Film läuft in der Schleife: Alles, was am Ende noch zu sehen ist, muss dort stehen, wo es anfängt
 export function pruefeFilm(f, name) {
   const da = (p) => assert(existsSync(new URL(`../bilder/${p}.webp`, import.meta.url)), `${name}: Bild fehlt: ${p}`);
-  assert(f.d >= 6 && f.d <= 12 && f.p >= 0 && f.p < f.d && f.g && f.e.length, name);
+  assert(f.d >= 6 && f.d <= 16 && f.p >= 0 && f.p < f.d && f.g && f.e.length, name);
+  if (Array.isArray(f.g)) assert(f.g[0][0] === 0 && f.g.every(([t, n], i) => n && t < f.d && (!i || t > f.g[i - 1][0])), `${name}: Kulissen durcheinander`);
+  for (const [t] of f.bl || []) assert(t >= 0 && t < f.d, `${name}: Blende bei ${t}`);
   f.e.forEach((e, i) => {
     const wo = `${name}, Teil ${i} (${e.w || e.n || e.k})`;
     for (const [von, bis, art] of e.a || []) assert((art === "dreh" || GESTEN[art]) && bis > von, `${wo}: Geste ${art}`);
-    if (e.k === "tier") { for (const t of GELENKE[e.w].t) da(`puppen/teile/${e.w}-${t.n}`); for (const [, a, m, b] of e.ge) { const x = a.includes("+") ? a.split("+") : a; assert(!/NaN|undefined/.test(gesicht(e.w, x, m, b)) && gesicht(e.w, x, "").length > 50 && gesicht(e.w, "", m).length > 50, `${wo}: Gesicht ${a} ${m}`); } }
-    if (e.k === "champ") for (const [, n] of e.c) da(`champs/${n}`);
+    if (e.k === "tier" && e.teile) for (const t of GELENKE[e.w].t) assert(e.teile[t.n], `${wo}: Teil ${t.n} fehlt`);
+    else if (e.k === "tier") { for (const t of GELENKE[e.w].t) da(`puppen/teile/${e.w}-${t.n}`); for (const [, a, m, b] of e.ge) { const x = a.includes("+") ? a.split("+") : a; assert(!/NaN|undefined/.test(gesicht(e.w, x, m, b)) && gesicht(e.w, x, "").length > 50 && gesicht(e.w, "", m).length > 50, `${wo}: Gesicht ${a} ${m}`); } }
+    if (e.k === "champ") { for (const [, n] of e.c) da(`champs/${n}`); for (const a of [e.arme].flat()) assert(!a || ARM[a], `${wo}: Arm ${a}`); assert(!e.beine || BEIN[e.beine], `${wo}: Beine ${e.beine}`); }
     if (e.k === "svg") assert(e.bb.every(Number.isFinite) && e.p.every(Number.isFinite), wo);
     if (e.k === "teilchen") return;
     const l = spur(e.f, { x: e.x ?? e.p?.[0], y: e.y ?? e.p?.[1], r: e.r ?? 0, w: e.fl ?? 1 });
     for (let j = 1; j < l.length; j++) assert(l[j].t >= l[j - 1].t, `${wo}: Zeiten durcheinander`);
     for (let t = 0; t < f.d; t += 0.25) { const p = lies(l, t), h = haltung(e, t, f.d, true); assert([p.x, p.y, p.s, p.r, p.o, p.w, h.x, h.y, h.kopf].every(Number.isFinite), `${wo} bei ${t}`); }
-    if (e.von !== undefined) return;
+    if (e.von !== undefined && !(e.von <= 0 && e.bis >= f.d)) return;
     const a = lies(l, 0), z = lies(l, f.d), weg = (p) => p.o < 0.02 || p.x < -200 || p.x > 1600 || p.y < -200 || p.y > 2100;
     if (weg(a) && weg(z)) return;
-    assert(Math.abs(a.x - z.x) % 1400 < 3 || Math.abs(a.x - z.x) % 560 < 3 || Math.abs(a.x - z.x) % 300 < 3, `${wo}: springt am Ende von ${z.x} nach ${a.x}`);
+    assert(Math.abs(a.x - z.x) % 1400 < 3 || Math.abs(a.x - z.x) % 560 < 3 || Math.abs(a.x - z.x) % 300 < 3 || Math.abs(a.x - z.x) % 350 < 3, `${wo}: springt am Ende von ${z.x} nach ${a.x}`);
     assert(Math.abs(a.y - z.y) < 3 && Math.abs(a.s - z.s) < 0.02 && Math.abs(a.r - z.r) % 360 < 1 && a.w === z.w && Math.abs(a.o - z.o) < 0.02, `${wo}: Schleife schließt nicht`);
   });
 }
