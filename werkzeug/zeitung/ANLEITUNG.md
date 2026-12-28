@@ -77,7 +77,8 @@ Das Bild ist 1400 breit. Zu sehen ist y von 330 bis 1530. Wer steht, steht mit d
 }
 ```
 
-- `gesicht`: `[Zeit, "Augen|Mund", [Blick x, Blick y]]`. Champions haben stattdessen fertige Bilder (`"nerv"`).
+- `gesicht`: `[Zeit, "Augen|Mund", [Blick x, Blick y]]`. Champions haben stattdessen einen Namen (`"nerv"`): Er bestimmt Augenlider, Tränen und die kleine Reaktion, die kurz über dem Kopf auftaucht wie im Spiel. `"stumm": true` lässt sie weg.
+- Champions stehen als ganze Figuren aus dem Spiel da, mit beweglichen Armen, Beinen und Flügeln. `b` ist die Breite des Körpers: Neeko und Morgana werden rund 1,9-mal so hoch, Vex 1,6-mal, Amumu 1,5-mal. `arme` nimmt runter, hoch, offen, huefte, weit, vorn oder zu, auch als Paar (`["hoch", "huefte"]`), `beine` nimmt steht, sitzt, rennt, haengt oder schwebt.
 - `weg`: `[Zeit, { x, y, s, r, o, w, h }, Art]`. s ist die Größe (1 normal), r die Drehung in Grad, o die Deckkraft. Ein Eintrag ohne Klammer hält den Stand davor. Arten: `s` weich, `o` bremst ab, `i` wird schneller, `b` prallt auf, `p` federt, `a` holt aus, `l` gleichmäßig, `-` springt.
 - `gesten`: `[von, bis, Name, Stärke]`.
 - `sagt`: Die Blase steht von selbst über dem Kopf. Verdeckt sie jemanden, dann `x` und `y` dazuschreiben. `laut` ist für Twi, `leise` für Geflüster. Immer nur eine Blase zur Zeit, kurz halten, 2 bis 3 Sekunden stehen lassen.

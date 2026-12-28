@@ -2,6 +2,7 @@
 // (wer steht wo, wer macht wann was) und liegt wie die Bilder verschlüsselt bei den Karten. Hier steht nur, wie er abläuft.
 // Raster: 1400 breit, 1700 hoch, Zeiten in Sekunden. Alles hängt allein an der Zeit, deshalb schließt die Schleife ohne Ruck.
 import { GELENKE } from "./gelenke.js";
+import { MODELLE } from "./modelle.js";
 import { auge, gesicht, RASTER } from "./puppen.js";
 import { bildAdresse, holeInhalt } from "./schloss.js";
 
@@ -127,11 +128,31 @@ const r1 = (n) => Math.round(n * 100) / 100, r3 = (n) => Math.round(n * 1000) / 
 const KATER = { fred: { a: [[292, 482], [500, 442]], r: 50, f: "#6f5d57" }, duff: { a: [[152, 208], [276, 210]], r: 30, f: "#2f2826" } };
 const katergesicht = (w, a) => { const k = KATER[w]; return a ? k.a.map(([x, y], i) => auge(x, y, k.r * (a === "zu" || a === "froh" ? 1.05 : 1), a, !i, k.f, [0, 0])).join("") : ""; };
 
-// Arme und Beine der Champions: Schulter und Hand stehen fest, der Ellbogen ergibt sich. Raster: 100 ist die halbe Bildgröße.
-export const ARM = { runter: [1.32, 0.95], hoch: [1.36, -0.82], offen: [1.68, 0.12], huefte: [0.98, 0.98], weit: [1.75, -0.35], vorn: [0.62, 1.22], zu: [0.2, 1.2] };
-export const BEIN = { steht: [[0.42, 1.62], [0.42, 1.62]], sitzt: [[0.9, 1.34], [0.9, 1.34]], rennt: [[0.95, 1.45], [1.05, 1.25]], haengt: [[0.3, 1.75], [0.3, 1.75]], schwebt: [[0.62, 1.5], [0.3, 1.68]] };
-const drehe = (x, y, px, py, w) => { const c = cos((w * TAU) / 360), s = sin((w * TAU) / 360); return [px + (x - px) * c - (y - py) * s, py + (x - px) * s + (y - py) * c]; };
-const glied = (ax, ay, bx, by, lang, seite) => { const d = hypot(bx - ax, by - ay) || 1, m = Math.sqrt(max(0, (lang / 2) ** 2 - (d / 2) ** 2)) * 1.5 + 4; return `M${r1(ax)} ${r1(ay)}Q${r1((ax + bx) / 2 + (seite * m * (by - ay)) / d)} ${r1((ay + by) / 2 - (seite * m * (bx - ax)) / d)} ${r1(bx)} ${r1(by)}`; };
+// ---------- Champions: Riots eigene Modelle, zerlegt wie die Kuscheltiere ----------
+// Haltung der Arme und Beine in Grad (links, rechts). hoch heißt links plus, rechts minus.
+const ARME = {
+  neeko: { runter: 0, hoch: 64, offen: 38, huefte: 14, weit: 76, vorn: 24, zu: 0 }, vex: { runter: 0, hoch: 98, offen: 44, huefte: 6, weit: 74, vorn: 28, zu: 0 },
+  amumu: { runter: 0, hoch: 92, offen: 46, huefte: 8, weit: 72, vorn: 30, zu: 0 }, morgana: { runter: -12, hoch: 22, offen: 8, huefte: -6, weit: 16, vorn: 2, zu: -8 }
+};
+export const ARM = ARME.neeko, BEIN = { steht: 0, sitzt: 24, rennt: 16, haengt: 5, schwebt: 9 };
+// g: Größe als Vielfaches von q, alles Weitere: so weit lassen sich die Teile drehen, ohne dass man die Naht sieht. ell: Unterarm dreht gegen den Oberarm
+const FIGUR = {
+  neeko: { g: 3.75, arml: [-3, 80], armr: [-80, 3], ell: 2.4, kopf: 9, bein: 15, schwanz: 9, lider: { a: [[331, 416, 34, 30, 8], [434, 431, 33, 31, 8]], f: "#cf9f97", s: "#3a1b3f" } },
+  vex: { g: 3.2, arml: [-5, 112], armr: [-72, 5], kopf: 9, bein: 15, ohr: 13, lider: { a: [[497, 580, 62, 33, 5], [738, 546, 54, 30, -4]], f: "#33454c", s: "#0f1518" } },
+  amumu: { g: 2.95, arml: [-8, 105], armr: [-110, 8], kopf: 11, bein: 17, schwanz: 9, kurz: 0.62, lider: { a: [[558, 431, 60, 84, -14], [818, 336, 82, 90, -8]], f: "#4a7a58", s: "#16301f" }, traenen: [[545, 505], [835, 425]] },
+  morgana: { g: 3.8, arml: [-15, 26], armr: [-26, 15], kopf: 6, ohr: 15, schwanz: 3, fluegel: 1 },
+  "amumu-porzellan": { g: 2.75, arml: [-6, 60], armr: [-70, 6], kopf: 8, bein: 15, schwanz: 8, kurz: 0.8 }, "amumu-feuer": { g: 3, arml: [-6, 60], armr: [-60, 6], kopf: 8, bein: 15, schwanz: 8, kurz: 0.75 }
+};
+const MODELLVON = { "amumu-kanne": "amumu-porzellan", "amumu-feuer": "amumu-feuer", "morgana-hexe": "morgana-hexe", "neeko-hexe": "neeko-hexe", "neeko-stern": "neeko-stern", "neeko-strasse": "neeko-strasse", "neeko-cosplay": "neeko-kda", "vex-sterne": "vex-stern", "vex-gold": "vex-licht", "amumu-emo": "amumu-emo", "amumu-robo": "amumu-robo" };
+export const modellVon = (n) => MODELLVON[n] || n.split("-")[0];
+const figur = (m) => ({ ...FIGUR[m.split("-")[0]], lider: null, traenen: null, ...(FIGUR[m] || { arml: [0, 0], armr: [0, 0], kopf: 0 }) });
+const FUSS = { steht: 1.78, sitzt: 1.5, rennt: 1.7, haengt: 1.9, schwebt: 1.8 };
+// Wie hoch ein Champion bei halber Breite q ist und wie weit seine Füße unter seiner Mitte stehen
+export const champMass = (n, q, beine = "steht") => ({ h: figur(modellVon(n)).g * q, fuss: beine ? FUSS[beine] * q : q });
+// Miene über die Augenlider. Für große Gefühle ploppt wie im Spiel das Emote über dem Kopf auf.
+const MIENE = { "neeko-lacht": "froh", "neeko-traum": "zu", "neeko-wut": "halb", "vex-nerv": "halb", "vex-muede": "halb", "vex-kapuze": "zu", "amumu-wein": "traene", "amumu-traurig": "traene" };
+const EMOTE = new Set("neeko-lacht neeko-wow neeko-wut neeko-spaeht neeko-fan neeko-weg neeko-kuschel vex-kapuze vex-torte vex-party vex-krikel amumu-wein amumu-medaille amumu-geschenk morgana-blick morgana-meins morgana-grinst".split(" "));
+const lid = ({ a, f, s }, art) => a.map(([x, y, rx, ry, w]) => `<g transform="translate(${x} ${y}) rotate(${w})" stroke="none">${art === "halb" ? `<path d="M${-rx} ${-ry * 0.12}A${rx} ${ry * 0.95} 0 0 1 ${rx} ${-ry * 0.12}Z" fill="${f}"/><path d="M${-rx} ${-ry * 0.12}H${rx}" stroke="${s}" stroke-width="9" fill="none"/>` : `<ellipse rx="${rx}" ry="${ry}" fill="${f}"/><path d="${art === "froh" ? `M${-rx * 0.9} ${ry * 0.4}Q0 ${-ry * 1.1} ${rx * 0.9} ${ry * 0.4}` : `M${-rx * 0.95} ${ry * 0.1}Q0 ${ry * 0.95} ${rx * 0.95} ${ry * 0.1}`}" stroke="${s}" stroke-width="11" fill="none"/>`}</g>`).join("");
 
 export class Film {
   // adresse(name) liefert die Adresse eines verschlüsselten Bildes
@@ -199,24 +220,41 @@ export class Film {
     i.append(f); o.append(i); this.anbauen(e, [0, 0, 1000, (1000 * e.v[1]) / e.v[0]], 9, () => i);
     return { o, i, g: {}, lebt: true, bb: e.b, hh };
   }
-  // Ein Champion: Riots Originalbild, nur Rahmen, Arme und Beine sind gemalt und beugen sich mit
+  // Ein Champion: Riots Modell, zerlegt in Kopf, Arme, Beine, Flügel und Schwanz. x und y ist seine Körpermitte.
   baue_champ(e) {
-    const o = el("m-t m-c", `width:${proz((e.q * 5) / B * 100)};aspect-ratio:1`), i = el("m-i"), feld = [-250, -250, 500, 500], dick = 700 / e.q, G = e.form === "frei" ? 86 : 100;
-    const h = el("m-g"), w = 0.17 * G, L = [], A = Array.isArray(e.arme) ? e.arme : [e.arme, e.arme];
-    if (e.form !== "eck") { for (const s of [0, 1]) if (e.beine) L.push(["bein", s]); for (const s of [0, 1]) if (A[s]) L.push(["arm", s]); }
-    h.innerHTML = svg(feld, L.map(([a]) => `<path fill="none" stroke-width="${w + 7}"/><path fill="none" stroke="${e.fa}" stroke-width="${w}"/>${a === "arm" ? `<circle r="${0.19 * G}" fill="#fff"/>` : `<ellipse rx="${0.27 * G}" ry="${0.16 * G}" fill="#fff"/>`}`).join(""), "", dick);
-    const k = [...h.firstElementChild.children]; i.append(h);
-    if (e.ring) { const x = el("m-g"); x.innerHTML = svg(feld, e.ring, "", dick); i.append(x); }
-    const fotos = e.c.map(([t, n]) => { const b = this.foto(`${CHAMPS}${n}.webp`, "left:30%;top:30%;width:40%;height:40%", e.form); i.append(b); return { t, b }; });
-    this.anbauen(e, feld, dick, () => i);
+    const seite = e.q * 6, { h: hoch_, fuss } = champMass(e.c[0][1], e.q, e.beine), o = el("m-t m-c", `width:${proz((seite / B) * 100)};aspect-ratio:1`), boden = 50 + (fuss / seite) * 100, i = el("m-i", `transform-origin:50% ${proz(boden)}`), rigs = {}, wer = e.c[0][1].split("-")[0];
+    for (const [, n] of e.c) {
+      const m = modellVon(n); if (rigs[m]) continue;
+      const G = MODELLE[m], F = figur(m), h = F.g * e.q, b = (h / G.h) * 1000, oben = e.beine ? boden - (h / seite) * 100 : 50 + ((e.q * 1.02 - (h * G.taille) / G.h) / seite) * 100;
+      const k = el("m-g", `left:${proz(50 - ((b * G.m) / 1000 / seite) * 100)};top:${proz(oben)};right:auto;bottom:auto;width:${proz((b / seite) * 100)};height:${proz((h / seite) * 100)};${e.beine ? "" : `clip-path:inset(-60% -60% ${proz(100 - (G.taille / G.h) * 100)} -60%)`}`), g = {};
+      for (const t of G.t) { const x = el("m-g", t.p ? `transform-origin:${proz(t.p[0] / 10)} ${proz((t.p[1] / G.h) * 100)}` : ""); x.append(this.foto(`${CHAMPS}modell/${m}-${t.n}.webp`, kasten(t.l, 1000, G.h) + (F.kurz && t.n === "schwanz" ? `scale:${F.kurz};transform-origin:${proz(((t.p[0] - t.l[0]) / t.l[2]) * 100)} ${proz(((t.p[1] - t.l[1]) / t.l[3]) * 100)}` : ""))); g[t.n] = x; if (!t.an) k.append(x); else if (t.vor) g[t.an].append(x); else g[t.an].prepend(x); }
+      const kopf = g.kopf || g.rumpf, lider = {}, voll = [0, 0, 1000, G.h];
+      if (F.lider) for (const a of ["zu", "halb", "froh"]) { const x = el("m-g", "display:none"); x.innerHTML = svg(voll, lid(F.lider, a), "", 9); kopf.append(x); lider[a] = x; }
+      const tropfen = (F.traenen || []).map(([x, y]) => { const w = el("m-g", "display:none"); w.innerHTML = svg(voll, `<path fill="#9fe0ff" d="M${x} ${y}C${x + 46} ${y + 62} ${x + 34} ${y + 92} ${x} ${y + 92}C${x - 34} ${y + 92} ${x - 46} ${y + 62} ${x} ${y}Z"/>`, "", 9); kopf.append(w); return w; });
+      i.append(k); rigs[m] = { k, g, F, lider, tropfen };
+    }
+    this.anbauen(e, [-300, -300, 600, 600], 700 / e.q, () => i);
     o.append(i);
-    const glieder = (z) => L.forEach(([a, s], j) => {
-      const v = s ? 1 : -1, [p1, p2, ende] = k.slice(j * 3, j * 3 + 3); let ax, ay, x, y, d;
-      if (a === "arm") { [ax, ay] = [v * 0.8 * G, 0.36 * G]; const [hx, hy] = ARM[A[s]]; [x, y] = drehe(v * hx * G, hy * G, ax, ay, s ? z.armr : z.arml); d = glied(ax, ay, x, y, 1.3 * G, s ? -1 : 1); }
-      else { [ax, ay] = [v * 0.36 * G, 0.8 * G]; const [fx, fy] = BEIN[e.beine][s]; [x, y] = drehe(v * fx * G, fy * G, ax, ay, s ? z.beinr : z.beinl); y -= (s ? z.hubr : z.hubl) * G; d = glied(ax, ay, x, y, 0.98 * G, v); x += v * 0.13 * G; y += 0.02 * G; }
-      p1.setAttribute("d", d); p2.setAttribute("d", d); ende.setAttribute("transform", `translate(${r1(x)} ${r1(y)})`);
-    });
-    return { o, i, g: {}, lebt: true, mitte: true, bb: e.q * 2, hh: e.q * 5, br: e.q * 5, fuss: e.beine ? { steht: 1.78, sitzt: 1.5, rennt: 1.6 }[e.beine] * e.q * (G / 100) : e.q, glieder, mimik: (t) => { let n = fotos[0]; for (const f of fotos) if (f.t <= t) n = f; for (const f of fotos) setze(f.b, "display", f === n ? "block" : "none"); } };
+    const pops = e.stumm ? [] : e.c.filter(([, n]) => EMOTE.has(n)).map(([t, n]) => { const x = this.foto(`${CHAMPS}${n}.webp`, `left:${proz(50 + (0.78 * e.q / seite) * 100)};top:${proz(boden - ((hoch_ + 0.55 * e.q) / seite) * 100)};width:${proz((1.15 * e.q / seite) * 100)};height:auto;transform-origin:10% 90%`, "m-pop"); o.append(x); return { x, t: max(t, e.von || 0) + 0.15 }; });
+    const A = ARME[wer], arm = Array.isArray(e.arme) ? e.arme : [e.arme, e.arme], ruhe = [A[arm[0]] || 0, A[arm[1]] || 0], b0 = BEIN[e.beine] || 0;
+    let jetzt = "", t0 = 0;
+    const rede = (t) => (e.sp || []).some(([von, bis]) => t >= von && t < bis);
+    const glieder = (z) => {
+      const R = rigs[jetzt]; if (!R) return; const { g, F } = R, dreh = (n, w, extra = "") => g[n] && setze(g[n], "transform", `${extra}rotate(${r1(w)}deg)`), kk = F.kopf || 0, n = sin(t0 * TAU * 0.5 + e.nr) , sprich = rede(t0) ? sin(t0 * TAU * 3.1) : 0;
+      const l = grenz(ruhe[0] + z.arml * 1.15, ...F.arml), re = grenz(-ruhe[1] + z.armr * 1.15, ...F.armr);
+      dreh("arml", l); dreh("armr", re); if (F.ell) { dreh("handl", -F.ell * max(0, l) + z.arml * 0.4); dreh("handr", -F.ell * min(0, re) + z.armr * 0.4); }
+      dreh("kopf", grenz(z.kopf + 2.6 * sprich, -kk, kk), `translate(${proz(grenz(z.kx, -0.03, 0.03) * 60)},${proz(grenz(z.ky, -0.03, 0.03) * 30 - abs(sprich) * 0.35)}) `);
+      const bw = F.bein || 0; dreh("beinl", grenz(b0 + z.beinl + z.hubl * 26, -bw, max(bw, b0))); dreh("beinr", grenz(-b0 + z.beinr - z.hubr * 26, -max(bw, b0), bw));
+      const ow = F.ohr || 0, fl = F.fluegel ? 5 * n + ruhe[0] * 0.3 : 0; dreh("ohrl", grenz(z.ohrl + fl, -ow, ow)); dreh("ohrr", grenz(z.ohrr - fl, -ow, ow)); dreh("schwanz", grenz(z.schwanz * 0.6, -(F.schwanz || 0), F.schwanz || 0));
+    };
+    return { o, i, g: {}, lebt: true, mitte: true, bb: e.q * 2, hh: seite, br: seite, fuss, glieder, mimik: (t) => {
+      let n = e.c[0][1]; for (const [a, w] of e.c) if (a <= t) n = w;
+      jetzt = modellVon(n); t0 = t; for (const m in rigs) setze(rigs[m].k, "display", m === jetzt ? "block" : "none");
+      const R = rigs[jetzt], art = MIENE[n], blinzelt = (t + e.nr * 0.77) % 3.3 < 0.13, zeig = blinzelt ? "zu" : art;
+      for (const a in R.lider) setze(R.lider[a], "display", a === zeig ? "block" : "none");
+      R.tropfen.forEach((x, j) => { const an = art === "traene", p = (t * 0.7 + j * 0.45 + (n === "amumu-wein" ? 0 : 0.2)) % 1; setze(x, "display", an ? "block" : "none"); if (an) { setze(x, "transform", `translate(${r1(j ? p * 1.5 : p * 2)}%,${r1(p * p * 17)}%)`); setze(x, "opacity", String(r1(min(1, p * 6, (1 - p) * 4)))); } });
+      for (const { x, t: a } of pops) { const d = t - a, da = d >= 0 && d < 1.9; setze(x, "display", da ? "block" : "none"); if (da) setze(x, "transform", `scale(${r3(d < 0.35 ? ART.b(d / 0.35) : d > 1.7 ? max(0, (1.9 - d) / 0.2) : 1)}) rotate(${r1(3 * sin(t * 6))}deg)`); }
+    } };
   }
   // Requisiten und Sprechblasen: liegen da, wo sie gemalt wurden, und drehen sich um ihren Punkt p
   baue_svg(e) {

@@ -41,7 +41,8 @@ Reine Webseite ohne Bauschritt: ES-Module, CSS und JSON-Dateien mit den Daten.
 | `js/geschenke.js`, `js/jahr.js` | Die zwei Geschenke in Zuhause (gehen am 24. Dezember 2026 um 16 Uhr auf) und „Dein Jahr 2026“ |
 | `js/eier.js` | Twis Nest. Zählt Drachen ab dem 24. Dezember 2026, alle 12 Drachen schlüpft ein Kuscheltier. Neue Kuscheltiere kommen in die Liste `TIERE`, vor die Lane-Bande |
 | `js/mythisch.js`, `js/gelenke.js`, `bilder/puppen/teile/` | Mythische Karten: spielt die kleinen Filme ab. Die Kuscheltiere bestehen dafür aus beweglichen Teilen |
-| `bilder/champs/` | Riots Originalbilder der vier Champions für die Karten aus der Kluft. Neue holt `werkzeug/emotes_holen.mjs` |
+| `bilder/champs/` | Riots Originalbilder der vier Champions. Neue holt `werkzeug/emotes_holen.mjs` |
+| `bilder/champs/modell/` | Riots 3D-Modelle der vier, zerlegt in Kopf, Arme, Beine, Flügel und Schwanz. Maße und Gelenke stehen in `js/modelle.js` |
 | `js/karten.js`, `karten.json`, `js/requisiten.js` | Kuschelkarten: Punkte, Booster-Packs, Karten, Kekse und Album |
 | `js/alltag.js`, `beutel.css` | Was rund ums Spielen passiert ist und was davon schon geöffnet wurde. Zählt Runden ab dem 28. Dezember 2026, 5 Uhr |
 | `js/beutel.js`, `js/funde.js`, `js/fund.js` | Der Beutel nach jeder Runde und der eine Platz im Zimmer, an dem immer höchstens eine Sache wartet: erst der Beutel, dann Feier, Gericht, Tagebuch, Comic |

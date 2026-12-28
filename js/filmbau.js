@@ -1,6 +1,6 @@
 // Macht aus einem einfachen Drehbuch einen Film für mythisch.js. Benutzt für die Tageszeitung, beschrieben in werkzeug/zeitung/ANLEITUNG.md.
 // Raster 1400 x 1700, in der Zeitung zu sehen ist y von 330 bis 1530. Wer steht, steht meist auf y = 1420 bis 1480.
-import { ARM, BEIN, GESTEN, lies, spur } from "./mythisch.js";
+import { ARM, BEIN, champMass, GESTEN, lies, spur } from "./mythisch.js";
 import { GELENKE } from "./gelenke.js";
 import { hut, HUETE, PUPPEN } from "./puppen.js";
 import { BILDER } from "./stickerbilder.js";
@@ -9,7 +9,6 @@ import { DINGE, dingsvg } from "./requisiten.js";
 export const KULISSEN = ["zimmer", "nacht", "wiese", "wald", "strand", "stadt", "stadtnacht", "weltall", "buehne", "gericht", "klasse", "unterwasser", "wueste", "winter", "vulkan", "museum", "bad", "laden", "lane", "disco", "labor", "halle", "jahrmarkt", "drachengrube", "dschungel", "nachtwald", "basis", "brunnen", "fluss", "kueche", "manege", "boxring", "redaktion", "abend", "regen", "kino", "strasse"];
 export const CHAMPS = { neeko: "froh lacht wow wut spaeht traum backt normal", vex: "nerv muede kapuze clown torte party krikel", amumu: "wein traurig gross medaille geschenk feuer kanne", morgana: "streng chibi klein zwinkert blick hexe" };
 for (const n in CHAMPS) CHAMPS[n] = CHAMPS[n].split(" ");
-const HAUT = { neeko: ["#ff86b8", "#3fc4a8"], vex: ["#4a4378", "#7d63d9"], amumu: ["#9fc777", "#6f9a4c"], morgana: ["#6b4bb0", "#b38cff"] };
 // Menschen und Kater gibt es nur auf Geräten mit Zugangscode, ihre Bilder liegen verschlüsselt bei den Karten
 export const LEUTE = { sharon: [584, 1011], dario: [584, 1250] }, KATER = ["fred", "duff"];
 const KURZ = { koala: "koalaberni", charlie: "jamescharlie", james: "jamescharlie", "duffduff": "duff" };
@@ -64,9 +63,9 @@ export function baueFilm(D, extra = null) {
     const w = WERFORM(f.wer), grund = { x: f.x ?? 700, y: f.y ?? 1440, f: weg(f.weg), a: f.gesten || [], sch: f.schweb ? undefined : 1, r: f.r, spiegel: f.spiegel, ...zeit(f) };
     let x, h;
     if (CHAMPS[w]) {
-      const q = (f.b || 330) / 2, g = (f.gesicht || [[0, CHAMPS[w][0]]]).map(([t, n]) => [t, `${w}-${n}`]), [fa, rf] = HAUT[w];
-      x = nimm({ k: "champ", c: g, q, form: "kreis", arme: f.arme || "runter", beine: f.beine || "steht", fa, ring: `<circle r="113" fill="${rf}"/><circle r="101.500" fill="#1d1322"/>`, ...grund, y: grund.y - q * 1.78, f: weg(f.weg).map(([t, z, a]) => [t, "y" in z ? { ...z, y: z.y - q * 1.78 } : z, a]) });
-      h = q * 2.9;
+      const q = (f.b || 330) / 2, c = (f.gesicht || [[0, CHAMPS[w][0]]]).map(([t, n]) => [t, `${w}-${n}`]), beine = f.beine || "steht", { h: hoehe, fuss } = champMass(c[0][1], q, beine);
+      x = nimm({ k: "champ", c, q, arme: f.arme || "runter", beine, sp: [], ...(f.stumm ? { stumm: 1 } : {}), ...grund, y: grund.y - fuss, f: weg(f.weg).map(([t, z, a]) => [t, "y" in z ? { ...z, y: z.y - fuss } : z, a]) });
+      h = hoehe;
     } else if (LEUTE[w]) {
       if (!extra?.[`m-${w}`]) continue;
       x = nimm({ k: "bild", n: extra[`m-${w}`], v: LEUTE[w], b: f.b || 440, ...grund, sch: undefined }); h = ((f.b || 440) * LEUTE[w][1]) / LEUTE[w][0];
@@ -94,7 +93,7 @@ export function baueFilm(D, extra = null) {
   for (const s of D.sagt || []) {
     const f = figuren.find((x) => x.name === s.wer) || figuren.find((x) => x.w === WERFORM(s.wer)), bis = s.bis ?? s.von + 2;
     let zx = s.zu?.[0] ?? s.x ?? 700, zy = s.zu?.[1] ?? (s.y ?? 520) + 260;
-    if (f) { const p = lies(spur(f.x.f, { x: f.x.x, y: f.x.y, r: f.x.r ?? 0 }), s.von + 0.2), mitte = f.x.k === "champ"; zx = p.x; zy = mitte ? p.y - f.x.q * 1.05 : p.y - f.h * p.s * 0.98; f.x.sp?.push([s.von + 0.05, Math.min(bis - 0.1, s.von + Math.min(2, 0.4 + s.text.length * 0.05)), ...(s.laut ? ["schrei", "o"] : ["o", "lach"])]); }
+    if (f) { const p = lies(spur(f.x.f, { x: f.x.x, y: f.x.y, r: f.x.r ?? 0 }), s.von + 0.2), mitte = f.x.k === "champ"; zx = p.x; zy = mitte ? p.y + f.x.q * 1.78 - f.h * p.s : p.y - f.h * p.s * 0.98; f.x.sp?.push([s.von + 0.05, Math.min(bis - 0.1, s.von + Math.min(2, 0.4 + s.text.length * 0.05)), ...(s.laut ? ["schrei", "o"] : ["o", "lach"])]); }
     const probe = blase(s, 700, 700, 700, 900), h = probe.bb[3] * 0.62;
     e.push({ k: "svg", ...blase(s, s.x ?? zx + (700 - zx) * 0.35, s.y ?? zy - h / 2 - 90, zx, zy), von: s.von, bis, zi: 5000 });
   }
@@ -122,8 +121,8 @@ export function pruefeDrehbuch(D) {
       if (CHAMPS[w]) { if (!CHAMPS[w].includes(s)) sag(`${wo}: Bild „${s}“ gibt es nicht`); } else if (PUPPEN.includes(w)) { const [a, m = ""] = String(s).split("|"); if (!AUGEN.includes(a) || (m && !MUENDER.includes(m))) sag(`${wo}: Gesicht „${s}“ gibt es nicht`); } else sag(`${wo} behält immer das echte Gesicht`);
     }
     if (x.hut && (!HUETE.includes(x.hut) || !PUPPEN.includes(w))) sag(`${wo}: Hut „${x.hut}“ geht nicht`);
-    for (const a of [x.arme].flat()) if (a && !ARM[a]) sag(`${wo}: Arme „${a}“ gibt es nicht`);
-    if (x.beine && !BEIN[x.beine]) sag(`${wo}: Beine „${x.beine}“ gibt es nicht`);
+    for (const a of [x.arme].flat()) if (a && !(a in ARM)) sag(`${wo}: Arme „${a}“ gibt es nicht`);
+    if (x.beine && !(x.beine in BEIN)) sag(`${wo}: Beine „${x.beine}“ gibt es nicht`);
     wege(wo, x.weg); gesten(wo, x.gesten);
   }
   for (const o of D.dinge || []) { if (o.was !== "text" && !BILDER[o.was] && !DINGE.includes(o.was)) sag(`Ding „${o.was}“ gibt es nicht`); if (o.was === "text" && !o.text) sag("Ein Text ohne Text"); wege(o.was, o.weg); gesten(o.was, o.gesten); }

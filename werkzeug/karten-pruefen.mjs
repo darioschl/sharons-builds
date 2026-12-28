@@ -51,7 +51,7 @@ export function pruefeFilm(f, name) {
     for (const [von, bis, art] of e.a || []) assert((art === "dreh" || GESTEN[art]) && bis > von, `${wo}: Geste ${art}`);
     if (e.k === "tier" && e.teile) for (const t of GELENKE[e.w].t) assert(e.teile[t.n], `${wo}: Teil ${t.n} fehlt`);
     else if (e.k === "tier") { for (const t of GELENKE[e.w].t) da(`puppen/teile/${e.w}-${t.n}`); for (const [, a, m, b] of e.ge) { const x = a.includes("+") ? a.split("+") : a; assert(!/NaN|undefined/.test(gesicht(e.w, x, m, b)) && gesicht(e.w, x, "").length > 50 && gesicht(e.w, "", m).length > 50, `${wo}: Gesicht ${a} ${m}`); } }
-    if (e.k === "champ") { for (const [, n] of e.c) da(`champs/${n}`); for (const a of [e.arme].flat()) assert(!a || ARM[a], `${wo}: Arm ${a}`); assert(!e.beine || BEIN[e.beine], `${wo}: Beine ${e.beine}`); }
+    if (e.k === "champ") { for (const [, n] of e.c) da(`champs/${n}`); for (const a of [e.arme].flat()) assert(!a || a in ARM, `${wo}: Arm ${a}`); assert(!e.beine || e.beine in BEIN, `${wo}: Beine ${e.beine}`); }
     if (e.k === "svg") assert(e.bb.every(Number.isFinite) && e.p.every(Number.isFinite), wo);
     if (e.k === "teilchen") return;
     const l = spur(e.f, { x: e.x ?? e.p?.[0], y: e.y ?? e.p?.[1], r: e.r ?? 0, w: e.fl ?? 1 });
