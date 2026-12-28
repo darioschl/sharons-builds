@@ -69,8 +69,12 @@ async function gleicheAb() {
   })().finally(() => { unterwegs = null; }));
 }
 // Der neue Stand gilt erst nach dem Neuladen, denn die Module haben ihren Teil schon gelesen. Ein offenes Fenster darf erst zu Ende sein.
-function ladeNeu() {
-  if (document.querySelector("dialog[open]") || document.documentElement.dataset.bereich === "build") return void setTimeout(ladeNeu, 2500);
+// Dasselbe gilt für ein Foto, das gerade ausgesucht wird, und für eine halb getippte Frage.
+let wartet = null, fotoSeit = 0;
+globalThis.document?.addEventListener("click", (e) => { if (e.target?.type === "file") fotoSeit = Date.now(); }, true);
+export function ladeNeu() {
+  clearTimeout(wartet);
+  if (document.querySelector("dialog[open]") || document.documentElement.dataset.bereich === "build" || Date.now() - fotoSeit < 120000 || document.getElementById("fragtext")?.value) return void (wartet = setTimeout(ladeNeu, 2500));
   location.reload();
 }
 const darf = () => AN && !probe && m.wer && hatCode() && navigator.onLine;

@@ -21,7 +21,7 @@ import { darioKlick, umarme } from "./umarmung.js";
 import { nimmMit } from "./gluecksbringer.js";
 import { starteLeben } from "./leben.js";
 import { starteJahr } from "./jahr.js";
-import { schautNur, schauStand } from "./stand.js";
+import { ladeNeu, schautNur, schauStand } from "./stand.js";
 import * as A from "./ansicht.js";
 
 const $ = (id) => document.getElementById(id);
@@ -423,4 +423,14 @@ bleibWach();
 starteLive(liveDaten);
 setTimeout(schauNach, 1500);
 // Offline nutzbar, sobald die App auf einer eigenen Adresse liegt
-if (!window.claude && "serviceWorker" in navigator) navigator.serviceWorker.register(new URL("../sw.js", import.meta.url)).catch(() => {});
+// Das Handy hält die App oft tagelang im Hintergrund offen. Darum fragt sie beim Zurückkommen nach einer neuen Fassung und lädt sie von selbst.
+if (!window.claude && "serviceWorker" in navigator) {
+  const dienst = navigator.serviceWorker, schonDa = !!dienst.controller;
+  let zuletzt = Date.now();
+  dienst.addEventListener("controllerchange", () => { if (schonDa) ladeNeu(); });
+  dienst.register(new URL("../sw.js", import.meta.url)).then((r) => {
+    const frage = () => { if (document.hidden || !navigator.onLine || Date.now() - zuletzt < 60000) return; zuletzt = Date.now(); r.update().catch(() => {}); };
+    document.addEventListener("visibilitychange", frage);
+    setInterval(frage, 900000);
+  }).catch(() => {});
+}
