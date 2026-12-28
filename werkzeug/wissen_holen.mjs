@@ -21,6 +21,10 @@ for (const id of new Set([...Object.values(setups).map((s) => s.champion), ...(p
   await lade(`${DD}/cdn/${version}/img/passive/${c.passive.image.full}`, `faehigkeiten/${id}-P.png`);
   for (const [i, s] of c.spells.entries()) await lade(`${DD}/cdn/${version}/img/spell/${s.image.full}`, `faehigkeiten/${id}-${"QWER"[i]}.png`);
 }
+// Große Porträts von Sharons Champions in allen Skins, für die Karten aus der Kluft
+mkdirSync(`${ziel}/kacheln`, { recursive: true });
+for (const id of new Set(Object.values(setups).map((x) => x.champion))) for (const k of voll.data[id].skins) await lade(`${DD}/cdn/img/champion/tiles/${id}_${k.num}.jpg`, `kacheln/${id.toLowerCase()}-${k.num}.jpg`);
+writeFileSync(`${ziel}/skins.json`, JSON.stringify(Object.fromEntries([...new Set(Object.values(setups).map((x) => x.champion))].map((id) => [id.toLowerCase(), voll.data[id].skins.map((k) => [k.num, k.name])])), null, 1));
 // Porträts in 120 Pixeln für Quiz und Gegner-Check
 mkdirSync(`${ziel}/portraets`, { recursive: true });
 const ids = Object.entries(voll.data);
