@@ -38,6 +38,8 @@ Reine Webseite ohne Bauschritt: ES-Module, CSS und JSON-Dateien mit den Daten.
 | `js/zuhause.js`, `js/figuren.js`, `js/zeichen.js` | Zimmer, Album, Kleiderschrank und alle Zeichnungen |
 | `js/geschenke.js`, `js/jahr.js` | Die zwei Geschenke in Zuhause (gehen am 24. Dezember 2026 um 16 Uhr auf) und „Dein Jahr 2026“ |
 | `js/eier.js` | Twis Nest. Zählt Drachen ab dem 24. Dezember 2026, alle 12 Drachen schlüpft ein Kuscheltier. Neue Kuscheltiere kommen in die Liste `TIERE`, vor die Lane-Bande |
+| `js/mythisch.js`, `js/gelenke.js`, `bilder/puppen/teile/` | Mythische Karten: spielt die kleinen Filme ab. Die Kuscheltiere bestehen dafür aus beweglichen Teilen |
+| `bilder/champs/` | Riots Originalbilder der vier Champions für die Karten aus der Kluft. Neue holt `werkzeug/emotes_holen.mjs` |
 | `js/karten.js`, `karten.json`, `js/requisiten.js` | Kuschelkarten: Punkte, Booster-Packs, Karten, Kekse und Album |
 | `js/alltag.js`, `beutel.css` | Was rund ums Spielen passiert ist und was davon schon geöffnet wurde. Zählt Runden ab dem 28. Dezember 2026, 5 Uhr |
 | `js/beutel.js`, `js/funde.js`, `js/fund.js` | Der Beutel nach jeder Runde und der eine Platz im Zimmer, an dem immer höchstens eine Sache wartet: erst der Beutel, dann Feier, Gericht, Tagebuch, Comic |
@@ -158,6 +160,8 @@ Sharons Builds ist kein offizielles Produkt von Riot Games. Riot Games und alle 
 Die Seite ist öffentlich, die Karten sind privat. Deshalb liegt alles darüber verschlüsselt in `bilder/karten/`. Die App fragt beim ersten Öffnen einmal nach dem Zugangscode, holt damit den Bilderschlüssel beim Dienst und merkt ihn sich. Danach ist auf diesem Gerät immer alles offen. Noch einfacher geht es mit einem persönlichen Link: `https://darioschl.github.io/sharons-builds/#code=DEINCODE` einmal öffnen, dann fragt niemand mehr. Ohne Code ist nur der Knopf „Kuschelkarten freischalten“ zu sehen.
 
 Ansehen, ohne dass etwas gespeichert wird: `?vorschau=karten` (drei Packs wie beim Start), `?vorschau=karten-viele` (60 Packs) und `?vorschau=karten-alle` (alle Karten schon im Album). Den Code braucht man dafür auch.
+
+Im Album gibt es vier Reiter: Unsere, Sonder, Kluft und Mythisch. Bei den Karten aus der Kluft legt die App Riots Originalbilder an die Stellen, die in der Karte stehen. Mythische Karten haben zusätzlich einen Film (`filme/name.json` und `filme/film-name.webp`), der läuft, solange die Karte offen ist. Wer am Gerät Bewegung reduziert hat, sieht auf der Karte das Standbild und den Film erst im großen Bild.
 
 Karten ändern oder neue Bilder aufnehmen:
 
