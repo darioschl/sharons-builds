@@ -7,7 +7,8 @@ import { FEHLT, herzen, SEITEN, wochenziele, wochennummer, stunde, tag } from ".
 import { quizHerzen } from "./quiz.js";
 import { lernHerzen } from "./lernen.js";
 import { oeffne, neu, inhaltVon, schliesse } from "./blatt.js";
-import { geburt, nest, nestbuch, nestkarte, nestNeu, nestszene, tierSagt } from "./eier.js";
+import { geburt, nest, nestbuch, nestkarte, nestNeu, nestszene, TIERE, tierbild, tierSagt } from "./eier.js";
+import { PUPPEN, puppe } from "./puppen.js";
 import { albumSeite, freischalten, kartenstand, packknopf, packSeite, zeigeKarte } from "./karten.js";
 import { ausgepackt, geschenkGruss, pakete } from "./geschenke.js";
 import { probe } from "./vorschau.js";
@@ -138,14 +139,22 @@ function album(g) {
 }
 
 // ---------- Kleiderschrank ----------
+// Umziehen kann sie alle, die schon da sind: Berni, Twi, Polina und jeden, der aus einem Ei geschlüpft ist
 function schrank(g, fertig) {
-  let wer = "twi";
+  const tiere = ausgepackt("ei") ? nest(g.l).tiere : [], leute = [...["twi", "berni", "polina"].map((id) => ({ id, name: FIGUREN[id].name, bild: () => figur(id), kopf: () => puppe(id, { nah: true }) })), ...tiere.map((t) => ({ id: t.id, name: t.name, bild: () => tierbild(t, an(t.id)), kopf: () => (PUPPEN.includes(t.id) ? puppe(t.id, { nah: true }) : tierbild(t)) }))];
+  let wer = "twi", roll = 0;
   const neue = new Set(g.neueSachen.map((x) => x.id)), ART = { kopf: "Für den Kopf", augen: "Brillen", hals: "Für den Hals" };
   return { titel: "Kleiderschrank", farbe: "rosa", zu: fertig,
-    male: () => { const trae = an(wer); return `<div class="probe"><div class="schalter" style="--n:3;--i:${Object.keys(FIGUREN).indexOf(wer)}" role="group" aria-label="Wen anziehen">${Object.entries(FIGUREN).map(([id, f]) => `<button type="button" data-wer="${id}" data-fokus="${id}" aria-pressed="${id === wer}">${f.name}</button>`).join("")}</div>
-      <div class="spiegel">${figur(wer)}</div></div>${schautNur() ? '<p class="mitte">Umziehen kann sie nur Sharon.</p>' : ""}
-      ${Object.entries(ART).map(([art, t]) => `<h3>${t}</h3><div class="sachen">${SACHEN.filter((x) => x.art === art).map((x) => (x.ab <= g.h.level ? `<button type="button" data-ding="${x.id}" data-fokus="${x.id}" aria-pressed="${trae.includes(x.id)}">${zeichnung(x.id)}${neue.has(x.id) ? "<mark>Neu</mark>" : ""}<span>${esc(x.name)}</span></button>` : `<div class="zu">${zeichnung(x.id)}<span>Ab Level ${x.ab}</span></div>`)).join("")}</div>`).join("")}`; },
-    klick: (b) => { if (b?.dataset.wer) wer = b.dataset.wer; else if (b?.dataset.ding && !schautNur()) zieheAn(wer, b.dataset.ding); else return; neu(); if (b.dataset.ding) inhaltVon().querySelector(".spiegel .figur")?.animate?.([{ transform: "scale(.96)" }, { transform: "scale(1.03)" }, { transform: "none" }], { duration: 260 }); } };
+    male: () => { const trae = an(wer), dran = leute.find((x) => x.id === wer); return `<div class="probe"><div class="werziehtan" role="group" aria-label="Wen anziehen">${leute.map((x) => `<button type="button" data-wer="${x.id}" data-fokus="${x.id}" aria-pressed="${x.id === wer}"><i>${x.kopf()}</i><span>${esc(x.name)}</span></button>`).join("")}</div>
+      <div class="spiegel">${dran.bild()}</div></div>${schautNur() ? '<p class="mitte">Umziehen kann sie nur Sharon.</p>' : ""}
+      ${Object.entries(ART).map(([art, t]) => `<h3>${t}</h3><div class="sachen">${SACHEN.filter((x) => x.art === art).map((x) => (x.ab <= g.h.level ? `<button type="button" data-ding="${x.id}" data-fokus="${x.id}" aria-pressed="${trae.includes(x.id)}">${zeichnung(x.id)}${neue.has(x.id) ? "<mark>Neu</mark>" : ""}<span>${esc(x.name)}</span></button>` : `<div class="zu">${zeichnung(x.id)}<span>Ab Level ${x.ab}</span></div>`)).join("")}</div>`).join("")}
+      ${tiere.length < TIERE.length && ausgepackt("ei") ? '<p class="klein">Wer noch im Ei sitzt, kommt dazu, sobald er schlüpft.</p>' : ""}`; },
+    klick: (b) => {
+      const reihe = () => inhaltVon().querySelector(".werziehtan"); roll = reihe()?.scrollLeft || 0;
+      if (b?.dataset.wer) wer = b.dataset.wer; else if (b?.dataset.ding && !schautNur()) zieheAn(wer, b.dataset.ding); else return;
+      neu(); const r = reihe(); if (r) { r.scrollLeft = roll; if (b.dataset.wer) r.querySelector("[aria-pressed=true]")?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); }
+      if (b.dataset.ding) inhaltVon().querySelector(".spiegel>*")?.animate?.([{ transform: "scale(.96)" }, { transform: "scale(1.03)" }, { transform: "none" }], { duration: 260 });
+    } };
 }
 
 export function oeffneZuhause(id, { runden, post, fertig, jahr }) {

@@ -1,4 +1,4 @@
-// Berni, Twi und Polina mit allem, was sie anziehen können. Die Sachen sind gezeichnet und liegen als SVG
+// Berni, Twi, Polina und alle, die aus den Eiern kommen, mit allem, was sie anziehen können. Die Sachen sind gezeichnet und liegen als SVG
 // über dem Bild. Was sie gerade tragen, merkt sich das Gerät.
 import { GLAESER, KLEIDER } from "./kleider.js";
 import { sichere } from "./stand.js";
@@ -6,6 +6,30 @@ export const FIGUREN = {
   berni: { name: "Berni", b: 779, h: 760, kopf: [618, 66, 47, 0.82], hals: [497, 300, 8, 0.96], augen: null },
   twi: { name: "Twi", b: 750, h: 760, kopf: [372, 88, 0, 1.42], hals: [368, 668, 0, 1.42], augen: [363, 420, 0, 1.35] },
   polina: { name: "Polina", b: 659, h: 760, kopf: [604, 60, 51, 0.78], hals: [440, 258, 49, 0.7], augen: [510, 128, 51, 0.64] }
+};
+// Wo die Sachen bei den Tieren aus den Eiern sitzen, jeweils im Raster ihrer Zeichnung (siehe tierbild in eier.js): x, y, Drehung, Größe
+export const TIERPLATZ = {
+  pandoria: { kopf: [197, 54, 0, 0.92], hals: [200, 326, 0, 0.8], augen: [205, 205, 0, 0.5] },
+  teddy: { kopf: [252, 64, -4, 1.02], hals: [262, 415, -4, 1.0], augen: [256, 196, -4, 0.64] },
+  brownie: { kopf: [54, 42, -3, 0.36], hals: [58, 122, 0, 0.36], augen: [53, 72, 0, 0.23] },
+  koalaberni: { kopf: [100, 22, 0, 0.4], hals: [100, 112, 0, 0.4], augen: [100, 68, 0, 0.3] },
+  jamescharlie: { kopf: [252, 92, -4, 1.0], hals: [280, 420, -4, 1.0], augen: [269, 176, -6, 0.72] },
+  shiggy: { kopf: [100, 22, 0, 0.38], hals: [100, 104, 0, 0.36], augen: [100, 60, 0, 0.27] },
+  buschi: { kopf: [100, 27, 0, 0.4], hals: [100, 113, 0, 0.36], augen: [100, 62, 0, 0.28] },
+  blinzel: { kopf: [100, 47, 0, 0.36], hals: [100, 118, 0, 0.42], augen: [100, 86, 0, 0.25] },
+  kritzi: { kopf: [96, 29, 0, 0.38], hals: [96, 113, 0, 0.36], augen: [96, 66, 0, 0.27] },
+  wardi: { kopf: [97, 25, 0, 0.38], hals: [100, 110, 0, 0.36], augen: [100, 74, 0, 0.24] }
+};
+// Dasselbe für die Kuscheltiere, wenn sie im Zimmer herumlaufen (Raster aus puppen.js, 1000 breit)
+export const PUPPENPLATZ = {
+  berni: { kopf: [614, 78, 0, 1.4], hals: [600, 420, 0, 1.4], augen: [613, 174, 2, 1.1] },
+  twi: { kopf: [496, 118, 0, 1.9], hals: [490, 893, 0, 1.9], augen: [484, 560, 0, 1.8] },
+  polina: { kopf: [917, 91, 51, 1.18], hals: [668, 391, 49, 1.06], augen: [774, 194, 51, 0.97] },
+  pandoria: { kopf: [452, 226, 0, 1.12], hals: [452, 610, 0, 1.1], augen: [454, 366, 0, 1.0] },
+  teddy: { kopf: [490, 116, -4, 2.0], hals: [522, 827, -4, 2.0], augen: [510, 390, -4, 1.27] },
+  jamescharlie: { kopf: [474, 172, -4, 1.8], hals: [522, 784, -4, 1.86], augen: [502, 328, -6, 1.34] },
+  brownie: { kopf: [252, 90, -3, 1.6], hals: [270, 490, 0, 1.7], augen: [252, 242, 0, 1.06] },
+  koalaberni: { kopf: [505, 105, 0, 1.95], hals: [505, 530, 0, 1.95], augen: [502, 312, 0, 1.55] }
 };
 const T = "#2a1712", W = "#fffaf2";
 const HERZ = "M0 26C-40 -4 -50 -22 -50 -38A26 26 0 0 1 0 -44A26 26 0 0 1 50 -38C50 -22 40 -4 0 26Z";
@@ -70,9 +94,12 @@ export function zieheAn(figur, id) {
   sichere("sharon-anziehen", traegt);
 }
 
+const REIHE = ["hals", "augen", "kopf"], teileVon = (sachen) => sachen.map((s) => SACHEN.find((x) => x.id === s)).filter(Boolean).sort((a, b) => REIHE.indexOf(a.art) - REIHE.indexOf(b.art));
+// Die Sachen als Gruppe zum Darüberlegen, für alle, die nicht als Bild mit .figur gezeichnet werden. ohne: diese Art bleibt weg
+export const kleidung = (platz, sachen, ohne = "") => { const l = platz && Array.isArray(sachen) ? teileVon(sachen).filter((x) => x.art !== ohne) : []; return l.length ? `<g class="kleidung" fill="none" stroke-linejoin="round" stroke-linecap="round">${l.map((x) => teil(platz, x)).join("")}</g>` : ""; };
+export const traegtArt = (sachen, art) => Array.isArray(sachen) && teileVon(sachen).some((x) => x.art === art);
 export function figur(id, sachen = an(id), alt = "") {
-  const f = FIGUREN[id], reihe = ["hals", "augen", "kopf"];
-  const teile = sachen.map((s) => SACHEN.find((x) => x.id === s)).filter(Boolean).sort((a, b) => reihe.indexOf(a.art) - reihe.indexOf(b.art));
+  const f = FIGUREN[id], teile = teileVon(sachen);
   return `<span class="figur ${id}" style="aspect-ratio:${f.b}/${f.h}"><img src="bilder/${id}.webp" alt="${alt}" width="${f.b}" height="${f.h}" draggable="false">${teile.length ? `<svg viewBox="0 0 ${f.b} ${f.h}" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">${teile.map((x) => teil(f, x)).join("")}</svg>` : ""}</span>`;
 }
 // Ein Teil allein, für den Kleiderschrank

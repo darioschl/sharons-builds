@@ -2,6 +2,7 @@
 // dass keiner zuschaut. Tippt man währenddessen ins Zimmer, fühlen sie sich ertappt.
 import { esc } from "./ansicht.js";
 import { darstellerBild } from "./karten.js";
+import { an, kleidung, PUPPENPLATZ } from "./figuren.js";
 import { kritzel } from "./kritzel.js";
 import { puppe } from "./puppen.js";
 import { requisit } from "./requisiten.js";
@@ -34,7 +35,7 @@ class Auftritt {
     const s = { e, wer, x, breit, da: !!da, start: x, innen: e.firstElementChild, blick: 1 };
     this.spieler.push(s); return s;
   }
-  bild(wer, g) { return ["dario", "fred", "duff"].includes(wer) ? (wer === "dario" ? (darstellerBild("darionah") ? darioKopf() : kritzel("dario")) : darstellerBild(wer) || kritzel("katze")) : puppe(wer, g); }
+  bild(wer, g) { return ["dario", "fred", "duff"].includes(wer) ? (wer === "dario" ? (darstellerBild("darionah") ? darioKopf() : kritzel("dario")) : darstellerBild(wer) || kritzel("katze")) : puppe(wer, { ...g, dazu: `${g?.dazu || ""}${kleidung(PUPPENPLATZ[wer], an(wer), g?.hut ? "kopf" : "")}` }); }
   gesicht(s, g) { this.pruefe(); s.innen.innerHTML = this.bild(s.wer, g); }
   // Hüpft zu einer Stelle, 0 bis 100 von links
   async geh(s, nach, tempo = 1, art = "huepf") {

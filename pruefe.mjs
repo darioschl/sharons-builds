@@ -12,9 +12,10 @@ import { verlauf, rundenSeite } from "./js/runden.js";
 import { rueckblick, jahresseiten } from "./js/jahr.js";
 import { ARTEN, drachenbild } from "./js/drache.js";
 import { vereine } from "./dienst/stand.mjs";
+import { PUPPEN } from "./js/puppen.js";
 import { eibild, JE, nest, nestkarte, nestszene, tierbild, TIERE } from "./js/eier.js";
 import * as Z from "./js/ziele.js";
-import { SACHEN, FIGUREN, figur, zeichnung } from "./js/figuren.js";
+import { SACHEN, FIGUREN, figur, zeichnung, PUPPENPLATZ } from "./js/figuren.js";
 import { heft, planbild, sticker as zeichneSticker } from "./js/zeichen.js";
 import { kaufe, nachKauf } from "./js/einkauf.js";
 import { szene } from "./js/szenen.js";
@@ -124,6 +125,11 @@ for (let da = 0; da <= TIERE.length; da++) for (const n of [0, 1, 4, 8, JE, JE *
   assert(!/undefined|NaN/.test(nestkarte(x) + nestszene(x)), `${da} ${n}`); assert.equal(x.bereit, da < TIERE.length && (!da || n >= JE * da), `${da} ${n}`);
 }
 assert.equal(new Set(TIERE.map((t) => t.id)).size, TIERE.length);
+// Kleiderschrank: Jedes Tier aus den Eiern kann alles anziehen, auch wenn es im Zimmer herumläuft
+for (const t of TIERE) for (const x of SACHEN) { const b = tierbild(t, [x.id]); assert(b.includes('class="kleidung"') && !/undefined|NaN/.test(b), `${t.id} ${x.id}`); }
+for (const w of PUPPEN) assert(PUPPENPLATZ[w]?.kopf && PUPPENPLATZ[w].hals && PUPPENPLATZ[w].augen, w);
+assert(!tierbild(TIERE[0]).includes("kleidung") && TIERE.map(tierbild).every((b) => !b.includes("kleidung")));
+assert(tierbild(TIERE.find((t) => t.id === "blinzel"), ["krone"]).length < tierbild(TIERE.find((t) => t.id === "blinzel"), ["schal", "krone"]).length);
 assert.equal(nest([], ["teddy"]).ei.id, "pandoria");
 for (const t of TIERE.filter((t) => t.foto)) assert(existsSync(new URL(`bilder/${t.id}.webp`, import.meta.url)), t.id);
 for (const t of TIERE) { assert(!/undefined|NaN/.test(tierbild(t) + eibild(0, t) + eibild(1, t) + eibild(2, t)), t.id); assert(t.ruft.length > 2 && t.was, t.id); }

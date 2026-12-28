@@ -121,7 +121,7 @@ const champs = (k, art) => (k.champs || []).map((c) => `<img class="k-champ ${c.
 const film = (k, gross) => (k.film ? `<mythos-film film="${k.film}"${gross ? " gross" : ` style="--oben:${(-(k.oben || 0) * 144.87).toFixed(2)}%"`}></mythos-film>` : "");
 function bild(k, klein) {
   if (k.bild) { const f = `<geheim-bild class="k-foto" n="${klein ? k.klein : k.bild}"></geheim-bild>`; return `${k.champs || (k.film && !klein) ? `<span class="k-rahmen${klein ? " klein" : ""}"><span class="k-lage">${f}${k.film ? film(k) : champs(k, klein ? "m" : "k")}</span></span>` : f}${klein ? "" : '<i class="k-lupe"></i>'}`; }
-  if (k.figur === "alle") return `<span class="k-alle">${BANDE.map((f) => figur(f, [])).join("")}${TIERE.slice(0, 4).map(tierbild).join("")}</span>`;
+  if (k.figur === "alle") return `<span class="k-alle">${BANDE.map((f) => figur(f, [])).join("")}${TIERE.slice(0, 4).map((t) => tierbild(t)).join("")}</span>`;
   return `<span class="k-figur ${k.figur}">${BANDE.includes(k.figur) ? figur(k.figur, k.an) : tierbild(TIERE.find((t) => t.id === k.figur))}</span>${k.ding ? `<span class="k-ding">${requisit(k.ding)}</span>` : ""}`;
 }
 const nummer = (k) => String(K.karten.indexOf(k) + 1).padStart(2, "0"), punkte = (n) => `<i class="k-punkte" aria-hidden="true">${"<b></b>".repeat(n)}</i>`;

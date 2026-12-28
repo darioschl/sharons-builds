@@ -41,7 +41,7 @@ export function sticker(s) {
   return `<svg class="sticker${s.da ? "" : " zu"}${s.gold ? " goldig" : ""}" data-c="${s.farbe}" viewBox="-4 -4 108 108" aria-hidden="true"><path class="rand" d="${ZACKEN}"/><path class="grund" d="${ZACKEN}"/>${innen}${schild ? `<g class="schild"><rect x="${50 - b / 2}" y="70" width="${b}" height="22" rx="11"/><text x="50" y="87">${esc(schild)}</text></g>` : ""}</svg>`;
 }
 // Freie Zeichnung im Stil der Figuren: braune Tinte und ringsum ein weißer Stickerrand
-export const gemalt = (feld, innen, klasse = "") => `<svg class="gemalt ${klasse}" viewBox="${feld}" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><g class="rand">${innen}</g><g class="tinte">${innen}</g></svg>`;
+export const gemalt = (feld, innen, klasse = "", dazu = "") => `<svg class="gemalt ${klasse}" viewBox="${feld}" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><g class="rand">${innen}</g><g class="tinte">${innen}</g>${dazu}</svg>`;
 export const zeichen = (n) => `<svg class="zeichen" viewBox="0 0 24 24" aria-hidden="true">${FORMEN[n]}</svg>`;
 
 // Ein Schulheft oder Album als Knopf: Umschlag mit Rücken und aufgeklebtem Schild

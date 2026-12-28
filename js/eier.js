@@ -2,6 +2,7 @@
 // bei dem sie im Spiel mithilft, wärmt das Ei. Gezählt wird aus runden.json, gemerkt wird nur, wer schon da ist.
 import { ARTEN, artbild } from "./drache.js";
 import { esc } from "./ansicht.js";
+import { an, kleidung, TIERPLATZ, traegtArt } from "./figuren.js";
 import { probe, vorschau } from "./vorschau.js";
 import { gemalt } from "./zeichen.js";
 import { echte, tag } from "./ziele.js";
@@ -61,12 +62,12 @@ export const TIERE = [
       <g fill="${g}"><path d="M100 120C88 108 72 108 62 118C74 130 90 130 100 120ZM100 120C112 108 128 108 138 118C126 130 110 130 100 120Z"/><path fill="#94cf78" d="M100 116C90 126 92 140 100 148C108 140 110 126 100 116Z"/></g><path fill="none" stroke-width="2.400" d="M70 118C80 118 90 119 97 120M130 118C120 118 110 119 103 120M100 124V140"/>
       <g transform="translate(118 20) rotate(24)"><path fill="${g}" d="M0 4C-10 -6 -8 -20 4 -26C14 -16 14 -2 0 4Z"/><path fill="none" stroke-width="2.400" d="M1 0L4 -18"/></g>`; } },
   { id: "blinzel", name: "Blinzel", was: "die Eule aus der Mitte", ei: ["#dedafb", "#574ba6"], ruft: ["Huhu! Fehlt auf der Karte jemand?", "Ich zaubere nur im Notfall. Also dauernd.", "Erst schauen, dann laufen.", "Nachts sehe ich am besten. Nur eine Runde noch!"],
-    bild: () => { const f = "#8d86cf", h = "#e9e5ff", d = "#574ba6"; const feder = [[82, 124], [100, 124], [118, 124], [73, 142], [91, 142], [109, 142], [127, 142], [82, 160], [100, 160], [118, 160]].map(([x, y]) => `M${x - 8} ${y}C${x - 7} ${y + 10} ${x + 7} ${y + 10} ${x + 8} ${y}`).join(""); return `<path fill="#f5a94a" d="M76 180C68 184 66 194 72 194C76 194 78 191 80 188C82 194 88 194 90 188C93 193 98 193 97 187L94 178ZM124 180C132 184 134 194 128 194C124 194 122 191 120 188C118 194 112 194 110 188C107 193 102 193 103 187L106 178Z"/>
+    bild: (ohneHut) => { const f = "#8d86cf", h = "#e9e5ff", d = "#574ba6"; const feder = [[82, 124], [100, 124], [118, 124], [73, 142], [91, 142], [109, 142], [127, 142], [82, 160], [100, 160], [118, 160]].map(([x, y]) => `M${x - 8} ${y}C${x - 7} ${y + 10} ${x + 7} ${y + 10} ${x + 8} ${y}`).join(""); return `<path fill="#f5a94a" d="M76 180C68 184 66 194 72 194C76 194 78 191 80 188C82 194 88 194 90 188C93 193 98 193 97 187L94 178ZM124 180C132 184 134 194 128 194C124 194 122 191 120 188C118 194 112 194 110 188C107 193 102 193 103 187L106 178Z"/>
       <path fill="${f}" d="M100 42C146 42 160 82 156 126C153 164 134 184 100 184C66 184 47 164 44 126C40 82 54 42 100 42Z"/><path fill="${h}" d="M100 108C128 108 140 124 138 144C135 168 120 178 100 178C80 178 65 168 62 144C60 124 72 108 100 108Z"/><path fill="none" stroke-width="2.600" d="${feder}"/>
       <path fill="${d}" d="M48 98C30 112 22 138 32 160C50 156 62 138 62 114ZM152 98C170 112 178 138 168 160C150 156 138 138 138 114Z"/><path fill="none" stroke-width="2.600" d="M40 126C44 130 50 131 56 129M35 142C40 145 46 145 51 143M160 126C156 130 150 131 144 129M165 142C160 145 154 145 149 143"/>
       <path fill="${f}" d="M50 72C42 58 44 44 50 36C60 42 70 50 76 58ZM150 72C158 58 156 44 150 36C140 42 130 50 124 58Z"/>
-      <circle cx="75" cy="86" r="26" fill="${h}"/><circle cx="125" cy="86" r="26" fill="${h}"/>${auge(78, 86, 14)}${auge(122, 86, 14)}<path fill="#f5a94a" d="M91 98C95 94 105 94 109 98C108 106 103 112 100 114C97 112 92 106 91 98Z"/>${backen([56, 111], [144, 111])}
-      <path fill="${d}" d="M66 48C84 40 90 18 104 -2C116 0 126 4 132 12C124 12 120 16 122 24C126 34 130 42 138 50C116 58 88 58 66 48Z"/><path fill="${d}" d="M52 52C70 42 82 44 102 45C122 44 134 44 150 54C124 66 76 66 52 52Z"/><path fill="#ffd257" stroke-width="2.600" d="M104 19L107.200 26L114.500 26.600L109 31.500L110.800 39L104 35L97.200 39L99 31.500L93.500 26.600L100.800 26Z"/>`; } },
+      <circle cx="75" cy="86" r="26" fill="${h}"/><circle cx="125" cy="86" r="26" fill="${h}"/>${auge(78, 86, 14)}${auge(122, 86, 14)}<path fill="#f5a94a" d="M91 98C95 94 105 94 109 98C108 106 103 112 100 114C97 112 92 106 91 98Z"/>${backen([56, 111], [144, 111])}${ohneHut ? "" : `
+      <path fill="${d}" d="M66 48C84 40 90 18 104 -2C116 0 126 4 132 12C124 12 120 16 122 24C126 34 130 42 138 50C116 58 88 58 66 48Z"/><path fill="${d}" d="M52 52C70 42 82 44 102 45C122 44 134 44 150 54C124 66 76 66 52 52Z"/><path fill="#ffd257" stroke-width="2.600" d="M104 19L107.200 26L114.500 26.600L109 31.500L110.800 39L104 35L97.200 39L99 31.500L93.500 26.600L100.800 26Z"/>`}`; } },
   { id: "kritzi", name: "Kritzi", was: "das Eichhörnchen von der Bot Lane", ei: ["#fce3d3", "#b2603a"], ruft: ["Immer schön auf den letzten Schlag warten!", "Meine Nüsse treffen kritisch.", "Ich bleibe ganz hinten. Passt du auf mich auf?", "Gold sammeln ist wie Nüsse sammeln."],
     bild: () => { const f = "#bd6b42", h = "#ffe6cc", d = "#8f4a2b"; return `<path fill="${d}" d="M132 178C160 184 190 164 192 128C194 92 170 74 178 48C180 40 176 34 168 34C146 36 134 60 138 86C142 108 136 124 122 136Z"/><path fill="none" stroke-width="2.800" d="M160 50C150 66 154 84 164 100C174 118 170 142 152 156"/>
       <path fill="${f}" d="M96 98C128 98 140 126 139 154C137 180 121 188 96 188C71 188 55 180 53 154C52 126 64 98 96 98Z"/><path fill="${h}" d="M96 118C112 118 119 136 117 156C115 172 107 180 96 180C85 180 77 172 75 156C73 136 80 118 96 118Z"/>
@@ -88,7 +89,8 @@ export const TIERE = [
 ];
 // foto: nach einem Foto vom echten Kuscheltier gezeichnet, so wie Berni, Twi und Polina. Breite und Höhe von bilder/<id>.webp.
 // Der Kopf ragt etwas über das Feld, sonst wäre sie neben den anderen zu klein.
-export const tierbild = (t) => (t.foto ? `<svg class="gemalt tier ${t.id}" viewBox="${t.foto[0] / 2 - 345} 70 690 690" aria-hidden="true"><image href="bilder/${t.id}.webp" width="${t.foto[0]}" height="${t.foto[1]}"/></svg>` : gemalt("-4 -4 210 202", t.bild(), `tier ${t.id}`));
+// sachen: was es anhat, zum Beispiel an(t.id). Blinzel nimmt seinen Zauberhut ab, wenn er etwas anderes aufsetzt.
+export const tierbild = (t, sachen) => { const k = kleidung(TIERPLATZ[t.id], sachen); return t.foto ? `<svg class="gemalt tier ${t.id}" viewBox="${t.foto[0] / 2 - 345} 70 690 690" aria-hidden="true"><image href="bilder/${t.id}.webp" width="${t.foto[0]}" height="${t.foto[1]}"/>${k}</svg>` : gemalt("-4 -4 210 202", t.bild(traegtArt(sachen, "kopf")), `tier ${t.id}`, k); };
 
 // Das Ei wackelt, bekommt einen Riss, und dann schauen zwei Augen heraus
 export function eibild(stufe, t) {
@@ -128,7 +130,7 @@ export function nestNeu(n, zuletzt = 0) {
 }
 const drachen = (n) => `${n} ${n === 1 ? "Drache" : "Drachen"}`;
 // In der Szene sitzen die Neuesten, höchstens vier mit dem Ei
-export const nestszene = (n) => { const l = [...n.tiere.slice(n.ei ? -3 : -4).map((t) => `<button type="button" class="haustier" data-haustier="${t.id}" aria-label="${t.name} streicheln">${tierbild(t)}</button>`), n.ei ? `<button type="button" class="haustier s${n.stufe}${n.bereit ? " bereit" : ""}" data-haustier="ei" aria-label="Das Ei streicheln">${eibild(Math.min(2, n.stufe), n.ei)}</button>` : ""].filter(Boolean); return `<div class="haustiere" style="--n:${l.length}">${l.join("")}</div>`; };
+export const nestszene = (n) => { const l = [...n.tiere.slice(n.ei ? -3 : -4).map((t) => `<button type="button" class="haustier" data-haustier="${t.id}" aria-label="${t.name} streicheln">${tierbild(t, an(t.id))}</button>`), n.ei ? `<button type="button" class="haustier s${n.stufe}${n.bereit ? " bereit" : ""}" data-haustier="ei" aria-label="Das Ei streicheln">${eibild(Math.min(2, n.stufe), n.ei)}</button>` : ""].filter(Boolean); return `<div class="haustiere" style="--n:${l.length}">${l.join("")}</div>`; };
 export function nestkarte(n, knopf = true) {
   const titel = !n.ei ? "Alle sind geschlüpft" : n.tiere.length ? `Ei Nummer ${n.tiere.length + 1}` : "Twis Ei";
   return `<section class="drachenkarte"><h3>${titel}</h3>${knopf ? '<button type="button" class="pille" data-seite="nest">Twis Nest</button>' : ""}
@@ -142,7 +144,7 @@ export function nestbuch(runden) {
   return { titel: "Twis Nest", farbe: "eis", male: () => {
     const n = nest(runden);
     return `${n.ei ? `<div class="drachenkopf">${eibild(Math.min(2, n.stufe), n.ei)}</div>${nestkarte(n, false)}` : ""}<p>Jeder Drache, bei dem du im Spiel mithilfst, wärmt das Ei. Nach ${JE} Drachen schlüpft jemand. Die Flecken verraten schon ein bisschen, wer.</p>
-      <h3>${n.ei ? "Schon geschlüpft" : "Alle sind da"}</h3><ul class="tiere">${[...n.tiere, ...TIERE.filter((t) => !n.tiere.includes(t))].map((t, i) => (i < n.tiere.length ? `<li>${tierbild(t)}<b>${esc(t.name)}</b></li>` : `<li class="fehlt">${eibild(0, t)}<b>Wer ist das?</b></li>`)).join("")}</ul>
+      <h3>${n.ei ? "Schon geschlüpft" : "Alle sind da"}</h3><ul class="tiere">${[...n.tiere, ...TIERE.filter((t) => !n.tiere.includes(t))].map((t, i) => (i < n.tiere.length ? `<li>${tierbild(t, an(t.id))}<b>${esc(t.name)}</b></li>` : `<li class="fehlt">${eibild(0, t)}<b>Wer ist das?</b></li>`)).join("")}</ul>
       <h3>Diese Drachen gibt es</h3><ul class="arten">${Object.entries(ARTEN).map(([id, x]) => { const k = n.arten[id] || 0; return `<li class="${k ? "" : "fehlt"}">${artbild(id)}<div><b>${x.name}</b><span>${k ? x.bringt : "Noch nicht dabei gewesen"}</span></div>${k ? `<em>${k}-mal</em>` : ""}</li>`; }).join("")}</ul>
       ${zwei.length >= 10 ? `<p>In Runden mit mindestens zwei Drachen hast du diese Saison ${zwei.filter((r) => r.sieg).length} von ${zwei.length} gewonnen. Mitlaufen lohnt sich!</p>` : ""}
       <p class="klein">Seit Heiligabend: ${drachen(n.zahl)}. Niemand hier wird je hungrig oder traurig, auch wenn du mal nicht spielst.</p>`;

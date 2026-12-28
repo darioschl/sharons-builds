@@ -106,7 +106,7 @@
 #seiteInhalt .drachenkarte{margin:14px 0 20px}
 .drachenkopf{display:grid;place-items:center;padding:18px 0 14px;border-radius:26px;background:color-mix(in oklab,var(--c) 40%,var(--blase))}
 .drachenkopf svg{width:200px;height:auto}.drachenkopf .nest{width:160px}
-.tiere{list-style:none;margin:10px 0 20px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tiere{list-style:none;margin:26px 0 20px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 12px}
 .tiere li{display:grid;justify-items:center;align-content:end;gap:6px;text-align:center;line-height:1.15}
 .tiere svg{width:100%;max-width:130px;height:auto}.tiere .fehlt svg{width:78%}.tiere .fehlt b{font-weight:600;font-size:15px;color:var(--leise)}
 .geburt svg{width:230px}
@@ -308,6 +308,12 @@ mark{background:var(--k);color:var(--t)}
 .album mark,.sachen mark{position:absolute;top:0;right:4px;z-index:1;padding:3px 9px;border-radius:99px;font-size:13px;font-weight:800;rotate:8deg}
 .probe{position:sticky;top:75px;z-index:3;display:grid;gap:12px;margin:-18px -20px 0;padding:18px 20px 12px;background:var(--blase)}
 .spiegel{display:grid;place-items:end center;height:clamp(200px,31svh,290px);border-radius:28px;background:color-mix(in oklab,var(--c) 36%,var(--blase));overflow:hidden}
+.werziehtan{display:flex;gap:4px;margin:0 -20px;padding:4px 18px 2px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.werziehtan::-webkit-scrollbar{display:none}
+.werziehtan button{flex:0 0 76px;display:grid;justify-items:center;align-content:start;gap:6px;padding:5px 0 3px;font-size:14px;font-weight:700;line-height:1.1;text-align:center;color:var(--leise)}
+.werziehtan i{display:grid;place-items:end center;width:56px;height:56px;border-radius:50%;overflow:hidden;background:color-mix(in oklab,var(--c) 40%,var(--blase));transition:box-shadow .18s}
+.werziehtan i>.puppe{width:100%;height:100%;background:none}.werziehtan i>.gemalt{width:78px;height:78px;margin-bottom:-24px}
+.werziehtan [aria-pressed=true]{color:var(--tinte)}.werziehtan [aria-pressed=true] i{background:#ffd257;box-shadow:0 0 0 3px var(--blase),0 0 0 6px #ff5d8f}
+.spiegel>.gemalt{width:auto;height:calc(clamp(200px,31svh,290px)*.72);margin-bottom:12px}
 .spiegel .figur{height:calc(clamp(200px,31svh,290px)*.68)}
 .spiegel .figur.berni{height:calc(clamp(200px,31svh,290px)*.74)}
 .spiegel .figur.twi,.spiegel .figur.polina{margin-bottom:16px}
