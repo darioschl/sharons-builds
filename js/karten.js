@@ -2,7 +2,7 @@
 // mit drei Karten. Doppelte Karten steigen ein Level auf und bringen Kekse. Alles über die Karten liegt verschlüsselt in
 // bilder/karten, siehe schloss.js. Solange in karten.json „an“ auf false steht, sieht Sharon davon nichts.
 import { esc } from "./ansicht.js";
-import { inhaltVon, neu, oeffne } from "./blatt.js";
+import { inhaltVon, neu, oeffne, stelle } from "./blatt.js";
 import { TIERE, tierbild } from "./eier.js";
 import { hatCode } from "./dienst.js";
 import { figur } from "./figuren.js";
@@ -212,7 +212,14 @@ export function albumSeite(runden, ctx) {
       ${extra && teil === "sonder" ? chancen.map((x, i) => [x, K.karten.filter((k) => k.sonder && k.stufe === i)]).filter(([, l]) => l.length).reverse().map(([x, l]) => `<section class="k-reihe"><h3>${x.name}</h3><p>${l.filter((k) => S.hab[k.id]).length} von ${l.length}</p><div>${l.map(mini).join("")}</div></section>`).join("") : ""}${Object.entries(K.figuren).filter(([id]) => !extra || (id !== "sonder" && teil !== "sonder")).map(([id, f]) => `<section class="k-reihe"><h3>${esc(f.name)}</h3><p>${esc(f.art)}</p><div>${K.karten.filter((k) => k.figur === id).map(mini).join("")}</div></section>`).join("")}
       ${extra && teil === "sonder" ? "" : `<section class="k-reihe geheim"><h3>Geheime Karte</h3><p>Die gibt es nur, wenn alle anderen im Album sind.</p><div>${K.karten.filter((k) => k.stufe === 4).map(mini).join("")}</div></section>`}
       <h3>So geht's</h3><ul class="k-regeln"><li>Jeder Kill und jeder Assist ist ein Punkt. Alle ${K.pack.von} bis ${K.pack.bis} Punkte gibt es ein Booster-Pack, der Abstand ist jedes Mal anders.</li><li>Neue Runden zählen, sobald die App sie geholt hat. Das dauert meistens etwa eine Stunde.</li><li>Eine doppelte Karte steigt ein Level auf, bis Level ${HOECHSTES}. Dazu gibt es Kekse.</li><li>Mit Keksen holst du dir eine Karte, die dir fehlt, oder fütterst eine hoch.</li><li>So oft sind sie im Pack: ${chancen.map((x) => `${x.name} ${proz(x.chance)}`).join(", ")}. Ob es eine normale Karte oder eine Sonderedition ist, entscheidet der Zufall. Eine Karte je Pack ist mindestens selten, spätestens im ${K.pack.sicher}. Pack ist eine legendäre dabei.</li></ul>`,
-    klick: (b) => { if (b?.dataset.teil) { teil = b.dataset.teil; neu(); } else if (b?.dataset.karte) oeffne(kartenSeite(finde(b.dataset.karte), runden, ctx)); else if (b?.dataset.seite === "pack" && !schautNur()) oeffne(packSeite(runden, ctx)); } };
+    klick: (b) => { if (b?.dataset.teil) { teil = b.dataset.teil; neu(); } else if (b?.dataset.karte) { imAlbum = stelle(); oeffne(kartenSeite(finde(b.dataset.karte), runden, ctx)); } else if (b?.dataset.seite === "pack" && !schautNur()) oeffne(packSeite(runden, ctx)); } };
+}
+// Zurück ins Album genau dorthin, wo die Karte lag. Aus dem Pack heraus springt es zu ihrem Platz.
+let imAlbum = null;
+function zumAlbum(k, runden, ctx) {
+  oeffne(albumSeite(runden, ctx), imAlbum || 0);
+  const m = inhaltVon().querySelector(`[data-karte="${CSS.escape(k.id)}"]`);
+  m?.focus({ preventScroll: true }); m?.scrollIntoView({ block: imAlbum === null ? "center" : "nearest" }); imAlbum = null;
 }
 function kartenSeite(k, runden, ctx) {
   const st = K.stufen[k.stufe], f = K.figuren[k.figur];
@@ -227,7 +234,7 @@ function kartenSeite(k, runden, ctx) {
   return { titel: level(k) ? (k.titel) : "Fehlt noch", farbe: "lila", zu: ctx.fertig, male, klick: (b) => {
     if (b?.dataset.stern) { S.stern[k.id] = b.dataset.stern; merke(); return neu(); }
     if (b?.dataset.k === "gross") return grossesBild(k);
-    if (b?.dataset.k === "album") return oeffne(albumSeite(runden, ctx));
+    if (b?.dataset.k === "album") return zumAlbum(k, runden, ctx);
     if (b?.dataset.k === "keks" && S.kekse >= st.preis && level(k) < HOECHSTES) {
       S.kekse -= st.preis; const war = S.kekse; nimm(S, k, K.stufen); S.kekse = war; bonus(); merke(); oeffne(kartenSeite(k, runden, ctx));
       if (!ctx.ruhig.matches) { const el = inhaltVon().querySelector(".k-einzeln"); el.animate([{ transform: "scale(.8) rotate(-4deg)" }, { transform: "scale(1.06) rotate(2deg)" }, { transform: "none" }], { duration: 480 }); funkel(el, 14); }

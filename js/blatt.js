@@ -2,13 +2,13 @@
 const d = document.getElementById("seite"), titel = document.getElementById("seiteTitel"), inhalt = document.getElementById("seiteInhalt");
 let offen = null;
 // seite: { titel, farbe, male() → HTML, klick(ziel, ereignis), eingabe(ereignis), sende(ereignis), zu() }
-export function oeffne(seite) {
+export function oeffne(seite, y = 0) {
   offen = seite;
   d.dataset.c = seite.farbe || "";
   titel.textContent = seite.titel;
   inhalt.innerHTML = seite.male();
   if (!d.open) d.showModal();
-  d.scrollTop = 0;
+  d.scrollTop = y;
   seite.da?.(inhalt);
 }
 export function neu(nurInhalt = true) {
@@ -18,7 +18,7 @@ export function neu(nurInhalt = true) {
   if (wo) inhalt.querySelector(wo)?.focus({ preventScroll: true });
   if (nurInhalt) d.scrollTop = y; else d.scrollTop = 0;
 }
-export const inhaltVon = () => inhalt;
+export const inhaltVon = () => inhalt, stelle = () => d.scrollTop;
 export const schliesse = () => d.close();
 inhalt.addEventListener("click", (e) => offen?.klick?.(e.target.closest("button,summary"), e));
 inhalt.addEventListener("input", (e) => offen?.eingabe?.(e));
