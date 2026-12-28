@@ -19,6 +19,9 @@ let K = null, schild = null;
 // Drei Karten im Pack. Legt Dario auf seinem Handy den Schalter um, sind es fünf.
 const MEHR = 5, proPack = () => (vonDario().mehr || vorschau === "karten-mehr" ? MEHR : K?.pack.karten || 3);
 const ZAHL = ["", "Eine", "Zwei", "Drei", "Vier", "Fünf"];
+// Die letzte Stufe ist immer die geheime Karte, alle davor stecken in den Packs
+export const geheime = (d) => d.stufen.length - 1;
+const G = () => geheime(K);
 export function setzeKarten(x) { K = x; }
 // Holt die Karten, sobald das Gerät einmal freigeschaltet ist. Mit fragen kommt vorher die Frage nach dem Zugangscode.
 export async function holeKarten(x = schild, fragen = false) {
@@ -54,7 +57,7 @@ let S = structuredClone(LEER);
 try { const alt = !probe && JSON.parse(localStorage.getItem("sharon-karten")); if (alt && typeof alt === "object") S = { ...S, ...alt }; } catch {}
 const merke = () => sichere("sharon-karten", S);
 export const levelVon = (n) => Math.min(HOECHSTES, n || 0);
-const level = (k) => levelVon(S.hab[k.id]), sammelbar = () => K.karten.filter((k) => k.stufe < 4);
+const level = (k) => levelVon(S.hab[k.id]), sammelbar = () => K.karten.filter((k) => k.stufe < G());
 
 // Gibt der Karte ein Exemplar dazu und sagt, was sich dadurch geändert hat
 export function nimm(z, k, stufen) {
@@ -68,24 +71,24 @@ export function nimm(z, k, stufen) {
 // Ausgelost wird erst beim Aufreißen und sofort gespeichert, neu laden bringt also nichts
 const echterZufall = () => crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296;
 export function ziehe(z, daten, w = echterZufall, anzahl = daten.pack.karten) {
-  const l = daten.karten.filter((k) => k.stufe < 4), st = daten.stufen, zug = [];
+  const g = geheime(daten), l = daten.karten.filter((k) => k.stufe < g), st = daten.stufen, zug = [];
   for (let i = 0; i < anzahl; i++) {
     const letzte = i === anzahl - 1;
     let r = letzte ? st[0].chance + w() * (100 - st[0].chance) : w() * 100, stufe = 3;
-    for (let j = 0, a = 0; j < 4; j++) { a += st[j].chance; if (r < a) { stufe = j; break; } }
-    if (letzte && z.ohne >= daten.pack.sicher - 1 && !zug.some((k) => k.stufe === 3)) stufe = 3;
+    for (let j = 0, a = 0; j < g; j++) { a += st[j].chance; if (r < a) { stufe = j; break; } }
+    if (letzte && z.ohne >= daten.pack.sicher - 1 && !zug.some((k) => k.stufe >= 3)) stufe = Math.max(3, stufe);
     const frei = l.filter((k) => k.stufe === stufe && !zug.includes(k));
     zug.push(frei[Math.floor(w() * frei.length)]);
   }
-  z.auf++; z.ohne = zug.some((k) => k.stufe === 3) ? 0 : z.ohne + 1;
+  z.auf++; z.ohne = zug.some((k) => k.stufe >= 3) ? 0 : z.ohne + 1;
   return zug.sort((a, b) => a.stufe - b.stufe).map((k) => nimm(z, k, st));
 }
 // Das Familienfoto gibt es nur, wenn alle anderen da sind
-const bonus = () => { const b = K.karten.find((k) => k.stufe === 4); if (S.hab[b.id] || !sammelbar().every((k) => S.hab[k.id])) return null; return nimm(S, b, K.stufen); };
+const bonus = () => { const b = K.karten.find((k) => k.stufe === G()); if (S.hab[b.id] || !sammelbar().every((k) => S.hab[k.id])) return null; return nimm(S, b, K.stufen); };
 
 export function kartenstand(runden) {
   if (!K || !(K.an || zeig)) return null;
-  if (ALLE && !S.kekse) { S.kekse = 40; for (const [i, k] of K.karten.entries()) S.hab[k.id] = k.stufe < 4 ? 1 + (i % 3) : 1; }
+  if (ALLE && !S.kekse) { S.kekse = 40; for (const [i, k] of K.karten.entries()) S.hab[k.id] = k.stufe < G() ? 1 + (i % 3) : 1; }
   const ab = Date.parse(K.ab) || 0, punkte = zeig ? (vorschau === "karten-viele" ? grenze(60) + 12 : 0) : echte(runden).filter((r) => r.zeit >= ab).reduce((s, r) => s + (r.k || 0) + (r.a || 0), 0);
   let n = S.auf; while (grenze(n) <= punkte) n++;
   const letzte = grenze(Math.max(0, n - 1)), l = echte(runden).slice(0, 20), schnitt = l.reduce((s, r) => s + (r.k || 0) + (r.a || 0), 0) / (l.length || 1);
@@ -98,8 +101,10 @@ export const darstellerBild = (wer) => (K?.extra?.[wer] ? `<geheim-bild sofort n
 // ---------- Eine Karte ----------
 const sterne = (n, plus) => `<span class="k-sterne" role="img" aria-label="${n} von 5" style="--w:${n}">${plus ? "<i></i>" : ""}</span>`;
 const BANDE = ["twi", "berni", "polina"];
+// Karten aus der Kluft: Die Champions sind Riots Originalbilder. Sie liegen erst hier über dem gemalten Bild, Platz und Größe stehen in der Karte.
+const champs = (k, art) => (k.champs || []).map((c) => `<img class="k-champ ${c.f}" src="bilder/champs/${c.b}.webp" alt="" style="left:${c[art][0]}%;top:${c[art][1]}%;width:${c[art][2]}%${c.r ? `;rotate:${c.r}deg` : ""}">`).join("");
 function bild(k, klein) {
-  if (k.bild) return `<geheim-bild class="k-foto" n="${klein ? k.klein : k.bild}"></geheim-bild>${klein ? "" : '<i class="k-lupe"></i>'}`;
+  if (k.bild) { const f = `<geheim-bild class="k-foto" n="${klein ? k.klein : k.bild}"></geheim-bild>`; return `${k.champs ? `<span class="k-rahmen${klein ? " klein" : ""}"><span class="k-lage">${f}${champs(k, klein ? "m" : "k")}</span></span>` : f}${klein ? "" : '<i class="k-lupe"></i>'}`; }
   if (k.figur === "alle") return `<span class="k-alle">${BANDE.map((f) => figur(f, [])).join("")}${TIERE.slice(0, 4).map(tierbild).join("")}</span>`;
   return `<span class="k-figur ${k.figur}">${BANDE.includes(k.figur) ? figur(k.figur, k.an) : tierbild(TIERE.find((t) => t.id === k.figur))}</span>${k.ding ? `<span class="k-ding">${requisit(k.ding)}</span>` : ""}`;
 }
@@ -107,14 +112,14 @@ const nummer = (k) => String(K.karten.indexOf(k) + 1).padStart(2, "0"), punkte =
 export function karte(k, l = Math.max(1, level(k))) {
   const f = K.figuren[k.figur], st = K.stufen[k.stufe], en = k.englisch || f?.englisch ? ' lang="en"' : "", w = { ...k.werte }, plus = S.stern[k.id];
   if (plus && l >= HOECHSTES) w[plus] = Math.min(5, w[plus] + 1);
-  return `<article class="karte s-${st.id} l${l}${k.sonder ? " sonder" : ""}"><div class="k-innen"><h3${en}${k.titel.length > 20 ? ' class="lang"' : ""}>${esc(k.titel)}</h3><div class="k-bild">${bild(k)}<i class="k-glanz"></i>${k.sonder ? '<b class="k-sonder">Sonderedition</b>' : ""}</div>
+  return `<article class="karte s-${st.id} l${l}${k.sonder ? " sonder" : ""}"><div class="k-innen"><h3${en}${k.titel.length > 20 ? ' class="lang"' : ""}>${esc(k.titel)}</h3><div class="k-bild">${bild(k)}<i class="k-glanz"></i>${k.sonder ? `<b class="k-sonder">${k.kluft ? "Aus der Kluft" : "Sonderedition"}</b>` : ""}</div>
     <p class="k-stufe"><b>${st.name}</b>${punkte(k.stufe + 1)}</p>
     <dl>${Object.entries(K.werte).map(([id, name]) => `<div><dt>${name}</dt><dd>${sterne(w[id], plus === id && l >= HOECHSTES)}</dd></div>`).join("")}</dl>
     <p class="k-text"${en}><b>${esc(k.faehigkeit)}${/[.!?]$/.test(k.faehigkeit) ? "" : "."}</b> ${esc(k.text)}</p>
-    <p class="k-fuss"><span>${nummer(k)} von ${K.karten.length}</span>${k.stufe < 4 ? `<span>Level ${l}</span>` : ""}</p></div></article>`;
+    <p class="k-fuss"><span>${nummer(k)} von ${K.karten.length}</span>${k.stufe < G() ? `<span>Level ${l}</span>` : ""}</p></div></article>`;
 }
 const ruecken = (st) => `<div class="karte ruecken s-${st.id}"><div class="k-innen">${zeichen("herz")}<b>Kuschelkarten</b></div></div>`;
-const mini = (k) => { const l = level(k), st = K.stufen[k.stufe]; return `<button type="button" class="mini s-${st.id} l${l}${k.sonder ? " sonder" : ""}${l ? "" : " fehlt"}" data-karte="${k.id}" aria-label="${l ? `${esc(k.titel)}, ${st.name}, Level ${l}` : `Fehlt noch: ${k.sonder ? "Sonderedition, " : ""}${st.name}`}"><span class="k-bild">${l ? bild(k, true) : "<b>?</b>"}</span>${l && k.stufe < 4 ? punkte(l) : ""}${S.neu.includes(k.id) ? "<mark>Neu</mark>" : ""}</button>`; };
+const mini = (k) => { const l = level(k), st = K.stufen[k.stufe]; return `<button type="button" class="mini s-${st.id} l${l}${k.sonder ? " sonder" : ""}${l ? "" : " fehlt"}" data-karte="${k.id}" aria-label="${l ? `${esc(k.titel)}, ${st.name}, Level ${l}` : `Fehlt noch: ${k.sonder ? "Sonderedition, " : ""}${st.name}`}"><span class="k-bild">${l ? bild(k, true) : "<b>?</b>"}</span>${l && k.stufe < G() ? punkte(l) : ""}${S.neu.includes(k.id) ? "<mark>Neu</mark>" : ""}</button>`; };
 
 // ---------- Das Pack ----------
 export const packbild = () => `<span class="pack" aria-hidden="true"><i class="p-oben"></i><span class="p-vorn"><b>Kuschelkarten</b><span class="p-figuren">${BANDE.map((f) => figur(f, [])).join("")}</span><small>${proPack()} Karten</small></span></span>`;
@@ -128,7 +133,7 @@ export const packknopf = (s, art = 'button type="button"') => (!s ? schlossknopf
 // Das ganze Bild ohne Kartenrahmen
 function grossesBild(k) {
   const d = document.createElement("dialog"); d.className = "k-gross"; d.setAttribute("aria-label", k.titel);
-  d.innerHTML = `<button type="button" aria-label="Schließen"><geheim-bild sofort n="${k.gross}" alt="${esc(k.titel)}"></geheim-bild><b>${esc(k.titel)}</b></button>`;
+  d.innerHTML = `<button type="button" aria-label="Schließen"><span class="k-ganz"><geheim-bild sofort n="${k.gross}" alt="${esc(k.titel)}"></geheim-bild>${champs(k, "g")}</span><b>${esc(k.titel)}</b></button>`;
   d.onclick = () => d.close(); d.onclose = () => d.remove(); document.body.append(d); d.showModal();
 }
 const WERTFRAGE = (k) => `<div class="k-wahl"><p><b>Level ${HOECHSTES}!</b> Such dir einen Extra-Stern aus:</p><div>${Object.entries(K.werte).filter(([id]) => k.werte[id] < 5).map(([id, n]) => `<button type="button" class="pille" data-stern="${id}">${n}</button>`).join("")}</div></div>`;
@@ -138,7 +143,7 @@ const finde = (id) => K.karten.find((k) => k.id === id);
 export function packSeite(runden, { ruhig, fertig }) {
   let zug = null, i = 0, offen = false, dreht = false;
   const pack = () => kartenstand(runden).packs;
-  const satz = (z, k) => (z.neu ? "<b>Neu!</b> Die kommt direkt ins Album." : z.auf ? `<b>Doppelt, also Level ${z.level}!</b> ${z.level === 2 ? "Sie glitzert jetzt." : "Sie hat jetzt einen goldenen Rand."}` : "<b>Doppelt!</b> Mehr Level geht nicht, aber Kekse gehen immer.") + (z.kekse ? ` Dazu gibt es ${z.kekse} ${z.kekse === 1 ? "Keks" : "Kekse"}.` : "") + (k.stufe === 4 ? " Du hast alle zusammen!" : "");
+  const satz = (z, k) => (z.neu ? "<b>Neu!</b> Die kommt direkt ins Album." : z.auf ? `<b>Doppelt, also Level ${z.level}!</b> ${z.level === 2 ? "Sie glitzert jetzt." : "Sie hat jetzt einen goldenen Rand."}` : "<b>Doppelt!</b> Mehr Level geht nicht, aber Kekse gehen immer.") + (z.kekse ? ` Dazu gibt es ${z.kekse} ${z.kekse === 1 ? "Keks" : "Kekse"}.` : "") + (k.stufe === G() ? " Du hast alle zusammen!" : "");
   const male = () => {
     if (!zug) return `<button type="button" class="p-gross" data-p="auf" aria-label="Pack aufreißen">${packbild()}</button><p class="mitte"><b>Tipp auf das Pack!</b> ${ZAHL[proPack()]} Karten sind drin, eine davon ist mindestens selten.</p>`;
     if (i >= zug.length) { const n = pack(); return `<div class="k-fertig">${zug.map((z) => mini(finde(z.id))).join("")}</div><p class="mitte">${zug.some((z) => z.neu) ? `Du hast jetzt <b>${kartenstand(runden).da} von ${K.karten.length}</b> Karten.` : `Alles doppelt? Dafür hast du jetzt <b>${S.kekse} Kekse</b>.`}</p>${n ? `<button type="button" class="haupt" data-p="noch">${n === 1 ? "Noch ein Pack" : `Noch ${n} Packs`}</button>` : `<p class="mitte k-danach"><b>${nochPunkte(kartenstand(runden))}</b> bis zum nächsten Pack.${weg(kartenstand(runden))}</p>`}<button type="button" class="${n ? "leise" : "haupt"}" data-p="album">Zum Album</button>`; }
@@ -171,13 +176,13 @@ export function packSeite(runden, { ruhig, fertig }) {
 // Je seltener, desto größer der Auftritt: gewöhnlich klappt um, selten glitzert, episch zittert erst, bei legendär geht das Licht aus.
 const brumm = (l) => { try { navigator.vibrate?.(l); } catch {} };
 async function spannung(z, stufe) {
-  const d = z.querySelector(".k-dreh"), n = stufe === 3 ? 16 : 8;
-  z.classList.add("spannung"); if (stufe === 3) z.closest("dialog")?.classList.add("dunkel");
-  brumm(stufe === 3 ? [20, 60, 20, 50, 30, 40, 40, 30, 90] : [20, 50, 40]);
-  await d.animate(Array.from({ length: n + 1 }, (_, i) => { const w = (i / n) * (stufe === 3 ? 7 : 4) * (i % 2 ? 1 : -1); return { transform: `translateX(${(w * 0.9).toFixed(1)}px) rotate(${(w * 0.55).toFixed(2)}deg) scale(${(1 - (i / n) * 0.09).toFixed(3)})` }; }), { duration: stufe === 3 ? 1150 : 560, easing: "linear" }).finished.catch(() => {});
+  const d = z.querySelector(".k-dreh"), n = stufe > 2 ? 16 : 8;
+  z.classList.add("spannung"); if (stufe > 2) z.closest("dialog")?.classList.add("dunkel");
+  brumm(stufe > 2 ? [20, 60, 20, 50, 30, 40, 40, 30, 90] : [20, 50, 40]);
+  await d.animate(Array.from({ length: n + 1 }, (_, i) => { const w = (i / n) * (stufe > 2 ? 7 : 4) * (i % 2 ? 1 : -1); return { transform: `translateX(${(w * 0.9).toFixed(1)}px) rotate(${(w * 0.55).toFixed(2)}deg) scale(${(1 - (i / n) * 0.09).toFixed(3)})` }; }), { duration: stufe > 2 ? 1150 : 560, easing: "linear" }).finished.catch(() => {});
 }
 function enthuelle(z, stufe) {
-  const d = z.querySelector(".k-dreh"), runden = [0, 0, 1, 2][stufe], dauer = [520, 640, 900, 1300][stufe], blatt = z.closest("dialog");
+  const d = z.querySelector(".k-dreh"), runden = [0, 0, 1, 2, 3][stufe] ?? 2, dauer = [520, 640, 900, 1300, 1700][stufe] ?? 1300, blatt = z.closest("dialog");
   z.classList.add("dreht");
   d.animate([{ transform: `rotateY(${180 + runden * 360}deg) scale(${stufe > 1 ? 0.8 : 0.92})` }, { transform: `rotateY(0) scale(${1.03 + stufe * 0.02})`, offset: 0.8 }, { transform: "none" }], { duration: dauer, easing: "cubic-bezier(.22,.75,.3,1)" }).onfinish = () => { z.classList.remove("dreht"); blatt?.classList.remove("dunkel"); };
   if (!stufe) return;
@@ -185,10 +190,10 @@ function enthuelle(z, stufe) {
     if (!z.isConnected) return;
     const ring = document.createElement("i"); ring.className = "k-ring"; z.append(ring);
     ring.animate([{ transform: "translate(-50%,-50%) scale(.3)", opacity: 1 }, { transform: `translate(-50%,-50%) scale(${1.5 + stufe * 0.5})`, opacity: 0 }], { duration: 700 + stufe * 120, easing: "ease-out", fill: "both" }).onfinish = () => ring.remove();
-    funkel(z, [0, 10, 26, 54][stufe]);
-    if (stufe === 3) {
+    funkel(z, [0, 10, 26, 54, 90][stufe] ?? 54);
+    if (stufe > 2 && stufe < G()) {
       brumm(120);
-      const w = document.createElement("b"); w.className = "k-ruf"; w.textContent = "Legendär!"; z.append(w);
+      const w = document.createElement("b"); w.className = "k-ruf"; w.textContent = `${K.stufen[stufe].name}!`; z.append(w);
       w.animate([{ transform: "translate(-50%,0) rotate(-6deg) scale(2.4)", opacity: 0 }, { transform: "translate(-50%,0) rotate(-6deg) scale(.94)", opacity: 1, offset: 0.25 }, { transform: "translate(-50%,0) rotate(-6deg)", opacity: 1, offset: 0.8 }, { transform: "translate(-50%,-14px) rotate(-6deg)", opacity: 0 }], { duration: 1900, easing: "ease-out", fill: "both" }).onfinish = () => w.remove();
     }
   }, dauer * 0.62);
@@ -202,16 +207,18 @@ function funkel(el, n) {
 }
 
 // ---------- Album ----------
-let teil = "unsere"; // Reiter im Album: unsere oder sonder
+let teil = "unsere"; // Reiter im Album: unsere, sonder oder kluft
+const teilVon = (k) => (k.kluft ? "kluft" : k.sonder ? "sonder" : "unsere");
 export function albumSeite(runden, ctx) {
-  const s = kartenstand(runden), chancen = K.stufen.slice(0, 4), extra = K.karten.some((k) => k.sonder), proz = (n) => `${String(n).replace(".", ",")}\u00a0%`;
-  const da = (x) => { const l = K.karten.filter((k) => !!k.sonder === x); return `${l.filter((k) => S.hab[k.id]).length} von ${l.length} gesammelt`; };
+  const s = kartenstand(runden), chancen = K.stufen.slice(0, G()), extra = K.karten.some((k) => k.sonder), proz = (n) => `${String(n).replace(".", ",")}\u00a0%`;
+  const TEILE = [["unsere", "Unsere"], ["sonder", "Sonder"], ["kluft", "Kluft"]].filter(([id]) => K.karten.some((k) => teilVon(k) === id));
+  const da = (x) => { const l = K.karten.filter((k) => teilVon(k) === x); return `${l.filter((k) => S.hab[k.id]).length} von ${l.length} gesammelt`; };
   return { titel: "Kartenalbum", farbe: "lila", zu: () => { S.neu = []; merke(); ctx.fertig(); },
     male: () => `${packknopf(s, "div")}<div class="k-konto"><p><b>${s.da}/${s.von}</b>Karten</p><p><b>${S.kekse}</b>${S.kekse === 1 ? "Keks" : "Kekse"}</p></div>${s.packs ? `<p class="k-danach"><b>${nochPunkte(s)}</b> bis zum nächsten Pack danach.${weg(s)}</p>` : ""}
-      ${extra ? `<div class="schalter albumteil" style="--n:2;--i:${teil === "sonder" ? 1 : 0}" role="group" aria-label="Welche Karten">${[["unsere", "Unsere Karten"], ["sonder", "Sondereditionen"]].map(([id, n]) => `<button type="button" data-teil="${id}" data-fokus="teil-${id}" aria-pressed="${id === teil}">${n}${id !== teil && S.neu.some((x) => !!finde(x)?.sonder === (id === "sonder")) ? "<i></i>" : ""}</button>`).join("")}</div><p class="mitte klein">${da(teil === "sonder")}</p>` : ""}
-      ${extra && teil === "sonder" ? chancen.map((x, i) => [x, K.karten.filter((k) => k.sonder && k.stufe === i)]).filter(([, l]) => l.length).reverse().map(([x, l]) => `<section class="k-reihe"><h3>${x.name}</h3><p>${l.filter((k) => S.hab[k.id]).length} von ${l.length}</p><div>${l.map(mini).join("")}</div></section>`).join("") : ""}${Object.entries(K.figuren).filter(([id]) => !extra || (id !== "sonder" && teil !== "sonder")).map(([id, f]) => `<section class="k-reihe"><h3>${esc(f.name)}</h3><p>${esc(f.art)}</p><div>${K.karten.filter((k) => k.figur === id).map(mini).join("")}</div></section>`).join("")}
-      ${extra && teil === "sonder" ? "" : `<section class="k-reihe geheim"><h3>Geheime Karte</h3><p>Die gibt es nur, wenn alle anderen im Album sind.</p><div>${K.karten.filter((k) => k.stufe === 4).map(mini).join("")}</div></section>`}
-      <h3>So geht's</h3><ul class="k-regeln"><li>Jeder Kill und jeder Assist ist ein Punkt. Alle ${K.pack.von} bis ${K.pack.bis} Punkte gibt es ein Booster-Pack, der Abstand ist jedes Mal anders.</li><li>Neue Runden zählen, sobald die App sie geholt hat. Das dauert meistens etwa eine Stunde.</li><li>Eine doppelte Karte steigt ein Level auf, bis Level ${HOECHSTES}. Dazu gibt es Kekse.</li><li>Mit Keksen holst du dir eine Karte, die dir fehlt, oder fütterst eine hoch.</li><li>So oft sind sie im Pack: ${chancen.map((x) => `${x.name} ${proz(x.chance)}`).join(", ")}. Ob es eine normale Karte oder eine Sonderedition ist, entscheidet der Zufall. Eine Karte je Pack ist mindestens selten, spätestens im ${K.pack.sicher}. Pack ist eine legendäre dabei.</li></ul>`,
+      ${extra ? `<div class="schalter albumteil" style="--n:${TEILE.length};--i:${Math.max(0, TEILE.findIndex(([id]) => id === teil))}" role="group" aria-label="Welche Karten">${TEILE.map(([id, n]) => `<button type="button" data-teil="${id}" data-fokus="teil-${id}" aria-pressed="${id === teil}">${n}${id !== teil && S.neu.some((x) => finde(x) && teilVon(finde(x)) === id) ? "<i></i>" : ""}</button>`).join("")}</div><p class="mitte klein">${da(teil)}</p>` : ""}
+      ${extra && teil !== "unsere" ? chancen.map((x, i) => [x, K.karten.filter((k) => teilVon(k) === teil && k.stufe === i)]).filter(([, l]) => l.length).reverse().map(([x, l]) => `<section class="k-reihe"><h3>${x.name}</h3><p>${l.filter((k) => S.hab[k.id]).length} von ${l.length}</p><div>${l.map(mini).join("")}</div></section>`).join("") : ""}${Object.entries(K.figuren).filter(([id]) => !extra || (id !== "sonder" && teil === "unsere")).map(([id, f]) => `<section class="k-reihe"><h3>${esc(f.name)}</h3><p>${esc(f.art)}</p><div>${K.karten.filter((k) => k.figur === id).map(mini).join("")}</div></section>`).join("")}
+      ${extra && teil !== "unsere" ? "" : `<section class="k-reihe geheim"><h3>Geheime Karte</h3><p>Die gibt es nur, wenn alle anderen im Album sind.</p><div>${K.karten.filter((k) => k.stufe === G()).map(mini).join("")}</div></section>`}
+      <h3>So geht's</h3><ul class="k-regeln"><li>Jeder Kill und jeder Assist ist ein Punkt. Alle ${K.pack.von} bis ${K.pack.bis} Punkte gibt es ein Booster-Pack, der Abstand ist jedes Mal anders.</li><li>Neue Runden zählen, sobald die App sie geholt hat. Das dauert meistens etwa eine Stunde.</li><li>Eine doppelte Karte steigt ein Level auf, bis Level ${HOECHSTES}. Dazu gibt es Kekse.</li><li>Mit Keksen holst du dir eine Karte, die dir fehlt, oder fütterst eine hoch.</li><li>So oft sind sie im Pack: ${chancen.map((x) => `${x.name} ${proz(x.chance)}`).join(", ")}. Welche Sorte es wird, entscheidet der Zufall. Eine Karte je Pack ist mindestens selten, spätestens im ${K.pack.sicher}. Pack ist eine legendäre dabei.</li></ul>`,
     klick: (b) => { if (b?.dataset.teil) { teil = b.dataset.teil; neu(); } else if (b?.dataset.karte) { imAlbum = stelle(); oeffne(kartenSeite(finde(b.dataset.karte), runden, ctx)); } else if (b?.dataset.seite === "pack" && !schautNur()) oeffne(packSeite(runden, ctx)); } };
 }
 // Zurück ins Album genau dorthin, wo die Karte lag. Aus dem Pack heraus springt es zu ihrem Platz.
@@ -224,10 +231,10 @@ function zumAlbum(k, runden, ctx) {
 function kartenSeite(k, runden, ctx) {
   const st = K.stufen[k.stufe], f = K.figuren[k.figur];
   S.neu = S.neu.filter((x) => x !== k.id); merke();
-  teil = k.sonder ? "sonder" : "unsere";
+  teil = teilVon(k);
   const male = () => {
     const l = level(k), kann = st.preis && l < HOECHSTES && !schautNur(), genug = S.kekse >= st.preis;
-    return `${l && k.gross ? `<button type="button" class="k-einzeln" data-k="gross" aria-label="${esc(k.titel)}: ganzes Bild ansehen">${karte(k)}</button>` : `<div class="k-einzeln">${l ? karte(k) : ruecken(st)}</div>`}${l ? "" : `<p class="mitte"><b>${k.stufe === 4 ? "Die geheime Karte." : `${esc(f.name)}, ${st.name.toLowerCase()}.`}</b> ${k.stufe === 4 ? "Sammel alle anderen, dann kommt sie von selbst." : "Diese Karte fehlt dir noch."}</p>`}
+    return `${l && k.gross ? `<button type="button" class="k-einzeln" data-k="gross" aria-label="${esc(k.titel)}: ganzes Bild ansehen">${karte(k)}</button>` : `<div class="k-einzeln">${l ? karte(k) : ruecken(st)}</div>`}${l ? "" : `<p class="mitte"><b>${k.stufe === G() ? "Die geheime Karte." : `${esc(f.name)}, ${st.name.toLowerCase()}.`}</b> ${k.stufe === G() ? "Sammel alle anderen, dann kommt sie von selbst." : "Diese Karte fehlt dir noch."}</p>`}
       ${l && brauchtStern(k) ? WERTFRAGE(k) : ""}${l && kann ? `<p class="mitte">Noch ${HOECHSTES - l === 1 ? "eine doppelte" : `${HOECHSTES - l} doppelte`} bis Level ${HOECHSTES}.</p>` : ""}
       ${kann ? `<button type="button" class="haupt" data-k="keks" ${genug ? "" : "disabled"}>${genug ? `${l ? "Füttern" : "Holen"} für ${st.preis} Kekse` : `${l ? "Füttern" : "Holen"} kostet ${st.preis} Kekse, du hast ${S.kekse}`}</button>` : ""}<button type="button" class="leise" data-k="album">Zum Album</button>`;
   };
