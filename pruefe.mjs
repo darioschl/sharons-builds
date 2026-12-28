@@ -307,7 +307,7 @@ assert(P.lp >= 0 && P.zuletzt.siege <= P.zuletzt.spiele);
   assert.equal(new Set(FUNDE.map((_, i) => derReiheNach(FUNDE, "fund", i))).size, FUNDE.length);
   const alt = lies("runden.json").runden.filter((r) => !r.weg && r.zeit && r.dauer >= 300 && !r.abgebrochen);
   for (const n of [1, 2, 7]) {
-    const l = alt.map((r, i) => (i < n ? { ...r, zeit: LOS + (n - i) * 36e5 } : r)), b = packeBeutel(l, LOS + 9 * 36e5);
+    const l = alt.map((r, i) => ({ ...r, zeit: i < n ? LOS + (n - i) * 36e5 : LOS - i * 36e5 })), b = packeBeutel(l, LOS + 9 * 36e5);
     assert.equal(imBeutel(l).length, l.slice(0, n).filter((r) => !r.abgebrochen).length); assert.equal(ausgeleert(l).length + n, l.length);
     assert(b.aus.length >= 2 && !/undefined|NaN|\[object/.test(b.titel + b.aus.join("")), `Beutel aus ${n} Runden`);
   }
