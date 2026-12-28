@@ -6,7 +6,7 @@ import { hut, HUETE, PUPPEN } from "./puppen.js";
 import { BILDER } from "./stickerbilder.js";
 import { DINGE, dingsvg } from "./requisiten.js";
 
-export const KULISSEN = ["zimmer", "nacht", "wiese", "wald", "strand", "stadt", "stadtnacht", "weltall", "buehne", "gericht", "klasse", "unterwasser", "wueste", "winter", "vulkan", "museum", "bad", "laden", "lane", "disco", "labor", "halle", "jahrmarkt", "drachengrube", "dschungel", "nachtwald", "basis", "brunnen", "fluss", "kueche", "manege", "boxring", "redaktion", "abend", "regen", "kino", "strasse"];
+export const KULISSEN = ["zimmer", "nacht", "wiese", "wald", "strand", "stadt", "stadtnacht", "weltall", "buehne", "gericht", "klasse", "unterwasser", "wueste", "winter", "vulkan", "museum", "bad", "laden", "lane", "disco", "labor", "halle", "jahrmarkt", "drachengrube", "dschungel", "nachtwald", "basis", "brunnen", "fluss", "kueche", "manege", "boxring", "redaktion", "abend", "regen", "kino", "strasse", "burg"];
 export const CHAMPS = { neeko: "froh lacht wow wut spaeht traum backt normal", vex: "nerv muede kapuze clown torte party krikel", amumu: "wein traurig gross medaille geschenk feuer kanne", morgana: "streng chibi klein zwinkert blick hexe" };
 for (const n in CHAMPS) CHAMPS[n] = CHAMPS[n].split(" ");
 // Menschen und Kater gibt es nur auf Geräten mit Zugangscode, ihre Bilder liegen verschlüsselt bei den Karten
@@ -48,11 +48,11 @@ function zeilen(t, g, laut) {
   return [...aus, z];
 }
 // Mitte x/y, Spitze zeigt auf zx/zy
-function blase({ text, laut, leise }, x, y, zx, zy) {
+function blase({ text, laut, leise }, x, y, zx, zy, oben = 345, seite = 0) {
   let g = laut ? 84 : 62, l = zeilen(laut ? text.toUpperCase() : text, g, laut); if (l.length > 3) { g *= 0.84; l = zeilen(laut ? text.toUpperCase() : text, g, laut); }
   let b = Math.max(...l.map((z) => breite(z, g, laut))) + g * (laut ? 1.7 : 1.2), h = l.length * g * 1.14 + g * (laut ? 1.3 : 0.8);
-  const rand = laut ? 90 : 24; if (b > 1400 - 2 * rand) { const k = (1400 - 2 * rand) / b; g *= k; b *= k; h *= k; }
-  x = Math.max(b / 2 + rand, Math.min(1400 - b / 2 - rand, x)); y = Math.max(345 + h / 2 + (laut ? 40 : 0), y);
+  const rand = seite + (laut ? 90 : 24); if (b > 1400 - 2 * rand) { const k = (1400 - 2 * rand) / b; g *= k; b *= k; h *= k; }
+  x = Math.max(b / 2 + rand, Math.min(1400 - b / 2 - rand, x)); y = Math.max(oben + h / 2 + (laut ? 40 : 0), y);
   const tx = Math.max(x - b / 2 + 70, Math.min(x + b / 2 - 70, zx)), unten = y + h / 2, lang = Math.max(50, Math.min(260, zy - unten)), ex = tx + (zx - tx) * 0.5;
   let form;
   if (laut) {
@@ -76,7 +76,7 @@ export function baueFilm(D, extra = null) {
   const nimm = (x) => { if (x.spiegel) x.fl = -1; delete x.spiegel; e.push(x); return x; };
   const zeit = (x) => (x.von === undefined && x.bis === undefined ? {} : { von: x.von ?? 0, bis: x.bis ?? d + 0.01, auf: x.von ? undefined : 0 });
   for (const f of [...(D.figuren || [])].sort((a, b) => (a.vorne ? 1 : 0) - (b.vorne ? 1 : 0))) {
-    const w = WERFORM(f.wer), grund = { x: f.x ?? 700, y: f.y ?? 1440, f: weg(f.weg), a: f.gesten || [], sch: f.schweb ? undefined : 1, r: f.r, spiegel: f.spiegel, ...zeit(f) };
+    const w = WERFORM(f.wer), grund = { x: f.x ?? 700, y: f.y ?? 1440, f: weg(f.weg), a: f.gesten || [], sch: f.schweb ? undefined : 1, r: f.r, spiegel: f.spiegel, ...zeit(f), ...(f.tief ? { tief: 1 } : {}), ...(f.auf === 0 ? { auf: 0 } : {}), ...(f.zi ? { zi: f.zi } : {}) };
     let x, h;
     if (CHAMPS[w]) {
       const q = (f.b || 330) / 2, c = (f.gesicht || [[0, CHAMPS[w][0]]]).map(([t, n]) => [t, `${w}-${n}`]), beine = f.beine || "steht", { h: hoehe, fuss } = champMass(c[0][1], q, beine);
@@ -94,16 +94,16 @@ export function baueFilm(D, extra = null) {
       x = nimm({ k: "tier", w, teile: Object.fromEntries(GELENKE[w].t.map((t) => [t.n, extra[`m-${w}-${t.n}`]])), b: f.b || 380, ge: [[0, "", ""]], ...grund }); h = ((f.b || 380) * GELENKE[w].h) / 1000;
     } else {
       const ge = (f.gesicht || [[0, "gross|smile"]]).map(([t, s, blick]) => { const [a, m = ""] = s.split("|"); return blick ? [t, a, m, blick] : [t, a, m]; });
-      x = nimm({ k: "tier", w, b: f.b || 360, ge, sp: [], ...grund, ...(f.hut ? { dazu: [{ s: hut(w, f.hut) }] } : {}) }); h = ((f.b || 360) * GELENKE[w].h) / 1000;
+      x = nimm({ k: "tier", w, b: f.b || 360, ge, sp: [], ...grund, ...(f.hut || f.dazu ? { dazu: [...(f.hut ? [{ s: hut(w, f.hut) }] : []), ...(f.dazu || [])] } : {}) }); h = ((f.b || 360) * GELENKE[w].h) / 1000;
     }
     figuren.push({ name: f.name || f.wer, w, x, h });
   }
   for (const o of D.dinge || []) {
     const b = o.b || 150, text = o.was === "text";
-    const g = text ? `<text font-family="Gabarito" font-weight="800" font-size="${b}" text-anchor="middle" y="${r1(b * 0.35)}" fill="${o.farbe || "#ffd257"}" stroke="#1d1322" stroke-width="${r1(b * 0.14)}" paint-order="stroke">${esc(o.text)}</text>` : `<g transform="translate(${-b / 2} ${-b / 2}) scale(${b / 100})" stroke-width="${r1(500 / b)}">${(BILDER[o.was] || dingsvg(o.was)).replaceAll("var(--c)", "#ffd3e2")}</g>`;
+    const roh = o.was === "svg", g = roh ? o.s : text ? `<text font-family="Gabarito" font-weight="800" font-size="${b}" text-anchor="middle" y="${r1(b * 0.35)}" fill="${o.farbe || "#ffd257"}" stroke="#1d1322" stroke-width="${r1(b * 0.14)}" paint-order="stroke">${esc(o.text)}</text>` : `<g transform="translate(${-b / 2} ${-b / 2}) scale(${b / 100})" stroke-width="${r1(500 / b)}">${(o.bild || BILDER[o.was] || dingsvg(o.was)).replaceAll("var(--c)", "#ffd3e2")}</g>`;
     const br = text ? breite(o.text, b, 1) * 1.15 + b * 0.4 : b * 1.36, ho = text ? b * 1.5 : b * 1.36;
-    const x = nimm({ k: "svg", s: g, p: [0, 0], bb: [r1(-br / 2), r1(-ho / 2), r1(br), r1(ho)], x: o.x ?? 700, y: o.y ?? 1000, r: o.r, f: weg(o.weg), a: o.gesten || [], spiegel: o.spiegel, ...zeit(o) });
-    if (o.vorne) x.zi = 40;
+    const x = nimm({ k: "svg", s: g, p: o.p || [0, 0], bb: roh ? o.bb : [r1(-br / 2), r1(-ho / 2), r1(br), r1(ho)], x: o.x ?? 700, y: o.y ?? 1000, r: o.r, f: weg(o.weg), a: o.gesten || [], spiegel: o.spiegel, ...zeit(o) });
+    if (o.vorne) x.zi = 40; if (o.zi) x.zi = o.zi; if (o.auf === 0) x.auf = 0; if (o.fest) x.fest = 1;
   }
   for (const p of D.effekte || []) {
     if (KNALLE.includes(p.art)) e.push({ k: "teilchen", art: "knall", form: p.art, n: p.n || 16, von: p.bei, bis: r1((p.bei + (p.lang || 0.9)) * 10) / 10, px0: p.x ?? 700, py0: p.y ?? 1440, g: p.g || (p.art === "stern" || p.art === "herz" ? 27 : 18), v: p.v || 700, fall: 900, farben: p.farben || (p.art === "staub" ? ["#fff3e0", "#f0e2cc"] : p.art === "tropfen" ? ["#d6f6ff", "#8fd9ee"] : ["#ffd257", "#ff8fb8", "#7fd6ff"]), zi: 60 });
@@ -113,13 +113,13 @@ export function baueFilm(D, extra = null) {
   for (const s of D.sagt || []) {
     const f = figuren.find((x) => x.name === s.wer) || figuren.find((x) => x.w === WERFORM(s.wer)), bis = s.bis ?? s.von + 2;
     let zx = s.zu?.[0] ?? s.x ?? 700, zy = s.zu?.[1] ?? (s.y ?? 520) + 260;
-    if (f) { const p = lies(spur(f.x.f, { x: f.x.x, y: f.x.y, r: f.x.r ?? 0 }), s.von + 0.2), mitte = f.x.k === "champ"; zx = p.x; zy = mitte ? p.y + f.x.q * 1.78 - f.h * p.s : p.y - f.h * p.s * 0.98; f.x.sp?.push([s.von + 0.05, Math.min(bis - 0.1, s.von + Math.min(2, 0.4 + s.text.length * 0.05)), ...(s.laut ? ["schrei", "o"] : ["o", "lach"])]); }
+    if (f) { const p = lies(spur(f.x.f, { x: f.x.x, y: f.x.y, r: f.x.r ?? 0 }), s.von + 0.2), mitte = f.x.k === "champ"; const liegt = !mitte && Math.abs(p.r) > 45 && Math.abs(p.r) < 135; zx = p.x + (liegt ? Math.sign(p.r) * f.h * p.s * 0.72 : 0); zy = mitte ? p.y + f.x.q * 1.78 - f.h * p.s : p.y - (liegt ? (f.x.b || 300) * 0.5 : f.h * 0.98) * p.s; f.x.sp?.push([s.von + 0.05, Math.min(bis - 0.1, s.von + Math.min(2, 0.4 + s.text.length * 0.05)), ...(s.laut ? ["schrei", "o"] : ["o", "lach"])]); }
     const probe = blase(s, 700, 700, 700, 900), h = probe.bb[3] * 0.62;
-    e.push({ k: "svg", ...blase(s, s.x ?? zx + (700 - zx) * 0.35, s.y ?? zy - h / 2 - 90, zx, zy), von: s.von, bis, zi: 5000 });
+    e.push({ k: "svg", ...blase(s, s.x ?? zx + (700 - zx) * 0.35, s.y ?? zy - h / 2 - 90, zx, zy, D.oben, D.seite), von: s.von, bis, zi: 5000 });
   }
   const g = Array.isArray(D.kulisse) ? D.kulisse.map(([t, n]) => [t, `kulissen/${n}`]) : `kulissen/${D.kulisse || "wiese"}`;
   // Am Anfang und Ende schließt sich immer der schwarze Kreis, darum muss niemand an seinen Platz zurück
-  const bl = [[0, 700, 930], ...(D.blenden || []).map((b) => (Array.isArray(b) ? b : [b, 700, 930]))];
+  const bl = D.bl || [[0, 700, 930], ...(D.blenden || []).map((b) => (Array.isArray(b) ? b : [b, 700, 930]))];
   return JSON.parse(JSON.stringify({ d, g, e, p: D.standbild ?? d * 0.6, bl, ...(D.beben ? { beben: D.beben } : {}), ...(D.kamera ? { kam: D.kamera } : {}) }));
 }
 
@@ -147,7 +147,7 @@ export function pruefeDrehbuch(D) {
     if (x.beine && !(x.beine in BEIN)) sag(`${wo}: Beine „${x.beine}“ gibt es nicht`);
     wege(wo, x.weg); gesten(wo, x.gesten);
   }
-  for (const o of D.dinge || []) { if (o.was !== "text" && !BILDER[o.was] && !DINGE.includes(o.was)) sag(`Ding „${o.was}“ gibt es nicht`); if (o.was === "text" && !o.text) sag("Ein Text ohne Text"); wege(o.was, o.weg); gesten(o.was, o.gesten); }
+  for (const o of D.dinge || []) { if (o.was !== "text" && !o.bild && !o.s && !BILDER[o.was] && !DINGE.includes(o.was)) sag(`Ding „${o.was}“ gibt es nicht`); if (o.was === "text" && !o.text) sag("Ein Text ohne Text"); wege(o.was, o.weg); gesten(o.was, o.gesten); }
   for (const p of D.effekte || []) { if (KNALLE.includes(p.art) ? !ok(p.bei) : !EFFEKTE.includes(p.art)) sag(`Effekt „${p.art}“ passt nicht (${KNALLE.join(", ")} brauchen „bei“)`); }
   const s = [...(D.sagt || [])].sort((a, b) => a.von - b.von);
   for (const x of s) { if (!ok(x.von) || !(x.bis > x.von) || !ok(x.bis)) sag(`Sprechblase „${x.text}“: Zeiten`); if (!x.text || x.text.length > (x.laut ? 44 : 64)) sag(`Sprechblase zu lang (${x.text?.length}): „${x.text}“`); if (x.text && x.bis - x.von < 0.6 + x.text.length * 0.035) sag(`Sprechblase „${x.text}“ steht zu kurz da`); }

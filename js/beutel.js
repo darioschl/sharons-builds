@@ -3,7 +3,7 @@
 import { esc } from "./ansicht.js";
 import { alltag, ausgeleert, derReiheNach, imBeutel, leere, merkeAlltag, waehle } from "./alltag.js";
 import { portraet } from "./bilder.js";
-import { inhaltVon, schliesse } from "./blatt.js";
+import { inhaltVon, oeffne, schliesse } from "./blatt.js";
 import { eibild, nest } from "./eier.js";
 import { zeichnung, SACHEN } from "./figuren.js";
 import { ausgepackt } from "./geschenke.js";
@@ -18,6 +18,7 @@ import { FUNDE } from "./funde.js";
 import { dazugelernt } from "./koala.js";
 import { bilanz, mitIn, urteil } from "./gluecksbringer.js";
 import { aufgeloest } from "./orakel.js";
+import { eintrittskarte, stueckSeite } from "./nachgespielt.js";
 
 // ---------- Der Beutel selbst ----------
 const HERZCHEN = "M12 20.500C5 15.500 2 11.800 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 3.800-3 7.500-10 12.500z";
@@ -65,25 +66,31 @@ const kopf = (b) => `<div class="b-runden">${b.runden.slice(0, 6).map((r) => `<s
 export function beutelSeite(runden, { ruhig, fertig, weiter }) {
   const b = packeBeutel(runden);
   leere(runden); merkeAlltag({ funde: (alltag().funde || 0) + 1 });
-  let danach = "";
-  return { titel: b.titel, farbe: "rosa", zu: () => (danach ? weiter(danach) : fertig()),
-    male: () => `<div class="b-buehne">${beutelbild(1, "gross")}${kopf(b)}</div><ul class="b-liste">${b.aus.join("")}</ul><button type="button" class="haupt" data-b="${b.packs ? "pack" : "zu"}">${b.packs ? "Pack aufreißen" : "Alles einsammeln"}</button>${b.packs ? '<button type="button" class="leise" data-b="zu">Später</button>' : ""}`,
-    klick: (k) => { if (!k?.dataset.b) return; if (k.dataset.b === "pack") danach = "pack"; schliesse(); },
-    da: (el) => { if (!ruhig.matches) schuette(el); } };
+  let danach = "", gesehen = false;
+  const karten = b.runden.slice(0, 4).map((r) => eintrittskarte(r, runden, b.runden.length > 1)).join("");
+  const seite = { titel: b.titel, farbe: "rosa", zu: () => (danach ? weiter(danach) : fertig()),
+    male: () => `<div class="b-buehne">${beutelbild(1, "gross")}${kopf(b)}</div>${karten ? `<div class="ng-karten">${karten}</div>` : ""}<ul class="b-liste">${b.aus.join("")}</ul><button type="button" class="haupt" data-b="${b.packs ? "pack" : "zu"}">${b.packs ? "Pack aufreißen" : "Alles einsammeln"}</button>${b.packs ? '<button type="button" class="leise" data-b="zu">Später</button>' : ""}`,
+    klick: (k) => {
+      // Eintrittskarte: Das Stück läuft im selben Blatt, danach geht es hier weiter
+      if (k?.dataset.stueck) { gesehen = true; const r = b.runden.find((x) => x.zeit === Number(k.dataset.stueck)); return r && oeffne(stueckSeite(r, runden, { zurueck: () => oeffne(seite), zu: seite.zu })); }
+      if (!k?.dataset.b) return; if (k.dataset.b === "pack") danach = "pack"; schliesse(); },
+    da: (el) => { if (!ruhig.matches && !gesehen) schuette(el); } };
+  return seite;
 }
 // Der Beutel hüpft, geht auf, und eins nach dem anderen fliegt an seinen Platz
 function schuette(el) {
   const sack = el.querySelector(".beutelbild"), o = sack.getBoundingClientRect(), x0 = o.left + o.width / 2, y0 = o.top + o.height * 0.2;
   sack.animate([{ transform: "none" }, { transform: "translateY(-16px) rotate(-6deg)", offset: 0.25 }, { transform: "scale(1.12,.84)", offset: 0.45 }, { transform: "translateY(-10px) scale(.94,1.1)", offset: 0.62 }, { transform: "none" }], { duration: 700, easing: "ease-in-out" });
   setTimeout(() => sack.classList.add("offen"), 430);
+  const billett = el.querySelector(".ng-karten"); billett?.animate([{ opacity: 0, transform: `translateY(-60px) scale(.2) rotate(-14deg)` }, { opacity: 1, transform: "scale(1.06) rotate(2deg)", offset: 0.7 }, { transform: "none" }], { duration: 620, delay: 480, easing: "ease-out", fill: "backwards" });
   const zeilen = [...el.querySelectorAll(".b-zeile")], schluss = [...el.querySelectorAll(".haupt,.leise")];
   for (const [i, li] of zeilen.entries()) {
-    const wann = 560 + i * 420, bild = li.querySelector(".b-bild"), b = bild.getBoundingClientRect(), dx = x0 - b.left - b.width / 2, dy = y0 - b.top - b.height / 2, dreh = (i % 2 ? 1 : -1) * 70;
+    const wann = 900 + i * 420, bild = li.querySelector(".b-bild"), b = bild.getBoundingClientRect(), dx = x0 - b.left - b.width / 2, dy = y0 - b.top - b.height / 2, dreh = (i % 2 ? 1 : -1) * 70;
     li.style.setProperty("--wann", `${wann + 420}ms`);
     bild.animate([{ transform: `translate(${dx}px,${dy}px) scale(.1)`, opacity: 0 }, { transform: `translate(${dx * 0.72}px,${dy - 70}px) scale(.9) rotate(${dreh}deg)`, opacity: 1, offset: 0.4 }, { transform: "translate(0,0) scale(1.16,.86)", offset: 0.86 }, { transform: "none" }], { duration: 640, delay: wann, easing: "ease-in", fill: "backwards" });
     li.lastElementChild.animate([{ opacity: 0, transform: "translateX(10px)" }, { opacity: 1, transform: "none" }], { duration: 260, delay: wann + 480, easing: "ease-out", fill: "backwards" });
     li.animate([{ backgroundColor: "transparent" }, {}], { duration: 260, delay: wann + 400, fill: "backwards" });
     setTimeout(() => { if (!inhaltVon().contains(sack)) return; sack.animate([{ transform: "none" }, { transform: "scale(1.06,.95)" }, { transform: "none" }], { duration: 200 }); if (i > 3) li.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, wann);
   }
-  for (const k of schluss) k.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 560 + zeilen.length * 420 + 200, fill: "backwards" });
+  for (const k of schluss) k.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 900 + zeilen.length * 420 + 200, fill: "backwards" });
 }

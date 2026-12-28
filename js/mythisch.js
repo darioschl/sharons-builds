@@ -63,6 +63,7 @@ export const GESTEN = {
   schlaf(z, t, k) { const a = sin(t * TAU * 0.4); z.sy += 0.035 * a * k; z.sx -= 0.012 * a * k; z.kopf += (6 + 2.5 * a) * k; z.ky += 0.012 * k; z.ohrl -= 9 * k; z.ohrr += 9 * k; },
   schnauf(z, t, k) { const a = sin(t * TAU * 1.3); z.sy += 0.045 * a * k; z.sx -= 0.015 * a * k; z.kopf += 3 * a * k; hoch(z, 4 * a * k); },
   schweb(z, t, k) { z.y += 0.05 * sin(t * TAU * 0.5) * k; z.r += 3 * sin(t * TAU * 0.4) * k; beine(z, 7 * sin(t * TAU * 0.5) * k); hoch(z, (8 + 6 * sin(t * TAU * 0.5)) * k); },
+  kreisel(z, t, k) { z.sx += (cos(t * TAU * 1.9) - 1) * k; z.arml += 26 * k; z.armr -= 26 * k; z.y -= 0.02 * abs(sin(t * TAU * 1.9)) * k; },
   wackel(z, t, k) { const a = sin(t * TAU * 1.4); z.r += 5 * a * k; z.kopf -= 3 * sin(t * TAU * 1.4 - 0.6) * k; },
   traurig(z, t, k) { z.kopf += 9 * k; z.ky += 0.02 * k; z.sy -= 0.03 * k; z.r += 1.4 * sin(t * TAU * 0.5) * k; z.arml -= 8 * k; z.armr += 8 * k; z.ohrl -= 16 * k; z.ohrr += 16 * k; },
   umarm(z, t, k) { z.arml -= 16 * k; z.armr += 16 * k; z.r += 3 * sin(t * TAU * 0.6) * k; z.kopf += 5 * k; },
@@ -184,7 +185,7 @@ export class Film {
   }
   bild(name, setz) { this.warten.push(Promise.resolve(this.adresse(name)).then((u) => { setz(u); const i = new Image(); i.src = u; return i.decode().catch(() => {}); })); }
   foto(src, stil, klasse = "") { const i = new Image(); i.alt = ""; i.className = klasse; i.style.cssText = stil; i.src = src; this.warten.push(i.decode().catch(() => {})); return i; }
-  anbauen(e, feld, dick, wohin) { for (const d of e.dazu || []) { const x = el("m-g"); x.innerHTML = svg(feld, d.s, "", d.dick || dick); wohin(d).append(x); this.dazu.push({ x, von: d.von, bis: d.bis }); } }
+  anbauen(e, feld, dick, wohin, i) { for (const d of e.dazu || []) { const x = el("m-g"); x.innerHTML = svg(feld, d.s, "", d.dick || dick); if (d.hinten && i) i.prepend(x); else wohin(d).append(x); this.dazu.push({ x, von: d.von, bis: d.bis }); } }
 
   // Ein Kuscheltier oder Kater aus beweglichen Teilen, die Gesichter liegen am Kopf
   baue_tier(e) {
@@ -204,7 +205,7 @@ export class Film {
     const sp = (e.sp || []).map(([von, bis, m1 = "o", m2 = "lach"]) => ({ von, bis, m: [m1, m2] }));
     for (const s of sp) for (const x of ge) for (const m of s.m) hol(x.a, m);
     const lid = K ? hol("zu", "") : "";
-    this.anbauen(e, voll, 9, (d) => g[d.an || "kopf"] || kopf);
+    this.anbauen(e, voll, 9, (d) => (d.an === "vorn" ? i : g[d.an || "kopf"] || kopf), i);
     o.append(i);
     // Der Blick wandert weich zum nächsten Ziel und zuckt dabei ab und zu ein bisschen
     const blick = (t) => { let n = 0; while (ge[n + 1] && ge[n + 1].t <= t) n++; const j = ge[n].b, v = ge[n - 1]?.b || j, q = ART.s(grenz((t - ge[n].t) / 0.2, 0, 1)), u = Math.floor(t * 1.3 + e.nr) * 7.1; return [v[0] + (j[0] - v[0]) * q + sin(u) * 0.1, v[1] + (j[1] - v[1]) * q + cos(u * 1.7) * 0.07]; };

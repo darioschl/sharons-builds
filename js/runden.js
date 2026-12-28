@@ -5,6 +5,8 @@ import { EIGENE } from "./champions.js";
 import { herzenFuer, lob, schnitt, tipp } from "./ziele.js";
 import { zeichen } from "./zeichen.js";
 import { figur } from "./figuren.js";
+import { oeffne } from "./blatt.js";
+import { eintrittskarte, stueckSeite } from "./nachgespielt.js";
 
 const ZONE = { timeZone: "Europe/Berlin" };
 const tag = (ms) => new Intl.DateTimeFormat("de-DE", { ...ZONE, weekday: "long", day: "numeric", month: "long" }).format(ms);
@@ -45,12 +47,15 @@ export function rundenSeite(r, alle) {
   const m = schnitt(alle, r), n = herzenFuer(r), ort = { top: "Oben", jungle: "Jungle", mid: "Mitte", adc: "ADC", support: "Support" };
   const team = (titel, l, eigene) => (l?.length ? `<div><h3>${titel}</h3><ul>${l.map((c) => `<li>${portraet(c)}${eigene && c === r.champion ? `<mark>${esc(c)}</mark>` : `<b>${esc(c)}</b>`}</li>`).join("")}</ul></div>` : "");
   const werte = [[r.wards, "Augen gestellt"], [r.kontroll, r.kontroll === 1 ? "Kontroll-Auge" : "Kontroll-Augen"], [r.ausgewichen, "Mal ausgewichen"], [r.cc, "Sek. Gegner gestoppt"], [r.drachen, r.drachen === 1 ? "Drache" : "Drachen"], [r.cs, "Minions und Monster"]].filter(([x]) => typeof x === "number");
-  return { titel: r.sieg && !r.abgebrochen ? `Sieg mit ${r.champion}!` : `Runde mit ${r.champion}`, farbe: EIGENE.includes(r.champion) ? r.champion : "eis", male: () => `<div class="einzeln"><b>${r.k}/${r.d}/${r.a}</b>${n ? `<span class="plus" aria-label="${n} Herzen">${zeichen("herz")} ${n}</span>` : ""}<p>${r.sieg ? "" : `${wort(r)}, `}${esc(r.modus)}${ort[r.rolle] ? `, ${ort[r.rolle]}` : ""}, ${Math.max(1, Math.round(r.dauer / 60))} Min.<br>${esc(tag(r.zeit))}</p></div>
+  const seite = { titel: r.sieg && !r.abgebrochen ? `Sieg mit ${r.champion}!` : `Runde mit ${r.champion}`, farbe: EIGENE.includes(r.champion) ? r.champion : "eis", male: () => `<div class="einzeln"><b>${r.k}/${r.d}/${r.a}</b>${n ? `<span class="plus" aria-label="${n} Herzen">${zeichen("herz")} ${n}</span>` : ""}<p>${r.sieg ? "" : `${wort(r)}, `}${esc(r.modus)}${ort[r.rolle] ? `, ${ort[r.rolle]}` : ""}, ${Math.max(1, Math.round(r.dauer / 60))} Min.<br>${esc(tag(r.zeit))}</p></div>
+    ${eintrittskarte(r, alle)}
     ${r.abgebrochen ? "<p>Die Runde wurde gleich am Anfang abgebrochen. Sie zählt nirgends mit.</p>" : `<div class="merke gutgemacht">${figur("polina")}<p><b>Das war stark</b>${esc(lob(r, m))}</p></div><div class="merke">${figur("twi")}<p><b>Für nächstes Mal</b>${esc(tipp(r, m))}</p></div>`}
     ${items(r) ? `<p class="r-items gross">${items(r)}</p>` : ""}
     ${r.stand ? `<p class="stand"><b>${r.stand[0]}</b> Kills für euch, <b>${r.stand[1]}</b> für die anderen</p>` : ""}
     <div class="teams">${team("Dein Team", r.team, true)}${team("Gegner", r.gegner)}</div>
-    ${werte.length && !r.abgebrochen ? `<dl class="kacheln klein">${werte.map(([x, t]) => `<div><dt>${esc(t)}</dt><dd>${x}</dd></div>`).join("")}</dl>` : ""}` };
+    ${werte.length && !r.abgebrochen ? `<dl class="kacheln klein">${werte.map(([x, t]) => `<div><dt>${esc(t)}</dt><dd>${x}</dd></div>`).join("")}</dl>` : ""}`,
+    klick: (k) => { if (k?.dataset.stueck) oeffne(stueckSeite(r, alle, { zurueck: () => oeffne(seite) })); } };
+  return seite;
 }
 
 export function verlauf(daten, nur, jetzt = Date.now()) {

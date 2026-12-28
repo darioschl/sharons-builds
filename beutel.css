@@ -181,3 +181,23 @@
 /* Überraschungsbesuch auf anderen Seiten */
 .gastlauf{position:fixed;inset:0;z-index:40;overflow:hidden;pointer-events:none}.g-fig{position:absolute;left:0;top:0;display:block;will-change:transform}.g-fig>span{display:block;transform-origin:50% 60%}.g-fig svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 3px 3px #0003)}
 .gastlauf .l-blase.unten::after,.gastlauf .l-blase.unten::before{display:none}.g-letzter{display:inline-block}.g-beute{position:absolute;left:2%;top:36%;font-weight:800;line-height:1;rotate:-24deg;text-shadow:0 0 3px #fff,0 0 3px #fff}.g-schirm{display:block;width:120%;margin:0 0 -16% 14%}.g-schirm svg{filter:none}
+
+/* Nachgespielt: die Eintrittskarte und die Bühne */
+.ng-karten{display:grid;gap:10px;margin:14px 0 4px}
+.ng-karte{position:relative;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;width:100%;margin:14px 0 0;padding:12px 26px 12px 20px;border-radius:14px;text-align:left;color:#3d0a1c;background:linear-gradient(100deg,#ffd257,#ffb347 55%,#ff8fa8);-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) 100% 0/51% 100% no-repeat}
+.ng-karten .ng-karte{margin:0}
+.ng-karte:active{scale:.985}
+.ng-karte:focus-visible{outline:3px solid #3d0a1c;outline-offset:-5px}
+.ng-kopf{display:flex;width:112px}.ng-kopf svg{width:64px;height:64px;flex:none;border-radius:50%;background:#fff6e4;border:3px solid #fff6e4}.ng-kopf svg+svg{margin-left:-16px}
+.ng-text{display:grid;line-height:1.2;min-width:0}.ng-text small{font-size:14px;font-weight:700;color:#8a1c3c}.ng-text b{font-size:21px;font-weight:800;text-wrap:balance}.ng-text>span{font-size:15px}
+.ng-karte.klein{padding:8px 22px 8px 16px}.ng-karte.klein .ng-kopf{width:80px}.ng-karte.klein .ng-kopf svg{width:46px;height:46px}.ng-karte.klein .ng-kopf svg+svg{margin-left:-12px}.ng-karte.klein .ng-text b{font-size:18px}.ng-karte.klein small{display:none}
+.ng{display:grid;gap:12px}
+.ng-buehne{position:relative;width:100%;max-width:min(520px,calc((100dvh - 250px)*14/17));margin:0 auto;aspect-ratio:14/17;border-radius:18px;overflow:hidden;background:#2a1640}
+.ng-buehne stueck-film{position:absolute;inset:0;overflow:hidden}.ng-buehne stueck-film .m-buehne{opacity:1}
+.ng-tipp{position:absolute;top:0;bottom:0;z-index:3;width:35%;padding:0;border:0;border-radius:0;background:none;-webkit-tap-highlight-color:#0000}.ng-tipp.links{left:0}.ng-tipp.rechts{right:0;width:65%}
+.ng-tipp:focus-visible{outline:3px solid #ffd257;outline-offset:-6px}
+.ng-punkte{position:absolute;left:10px;right:10px;top:8px;z-index:4;display:flex;gap:5px;pointer-events:none}.ng-punkte i{flex:1;height:5px;border-radius:9px;background:#1d132280;overflow:hidden;box-shadow:0 0 0 1.5px #1d132266}.ng-punkte b{display:block;height:100%;border-radius:9px;background:#fff6e4;transform:scaleX(0);transform-origin:0 50%}
+.ng-aus{position:absolute;left:0;right:0;top:22%;z-index:5;display:grid;justify-content:center;pointer-events:none}.ng-aus[hidden]{display:none}.ng-aus button{pointer-events:auto;padding:12px 26px;border-radius:99px;background:#ffd257;color:#3d0a1c;font-size:20px;font-weight:800;border:4px solid #1d1322;animation:ng-da .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes ng-da{from{scale:.3;opacity:0}}
+.ng-laedt{position:absolute;inset:0;z-index:2;display:grid;place-items:center;margin:0;padding:30px;color:#fff6e4;text-align:center;font-size:18px}.ng-laedt[hidden]{display:none}
+.ng-zettel{margin:0;text-align:center;font-size:15px;line-height:1.35}.ng-zettel b{display:block;font-size:17px}

@@ -1,5 +1,6 @@
 // Prüft daten.json und spieler.json, bevor neue Daten online gehen.
 // Aufruf: node pruefe.mjs
+import "./werkzeug/attrappe.mjs";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { erzeugeLogik, SCHUHE } from "./js/logik.js";
@@ -23,9 +24,6 @@ import { schritt, amTurm } from "./js/welle.js";
 import { AUFGABEN, neueAufgabe, stelleAuf } from "./js/wellenlabor.js";
 import { KIT, WER, schritt as rechne } from "./js/kampf.js";
 import { MISSIONEN, bauWelt } from "./js/missionen.js";
-// Diese Teile brauchen eine Seite. Zum Prüfen reicht eine leere Attrappe.
-const attrappe = { addEventListener() {}, querySelector: () => ({}), dataset: {} };
-globalThis.document ??= { getElementById: () => attrappe, addEventListener() {}, createElement: () => ({}) }; globalThis.localStorage ??= { getItem: () => null, setItem() {} };
 const { KOMBOS, bauKombo, pruefer, regie } = await import("./js/kombos.js"), { ART, REIHEN } = await import("./js/echt.js"), { DENKEN, reinRunde, sicherRunde } = await import("./js/denkspiele.js"), { clipFrage } = await import("./js/clips.js");
 
 const lies = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url), "utf8"));
@@ -392,5 +390,27 @@ assert(P.lp >= 0 && P.zuletzt.siege <= P.zuletzt.spiele);
   const html = readFileSync(new URL("./index.html", import.meta.url), "utf8"), alle = new Set(), offen = ["app.js", "stand.js"];
   while (offen.length) { const f = offen.pop(); if (alle.has(f)) continue; alle.add(f); offen.push(...[...readFileSync(new URL(`./js/${f}`, import.meta.url), "utf8").matchAll(/^(?:import|export)[^"]*?(?:from )?"\.\/([\w-]+\.js)"/gm)].map((m) => m[1])); }
   assert.deepEqual([...html.matchAll(/modulepreload" href="js\/([\w-]+\.js)"/g)].map((m) => m[1]).sort(), [...alle].sort(), "Vorladen in index.html passt nicht zu den Modulen");
+}
+// Nachgespielt: Jede echte Runde ergibt ein eigenes Stück, dazu ein paar erfundene mit allem, was selten vorkommt
+{
+  const { stueck, programm } = await import("./js/nachgespielt.js"), { pruefeDrehbuch } = await import("./js/filmbau.js"), { ROLLEN } = await import("./js/stueckrollen.js"), { ANFANG, LANE } = await import("./js/stueckanfang.js"), { MOMENTE } = await import("./js/stueckmomente.js"), S = await import("./js/stueckende.js"), { sache, KOEPFE } = await import("./js/stueckbilder.js"), { HUETE } = await import("./js/puppen.js");
+  for (const R of Object.values(ROLLEN)) { assert.ok(KOEPFE.includes(R.kopf) || HUETE.includes(R.kopf), `Rolle ${R.name}: Kopf „${R.kopf}“ gibt es nicht`); assert.ok(sache(R.hand) && sache(R.flug), `Rolle ${R.name}: ${R.hand} oder ${R.flug} ist nicht gemalt`); assert.ok(R.ruf.length && R.en.length && R.kl, `Rolle ${R.name}: Text fehlt`); }
+  const echt = lies("runden.json").runden.filter((r) => r.zeit), Z0 = 1798000000000, G = Object.keys(ROLLEN), dazu = Array.from({ length: 160 }, (_, i) => { const w = (n) => ((i * 7919 + n * 104729) % 1009) / 1009, l = (n) => Array.from({ length: 5 }, (_, j) => G[(i * 31 + n * 57 + j * 13) % G.length]), team = l(1), c = ["Morgana", "Amumu", "Neeko", "Vex", "Lux"][i % 5]; team[4] = c; return { nr: `probe${i}`, zeit: Z0 + i * 4e6 + (i % 7) * 36e5, modus: "Normal", champion: c, rolle: ["support", "mid"][i % 2], sieg: i % 3 > 0, abgebrochen: i % 23 === 5, dauer: 700 + Math.round(w(1) * 2400), k: Math.floor(w(2) ** 2 * 14), d: Math.floor(w(3) ** 1.6 * 16), a: Math.floor(w(4) ** 1.5 * 30), mehr: [0, 1, 1, 2, 3, 5][i % 6], items: [], stand: [Math.floor(w(5) * 60), Math.floor(w(6) * 60)], team, gegner: l(2), cs: Math.floor(w(7) * 220), wards: Math.floor(w(8) * 40), wardsWeg: Math.floor(w(9) * 5), schaden: w(10) * 0.4, cc: Math.floor(w(11) * 90), schutz: Math.floor(w(12) * 1500), gerettet: i % 11 ? 0 : 1, ausgewichen: Math.floor(w(13) * 150), getroffen: Math.floor(w(14) * 120), drachen: i % 6, tuerme: i % 5, lebt: Math.floor(w(15) * 1500), knapp: i % 13 ? 0 : 1, beteiligung: w(16), ...(i % 2 ? { duo: { champion: G[(i * 17) % G.length], rolle: "mid", k: i % 9, d: i % 12, a: i % 14 } } : {}) }; });
+  const runden = [...dazu].reverse().concat(echt), da = new Set(), einmalig = new Set(), kaputt = [];
+  let vor = null, doppelt = 0, alle = 0;
+  for (const r of [...runden].sort((a, b) => a.zeit - b.zeit)) {
+    const s = stueck(r, runden), wer = `Stück ${r.nr || r.zeit} (${s?.namen})`; assert.ok(s, `${wer} fehlt`);
+    const j = JSON.stringify(s.D); for (const w of ["undefined", "NaN", "[object"]) if (j.includes(w)) kaputt.push(`${wer}: enthält ${w}: ${j.slice(Math.max(0, j.indexOf(w) - 80), j.indexOf(w) + 30)}`);
+    for (const f of pruefeDrehbuch(s.D)) if (!/^dauer muss/.test(f)) kaputt.push(`${wer}: ${f}`);
+    if (!(s.ende > 9 && s.ende < 82)) kaputt.push(`${wer}: dauert ${s.ende} Sekunden`);
+    if (s.titel.length > 40 || /[{}]/.test(s.titel)) kaputt.push(`${wer}: Titel „${s.titel}“`);
+    einmalig.add(j); for (const n of s.namen) { da.add(n); alle++; if (vor?.includes(n)) doppelt++; } vor = s.namen;
+  }
+  assert.ok(!kaputt.length, `Nachgespielt: ${kaputt.length} Fehler\n${[...new Set(kaputt)].slice(0, 12).join("\n")}`);
+  assert.equal(einmalig.size, runden.length, "Nachgespielt: Zwei Runden ergeben dasselbe Stück");
+  assert.ok(doppelt < alle * 0.02, `Nachgespielt: ${doppelt} Bausteine kommen gleich in der nächsten Runde wieder`);
+  const nie = [ANFANG, LANE, MOMENTE, S.SIEG, S.NIEDERLAGE, S.ABBRUCH, S.APPLAUS].flat().map((b) => b[0]).filter((n) => !da.has(n) && n !== "katze"); // die Kater kommen nur auf freigeschalteten Geräten
+  assert.ok(!nie.length, `Nachgespielt: kommt nie dran: ${nie}`);
+  assert.deepEqual(programm(echt[3], echt), programm(echt[3], echt.slice(3)), "Nachgespielt: Neue Runden verändern alte Stücke");
 }
 console.log("Alles in Ordnung.");
