@@ -33,7 +33,7 @@ export const GRUND = {
   bad: () => r(0, 0, 400, 300, "#d6f1f5", 0, O) + Array.from({ length: 60 }, (_, i) => r((i % 10) * 40, Math.floor(i / 10) * 40, 40, 40, (i + Math.floor(i / 10)) % 2 ? "#e6f8fa" : "#cdeaf0", 0, 'stroke="#aad4dd" stroke-width="1.500"')).join("") + r(-5, 238, 410, 70, "#9fd0da"),
   knall: () => r(0, 0, 400, 300, "#ff5d8f", 0, O) + Array.from({ length: 16 }, (_, i) => { const a = (i * Math.PI) / 8; return p(`M200 150L${(200 + 400 * Math.cos(a)).toFixed()} ${(150 + 400 * Math.sin(a)).toFixed()}L${(200 + 400 * Math.cos(a + 0.2)).toFixed()} ${(150 + 400 * Math.sin(a + 0.2)).toFixed()}Z`, "#ffb347", O); }).join("")
 };
-const bild = (f) => (PUPPEN.includes(f.wer) ? puppe(f.wer, { augen: f.augen ?? "gross", mund: f.mund ?? "", blick: f.blick, hut: f.hut }) : darstellerBild(f.wer) || kritzel(f.wer === "sharon" ? "mama" : f.wer === "dario" ? "dario" : "katze"));
+const bild = (f) => (PUPPEN.includes(f.wer) ? puppe(f.wer, { augen: f.augen ?? "gross", mund: f.mund ?? "", blick: f.blick, hut: f.hut }) : (f.bild && darstellerBild(`${f.wer}-${f.bild}`)) || darstellerBild(f.wer) || kritzel(f.wer === "sharon" ? "mama" : f.wer === "dario" ? "dario" : "katze"));
 const zahl = (n) => `${n}%`;
 // figuren: [{ wer, x, b, y, augen, mund, blick, flip, dreh }] mit x als Mitte und b als Breite in Prozent, y als Abstand vom Boden.
 // blasen: [{ t, x, y, wo, art }] mit wo als Richtung der Spitze: links, rechts oder mitte. art: laut, denkt, text

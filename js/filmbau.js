@@ -11,6 +11,10 @@ export const CHAMPS = { neeko: "froh lacht wow wut spaeht traum backt normal", v
 for (const n in CHAMPS) CHAMPS[n] = CHAMPS[n].split(" ");
 // Menschen und Kater gibt es nur auf Geräten mit Zugangscode, ihre Bilder liegen verschlüsselt bei den Karten
 export const LEUTE = { sharon: [584, 1011], dario: [584, 1250] }, KATER = ["fred", "duff"];
+// Weitere Bilder von Sharon. Steht im Drehbuch keins dabei, wechseln sich vier davon ab, immer gleich hoch.
+export const BILD_SHARON = { stand: LEUTE.sharon, ganz: [444, 881], sitzt: [584, 784], boden: [664, 633], park: [524, 550], treppe: [724, 650], schal: [584, 721], pelz: [544, 696], kappe: [624, 731], blick: [584, 601], hand: [624, 824], handr: [624, 824] };
+const DATEI = { stand: "m-sharon", schal: "m-szug", kappe: "m-scap", handr: "m-shandr" }, WECHSEL = ["stand", "ganz", "sitzt", "boden"];
+const streu = (t) => [...t].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7);
 const KURZ = { koala: "koalaberni", charlie: "jamescharlie", james: "jamescharlie", "duffduff": "duff" };
 export const AUGEN = ["gross", "wut", "halb", "traurig", "traene", "schock", "schiel", "herz", "stern", "froh", "zu", "kneif", "wirr"];
 export const MUENDER = ["lach", "schrei", "o", "strich", "schief", "welle", "sad", "smile", "zunge", "zaehne"];
@@ -67,8 +71,10 @@ export function baueFilm(D, extra = null) {
       x = nimm({ k: "champ", c, q, arme: f.arme || "runter", beine, sp: [], ...(f.stumm ? { stumm: 1 } : {}), ...grund, y: grund.y - fuss, f: weg(f.weg).map(([t, z, a]) => [t, "y" in z ? { ...z, y: z.y - fuss } : z, a]) });
       h = hoehe;
     } else if (LEUTE[w]) {
-      if (!extra?.[`m-${w}`]) continue;
-      x = nimm({ k: "bild", n: extra[`m-${w}`], v: LEUTE[w], b: f.b || 440, ...grund, sch: undefined }); h = ((f.b || 440) * LEUTE[w][1]) / LEUTE[w][0];
+      const selbst = w === "sharon" && !f.bild ? WECHSEL[streu(JSON.stringify(D.sagt || [])) % WECHSEL.length] : f.bild, da = w === "sharon" && extra?.[DATEI[selbst] || `m-s${selbst}`], bild = da || extra?.[`m-${w}`];
+      if (!bild) continue;
+      const v = da ? BILD_SHARON[selbst] : LEUTE[w], g = f.b || 440, br = da && !f.bild ? Math.min(640, (g * LEUTE.sharon[1] * v[0]) / LEUTE.sharon[0] / v[1]) : g;
+      x = nimm({ k: "bild", n: bild, v, b: Math.round(br), ...grund, sch: undefined }); h = (br * v[1]) / v[0];
     } else if (KATER.includes(w)) {
       if (!extra?.[`m-${w}-kopf`]) continue;
       x = nimm({ k: "tier", w, teile: Object.fromEntries(GELENKE[w].t.map((t) => [t.n, extra[`m-${w}-${t.n}`]])), b: f.b || 380, ge: [[0, "", ""]], ...grund }); h = ((f.b || 380) * GELENKE[w].h) / 1000;
@@ -120,6 +126,7 @@ export function pruefeDrehbuch(D) {
       if (!ok(t)) sag(`${wo}: Gesicht bei ${t}`);
       if (CHAMPS[w]) { if (!CHAMPS[w].includes(s)) sag(`${wo}: Bild „${s}“ gibt es nicht`); } else if (PUPPEN.includes(w)) { const [a, m = ""] = String(s).split("|"); if (!AUGEN.includes(a) || (m && !MUENDER.includes(m))) sag(`${wo}: Gesicht „${s}“ gibt es nicht`); } else sag(`${wo} behält immer das echte Gesicht`);
     }
+    if (x.bild && (w !== "sharon" || !BILD_SHARON[x.bild])) sag(`${wo}: Bild „${x.bild}“ gibt es nicht`);
     if (x.hut && (!HUETE.includes(x.hut) || !PUPPEN.includes(w))) sag(`${wo}: Hut „${x.hut}“ geht nicht`);
     for (const a of [x.arme].flat()) if (a && !(a in ARM)) sag(`${wo}: Arme „${a}“ gibt es nicht`);
     if (x.beine && !(x.beine in BEIN)) sag(`${wo}: Beine „${x.beine}“ gibt es nicht`);

@@ -18,7 +18,7 @@ export function lies(bild) {
   const teile = [sagt, was, mehr].filter(Boolean), blasen = [], dinge = [];
   for (const f of wer.split(/,\s*/).filter(Boolean)) {
     const [name, x, ...rest] = f.split(" "), o = { wer: name, x: Number(x), b: BREIT[name], y: HOCH[name] ?? 3 };
-    for (const r of rest) { const [k, v] = r.split("="); if (v !== undefined) o[k] = k === "hut" ? v : Number(v); else if (r === "flip") o.flip = true; else { const [a, m] = r.split("/"); o.augen = a === "smile" || a === "zunge" ? "froh" : a; o.mund = m; } }
+    for (const r of rest) { const [k, v] = r.split("="); if (v !== undefined) o[k] = k === "hut" || k === "bild" ? v : Number(v); else if (r === "flip") o.flip = true; else { const [a, m] = r.split("/"); o.augen = a === "smile" || a === "zunge" ? "froh" : a; o.mund = m; } }
     figuren.push(o);
   }
   for (const t of teile) {
