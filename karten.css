@@ -3,6 +3,7 @@
 .s-selten{--r:#4fa9e0;--r2:#c4ecff;--b:#e6f7ff;--b2:#a4dbf8}
 .s-episch{--r:#8a5fe0;--r2:#e2cfff;--b:#f2e9ff;--b2:#c5a6f7}
 .s-legendaer{--r:#e09a1f;--r2:#fff0b0;--b:#fff8da;--b2:#ffd25e}
+.s-mythisch{--r:#ff4f9a;--r2:#8ff5ff;--b:#efe3ff;--b2:#b79bff}
 .s-geheim{--r:#ff8fc0;--r2:#aef0e6;--b:#fff5fb;--b2:#cdbcff}
 .karte.s-geheim{background:conic-gradient(from 40deg,#ffb3cf,#ffe08a,#b7f0c4,#a8dcff,#d3bcff,#ffb3cf)}
 /* Sondereditionen: Regenbogenrahmen, der Rand leuchtet in der Farbe der Seltenheit */
@@ -135,3 +136,26 @@ geheim-bild{display:block}geheim-bild img{display:block;width:100%;height:100%;o
 @media(min-width:900px){.zuhause>.packknopf,.zuhause>.gast{grid-column:2}}
 @media(prefers-reduced-motion:reduce){.l2 .k-glanz,.l3 .k-glanz,.s-legendaer .k-glanz,.s-geheim .k-glanz,.karte.sonder .k-glanz{background-position:52% 0}}
 .k-stapel{position:relative}.k-stapel i{position:absolute;left:50%;top:50%;width:38px;height:54px;border-radius:7px;border:3px solid #fffdf8;background:#8a5fe0;translate:-50% -50%;box-shadow:0 0 0 1.500px #2f1a24}.k-stapel i:first-child{rotate:-16deg;background:#4fa9e0;margin-left:-20px}.k-stapel i:last-child{rotate:15deg;background:#ffc93d;margin-left:20px}
+
+/* Mythische Karten: Die Bühne ist 1400 mal 1700 groß, die Karte zeigt davon einen Ausschnitt */
+mythos-film{position:absolute;inset:0;overflow:hidden}
+.m-buehne{position:absolute;left:0;top:var(--oben,0);width:100%;aspect-ratio:1400/1700;overflow:hidden;contain:layout paint}
+.m-welt,.m-grund,.m-i,.m-g{position:absolute;inset:0}.m-welt{transform-origin:0 0;will-change:transform}
+.m-grund{background:center/100% 100% no-repeat}
+.m-t{position:absolute;left:0;top:0;transform-origin:50% 100%;will-change:transform,opacity}.m-c{transform-origin:50% 50%}.m-n{width:100%;height:100%;will-change:auto}
+.m-i{transform-origin:50% 100%}.m-c>.m-i{transform-origin:50% 62%}
+.m-buehne img{position:absolute;max-width:none;max-height:none;object-fit:fill}.m-buehne svg{display:block;width:100%;height:100%;overflow:visible}.m-buehne .auge{transform-box:fill-box;transform-origin:50% 50%}
+.m-c img.kreis{border-radius:50%;object-fit:cover}.m-c img.eck{border-radius:4%;object-fit:cover}
+mythos-film .m-buehne{opacity:1}.k-ganz mythos-film{border-radius:16px}
+/* Ihr Rand wandert durch alle Farben, innen ist Nacht */
+@property --lauf{syntax:"<angle>";inherits:true;initial-value:0deg}
+@keyframes k-lauf{to{--lauf:360deg}}
+.karte.s-mythisch,.karte.s-mythisch.sonder.l3{--ink:#fff6ff;background:conic-gradient(from var(--lauf) at 50% 45%,#ff4f9a,#ffd257,#7dffc4,#4fc8ff,#a97bff,#ff4f9a);animation:k-lauf 7s linear infinite}
+.karte.s-mythisch .k-innen{background:radial-gradient(130% 70% at 50% 0,#4a2486,#1d0f3d 75%);box-shadow:inset 0 0 0 1.5px #ffffff59}
+.karte.s-mythisch .k-text{background:#ffffff1f}.karte.s-mythisch .k-punkte b{background:#ffd257;box-shadow:none}
+.karte.s-mythisch.l3 .k-innen{box-shadow:inset 0 0 0 3px #ffd257}
+.karte.s-mythisch .k-stufe>b{background:linear-gradient(90deg,#ffd257,#ff8fc6,#8fe3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mini.s-mythisch{--b:#efe3ff;--b2:#b79bff;background:conic-gradient(from 20deg at 50% 45%,#ff4f9a,#ffd257,#7dffc4,#4fc8ff,#a97bff,#ff4f9a)!important}
+.ruecken.s-mythisch{--r:#7a3fe0;--r2:#ffb3e0;--ink:#2f1a24;animation:k-lauf 7s linear infinite}
+.k-zug.s-mythisch:not(.offen)::before{animation:k-puls 1s ease-in-out infinite}.k-zug.s-mythisch:not(.offen) .k-dreh{animation:k-bebt 1.2s ease-in-out infinite}
+.k-zug.s-mythisch .k-strahl{background:repeating-conic-gradient(#ff6fae 0 8deg,transparent 8deg 15deg,#7fd6ff 15deg 23deg,transparent 23deg 30deg)}

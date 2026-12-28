@@ -35,6 +35,7 @@ function holeBild(name) {
   if (!laden.has(name)) laden.set(name, hole(name).then((b) => { const u = URL.createObjectURL(new Blob([b], { type: "image/webp" })); urls.set(name, u); return u; }).catch((f) => { laden.delete(name); throw f; }));
   return laden.get(name);
 }
+export const bildAdresse = holeBild;
 // <geheim-bild n="…"> holt sich sein Bild selbst, sobald es zu sehen ist
 if (globalThis.customElements) {
   const sicht = new IntersectionObserver((l) => { for (const e of l) if (e.isIntersecting) { sicht.unobserve(e.target); e.target.zeige(); } }, { rootMargin: "300px" });

@@ -28,7 +28,7 @@ const HUT = {
   super: () => ""
 };
 export const HUETE = Object.keys(HUT);
-const hut = (wer, art) => { const [x, y, b] = P[wer].kopf; return HUT[art] ? `<g transform="translate(${x} ${y + 34}) rotate(${wer === "polina" ? 40 : 0}) scale(${z(b / 400)})">${HUT[art]()}</g>` : ""; };
+export const hut = (wer, art) => { const [x, y, b] = P[wer].kopf; return HUT[art] ? `<g transform="translate(${x} ${y + 34}) rotate(${wer === "polina" ? 40 : 0}) scale(${z(b / 400)})">${HUT[art]()}</g>` : ""; };
 const T = "#1d1322", z = (n) => Math.round(n * 10) / 10;
 const kreis = (x, y, r, f, e = "") => `<circle cx="${z(x)}" cy="${z(y)}" r="${z(r)}" fill="${f}" ${e}/>`;
 const oval = (x, y, a, b, f, e = "") => `<ellipse cx="${z(x)}" cy="${z(y)}" rx="${z(a)}" ry="${z(b)}" fill="${f}" ${e}/>`;
@@ -74,7 +74,7 @@ function mund(x, y, b, art, f) {
   return "";
 }
 // Nur das Gesicht, im Raster des Tiers
-function gesicht(wer, augen, mu, blick) {
+export function gesicht(wer, augen, mu, blick = [0, 0]) {
   const F = P[wer], [[x1, y1], [x2, y2]] = F.a, [al, ar] = Array.isArray(augen) ? augen : [augen, augen];
   if (wer !== "polina") return (al ? auge(x1, y1, F.r, al, true, F.f, blick) + auge(x2, y2, F.r, ar, false, F.f, blick) : "") + (mu ? mund(...F.m, F.mb, mu, F.f2) : "");
   // Polinas Kopf liegt schief, gemalt wird im gedrehten Raster
