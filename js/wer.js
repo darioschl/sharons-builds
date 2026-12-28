@@ -30,4 +30,4 @@ export function werSeite(danach) {
     } };
 }
 export const gastzeile = () => (schautNur() ? `<p class="gast"><span><b>Sharons Spielstand</b> ${standZeit() ? `von ${uhrzeit(standZeit())}. Du schaust nur zu.` : "ist noch nicht da. Er kommt, sobald sie die App öffnet."}</span></p>` : "");
-export const standzeile = () => (!kannTeilen() || !hatCode() ? "" : `<p class="quelle standzeile">${schautNur() ? 'Auf diesem Handy schaut Dario rein. <button type="button" data-seite="wer">Ändern</button>' : `${standZeit() ? `Dein Spielstand ist gesichert, zuletzt ${uhrzeit(standZeit())}. ` : ""}<button type="button" data-seite="wer">Ich bin Dario</button>`}</p>`);
+export const standzeile = () => (!kannTeilen() || !hatCode() ? "" : `<p class="quelle standzeile">${schautNur() ? `Auf diesem Handy schaut Dario rein. ${standZeit() ? "" : "Sharons Spielstand ist noch nicht da, er kommt beim nächsten Öffnen ihrer App. "}<button type="button" data-seite="wer">Ändern</button>` : `${standZeit() ? `Dein Spielstand ist gesichert, zuletzt ${uhrzeit(standZeit())}. ` : ""}<button type="button" data-seite="wer">Ich bin Dario</button>`}</p>`);
