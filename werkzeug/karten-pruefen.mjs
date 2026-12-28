@@ -25,7 +25,7 @@ export function pruefeKarten(D) {
   const zwei = [0, 1].map(() => { const x = structuredClone(z); return JSON.stringify(Array.from({ length: 6 }, () => ziehe(x, D).map((k) => k.id))); });
   assert.notEqual(zwei[0], zwei[1], "Packs müssen jedes Mal anders sein");
   const w = wuerfel(7); // hier fest, damit die Prüfung immer gleich ausfällt
-  for (let i = 0; i < 900; i++) {
+  for (let i = 0; i < 3000; i++) {
     const zug = ziehe(z, D, w), a = zug.map((x) => l.find((k) => k.id === x.id));
     assert(zug.length === D.pack.karten && new Set(zug.map((x) => x.id)).size === zug.length && a.some((k) => k.stufe > 0) && a.every((k) => k.stufe < 4), String(i));
     laenge = a.some((k) => k.stufe === 3) ? 0 : laenge + 1; laengste = Math.max(laengste, laenge);
