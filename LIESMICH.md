@@ -42,7 +42,7 @@ Reine Webseite ohne Bauschritt: ES-Module, CSS und JSON-Dateien mit den Daten.
 | `js/alltag.js`, `beutel.css` | Was rund ums Spielen passiert ist und was davon schon geöffnet wurde. Zählt Runden ab dem 28. Dezember 2026, 5 Uhr |
 | `js/beutel.js`, `js/funde.js`, `js/fund.js` | Der Beutel nach jeder Runde und der eine Platz im Zimmer, an dem immer höchstens eine Sache wartet: erst der Beutel, dann Feier, Gericht, Tagebuch, Comic |
 | `js/puppen.js`, `bilder/puppen/`, `js/buehne.js` | Die Kuscheltiere mit gemalten Gesichtern und Hüten und die Bühne für Gericht und Comics |
-| `js/leben.js` | Das lebendige Zimmer: 21 kleine Auftritte je nach Tageszeit. Ein Tipp ins Zimmer erwischt sie dabei |
+| `js/leben.js` | Das lebendige Zimmer: 20 kleine Auftritte je nach Tageszeit. Ein Tipp ins Zimmer erwischt sie dabei |
 | `js/gluecksbringer.js`, `js/orakel.js` | Wer in die Runde mitkommt, mit Siegquote, und Polinas Spruch vor jeder Runde |
 | `js/regal.js` | Bernis Regal: Tagebuch, Comics, Zeugnis, Glücksbringer und das Jahr 2026 |
 | `js/tagebuch.js`, `js/tagebuchtexte.js`, `js/kritzel.js` | Bernis Tagebuch: nach jedem Spielabend eine Seite aus 221 Texten, mit Kritzelei |

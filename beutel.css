@@ -131,7 +131,7 @@
 .l-blase::after{content:"";position:absolute;left:var(--spitze);top:100%;width:16px;height:11px;translate:-50% 0;background:#1d1322;clip-path:polygon(0 0,100% 0,50% 100%)}
 .l-blase::before{content:"";position:absolute;z-index:1;left:var(--spitze);top:calc(100% - 2px);width:10px;height:8px;translate:-50% 0;background:#fff;clip-path:polygon(0 0,100% 0,50% 100%)}
 .l-blase.laut{background:#ffe07a;font-size:19px;font-weight:800}.l-blase.laut::before{background:#ffe07a}
-.l-schlaeft{position:absolute;transform-origin:50% 31%}.l-schlaeft geheim-bild img{height:auto}.l-muetze{position:absolute;left:-2%;top:-25.500%;width:104%!important;filter:none!important}.l-fig.dario>span:first-child{position:relative}
+.l-schlaeft{position:absolute;transform-origin:50% 31%}.l-schlaeft geheim-bild img{height:auto}.l-decke{position:absolute;left:-9%;bottom:-6%;width:118%!important;filter:none!important}.l-muetze{position:absolute;left:-2%;top:-25.500%;width:104%!important;filter:none!important}.l-fig.dario>span:first-child{position:relative}
 .l-disco{position:absolute;inset:0;background:conic-gradient(from 0deg at 50% 0,transparent 40%,#ff6fb055 43% 47%,transparent 49%,#7fd6ff55 51% 55%,transparent 57%,#ffd25755 59% 63%,transparent 66%),#2a0f4f55;animation:l-disco .9s ease-in-out infinite alternate}@keyframes l-disco{to{filter:hue-rotate(160deg)}}
 .l-funke{position:absolute;width:9px;height:9px;border-radius:50%}
 .falter .fl{transform-box:fill-box;transform-origin:100% 50%;animation:l-falter .18s linear infinite alternate}.falter .fl.r{transform-origin:0 50%}@keyframes l-falter{to{transform:scaleX(.3)}}
