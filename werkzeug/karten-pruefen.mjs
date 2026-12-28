@@ -41,9 +41,9 @@ export function pruefeKarten(D) {
 }
 
 // Ein Film läuft in der Schleife: Alles, was am Ende noch zu sehen ist, muss dort stehen, wo es anfängt
-export function pruefeFilm(f, name) {
+export function pruefeFilm(f, name, laengste = 16) {
   const da = (p) => assert(existsSync(new URL(`../bilder/${p}.webp`, import.meta.url)), `${name}: Bild fehlt: ${p}`);
-  assert(f.d >= 6 && f.d <= 16 && f.p >= 0 && f.p < f.d && f.g && f.e.length, name);
+  assert(f.d >= 6 && f.d <= laengste && f.p >= 0 && f.p < f.d && f.g && f.e.length, name);
   if (Array.isArray(f.g)) assert(f.g[0][0] === 0 && f.g.every(([t, n], i) => n && t < f.d && (!i || t > f.g[i - 1][0])), `${name}: Kulissen durcheinander`);
   for (const [t] of f.bl || []) assert(t >= 0 && t < f.d, `${name}: Blende bei ${t}`);
   f.e.forEach((e, i) => {

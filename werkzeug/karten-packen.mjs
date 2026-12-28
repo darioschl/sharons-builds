@@ -34,13 +34,15 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (existsSync(`${ordner}/extra`)) { D.extra = {}; for (const f of readdirSync(`${ordner}/extra`).filter((x) => x.endsWith(".webp")).sort()) D.extra[f.slice(0, -5)] = await packe(`extra-${f}`, readFileSync(`${ordner}/extra/${f}`)); }
   // Die Filme der mythischen Karten: Hintergrund und Beschreibung, Bilder darin heißen danach wie ihre verschlüsselten Dateien
   const { pruefeFilm, pruefeKarten } = await import("./karten-pruefen.mjs");
-  for (const k of D.karten) if (k.film) {
-    const f = JSON.parse(readFileSync(`${ordner}/filme/${k.film}.json`, "utf8")); pruefeFilm(f, k.film);
+  const packeFilm = async (name, laengste) => {
+    const f = JSON.parse(readFileSync(`${ordner}/filme/${name}.json`, "utf8")); pruefeFilm(f, name, laengste);
     const grund = (g) => packe(g, readFileSync(`${ordner}/filme/${g}.webp`));
     if (Array.isArray(f.g)) for (const g of f.g) g[1] = await grund(g[1]); else f.g = await grund(f.g);
     for (const e of f.e) { if (e.k === "bild") { e.n = D.extra[e.n]; for (const q of e.po || []) { if (!D.extra[q[1]]) throw new Error(`Bild ${q[1]} fehlt`); q[1] = D.extra[q[1]]; } } if (e.teile) for (const n in e.teile) e.teile[n] = D.extra[e.teile[n]]; }
-    k.film = await packe(`film-${k.film}.json`, new TextEncoder().encode(JSON.stringify(f)));
-  }
+    return packe(`film-${name}.json`, new TextEncoder().encode(JSON.stringify(f)));
+  };
+  for (const k of D.karten) if (k.film) k.film = await packeFilm(k.film);
+  for (const t in D.tagesfilme || {}) D.tagesfilme[t] = await packeFilm(D.tagesfilme[t], 30); // laufen an ihrem Tag in Zuhause
   pruefeKarten(D);
   S.inhalt = await packe("inhalt", new TextEncoder().encode(JSON.stringify(D)));
   if (offen) S.schluessel = await verpacke(roh, offen);

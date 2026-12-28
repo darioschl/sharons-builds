@@ -12,6 +12,7 @@ import { holeInhalt, schliesseAuf } from "./schloss.js";
 import { probe, vorschau } from "./vorschau.js";
 import { zeichen } from "./zeichen.js";
 import { echte, tag } from "./ziele.js";
+import "./glanz.js";
 import "./mythisch.js";
 
 export const HOECHSTES = 3, SAAT = 20261225;
@@ -111,6 +112,10 @@ export function kartenzahlen() {
 }
 // Dario, Sharon und die Kater für Gericht und Comics. Ist das Schloss zu, gibt es eine Strichzeichnung.
 export const darstellerBild = (wer) => (K?.extra?.[wer] ? `<geheim-bild sofort n="${K.extra[wer]}"></geheim-bild>` : "");
+
+// Die zwei großen Tage im Jahr und ihre Filme. Sie stehen nicht offen im Netz.
+export const tageImJahr = () => K?.tage || {};
+export const tagesfilm = (id) => K?.tagesfilme?.[id] || "";
 
 // ---------- Eine Karte ----------
 const sterne = (n, plus) => `<span class="k-sterne" role="img" aria-label="${n} von 5" style="--w:${n}">${plus ? "<i></i>" : ""}</span>`;

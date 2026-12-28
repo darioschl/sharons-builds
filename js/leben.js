@@ -3,7 +3,10 @@
 import { esc } from "./ansicht.js";
 import { darstellerBild } from "./karten.js";
 import { an, kleidung, PUPPENPLATZ } from "./figuren.js";
+import { FESTE, festDazu, festHeute, festWort } from "./festtag.js";
 import { kritzel } from "./kritzel.js";
+import { besuchJetzt, besuchWar, MAMA } from "./mama.js";
+import { POSEN } from "./posen.js";
 import { puppe } from "./puppen.js";
 import { requisit } from "./requisiten.js";
 import { vorschau } from "./vorschau.js";
@@ -17,14 +20,33 @@ const darioKopf = () => `${darstellerBild("darionah")}<svg class="l-muetze" view
 
 class Auftritt {
   constructor(szene) {
-    this.szene = szene; this.aus = false; this.weg = []; this.spieler = [];
+    this.szene = szene; this.aus = false; this.weg = []; this.spieler = []; this.fest = festHeute();
     this.ebene = document.createElement("div"); this.ebene.className = "leben"; this.ebene.setAttribute("aria-hidden", "true"); szene.append(this.ebene);
     this.w = this.ebene.clientWidth; this.h = this.ebene.clientHeight;
   }
   pruefe() { if (this.aus || !this.ebene.isConnected) throw AUS; }
+  // Ebene hinter Berni, Twi und Polina: Dort stehen Menschen, damit unten nichts abgeschnitten aussieht
+  get hinten() { if (!this.hinter) { this.hinter = document.createElement("div"); this.hinter.className = "leben hinten"; this.hinter.setAttribute("aria-hidden", "true"); this.szene.querySelector(".trio").before(this.hinter); this.weg.push(() => this.hinter.remove()); const s = this.szene.querySelector(".sprech"); if (s) { s.classList.add("leise-weg"); this.weg.push(() => s.classList.remove("leise-weg")); } } return this.hinter; }
+  // Sharon oder Dario, x: Mitte des Gesichts in Prozent, gross: 1 ist normal, y: Höhe des Gesichts in Anteilen vom Zimmer
+  mensch(wer, pose, x, gross = 1, y = 0.27) {
+    const e = document.createElement("span"); e.className = "l-fig mensch"; e.innerHTML = "<span></span>"; this.hinten.append(e);
+    const s = { e, wer, x: 0, mitte: x, gross, y, da: false, breit: 0, innen: e.firstElementChild }; this.pose(s, pose, true); return s;
+  }
+  pose(s, pose, still) {
+    this.pruefe(); let [b, h, kopf, gx, gy] = POSEN[s.wer][pose], breit = (Math.min(this.h, this.w * 0.95) * 0.15 * s.gross) / kopf, hoch = (breit * h) / b, oben = this.h * s.y - gy * hoch;
+    if (oben + hoch < this.h + 6) { const f = Math.min(1.45, (this.h * (1 - s.y) + 6) / ((1 - gy) * hoch)); breit *= f; hoch *= f; oben = Math.max(this.h * s.y - gy * hoch, this.h + 6 - hoch); }
+    s.breit = breit; s.gx = gx; s.x = (s.mitte / 100) * this.w - gx * breit; s.innen.innerHTML = darstellerBild(`m-${s.wer[0]}${pose}`);
+    s.e.style.cssText = `width:${breit}px;height:${hoch}px;top:${oben}px;transform:translateX(${s.x}px)`;
+    if (!still) s.innen.animate([{ transform: "scale(1.05,.95)" }, { transform: "scale(.98,1.02)" }, { transform: "none" }], { duration: 240, easing: "ease-out" });
+  }
+  async schritt(s, nach, tempo = 1) {
+    this.pruefe(); const von = s.x, weit = Math.abs(nach - s.mitte) / 100, dauer = Math.max(300, (weit * 2600) / tempo); s.mitte = nach; s.x = (nach / 100) * this.w - s.gx * s.breit;
+    s.innen.animate([{ transform: "none" }, { transform: "translateY(-1.800%) rotate(-1.200deg)" }, { transform: "none" }, { transform: "translateY(-1.800%) rotate(1.200deg)" }, { transform: "none" }], { duration: 640 / tempo, iterations: Math.max(1, Math.round((dauer * tempo) / 640)) });
+    const a = s.e.animate([{ transform: `translateX(${von}px)` }, { transform: `translateX(${s.x}px)` }], { duration: dauer, easing: "ease-in-out" }); s.e.style.transform = `translateX(${s.x}px)`; await a.finished.catch(() => {}); this.pruefe();
+  }
   async warte(ms) { await new Promise((ok) => setTimeout(ok, ms)); this.pruefe(); }
   // Ein Mitspieler. Steht er schon im Zimmer, übernimmt er dessen Platz, sonst wartet er draußen auf der Seite.
-  hol(wer, { seite = "rechts", b = BREIT[wer], y = 2, ...gesicht } = {}) {
+  hol(wer, { seite = "rechts", b = BREIT[wer] * (this.fest?.klein || 1), y = 2, ...gesicht } = {}) {
     const da = this.szene.querySelector(`.kuschel[data-figur="${wer}"],.haustier[data-haustier="${wer}"]`), e = document.createElement("span");
     e.className = `l-fig ${wer}`; e.innerHTML = `<span>${this.bild(wer, gesicht)}</span>`;
     const platz = da?.querySelector(".figur,.tier")?.getBoundingClientRect(), breit = platz?.width || (b / 100) * Math.min(this.w, this.h * 1.35);
@@ -35,7 +57,7 @@ class Auftritt {
     const s = { e, wer, x, breit, da: !!da, start: x, innen: e.firstElementChild, blick: 1 };
     this.spieler.push(s); return s;
   }
-  bild(wer, g) { return ["dario", "fred", "duff"].includes(wer) ? (wer === "dario" ? (darstellerBild("darionah") ? darioKopf() : kritzel("dario")) : darstellerBild(wer) || kritzel("katze")) : puppe(wer, { ...g, dazu: `${g?.dazu || ""}${kleidung(PUPPENPLATZ[wer], an(wer), g?.hut ? "kopf" : "")}` }); }
+  bild(wer, g) { return ["dario", "fred", "duff"].includes(wer) ? (wer === "dario" ? (darstellerBild("darionah") ? darioKopf() : kritzel("dario")) : darstellerBild(wer) || kritzel("katze")) : puppe(wer, { ...g, dazu: `${g?.dazu || ""}${this.fest ? festDazu(this.fest, wer, g?.hut ? "kopf" : "") : kleidung(PUPPENPLATZ[wer], an(wer), g?.hut ? "kopf" : "")}` }); }
   gesicht(s, g) { this.pruefe(); s.innen.innerHTML = this.bild(s.wer, g); }
   // Hüpft zu einer Stelle, 0 bis 100 von links
   async geh(s, nach, tempo = 1, art = "huepf") {
@@ -52,16 +74,17 @@ class Auftritt {
   heim(s, tempo = 1.4, art) { return s.da ? this.geh(s, ((s.start + s.breit / 2) / this.w) * 100, tempo, art) : this.geh(s, s.start < 0 ? -20 : 120, tempo, art); }
   async spring(s, mal = 1, hoch = 0.35) { this.pruefe(); await s.innen.animate([{ transform: "scale(1.08,.88)" }, { transform: `translateY(${-s.breit * hoch}px) scale(.95,1.06)`, offset: 0.45 }, { transform: "scale(1.1,.86)", offset: 0.9 }, { transform: "none" }], { duration: 460, iterations: mal, easing: "ease-in-out" }).finished.catch(() => {}); this.pruefe(); }
   zittern(s, ms = 500) { return s.innen.animate([{ transform: "translateX(-2.500%) rotate(-1.500deg)" }, { transform: "translateX(2.500%) rotate(1.500deg)" }], { duration: 70, iterations: Math.round(ms / 70), direction: "alternate" }); }
-  async sag(s, text, ms = 1500, art = "") {
-    this.pruefe();
+  async sag(s, text, ms = 1500, art = "", roh = false) {
+    this.pruefe(); if (this.fest && !roh) text = festWort(this.fest, s.wer || s.dataset?.figur, text);
     const b = document.createElement("span"); b.className = `l-blase ${art}`; b.textContent = text; this.ebene.append(b);
-    const r = s.e ? s.e.getBoundingClientRect() : s.getBoundingClientRect(), o = this.ebene.getBoundingClientRect(), m = r.left - o.left + r.width / 2, breit = b.offsetWidth, links = Math.max(6, Math.min(this.w - breit - 6, m - breit / 2));
-    b.style.left = `${links}px`; b.style.top = `${Math.max(4, r.top - o.top - b.offsetHeight - 10)}px`; b.style.setProperty("--spitze", `${Math.max(14, Math.min(breit - 14, m - links))}px`);
+    const r = s.gx ? this.gesichtVon(s) : s.e ? s.e.getBoundingClientRect() : s.getBoundingClientRect(), o = this.ebene.getBoundingClientRect(), m = r.left - o.left + r.width / 2, breit = b.offsetWidth, links = Math.max(6, Math.min(this.w - breit - 6, m - breit / 2));
+    b.style.left = `${links}px`; b.style.top = `${Math.max(4, r.top - o.top - b.offsetHeight - 10)}px`; if (s.gx) { b.style.top = "6px"; b.style.setProperty("--spitze", `${Math.max(14, Math.min(breit - 14, m - links))}px`); } b.style.setProperty("--spitze", `${Math.max(14, Math.min(breit - 14, m - links))}px`);
     b.animate([{ transform: "scale(.6)", opacity: 0 }, { transform: "scale(1.06)", opacity: 1 }, { transform: "none" }], { duration: 220, easing: "ease-out" });
     await this.warte(ms); b.remove();
   }
+  gesichtVon(s) { const r = s.e.getBoundingClientRect(), b = s.breit * 0.3; return { left: r.left + s.gx * r.width - b / 2, width: b, top: r.top + 2 }; }
   ding(html, x, y, b) { const e = document.createElement("span"); e.className = "l-ding"; e.innerHTML = html; e.style.cssText = `left:${x}%;bottom:${y}%;width:${b}%`; this.ebene.append(e); return e; }
-  herzen(s, n = 6) { const r = s.e.getBoundingClientRect(), o = this.ebene.getBoundingClientRect(); for (let i = 0; i < n; i++) { const h = document.createElement("span"); h.className = "flugherz"; h.innerHTML = zeichen("herz"); h.style.left = `${r.left - o.left + r.width * Math.random()}px`; h.style.top = `${r.top - o.top + r.height * 0.3}px`; this.ebene.append(h); h.animate([{ transform: "scale(.4)", opacity: 0 }, { opacity: 1, offset: 0.2 }, { transform: `translate(${(Math.random() - 0.5) * 50}px,-90px) scale(1.1)`, opacity: 0 }], { duration: 1100, delay: i * 90, fill: "both" }).onfinish = () => h.remove(); } }
+  herzen(s, n = 6) { const r = s.gx ? { ...this.gesichtVon(s), height: 90 } : s.e.getBoundingClientRect(), o = this.ebene.getBoundingClientRect(); for (let i = 0; i < n; i++) { const h = document.createElement("span"); h.className = "flugherz"; h.innerHTML = zeichen("herz"); h.style.left = `${r.left - o.left + r.width * Math.random()}px`; h.style.top = `${r.top - o.top + r.height * 0.3}px`; this.ebene.append(h); h.animate([{ transform: "scale(.4)", opacity: 0 }, { opacity: 1, offset: 0.2 }, { transform: `translate(${(Math.random() - 0.5) * 50}px,-90px) scale(1.1)`, opacity: 0 }], { duration: 1100, delay: i * 90, fill: "both" }).onfinish = () => h.remove(); } }
   beben() { this.szene.animate([{ transform: "none" }, { transform: "translate(-5px,3px)" }, { transform: "translate(5px,-3px)" }, { transform: "translate(-4px,-2px)" }, { transform: "none" }], { duration: 280, iterations: 2 }); }
   berni(art) { const b = this.szene.querySelector('.kuschel[data-figur="berni"]'); this.pruefe(); if (art === "springt") b?.firstElementChild.animate([{ transform: "none" }, { transform: "translateY(-10%) rotate(-3deg)" }, { transform: "scale(1.05,.95)" }, { transform: "none" }], { duration: 420, iterations: 2 }); if (art === "schaut") b?.firstElementChild.animate([{ transform: "none" }, { transform: "rotate(6deg)", offset: 0.15 }, { transform: "rotate(6deg)", offset: 0.85 }, { transform: "none" }], { duration: 1600 }); return b; }
   ende() { this.aus = true; for (const f of this.weg) f(); this.ebene.remove(); if (jetzt === this) jetzt = null; }
@@ -104,10 +127,16 @@ const ABENDS = {
 const FEST = {
   async feuerwerk(a) { const farben = ["#ffd257", "#ff5d8f", "#7fd6ff", "#8effc9"]; for (let j = 0; j < 7; j++) { const x = 12 + Math.random() * 76, y = 52 + Math.random() * 36; for (let i = 0; i < 12; i++) { const f = document.createElement("i"); f.className = "l-funke"; f.style.cssText = `left:${x}%;bottom:${y}%;background:${farben[j % 4]}`; a.ebene.append(f); const w = (i / 12) * 6.283; f.animate([{ transform: "scale(.4)", opacity: 1 }, { transform: `translate(${Math.cos(w) * 58}px,${Math.sin(w) * 58}px)`, opacity: 0 }], { duration: 800, delay: j * 330, easing: "ease-out", fill: "both" }).onfinish = () => f.remove(); } } const s = a.hol("jamescharlie", { seite: "links", augen: "stern", mund: "lach", hut: "party" }); await a.geh(s, 50, 1); await a.sag(s, "Oink, oink! (Frohes neues Jahr!)", 2000); await a.heim(s); }
 };
-export const AUFTRITTE = { ...IMMER, ...MORGENS, ...NACHTS, ...ABENDS, ...FEST };
+export const AUFTRITTE = { ...IMMER, ...MORGENS, ...NACHTS, ...ABENDS, ...FEST, ...MAMA, ...Object.assign({}, ...Object.values(FESTE).map((f) => f.auftritte)) };
 
 let vorhin = [];
+let gezeigt = "";
 function waehle(ms) {
+  const fest = festHeute(ms);
+  if (fest) { // Der erste Auftritt gehört immer zum Feiertag, danach etwa jeder zweite
+    const l = [...Object.keys(fest.auftritte), ...(fest.privat && darstellerBild("m-swiese") ? ["umarmen", "tanzen"] : [])], neu = l.filter((k) => !vorhin.includes(k)), k = gezeigt !== fest.id || Math.random() < 0.5 ? eins(neu.length ? neu : l) : null;
+    if (k) { gezeigt = fest.id; vorhin = [k, ...vorhin].slice(0, 2); return k; }
+  }
   const s = stunde(ms), d = tag(ms).slice(5), eigene = d === "12-31" || d === "01-01" ? FEST : s >= 5 && s < 11 ? MORGENS : s >= 22 || s < 5 ? NACHTS : s >= 17 ? ABENDS : null;
   const pool = (eigene && Math.random() < 0.5 ? Object.keys(eigene) : Object.keys(IMMER)).filter((k) => !vorhin.includes(k)), k = eins(pool.length ? pool : Object.keys(IMMER));
   vorhin = [k, ...vorhin].slice(0, 6); return k;
@@ -126,15 +155,16 @@ async function ertappt(a) {
 export async function spiele(name, szene) {
   jetzt?.ende(); const a = (jetzt = new Auftritt(szene));
   const tipp = (e) => { if (!e.target.closest("button:not(.kuschel,.haustier)")) ertappt(a); };
-  szene.addEventListener("pointerdown", tipp);
-  try { await AUFTRITTE[name](a); a.ende(); } catch (f) { if (f !== AUS) { a.ende(); throw f; } if (!a.erwischt) a.ende(); }
-  szene.removeEventListener("pointerdown", tipp);
+  if (!MAMA[name]) szene.addEventListener("pointerdown", tipp); // Mamas Besuch ist selten, den bricht kein Tippen ab
+  let fertig = false;
+  try { await AUFTRITTE[name](a); fertig = true; a.ende(); } catch (f) { if (f !== AUS) { a.ende(); throw f; } if (!a.erwischt) a.ende(); }
+  szene.removeEventListener("pointerdown", tipp); return fertig;
 }
 // Läuft nur, wenn man das Zimmer auch sieht
 export function starteLeben(ruhig) {
   const lauf = async () => {
     const s = document.querySelector("#zuhause .szene"), r = s?.getBoundingClientRect();
-    if (s && !ruhig.matches && !document.hidden && !document.querySelector("dialog[open]") && !s.querySelector(".geschenk") && r.bottom > r.height * 0.5) await spiele(vorschau?.startsWith("leben-") ? vorschau.slice(6) : waehle(Date.now()), s).catch(() => {});
+    if (s && !ruhig.matches && !document.hidden && !document.querySelector("dialog[open]") && !s.querySelector(".geschenk") && r.bottom > r.height * 0.5) { const mama = besuchJetzt(), fertig = await spiele(vorschau?.startsWith("leben-") ? vorschau.slice(6) : mama || waehle(Date.now()), s).catch(() => {}); if (mama && fertig) besuchWar(); }
     setTimeout(lauf, 7000 + Math.random() * 8000);
   };
   setTimeout(lauf, 2600);

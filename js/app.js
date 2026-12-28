@@ -23,6 +23,8 @@ import { starteLeben } from "./leben.js";
 import { starteKurier } from "./kurier.js";
 import { starteJahr } from "./jahr.js";
 import { ladeNeu, schautNur, schauStand } from "./stand.js";
+import { festHeute } from "./festtag.js";
+import { vielleichtBesuch } from "./seitenbesuch.js";
 import * as A from "./ansicht.js";
 
 const $ = (id) => document.getElementById(id);
@@ -103,7 +105,9 @@ function male() {
   document.documentElement.dataset.bereich = ansicht;
   $("app").dataset.ansicht = ansicht;
   $("app").dataset.teil = teil;
-  $("titel").textContent = TITEL[ansicht] || "";
+  const fest = laeuft() ? null : festHeute(); // Während einer Runde ist alles wie immer
+  if (fest) document.documentElement.dataset.fest = fest.id; else delete document.documentElement.dataset.fest;
+  $("titel").textContent = (ansicht === "zuhause" && fest?.kopf) || TITEL[ansicht] || "";
   document.querySelectorAll("#champions button").forEach((b) => b.setAttribute("aria-pressed", b.textContent === s.champion));
 
   const rollen = Object.keys(SETUPS).filter((k) => SETUPS[k].champion === s.champion);
@@ -284,7 +288,7 @@ function waehleChampion(c) {
 }
 $("champions").onclick = (e) => { const b = e.target.closest("button"); if (b) waehleChampion(b.textContent); };
 $("rollen").onclick = (e) => { const b = e.target.closest("[data-setup]"); if (b) waehle(b.dataset.setup); };
-const gehZu = (neu) => { if (ansicht === "zuhause") merkeStufe(ausgeleert(runden?.runden || [])); ansicht = neu; meldung = null; nur = null; uebergang(() => { male(); scrollTo(0, 0); $("buehne").scrollTop = 0; }); };
+const gehZu = (neu) => { if (ansicht === "zuhause") merkeStufe(ausgeleert(runden?.runden || [])); ansicht = neu; meldung = null; nur = null; uebergang(() => { male(); scrollTo(0, 0); $("buehne").scrollTop = 0; }); if (neu === "schule" || neu === "stats") vielleichtBesuch({ ruhig, darf: () => ansicht === neu && !laeuft() && !stopper }); };
 $("ansichten").onclick = (e) => {
   const b = e.target.closest("button");
   if (!b) return;
@@ -311,12 +315,20 @@ $("zuhause").onclick = (e) => {
     male();
   } });
   if (f?.dataset.haustier === "ei" && nest(l).bereit) return oeffneZuhause("geburt", { runden, fertig: male });
-  if (f) return streichle(f, ruhig, l);
+  if (f) { if (gehalten) { gehalten = false; return; } return streichle(f, ruhig, l, e); }
   if (b?.dataset.seite === "jahr") return zeigeJahr();
   const k = e.target.closest("[data-karte]"); // Dario tippt bei „Zuletzt gezogen“ auf eine Karte
   if (k) return oeffneZuhause(`karte:${k.dataset.karte}`, { runden, post, fertig: male });
   if (b) oeffneZuhause(b.dataset.seite, { runden, post, fertig: male, jahr: zeigeJahr });
 };
+// Wer den Finger liegen lässt, streichelt in den Schlaf
+let gehalten = false, halt = 0;
+$("zuhause").addEventListener("pointerdown", (e) => {
+  clearTimeout(halt); gehalten = false; const f = e.target.closest("[data-figur],[data-haustier]"); if (!f || f.dataset.haustier === "ei" || e.button) return;
+  halt = setTimeout(() => { gehalten = true; streichle(f, ruhig, ausgeleert(runden?.runden || []), null, true); }, 650);
+});
+for (const art of ["pointerup", "pointercancel", "pointerleave"]) $("zuhause").addEventListener(art, () => clearTimeout(halt));
+$("zuhause").addEventListener("contextmenu", (e) => { if (e.target.closest(".kuschel,.haustier")) e.preventDefault(); });
 // Die Fahne vom Jahresende bleibt, auch wenn der Rang im Januar neu anfängt
 const zeigeJahr = () => starteJahr({ runden: runden?.runden, fahne: woche?.fahne || woche?.rang?.rang || spieler.rang, ruhig, fertig: male });
 // Ist die App offen, wenn die Geschenke dran sind, merkt sie es selbst

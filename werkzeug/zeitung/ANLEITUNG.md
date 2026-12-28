@@ -5,6 +5,7 @@ Jeden Tag liegt in der App eine neue Zeitung, der Kuschelkurier. Eine Ausgabe is
 ## Ablauf
 
 1. Zahlen vom Vortag holen. `runden.json` im Repository ist alt, die frischen Zahlen stehen als Meldung „Gestern“ am letzten Lauf des Workflows „Seite“ (`werkzeug/zeitung/gestern.mjs`). `zahlenVon` sagt, wie frisch sie sind.
+   Dazu `node werkzeug/zeitung/festtag.mjs JJJJ-MM-TT` fragen, ob in der App ein Quatsch-Feiertag ist (Kopfstandtag, Welt-Pau-Tag und so weiter). Dann dreht sich die Geschichte darum, ohne den Namen des Tages vorher anzukündigen.
 2. Die letzten sieben Ausgaben ansehen. Nichts davon wiederholen: keine Schlagzeile, keinen Witz, keine Kulisse der letzten drei Tage, nicht zweimal hintereinander denselben Reporter.
 3. Eine Geschichte ausdenken. Alles andere in der Ausgabe darf darauf anspielen, muss aber nicht.
 4. Datei schreiben, dann prüfen: `node werkzeug/zeitung/neu.mjs zeitung/JJJJ-MM-TT.json`. Das trägt sie auch ins Verzeichnis ein.

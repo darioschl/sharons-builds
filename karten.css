@@ -170,3 +170,8 @@ mythos-film .m-buehne{opacity:1}.k-ganz mythos-film{border-radius:16px}
 .ruecken.s-mythisch{--r:#7a3fe0;--r2:#ffb3e0;--ink:#2f1a24;animation:k-lauf 7s linear infinite}
 .k-zug.s-mythisch:not(.offen)::before{animation:k-puls 1s ease-in-out infinite}.k-zug.s-mythisch:not(.offen) .k-dreh{animation:k-bebt 1.2s ease-in-out infinite}
 .k-zug.s-mythisch .k-strahl{background:repeating-conic-gradient(#ff6fae 0 8deg,transparent 8deg 15deg,#7fd6ff 15deg 23deg,transparent 23deg 30deg)}
+/* Kartenglanz am Finger */
+.karte.s-legendaer,.karte.s-mythisch,.karte.s-geheim{transition:transform .28s ease-out}
+.k-schimmer{position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .28s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),#ffffffd9 0,#ffffff66 9%,transparent 20%),repeating-linear-gradient(118deg,#ff8fc4 0 7%,#ffd36b 7% 14%,#8ff0c0 14% 21%,#7fd0ff 21% 28%,#c39bff 28% 35%);background-position:0 0,var(--gx,50%) var(--gy,50%);background-size:auto,190% 190%;-webkit-mask:radial-gradient(circle at var(--gx,50%) var(--gy,50%),#0009 0,#0006 22%,transparent 50%);mask:radial-gradient(circle at var(--gx,50%) var(--gy,50%),#0009 0,#0006 22%,transparent 50%)}
+.beruehrt .k-schimmer{opacity:1}
+@media(prefers-reduced-motion:no-preference){.karte.beruehrt{transform:perspective(900px) rotateX(var(--kx,0deg)) rotateY(var(--ky,0deg)) scale(1.012);transition-duration:.06s}}

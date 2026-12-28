@@ -25,6 +25,9 @@ import { gerichtSeite } from "./gericht.js";
 import { serienSeite } from "./serie.js";
 import { feierSeite, zeugnisSeite } from "./koala.js";
 import { kurierArchiv, kurierknopf, kurierSeite } from "./kurier.js";
+import { festGruss, festHeute, festSagt, festTier, festTrio, festWort } from "./festtag.js";
+import { filmSeite } from "./festfilm.js";
+import { kann, reagiere, stelle } from "./streicheln.js";
 
 // ---------- Was sie schon gesehen hat, damit Neues auffällt ----------
 let gesehen = null;
@@ -50,9 +53,10 @@ const SPRUECHE = {
   polina: ["Pau, pau, pau!", "Pau? (Twi übersetzt: Kuscheln wir?)", "Pau. (Das war bestimmt sehr klug.)", "Pau, pau! (Twi übersetzt: Neue Runde, neues Glück!)", "Pau, pau, pau, pau. (Das war ein ganzer Witz. Sie lacht noch.)"]
 };
 const zuletzt = {};
-function gruss(g, d, jetzt, fund) {
+function gruss(g, d, jetzt, fund, fest) {
   if (schautNur()) return { titel: "Hallo Dario!", text: "So sieht es gerade bei Sharon aus." };
   const schenk = geschenkGruss(jetzt), wuchs = d && nestNeu(d, gesehen?.ei);
+  if (fest && (probe || !d?.bereit)) return festGruss(fest);
   // Hat sie das Ei schon, geht es vor. Sonst sind erst die Geschenke dran.
   if (schenk && !(d && wuchs)) return schenk;
   if (fund?.vor) return fund;
@@ -71,7 +75,7 @@ function gruss(g, d, jetzt, fund) {
 }
 
 // ---------- Das Zimmer ----------
-function zimmer(jetzt) {
+function zimmer(jetzt, fest) {
   const s = stunde(jetzt), monat = Number(tag(jetzt).slice(5, 7)), nacht = s >= 17 && monat > 9 || s >= 17 && monat < 4 || s >= 21 || s < 7, schnee = monat === 12 || monat < 3;
   const flocken = schnee ? Array.from({ length: 14 }, (_, i) => `<circle class="flocke" cx="${52 + (i * 37) % 96}" cy="${40 + (i * 23) % 100}" r="${1.6 + (i % 3) * 0.7}" style="--v:${(i * 0.7) % 5}s"/>`).join("") : "";
   // Die Schnur hängt in zwei Bögen durch, die Wimpel hängen genau daran
@@ -82,28 +86,37 @@ function zimmer(jetzt) {
     <g transform="translate(-20 6) scale(.94)"><g clip-path="url(#scheibe)"><rect class="himmel${nacht ? " nacht" : ""}" x="44" y="36" width="112" height="112"/>${nacht ? '<path class="mond" transform="translate(112 46) scale(1.25)" d="M14.500 2.200a10 10 0 1 0 7.300 13.600A8.600 8.600 0 0 1 14.500 2.200z"/><g class="mond"><circle cx="66" cy="58" r="1.800"/><circle cx="92" cy="74" r="1.400"/><circle cx="74" cy="98" r="1.400"/><circle cx="104" cy="104" r="1.800"/></g>' : '<circle class="sonne" cx="130" cy="62" r="13"/><path class="wolke" d="M56 96a9 9 0 0 1 9-9 13 13 0 0 1 25 1 8 8 0 0 1 3 15H64a8 8 0 0 1-8-7z"/>'}${schnee ? `<path class="huegel" d="M40 150V130q28-16 56-4t64-6v30z"/>${flocken}` : '<path class="huegel gruen" d="M40 150V130q28-16 56-4t64-6v30z"/>'}</g>
     <path class="rahmen" d="M100 36v112M44 92h112"/><rect class="rahmen" x="44" y="36" width="112" height="112" rx="14"/><rect class="brett" x="34" y="146" width="132" height="11" rx="5.500"/></g>
     <path class="schnur" d="M${schnur}"/>${wimpel}
-    <rect class="boden" y="236" width="400" height="70"/><ellipse class="teppich" cx="200" cy="296" rx="236" ry="42"/></svg>`;
+    <rect class="boden" y="236" width="400" height="70"/><ellipse class="teppich" cx="200" cy="296" rx="236" ry="42"/></svg>${fest?.deko?.() || ""}`;
 }
 
 export function tafelZuhause({ runden, meldung, post, jetzt = Date.now() }) {
   // Was noch im Beutel steckt, zählt hier erst, wenn sie ihn aufgemacht hat
   const alle = runden?.runden || [], l = ausgeleert(alle), fund = wartet(alle), d = ausgepackt("ei") ? nest(l) : null, k = kartenstand(l);
-  const g = lage({ runden: l }, jetzt), { h } = g, w = meldung || gruss(g, d, jetzt, fund), n = naechste(h.level), da = g.sticker.filter((s) => s.da).length, frei = SACHEN.filter((x) => x.ab <= h.level).length;
+  const fest = festHeute(jetzt), g = lage({ runden: l }, jetzt), { h } = g, w = meldung || gruss(g, d, jetzt, fund, fest), n = naechste(h.level), da = g.sticker.filter((s) => s.da).length, frei = SACHEN.filter((x) => x.ab <= h.level).length;
   const brief = post?.text ? `<button type="button" class="brief${gesehen?.post === post.text ? "" : " neu"}" data-seite="post"><svg viewBox="0 0 40 30" aria-hidden="true"><rect x="1.500" y="1.500" width="37" height="27" rx="4"/><path d="M2 4l18 13L38 4"/><path class="siegel" transform="translate(12.500 9) scale(.62)" d="${HERZ}"/></svg><span>Post von ${esc(post.von || "Dario")}</span></button>` : "";
-  return `<div class="zuhause"><div class="szene">${zimmer(jetzt)}<div class="sprech" id="sprech" role="status"><b>${esc(w.titel)}</b>${w.text ? ` ${esc(w.text)}` : ""}</div>${brief}
-      <div class="trio">${["twi", "berni", "polina"].map((f) => `<button type="button" class="kuschel" data-figur="${f}" aria-label="${FIGUREN[f].name} streicheln">${figur(f)}</button>`).join("")}</div>${pakete()}${d ? nestszene(d) : ""}${fundknopf(fund)}</div>
-    ${gastzeile()}${fuerSharon(l)}${kurierknopf(l, jetzt)}${packknopf(k)}${vorDerRunde(l, jetzt)}<div class="herzkonto"><span class="level">${zeichen("herz")}<b>${h.level}</b></span><div><p><b>Level ${h.level}</b><span>${zahl(h.herzen)} Herzen</span></p><span class="leiste"><i style="width:${Math.max(4, Math.round(h.anteil * 100))}%"></i></span><p class="klein">Noch ${h.rest} bis Level ${h.level + 1}${n ? n.ab === h.level + 1 ? `, dann gibt es: ${esc(n.name)}` : `. ${esc(n.name)} gibt es ab Level ${n.ab}` : ""}.</p></div></div>
+  return `<div class="zuhause"><div class="szene">${zimmer(jetzt, fest)}<div class="sprech" id="sprech" role="status"><b>${esc(w.titel)}</b>${w.text ? ` ${esc(w.text)}` : ""}</div>${brief}
+      <div class="trio">${["twi", "berni", "polina"].map((f) => `<button type="button" class="kuschel" data-figur="${f}" aria-label="${FIGUREN[f].name} streicheln">${festTrio(fest, f)}</button>`).join("")}</div>${pakete()}${d ? nestszene(d, fest && ((t) => festTier(fest, t, tierbild))) : ""}${fundknopf(fund)}</div>
+    ${gastzeile()}${fest?.film ? filmknopf(fest) : ""}${fuerSharon(l)}${kurierknopf(l, jetzt)}${packknopf(k)}${vorDerRunde(l, jetzt)}<div class="herzkonto"><span class="level">${zeichen("herz")}<b>${h.level}</b></span><div><p><b>Level ${h.level}</b><span>${zahl(h.herzen)} Herzen</span></p><span class="leiste"><i style="width:${Math.max(4, Math.round(h.anteil * 100))}%"></i></span><p class="klein">Noch ${h.rest} bis Level ${h.level + 1}${n ? n.ab === h.level + 1 ? `, dann gibt es: ${esc(n.name)}` : `. ${esc(n.name)} gibt es ab Level ${n.ab}` : ""}.</p></div></div>
     ${d ? nestkarte(d) : ""}<section class="wochenziele"><h3>Diese Woche</h3><ul>${g.ziele.map((z) => `<li class="${z.fertig ? "fertig" : ""}"><span class="kreis" style="--p:${(z.wert / z.ziel).toFixed(3)}">${z.fertig ? zeichen("herz") : `<b>${z.wert}</b>`}</span><div><b>${esc(z.text)}</b><span>${z.fertig ? "Geschafft! 25 Herzen extra" : `${z.wert} von ${z.ziel}`}</span></div></li>`).join("")}</ul></section>
     <div class="hefte">${heft({ id: "album", titel: "Stickeralbum", text: `${da} von ${g.sticker.length}${g.neueSticker.length ? ", neu!" : ""}`, farbe: "lila", bild: zeichneSticker(g.neueSticker[0] || g.sticker.filter((s) => s.da).at(-1) || g.sticker[0]) })}${heft({ id: "schrank", titel: "Kleiderschrank", text: `${frei} von ${SACHEN.length}${g.neueSachen.length ? ", neu!" : ""}`, farbe: "rosa", bild: zeichnung((g.neueSachen[0] || SACHEN.filter((x) => x.ab <= h.level).at(-1)).id) })}${k ? heft({ id: "karten", titel: "Kartenalbum", text: `${k.da} von ${k.von} Karten${k.neu ? ", neu!" : ""}`, farbe: "lila", bild: '<span class="k-stapel"><i></i><i></i><i></i></span>', breit: true }) : ""}${regalheft()}</div>
     <p class="quelle">Für jede Runde gibt es 5 Herzen, für jeden Assist eins und für einen Sieg 10. Ein Wochenziel bringt 25, jede Lektion und jeder neue Stern beim Üben bringt 5, jede richtige Antwort im Quiz eins.</p>${standzeile()}</div>`;
 }
 
+// Am Geburtstag und am Jahrestag wartet ein eigener Film
+const filmknopf = (f) => `<button type="button" class="festfilm" data-seite="festfilm"><span class="ff-bild">${["berni", "twi", "polina"].map((x) => puppe(x, { nah: true, augen: x === "berni" ? "herz" : "stern", mund: "lach" })).join("")}</span><span><b>${esc(f.film[0])}</b>${esc(f.film[1])}</span></button>`;
+
 // ---------- Streicheln ----------
 export const sage = (titel, text) => { document.getElementById("sprech").innerHTML = `<b>${esc(titel)}</b> ${esc(text)}`; };
-export function streichle(b, ruhig, runden) {
-  const f = b.dataset.figur, l = SPRUECHE[f];
-  if (f) { zuletzt[f] = ((zuletzt[f] ?? Math.floor(Math.random() * l.length)) + 1) % l.length; sage(FIGUREN[f].name, l[zuletzt[f]]); }
-  else { const s = tierSagt(nest(runden), b.dataset.haustier); sage(s.titel, s.text); merkeStufe(runden); }
+export function streichle(b, ruhig, runden, e, lang = false) {
+  const wer = b.dataset.figur || b.dataset.haustier, l = SPRUECHE[b.dataset.figur], fest = festHeute(), name = l ? FIGUREN[wer].name : TIERE.find((t) => t.id === wer)?.name;
+  // An manchen Feiertagen passiert beim Tippen etwas Besonderes: Jemand fliegt auf oder kommt aus dem Versteck
+  const auf = l && fest?.tipp?.(wer, fest);
+  if (auf) { sage(...auf); b.innerHTML = festTrio(fest, wer); if (!ruhig.matches) { b.firstElementChild.animate([{ transform: "scale(.7)" }, { transform: "translateY(-16%) scale(1.06)", offset: 0.5 }, { transform: "none" }], { duration: 480, easing: "ease-out" }); fliegt(b, 8); } return; }
+  const wo = lang ? "lang" : stelle(b, wer, e?.clientX, e?.clientY), trifft = kann(wer, wo) && !fest?.trio?.(wer, fest);
+  if (trifft) { const t = reagiere(b, wer, wo, ruhig.matches); if (fest && !lang) { const s = festSagt(fest, wer, name); sage(s.titel, s.text); } else sage(name, festWort(fest, wer, t)); if (!ruhig.matches) fliegt(b, lang ? 3 : 4); if (!l) merkeStufe(runden); return; }
+  if (fest && name) { const s = festSagt(fest, wer, name); sage(s.titel, s.text); }
+  else if (l) { zuletzt[wer] = ((zuletzt[wer] ?? Math.floor(Math.random() * l.length)) + 1) % l.length; sage(name, l[zuletzt[wer]]); }
+  else { const s = tierSagt(nest(runden), wer); sage(s.titel, s.text); merkeStufe(runden); }
   if (ruhig.matches) return;
   b.firstElementChild.animate([{ transform: "none" }, { transform: "translateY(-9%) rotate(-4deg)" }, { transform: "scale(1.05,.94)" }, { transform: "none" }], { duration: 420, easing: "ease-out" });
   fliegt(b, 6);
@@ -162,6 +175,7 @@ export function oeffneZuhause(id, { runden, post, fertig, jahr }) {
   if (id === "wer") return oeffne(werSeite(fertig));
   const alle = runden?.runden || [], ruhig = matchMedia("(prefers-reduced-motion: reduce)"), weiter = (naechste) => oeffneZuhause(naechste, { runden, post, fertig, jahr });
   if (id === "jahr") return jahr?.();
+  if (id === "festfilm") return oeffne(filmSeite(festHeute(), fertig));
   if (id === "beutel") return oeffne(beutelSeite(alle, { ruhig, fertig, weiter }));
   const g = lage({ runden: ausgeleert(alle) });
   if (id === "regal") return oeffne(regalSeite(g.l, { fertig, weiter }));

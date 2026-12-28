@@ -141,3 +141,43 @@
 /* Sie atmen */
 @media(prefers-reduced-motion:no-preference){.trio .kuschel .figur{animation:atmet 4.200s ease-in-out infinite;transform-origin:50% 100%}.trio .kuschel:nth-child(2) .figur{animation-delay:-1.400s}.trio .kuschel:nth-child(3) .figur{animation-delay:-2.700s}}
 @keyframes atmet{50%{transform:scale(1.008,1.022)}}
+
+/* Menschen im Zimmer stehen hinter Berni, Twi und Polina */
+.leben.hinten{z-index:0}.trio,.haustiere{z-index:1}
+.l-fig.mensch{filter:drop-shadow(0 3px 4px #4a0a2b44)}.l-fig.mensch>span:first-child{height:100%;transform-origin:50% 100%}.l-fig.mensch geheim-bild,.l-fig.mensch img{display:block;width:100%;height:100%}
+.sprech{transition:opacity .3s}.sprech.leise-weg{opacity:0}
+.l-blitz{position:absolute;inset:0;background:#fff}
+.l-polaroid{position:absolute;left:50%;top:50%;z-index:3;width:min(52%,210px);padding:10px 10px 8px;border:3px solid #1d1322;border-radius:8px;background:#fffdf8;color:#1d1322;text-align:center;transform:translate(-50%,-50%)}.l-polaroid>span{display:block;overflow:hidden;aspect-ratio:1;border-radius:4px;background:#8fd3ff}.l-polaroid svg{display:block;width:100%;height:100%}.l-polaroid b{display:block;padding-top:6px;font-size:17px}
+.l-buehnenlicht{position:absolute;inset:0;background:radial-gradient(ellipse 34% 46% at 48% 74%,transparent 60%,#1c0b3a99 100%)}
+.l-dunkel{position:absolute;inset:0;background:#120a30aa}
+.l-konfetti{position:absolute;top:0;width:9px;height:14px;border-radius:2px}
+/* Streicheln an verschiedenen Stellen */
+.kuschel,.haustier{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}.kuschel img,.haustier image{-webkit-user-drag:none;pointer-events:none}
+.st-stueck{position:absolute;z-index:4;width:13px;pointer-events:none;color:#5b4a86;font-size:22px;line-height:1}.st-stueck svg{display:block;width:100%}
+/* Quatsch-Feiertage */
+.kuschel[data-figur=berni] .figur.alspuppe,.kuschel[data-figur=berni] .figur.maske{height:min(50cqh,44cqw)}.kuschel .figur.maske{height:min(47cqh,41cqw)}.figur.alspuppe>svg,.figur.maske>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.haustier svg.puppe{width:auto;max-width:100%;height:auto;max-height:27cqh;margin:0 auto;display:block}
+.z-deko{position:absolute;inset:0;width:100%;height:100%}
+.figur.versteckt>svg{position:absolute;inset:auto 0 0;width:100%;height:auto;overflow:visible}.figur.versteckt{aspect-ratio:1}
+.figur.kater{aspect-ratio:1}.figur.kater geheim-bild,.figur.kater .kritzel{position:absolute;inset:auto 0 0;display:block}.figur.kater img{position:static;width:100%;height:auto;filter:drop-shadow(0 3px 3px #4a0a2b33)}
+:root[data-fest=kopfstand] .figur,:root[data-fest=kopfstand] .haustier:not([data-haustier=ei]) svg{rotate:180deg}:root[data-fest=kopfstand] .kuschel .figur,:root[data-fest=kopfstand] .haustier:not([data-haustier=ei]) svg{transform-origin:50% 50%}
+:root[data-fest=kopfstand] .l-fig:not(.mensch):not(.richtig)>span>svg{rotate:180deg}:root[data-fest=kopfstand] #titel{rotate:180deg;width:max-content;max-width:100%}
+:root[data-fest=waschtag] .kuschel .figur{scale:.46;transform-origin:50% 100%}:root[data-fest=waschtag] .haustier:not([data-haustier=ei]) svg{scale:.5;transform-origin:50% 100%}:root[data-fest=waschtag] .kuschel{margin:0 -4%}
+:root[data-fest=faul] .kuschel .figur{rotate:-78deg;transform-origin:50% 86%}:root[data-fest=faul] .kuschel[data-figur=polina] .figur{rotate:62deg}:root[data-fest=faul] .kuschel[data-figur=berni] .figur{rotate:84deg;height:min(48cqh,39cqw)}:root[data-fest=faul] .haustier:not([data-haustier=ei]) svg{rotate:-72deg}
+:root[data-fest=schwarzweiss] .szene>:not(.leben){filter:grayscale(1)}:root[data-fest=schwarzweiss] #zuhause,:root[data-fest=schwarzweiss] header,:root[data-fest=schwarzweiss] #dock{filter:none}
+:root[data-fest=april] .kuschel[data-figur=twi] .figur{height:min(47cqh,40cqw)}:root[data-fest=april] .kuschel[data-figur=berni] .figur{height:min(38cqh,30cqw)}:root[data-fest=april] .kuschel[data-figur=twi]{order:1;margin:0 2% -4px}:root[data-fest=april] .kuschel[data-figur=berni]{order:0;margin:0 0 4px}:root[data-fest=april] .kuschel[data-figur=polina]{order:2}
+:root[data-fest=katzen] .kuschel:not([data-figur=berni]) .figur{height:min(48cqh,40cqw)}:root[data-fest=katzen] .kuschel:not([data-figur=berni]){z-index:2;margin:0 -5% -6px}
+:root[data-fest=versteck] .kuschel[data-figur=berni] .versteckt{height:min(40cqh,33cqw)}
+@media(prefers-reduced-motion:no-preference){
+  :root[data-fest=schwerelos] .kuschel,:root[data-fest=schwerelos] .haustier{animation:schwebt 5.5s ease-in-out infinite alternate}:root[data-fest=schwerelos] .kuschel:nth-child(2){animation-duration:7s;animation-delay:-3s}:root[data-fest=schwerelos] .kuschel:nth-child(3),:root[data-fest=schwerelos] .haustier:nth-child(even){animation-duration:6.2s;animation-delay:-1.6s;animation-direction:alternate-reverse}
+  .v-kichert{animation:v-kichert .16s linear infinite alternate;transform-origin:50% 100%;transform-box:fill-box}.v-augen{animation:v-augen 4.5s steps(1) infinite}.z-ballon{animation:z-ballon 3.6s ease-in-out infinite alternate;animation-delay:calc(var(--v)*-1)}
+  :root[data-fest=waschtag] .kuschel .figur{animation:none}
+}
+@keyframes schwebt{from{transform:translateY(-3cqh) rotate(-11deg)}to{transform:translateY(-13cqh) rotate(12deg)}}
+@keyframes v-kichert{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg) scale(1.01,.99)}}@keyframes v-augen{0%,60%{opacity:1}62%,70%{opacity:0}72%{opacity:1}}@keyframes z-ballon{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-7px) rotate(1deg)}}
+.festfilm{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;width:100%;margin:14px 0 0;padding:14px 16px;border-radius:24px;background:linear-gradient(100deg,#ff79a5,#ffb347);color:#3a0a22;text-align:left;font-size:17px;line-height:1.25}.festfilm b{display:block;font-size:21px;font-weight:800}
+.ff-bild{display:flex}.ff-bild svg{width:46px;height:46px;border:3px solid #fff;border-radius:50%;background:#ffe9f1}.ff-bild svg+svg{margin-left:-14px}
+.ff-kino{position:relative;width:100%;max-width:460px;margin:0 auto;aspect-ratio:1400/1700;border-radius:18px;overflow:hidden;background:#2a1640}
+/* Überraschungsbesuch auf anderen Seiten */
+.gastlauf{position:fixed;inset:0;z-index:40;overflow:hidden;pointer-events:none}.g-fig{position:absolute;left:0;top:0;display:block;will-change:transform}.g-fig>span{display:block;transform-origin:50% 60%}.g-fig svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 3px 3px #0003)}
+.gastlauf .l-blase.unten::after,.gastlauf .l-blase.unten::before{display:none}.g-letzter{display:inline-block}.g-beute{position:absolute;left:2%;top:36%;font-weight:800;line-height:1;rotate:-24deg;text-shadow:0 0 3px #fff,0 0 3px #fff}.g-schirm{display:block;width:120%;margin:0 0 -16% 14%}.g-schirm svg{filter:none}

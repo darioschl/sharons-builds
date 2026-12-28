@@ -371,6 +371,22 @@ assert(P.lp >= 0 && P.zuletzt.siege <= P.zuletzt.spiele);
   for (let i = 0; i < 400; i++) { const tag = new Date(Date.parse("2026-01-10") + i * 864e5).toISOString().slice(0, 10), a = selbstGemacht(runden, tag); titel.add(a.titel); assert.deepEqual(pruefeAusgabe(a), [], tag); assert(!/undefined|NaN|\{\w+\}/.test(JSON.stringify(a)), tag); }
   assert(titel.size > 20 && gestern([], "2026-12-28").n === 0); for (const [k, l] of Object.entries(FILME)) for (const f of l) assert(f(g).sagt.length, k);
 }
+// Quatsch-Feiertage und Besuche: Jeder Tag hat alles, was er braucht, die Termine liegen vernünftig, und jede Stelle zum Streicheln hat ihre Reaktion
+{
+  const { FESTE, festAm, festGruss, festSagt, festTrio, festTier, pauen, rosenmontag } = await import("./js/festtag.js"), { MAMA, besuchAm } = await import("./js/mama.js"), { AUFTRITTE } = await import("./js/leben.js"), { SACHEN } = await import("./js/figuren.js"), { PUPPEN } = await import("./js/puppen.js"), { TIERE, tierbild } = await import("./js/eier.js"), { POSEN } = await import("./js/posen.js"), { kann } = await import("./js/streicheln.js"), GANZ = [...PUPPEN, "bande"];
+  for (const [id, f] of Object.entries(FESTE)) {
+    assert(f.name && f.gruss.length && Object.keys(f.auftritte).length, id); for (const [t, x] of f.gruss) assert(t.length < 32 && x.length < 62, `${id}: Begrüßung zu lang: ${t} ${x}`);
+    for (const w of GANZ) assert(f.sagt[w]?.length || (id === "doppel" && w === "berni"), `${id}: ${w} sagt nichts`); for (const [w, l] of Object.entries(f.sagt)) for (const t of l) assert(GANZ.includes(w) && t.length < 96, `${id}: ${t}`);
+    for (const w of PUPPEN) for (const x of f.zieht?.(w, "2027-05-06") || []) assert(SACHEN.some((s) => s.id === x), `${id}: Kleidung ${x} fehlt`);
+    for (const k of Object.keys(f.auftritte)) assert(AUFTRITTE[k] === f.auftritte[k], `${id}: Auftritt ${k} gibt es doppelt`);
+    const g = { ...f, id, d: "2027-05-06" }, bild = ["twi", "berni", "polina"].map((w) => festTrio(g, w)).join("") + TIERE.map((t) => festTier(g, t, tierbild)).join("") + (f.deko?.() || ""); assert(!/undefined|NaN|\[object/.test(bild), `${id}: Bild kaputt`); assert(festGruss(g).titel && festSagt(g, "twi", "Twi").text);
+  }
+  assert(/^Pau, pau, pau\.$/.test(pauen("berni", "Ich mag dich sehr.")) && /POW/.test(pauen("pandoria", "THIS IS LOUD!")) && rosenmontag(2027) === "02-08" && rosenmontag(2028) === "02-28");
+  const da = new Set(); let letzter = -99, besuche = 0; for (let t = Date.UTC(2026, 11, 29), n = 0; n < 1100; n++, t += 864e5) { const d = new Date(t).toISOString().slice(0, 10), f = festAm(d); if (f) { assert(n - letzter > 2 || FESTE[f].am || f === "fasching", `Zwei Feiertage dicht hintereinander: ${d}`); letzter = n; da.add(f); assert(!besuchAm(d)); } else if (besuchAm(d)) besuche++; }
+  assert.equal(da.size, Object.values(FESTE).filter((f) => !f.privat).length); assert(besuche > 100 && besuche < 115, `${besuche} Besuche`);
+  const text = readFileSync(new URL("./js/mama.js", import.meta.url), "utf8"); for (const [, w, p] of text.matchAll(/mensch\("(\w+)", "(\w+)"/g)) assert(POSEN[w][p], p); for (const [, p] of text.matchAll(/pose\(m, "(\w+)"/g)) assert(POSEN.sharon[p], p); assert(Object.keys(MAMA).length > 9);
+  for (const w of PUPPEN) assert(kann(w, "nase") && kann(w, "lang") && !kann(w, ""), w);
+}
 // Jedes Modul steht in index.html zum Vorladen. Sonst holt der Browser sie Stufe für Stufe, und der Start dauert
 {
   const html = readFileSync(new URL("./index.html", import.meta.url), "utf8"), alle = new Set(), offen = ["app.js", "stand.js"];

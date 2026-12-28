@@ -11,8 +11,8 @@ export const FIGUREN = {
 export const TIERPLATZ = {
   pandoria: { kopf: [197, 54, 0, 0.92], hals: [200, 326, 0, 0.8], augen: [205, 205, 0, 0.5] },
   teddy: { kopf: [252, 64, -4, 1.02], hals: [262, 415, -4, 1.0], augen: [256, 196, -4, 0.64] },
-  brownie: { kopf: [54, 42, -3, 0.36], hals: [58, 122, 0, 0.36], augen: [53, 72, 0, 0.23] },
-  koalaberni: { kopf: [100, 22, 0, 0.4], hals: [100, 112, 0, 0.4], augen: [100, 68, 0, 0.3] },
+  brownie: { kopf: [192, 66, -3, 1.2], hals: [205, 375, 0, 1.2], augen: [191, 182, -2, 0.82] },
+  koalaberni: { kopf: [384, 80, 0, 1.45], hals: [384, 403, 0, 1.45], augen: [382, 237, 0, 1.18] },
   jamescharlie: { kopf: [252, 92, -4, 1.0], hals: [280, 420, -4, 1.0], augen: [269, 176, -6, 0.72] },
   shiggy: { kopf: [100, 22, 0, 0.38], hals: [100, 104, 0, 0.36], augen: [100, 60, 0, 0.27] },
   buschi: { kopf: [100, 27, 0, 0.4], hals: [100, 113, 0, 0.36], augen: [100, 62, 0, 0.28] },

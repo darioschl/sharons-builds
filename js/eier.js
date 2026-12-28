@@ -23,23 +23,9 @@ export const TIERE = [
   { id: "teddy", name: "Teddy", was: "ein stummer Teddybär", ei: ["#ffe6bf", "#a4693a"], ruft: ["(Er sagt nichts, zeigt aber auf sein Herz und dann auf dich.)", "(Er tut so, als würde er eine Tür aufmachen. Da ist keine.)", "(Er klatscht ganz leise.)", "(Er war schon immer da und nickt dir zu.)", "(Er macht einen Daumen hoch. Mit der ganzen Pfote.)"],
     foto: [502, 760] },
   { id: "brownie", name: "Brownie", was: "ein Braunbär, der sich für einen Hund hält", ei: ["#d8f0e2", "#74452a"], ruft: ["Wuff!", "Wuff, wuff! (Er will ein Stöckchen.)", "Wuff? (Er hat eine Katze gesehen.)", "Wuff. (Er ist sich ganz sicher, dass er ein Hund ist.)"],
-    bild: () => { const f = "#7d4b2d", d = "#643a22", h = "#d9ab7c"; return `<path fill="${d}" d="M96 132L112 168C116 180 104 188 92 184C84 182 82 174 82 166L74 140ZM150 134L134 166C128 178 136 188 148 186C158 184 162 178 164 170L176 140Z"/>
-      <circle cx="187" cy="96" r="10" fill="${f}"/>
-      <path fill="${f}" d="M58 90C74 62 104 58 124 66C152 62 184 78 188 108C190 134 180 150 158 152C128 158 96 158 76 150C54 142 48 112 58 90Z"/><path fill="none" d="M112 70C116 66 122 65 126 67M140 84C146 84 150 87 152 91M120 96C126 95 131 97 134 101M150 112C156 111 161 113 164 117"/>
-      <path fill="${f}" d="M66 126L40 164C32 176 40 188 54 187C64 186 68 180 72 172L96 142ZM150 126C150 144 160 158 168 170C174 182 190 184 197 174C202 166 196 158 192 152L184 118Z"/>
-      <path fill="none" stroke-width="2.800" d="M41 178L44 184M50 179L52 186M182 176L184 180M190 170L194 174"/>
-      <circle cx="26" cy="46" r="15" fill="${f}"/><circle cx="86" cy="44" r="15" fill="${f}"/><circle cx="26" cy="47" r="7.500" fill="${h}" stroke="none"/><circle cx="86" cy="45" r="7.500" fill="${h}" stroke="none"/>
-      <path fill="${f}" d="M55 34C86 34 104 54 102 82C100 108 82 121 54 121C26 121 8 108 7 82C6 54 24 34 55 34Z"/><ellipse cx="49" cy="97" rx="25" ry="18" fill="${h}"/>${auge(32, 72, 7.5)}${auge(74, 72, 7.5)}${backen([17, 91], [87, 91])}
-      <path fill="${T}" d="M38 87C42 82 56 82 60 87C60 93 54 97 49 97C44 97 38 93 38 87Z"/>${mund(49, 97)}<path fill="none" d="M44 43C47 49 52 50 56 47M58 42C61 48 66 49 70 45"/>`; } },
+    foto: [760, 625, "-8 -92 776 776"] },
   { id: "koalaberni", name: "Koalaberni", was: "ein Koala mit riesigem Bauchnabel", ei: ["#ffd9e4", "#8e96a8"], ruft: ["(Er schaut dich an. Mehr kann er noch nicht.)", "(Er zeigt stolz seinen Bauchnabel.)", "(Er hält sich an dir fest. Das kann er schon.)", "(Er überlegt. Dann vergisst er, was.)"],
-    bild: () => { const f = "#a3abbc", w = "#fffdf8", r = "#ffc2d2"; return `<path fill="${f}" d="M100 96C138 96 150 124 149 152C147 180 128 189 100 189C72 189 53 180 51 152C50 124 62 96 100 96Z"/><path fill="${w}" d="M100 108C124 108 133 128 131 150C129 170 117 179 100 179C83 179 71 170 69 150C67 128 76 108 100 108Z"/>
-      <ellipse cx="100" cy="158" rx="15" ry="14" fill="#f3d9c6"/><ellipse cx="100" cy="159" rx="8.500" ry="7" fill="#c98f7c" stroke-width="2.800"/><path fill="none" stroke-width="2.400" d="M96 158Q100 163 104 157"/>
-      <ellipse cx="60" cy="177" rx="24" ry="20" fill="${f}" transform="rotate(-10 60 177)"/><ellipse cx="140" cy="177" rx="24" ry="20" fill="${f}" transform="rotate(10 140 177)"/>${sohle(59, 178, -10, "#5b6170")}${sohle(141, 178, 10, "#5b6170")}
-      <path fill="${f}" d="M60 114C38 124 38 152 56 158C72 163 88 156 94 146C98 136 88 130 78 134C74 135 72 134 72 130ZM140 114C162 124 162 152 144 158C128 163 112 156 106 146C102 136 112 130 122 134C126 135 128 134 128 130Z"/>
-      <path fill="${f}" d="M58 36C58 14 38 4 24 12C18 8 8 14 10 24C0 28 0 42 8 46C4 56 12 66 22 64C32 74 54 68 58 54ZM142 36C142 14 162 4 176 12C182 8 192 14 190 24C200 28 200 42 192 46C196 56 188 66 178 64C168 74 146 68 142 54Z"/>
-      <path fill="${r}" stroke="none" d="M50 38C48 24 36 18 28 24C18 26 16 40 22 46C24 58 42 60 50 52ZM150 38C152 24 164 18 172 24C182 26 184 40 178 46C176 58 158 60 150 52Z"/>
-      <path fill="${f}" d="M100 18C138 18 157 42 156 72C155 102 132 115 100 115C68 115 45 102 44 72C43 42 62 18 100 18Z"/><path fill="${w}" stroke="none" d="M100 113C80 113 66 107 57 97C68 90 84 92 100 98C116 92 132 90 143 97C134 107 120 113 100 113Z"/>${auge(71, 68, 7.5)}${auge(129, 68, 7.5)}${backen([57, 87], [143, 87])}
-      <path fill="#3b3542" d="M100 52C110 52 115 62 115 74C115 88 109 94 100 94C91 94 85 88 85 74C85 62 90 52 100 52Z"/><path fill="none" stroke="#fff" stroke-width="3.400" d="M93 66C94 61 97 59 100 59"/><path fill="none" d="M91 101C95 106 105 106 109 101M90 26C93 32 97 33 100 30M104 25C107 31 111 32 115 29"/>`; } },
+    foto: [760, 732, "-12 -24 784 784"] },
   { id: "jamescharlie", name: "James Charlie", was: "ein Schwein und Darios Kopfkissen", ei: ["#ffe4dc", "#e58f78"], ruft: ["Oink, oink, oink!", "Oink? (Er hofft auf Kuchen.)", "Oink. (Er war die ganze Nacht Darios Kopfkissen.)", "Oink, oink! (Das heißt: Ich hab dich lieb.)"],
     foto: [536, 760] },
   // Die Lane-Bande: fünf ausgedachte Tiere, eins für jede Rolle
@@ -88,9 +74,9 @@ export const TIERE = [
       <path fill="${g}" d="M138 124C150 118 164 114 172 114C178 116 178 124 172 126C160 130 150 136 144 140ZM62 128C52 134 46 146 52 152C60 156 68 146 72 138Z"/>`; } }
 ];
 // foto: nach einem Foto vom echten Kuscheltier gezeichnet, so wie Berni, Twi und Polina. Breite und Höhe von bilder/<id>.webp.
-// Der Kopf ragt etwas über das Feld, sonst wäre sie neben den anderen zu klein.
+// Der Kopf ragt etwas über das Feld, sonst wäre sie neben den anderen zu klein. Wer auf allen vieren steht, bekommt ein eigenes Feld.
 // sachen: was es anhat, zum Beispiel an(t.id). Blinzel nimmt seinen Zauberhut ab, wenn er etwas anderes aufsetzt.
-export const tierbild = (t, sachen) => { const k = kleidung(TIERPLATZ[t.id], sachen); return t.foto ? `<svg class="gemalt tier ${t.id}" viewBox="${t.foto[0] / 2 - 345} 70 690 690" aria-hidden="true"><image href="bilder/${t.id}.webp" width="${t.foto[0]}" height="${t.foto[1]}"/>${k}</svg>` : gemalt("-4 -4 210 202", t.bild(traegtArt(sachen, "kopf")), `tier ${t.id}`, k); };
+export const tierbild = (t, sachen) => { const k = kleidung(TIERPLATZ[t.id], sachen); return t.foto ? `<svg class="gemalt tier ${t.id}" viewBox="${t.foto[2] || `${t.foto[0] / 2 - 345} 70 690 690`}" aria-hidden="true"><image href="bilder/${t.id}.webp" width="${t.foto[0]}" height="${t.foto[1]}"/>${k}</svg>` : gemalt("-4 -4 210 202", t.bild(traegtArt(sachen, "kopf")), `tier ${t.id}`, k); };
 
 // Das Ei wackelt, bekommt einen Riss, und dann schauen zwei Augen heraus
 export function eibild(stufe, t) {
@@ -130,7 +116,7 @@ export function nestNeu(n, zuletzt = 0) {
 }
 const drachen = (n) => `${n} ${n === 1 ? "Drache" : "Drachen"}`;
 // In der Szene sitzen die Neuesten, höchstens vier mit dem Ei
-export const nestszene = (n) => { const l = [...n.tiere.slice(n.ei ? -3 : -4).map((t) => `<button type="button" class="haustier" data-haustier="${t.id}" aria-label="${t.name} streicheln">${tierbild(t, an(t.id))}</button>`), n.ei ? `<button type="button" class="haustier s${n.stufe}${n.bereit ? " bereit" : ""}" data-haustier="ei" aria-label="Das Ei streicheln">${eibild(Math.min(2, n.stufe), n.ei)}</button>` : ""].filter(Boolean); return `<div class="haustiere" style="--n:${l.length}">${l.join("")}</div>`; };
+export const nestszene = (n, bild) => { const l = [...n.tiere.slice(n.ei ? -3 : -4).map((t) => `<button type="button" class="haustier" data-haustier="${t.id}" aria-label="${t.name} streicheln">${bild ? bild(t) : tierbild(t, an(t.id))}</button>`), n.ei ? `<button type="button" class="haustier s${n.stufe}${n.bereit ? " bereit" : ""}" data-haustier="ei" aria-label="Das Ei streicheln">${eibild(Math.min(2, n.stufe), n.ei)}</button>` : ""].filter(Boolean); return `<div class="haustiere" style="--n:${l.length}">${l.join("")}</div>`; };
 export function nestkarte(n, knopf = true) {
   const titel = !n.ei ? "Alle sind geschlüpft" : n.tiere.length ? `Ei Nummer ${n.tiere.length + 1}` : "Twis Ei";
   return `<section class="drachenkarte"><h3>${titel}</h3>${knopf ? '<button type="button" class="pille" data-seite="nest">Twis Nest</button>' : ""}
