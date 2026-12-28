@@ -17,6 +17,15 @@ export const BILD_DARIO = { stand: LEUTE.dario, jacke: [424, 836], hocke: [484, 
 export const POSEN = { sharon: BILD_SHARON, dario: BILD_DARIO };
 const DATEI = { sharon: { stand: "m-sharon", schal: "m-szug", kappe: "m-scap" }, dario: { stand: "m-dario", jacke: "m-dsteht" } }, WECHSEL = { sharon: ["stand", "ganz", "sitzt", "boden"], dario: ["stand", "jacke", "hocke"] };
 const datei = (w, n) => DATEI[w][n] || `m-${w[0]}${n}`;
+// Ohne „posen“ im Drehbuch wechselt das Bild von selbst, immer unter ähnlichen Bildern und mit gleich großem Kopf. „"posen": []“ schaltet das ab.
+const KOPF = { sharon: { stand: 0.24, ganz: 0.19, haengt: 0.23, boden: 0.26, sitzt: 0.31, park: 0.26, lehnt: 0.27, peace: 0.23, schal: 0.47, blick: 0.48, zunge: 0.5, schnute: 0.48 }, dario: { stand: 0.2, jacke: 0.22, hocke: 0.36 } };
+const REIHEN = { sharon: [["stand", "haengt", "ganz", "boden"], ["lehnt", "peace", "sitzt", "park"], ["zunge", "schnute", "blick", "schal"]], dario: [["stand", "jacke", "hocke"]] };
+export function vonSelbst(w, n, b, von, bis) {
+  const r = REIHEN[w].find((x) => x.includes(n)), aus = []; if (!r || bis - von < 4) return aus;
+  const zeit = (t) => Math.round(t * 10) / 10, neu = (t, m) => aus.push([zeit(t), m, Math.round((b * KOPF[w][n]) / KOPF[w][m])]);
+  let t = von + 1.7, i = r.indexOf(n) + 1; for (; t < bis - 2; t += 1.9) { if (r[i % r.length] === n) i++; neu(t, r[i++ % r.length]); }
+  neu(Math.min(t, bis - 0.6), n); return aus;
+}
 const streu = (t) => [...t].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7);
 const KURZ = { koala: "koalaberni", charlie: "jamescharlie", james: "jamescharlie", "duffduff": "duff" };
 export const AUGEN = ["gross", "wut", "halb", "traurig", "traene", "schock", "schiel", "herz", "stern", "froh", "zu", "kneif", "wirr"];
@@ -78,7 +87,7 @@ export function baueFilm(D, extra = null) {
       if (!bild) continue;
       const v = da ? P[selbst] : LEUTE[w], g = f.b || 440, br = da && !f.bild ? Math.min(640, (g * LEUTE[w][1] * v[0]) / LEUTE[w][0] / v[1]) : g;
       // posen: [[3, "zunge", 480], …] wechselt das Bild mitten im Film
-      const po = (f.posen || []).filter(([, n]) => P[n] && extra?.[datei(w, n)]).map(([t, n, b, dx = 0, dy = 0]) => [t, extra[datei(w, n)], P[n], b || Math.round(br), dx, dy]);
+      const po = (f.posen || vonSelbst(w, selbst, Math.round(br), f.von ?? 0, f.bis ?? d)).filter(([, n]) => P[n] && extra?.[datei(w, n)]).map(([t, n, b, dx = 0, dy = 0]) => [t, extra[datei(w, n)], P[n], b || Math.round(br), dx, dy]);
       x = nimm({ k: "bild", n: bild, v, b: Math.round(br), ...(po.length ? { po: [[0, bild, v, Math.round(br)], ...po] } : {}), ...grund, sch: undefined }); h = (br * v[1]) / v[0];
     } else if (KATER.includes(w)) {
       if (!extra?.[`m-${w}-kopf`]) continue;
