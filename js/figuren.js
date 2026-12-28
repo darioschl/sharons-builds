@@ -1,5 +1,6 @@
 // Berni, Twi und Polina mit allem, was sie anziehen können. Die Sachen sind gezeichnet und liegen als SVG
 // über dem Bild. Was sie gerade tragen, merkt sich das Gerät.
+import { GLAESER, KLEIDER } from "./kleider.js";
 import { sichere } from "./stand.js";
 export const FIGUREN = {
   berni: { name: "Berni", b: 779, h: 760, kopf: [618, 66, 47, 0.82], hals: [497, 300, 8, 0.96], augen: null },
@@ -13,7 +14,7 @@ const stern = (x, y, r, farbe) => `<path transform="translate(${x} ${y}) scale($
 
 // Nullpunkt ist die Stelle, an der das Teil aufsitzt. u = Umriss für den weißen Stickerrand, i = Zeichnung.
 // art: kopf, augen oder hals. Jede Figur trägt von jeder Art höchstens ein Teil. ab = Level, ab dem es da ist.
-export const SACHEN = [
+const ERSTE = [
   { id: "schleife", name: "Schleife", art: "kopf", ab: 1, u: "M0 -4C-30 -52 -92 -66 -98 -30C-104 6 -96 44 -64 40C-36 36 -14 16 0 6C14 16 36 36 64 40C96 44 104 6 98 -30C92 -66 30 -52 0 -4Z",
     i: '<path fill="#ff7fae" d="M0 -4C-30 -52 -92 -66 -98 -30C-104 6 -96 44 -64 40C-36 36 -14 16 0 -4Z"/><path fill="#ff7fae" d="M0 -4C30 -52 92 -66 98 -30C104 6 96 44 64 40C36 36 14 16 0 -4Z"/><path fill="none" d="M-22 -14C-44 -22 -60 -22 -76 -16M22 -14C44 -22 60 -22 76 -16M-26 8C-44 14 -54 18 -66 18M26 8C44 14 54 18 66 18"/><ellipse cy="-2" rx="19" ry="21" fill="#e84f88"/>', wo: [0, 6] },
   { id: "weihnacht", name: "Weihnachts\u00admütze", art: "kopf", ab: 1, u: "M-88 14C-104 14 -108 -22 -88 -26C-84 -96 -36 -150 38 -146C84 -142 108 -116 116 -84C142 -76 138 -34 108 -36C84 -38 82 -62 92 -74C78 -90 66 -92 60 -90C76 -66 84 -46 88 -26C108 -22 104 14 88 14Z",
@@ -40,11 +41,12 @@ export const SACHEN = [
   { id: "einhorn", name: "Einhorn", art: "kopf", ab: 45, u: "M-108 34C-96 -20 -50 -34 -24 -36L0 -150L24 -36C50 -34 96 -20 108 34L82 40C70 6 40 -4 0 -4C-40 -4 -70 6 -82 40Z",
     i: `<path fill="none" stroke="#2a1712" stroke-width="24" d="M-96 34C-84 -8 -40 -20 0 -20C40 -20 84 -8 96 34"/><path fill="none" stroke="#c9b5ff" stroke-width="12" d="M-96 34C-84 -8 -40 -20 0 -20C40 -20 84 -8 96 34"/><path fill="#ffe08a" d="M-24 -26L0 -150L24 -26C10 -18 -10 -18 -24 -26Z"/><path fill="none" stroke-width="6" d="M-19 -52L15 -66M-13 -84L9 -98"/>${bluete(-42, -22, 1.05, "#ff9cc0")}${bluete(42, -22, 1.05, "#8fd3f4")}` }
 ];
-const FORM = { herz: { glas: "#ff5d8f", d: HERZ, s: 1.22, y: 14 }, rund: { glas: "#33264f", d: "M-52 -34C-20 -44 20 -44 52 -34C60 10 34 40 0 40C-34 40 -60 10 -52 -34Z", s: 1.05, y: 4 } };
+export const SACHEN = [...ERSTE, ...KLEIDER].sort((a, b) => a.ab - b.ab);
+const FORM = { ...GLAESER, herz: { glas: "#ff5d8f", d: HERZ, s: 1.22, y: 14 }, rund: { glas: "#33264f", d: "M-52 -34C-20 -44 20 -44 52 -34C60 10 34 40 0 40C-34 40 -60 10 -52 -34Z", s: 1.05, y: 4 } };
 
 function brille(f, art, nurRand) {
-  const { glas, d, s, y } = FORM[art];
-  const linse = (x) => nurRand ? `<path transform="translate(${x} ${y}) scale(${s})" d="${d}"/>` : `<g transform="translate(${x} ${y}) scale(${s})"><path fill="${glas}" fill-opacity=".9" d="${d}"/><path fill="none" stroke="#fff" stroke-width="7" stroke-opacity=".8" d="M-30 -20C-26 -28 -18 -31 -10 -31"/></g>`;
+  const { glas, d, s, y, rahmen, farbe = T } = FORM[art];
+  const linse = (x) => nurRand ? `<path transform="translate(${x} ${y}) scale(${s})"${rahmen ? ` stroke-width="${rahmen + 26}"` : ""} d="${d}"/>` : `<g transform="translate(${x} ${y}) scale(${s})">${rahmen ? `<path fill="none" stroke-width="${farbe === T ? rahmen - 6 : rahmen}" d="${d}"/>` : ""}<path fill="${Array.isArray(glas) ? glas[x > 0 ? 1 : 0] : glas}" fill-opacity=".9" d="${d}"/>${rahmen && farbe !== T ? `<path fill="none" stroke="${farbe}" stroke-width="${rahmen - 14}" d="${d}"/>` : ""}<path fill="none" stroke="#fff" stroke-width="7" stroke-opacity=".8" d="M-30 -20C-26 -28 -18 -31 -10 -31"/></g>`;
   if (f.augen) return `<path fill="none" d="M-52 -14C-20 -34 20 -34 52 -14"/>${linse(-100)}${linse(100)}`;
   // Bernis Kopf ist zur Seite gedreht: Man sieht nur ein Glas, der Bügel geht zum Ohr
   return `<path fill="none" d="M54 4L136 74M-46 -12L-66 -22"/>${linse(0)}`;
@@ -55,7 +57,7 @@ function teil(f, x) {
     return `<g transform="translate(${px} ${py}) rotate(${w}) scale(${s})"><g stroke="${W}" stroke-width="30" fill="${W}">${brille(f, x.brille, true)}</g><g stroke="${T}" stroke-width="11">${brille(f, x.brille)}</g></g>`;
   }
   const [px, py, w, s] = f[x.art], [dx, dy] = x.wo || [0, 0];
-  return `<g transform="translate(${px} ${py}) rotate(${w}) scale(${s}) translate(${dx} ${dy})"><path d="${x.u}" fill="${W}" stroke="${W}" stroke-width="28"/><g stroke="${T}" stroke-width="8">${x.i}</g></g>`;
+  return `<g transform="translate(${px} ${py}) rotate(${w}) scale(${s}) translate(${dx} ${dy})">${x.u ? `<path d="${x.u}" fill="${W}" stroke="${W}" stroke-width="28"/>` : `<g class="saum" stroke="${W}" stroke-width="34">${x.i}</g>`}<g stroke="${T}" stroke-width="8">${x.i}</g></g>`;
 }
 
 // ---------- Was sie gerade tragen ----------

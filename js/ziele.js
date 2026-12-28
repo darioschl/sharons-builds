@@ -1,5 +1,7 @@
 // Herzen, Level, Wochenziele und Sticker. Alles wird aus runden.json ausgerechnet, gespeichert wird nichts.
 import { EIGENE } from "./champions.js";
+import { FEHLT, liste, SEITEN } from "./stickerliste.js";
+export { FEHLT, SEITEN };
 const TAG = 864e5, ZONE = "Europe/Berlin";
 const datum = new Intl.DateTimeFormat("en-CA", { timeZone: ZONE, year: "numeric", month: "2-digit", day: "2-digit" });
 const uhr = new Intl.DateTimeFormat("de-DE", { timeZone: ZONE, hour: "numeric", hourCycle: "h23" });
@@ -60,43 +62,11 @@ export function herzen(runden, extra = 0, jetzt = Date.now()) {
 export const herzenFuer = (r) => (!echte([r]).length || tag(r.zeit) < START ? 0 : FUER.runde + r.a + (r.sieg ? FUER.sieg : 0));
 
 // ---------- Stickeralbum ----------
-const siegeAmStueck = (l) => { let n = 0, m = 0; for (const r of l) { n = r.sieg ? n + 1 : 0; m = Math.max(m, n); } return m; };
-const jeTag = (l) => { const t = new Map(); for (const r of l) t.set(tag(r.zeit), [...(t.get(tag(r.zeit)) || []), r]); return [...t.values()]; };
-const mit = (name) => (l) => anzahl(l, (r) => r.champion === name && r.sieg);
-// id, Titel, was dafür nötig ist, Zielwert, Rechnung, Zeichen, Farbe
-export const STICKER = [
-  ["superhelferin", "Superhelferin", "25 Assists in einer Runde", 25, (l) => hoechstes(l, (r) => r.a), "herz", "rosa"],
-  ["herzensgut", "Herzensgut", "35 Assists in einer Runde", 35, (l) => hoechstes(l, (r) => r.a), "herz", "beere"],
-  ["dreitausend", "3000-mal geholfen", "3000 Assists insgesamt", 3000, (l) => summe(l, (r) => r.a), "@3000", "rosa"],
-  ["schutzengel", "Schutzengel", "Rette 25-mal jemandem das Leben", 25, (l) => summe(l, (r) => r.gerettet), "fluegel", "eis"],
-  ["katze", "Sieben Leben", "Eine Runde ohne einen Tod", 1, (l) => anzahl(l, (r) => !r.d && r.dauer > 900), "katze", "lila"],
-  ["knapp", "Puh, knapp!", "Überleb mit weniger als 10 Leben", 1, (l) => summe(l, (r) => r.knapp), "pflaster", "pfirsich"],
-  ["serie5", "Nicht zu stoppen", "5 Siege am Stück", 5, siegeAmStueck, "blitz", "butter"],
-  ["serie8", "Siegeszug", "8 Siege am Stück", 8, siegeAmStueck, "blitz", "beere"],
-  ["dreifach", "Drei auf einmal", "Ein Dreifachkill", 1, (l) => anzahl(l, (r) => r.mehr >= 3), "stern", "butter"],
-  ["kaempferin", "Kleine Kämpferin", "10 Kills in einer Runde", 10, (l) => hoechstes(l, (r) => r.k), "krone", "butter"],
-  ["tausend", "1000 Kills", "1000 Kills insgesamt", 1000, (l) => summe(l, (r) => r.k), "@1000", "lila"],
-  ["augen", "Adlerauge", "30 Augen in einer Runde", 30, (l) => hoechstes(l, (r) => r.wards), "auge", "minze"],
-  ["lichter", "Lichtermeer", "5000 Augen insgesamt", 5000, (l) => summe(l, (r) => r.wards), "auge", "eis"],
-  ["rosa", "Rosa Brille", "10 Kontroll-Augen insgesamt", 10, (l) => summe(l, (r) => r.kontroll), "auge", "rosa"],
-  ["flink", "Flinke Füße", "Weich in einer Runde 100 Fähigkeiten aus", 100, (l) => hoechstes(l, (r) => r.ausgewichen), "schuh", "minze"],
-  ["drachen", "Drachenfreundin", "Hol 4 Drachen in einer Runde", 4, (l) => hoechstes(l, (r) => r.drachen), "drache", "pfirsich"],
-  ["dabei", "Mittendrin", "Sei bei 7 von 10 Kills dabei", 70, (l) => Math.round(hoechstes(l, (r) => r.beteiligung) * 100), "blume", "lila", " %"],
-  ["neeko", "Neekos Freundin", "100 Siege mit Neeko", 100, mit("Neeko"), "@Neeko", "minze"],
-  ["vex", "Vex mag dich", "100 Siege mit Vex", 100, mit("Vex"), "@Vex", "lila"],
-  ["amumu", "Amumu weint nicht mehr", "10 Siege mit Amumu", 10, mit("Amumu"), "@Amumu", "eis"],
-  ["morgana", "Unter Morganas Flügeln", "10 Siege mit Morgana", 10, mit("Morgana"), "@Morgana", "lila"],
-  ["trio", "Kleeblatt", "Drei deiner Champions an einem Tag", 3, (l) => hoechstes(jeTag(l), (t) => new Set(t.map((r) => r.champion).filter((c) => EIGENE.includes(c))).size), "blatt", "minze"],
-  ["nacht", "Nachteule", "Spiel nach Mitternacht", 1, (l) => anzahl(l, (r) => stunde(r.zeit) < 4), "mond", "lila"],
-  ["marathon", "Langer Atem", "Gewinn eine Runde über 45 Minuten", 1, (l) => anzahl(l, (r) => r.sieg && r.dauer >= 2700), "uhr", "eis"],
-  ["stamm", "Stammgast", "500 Runden insgesamt", 500, (l) => l.length, "@500", "pfirsich"]
-].map(([id, titel, was, ziel, wert, zeichen, farbe, einheit]) => ({ id, titel, was, ziel, wert, zeichen, farbe, einheit }));
-// Wovon noch etwas fehlt: „Noch 37 Assists“
-export const FEHLT = { dreitausend: "Assists", schutzengel: "Rettungen", tausend: "Kills", lichter: "Augen", rosa: "Kontroll-Augen", neeko: "Siege mit Neeko", vex: "Siege mit Vex", amumu: "Siege mit Amumu", morgana: "Siege mit Morgana", stamm: "Runden" };
-
-export function sticker(runden) {
+export const STICKER = liste({ tag, stunde, EIGENE });
+// m: was sie gesammelt hat, siehe sammelstand.js
+export function sticker(runden, m = {}) {
   const l = echte(runden);
-  return STICKER.map(({ wert, ...s }) => { const w = wert(l); return { ...s, wert: Math.min(s.ziel, w), da: w >= s.ziel }; });
+  return STICKER.map(({ wert, ...s }) => { const w = wert(l, m) || 0; return { ...s, wert: Math.min(s.ziel, w), da: w >= s.ziel }; });
 }
 
 // ---------- Lob und ein Tipp zu einer Runde ----------

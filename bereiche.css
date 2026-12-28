@@ -143,13 +143,21 @@
 .sticker{display:block;overflow:visible;stroke-linejoin:round;stroke-linecap:round}
 .sticker .rand{fill:#fffdf8;stroke:#fffdf8;stroke-width:9}
 .sticker .grund{fill:var(--c)}
-.sticker g{fill:#fffdf8;stroke:var(--ct);stroke-width:1.500}
+.sticker>g{fill:#fffdf8;stroke:var(--ct);stroke-width:1.500}
+.sticker>.bunt{fill:none;stroke:#2a1712;stroke-width:4.500}
+.sticker .schild rect{fill:#fffdf8;stroke:none}
+.sticker .schild text{font-size:18px;stroke:none;letter-spacing:0}
+.sticker.goldig .rand{fill:#ffcf4d;stroke:#ffcf4d}
+.sticker.goldig .grund{fill:color-mix(in oklab,var(--c) 45%,#fff3c4)}
 .sticker .l{fill:none}
 .sticker .k{fill:var(--ct);stroke:none}
 .sticker text{font:900 32px Gabarito,sans-serif;fill:var(--ct);text-anchor:middle;letter-spacing:-.03em}
 .sticker.zu .rand{fill:none;stroke:color-mix(in oklab,var(--tinte) 38%,transparent);stroke-width:2.500;stroke-dasharray:6 6}
 .sticker.zu .grund{fill:color-mix(in oklab,var(--tinte) 7%,transparent)}
-.sticker.zu g,.sticker.zu text{opacity:.38;fill:var(--tinte);stroke:none}
+.sticker.zu>g:not(.bunt,.schild),.sticker.zu>text{opacity:.38;fill:var(--tinte);stroke:none}
+.sticker.zu>.bunt,.sticker.zu>.kopf{opacity:.36;filter:grayscale(1)}
+.sticker.zu>.schild rect{fill:var(--flaeche)}.sticker.zu>.schild text{fill:var(--leise)}
+.sticker.zu.goldig .rand{stroke:light-dark(#b98500,#ffcf4d)}
 .sticker.zu .l{fill:none;stroke:var(--blase)}
 .sticker.zu .k{fill:var(--blase)}
 .sticker.zu image{opacity:.38;filter:grayscale(1)}
@@ -290,6 +298,8 @@ details .koennen{padding-top:8px}
 .album li{position:relative;display:grid;justify-items:center;align-content:start;gap:2px;text-align:center;line-height:1.15;font-size:14px;color:var(--leise)}
 .album .sticker{width:94px;height:94px;margin-bottom:6px}
 .album li:nth-child(3n+1) .sticker:not(.zu){rotate:-6deg}.album li:nth-child(3n) .sticker:not(.zu){rotate:5deg}
+.albumstand{display:flex;align-items:center;gap:12px;margin:2px 0 4px}.albumstand b{font-size:22px;font-weight:800;white-space:nowrap}.albumstand .leiste{flex:1}
+.album .goldig b{color:light-dark(#8a5a00,#ffdc7a)}
 .album b{font-size:16px;font-weight:800;color:var(--tinte)}
 .album .leiste{display:block;width:80%;height:7px;margin:5px 0 2px;background:var(--flaeche)}
 .album .leiste i{background:light-dark(color-mix(in oklab,var(--c) 70%,var(--ct)),var(--c))}
@@ -303,6 +313,7 @@ mark{background:var(--k);color:var(--t)}
 .spiegel .figur.twi,.spiegel .figur.polina{margin-bottom:16px}
 .sachen{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}
 .sachen button,.sachen .zu{position:relative;inset:auto;width:auto;height:auto;display:grid;justify-items:center;gap:4px;padding:10px 4px 11px;border-radius:20px;background:var(--flaeche);text-align:center;font-size:14px;font-weight:700;line-height:1.1}
+.saum *{stroke:#fffaf2;stroke-width:34}.saum [fill]:not([fill=none]){fill:#fffaf2}.saum [stroke=none]{stroke:none}.saum text{display:none}
 .sachen svg{width:78px;height:62px;overflow:visible;fill:none}
 .sachen button[aria-pressed=true]{background:var(--c);color:var(--ct);box-shadow:0 0 0 3px var(--tinte)}
 .sachen .zu{color:var(--leise)}

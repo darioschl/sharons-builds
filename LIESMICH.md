@@ -35,6 +35,8 @@ Reine Webseite ohne Bauschritt: ES-Module, CSS und JSON-Dateien mit den Daten.
 | `js/frage.js` | „Frag Twi“ über den Dienst |
 | `laden.json`, `js/einkauf.js`, `bilder/teile/` | Einkaufshilfe: Preise und Bauteile der Items |
 | `js/ziele.js` | Herzen, Level, Wochenziele, Sticker, Lob und Tipps, alles ausgerechnet aus `runden.json` |
+| `js/stickerliste.js`, `js/stickerbilder.js`, `js/sammelstand.js` | alle Sticker mit ihren Bedingungen, die bunten Zeichnungen dazu, und was außerhalb der Runden zählt |
+| `js/kleider.js` | Sachen für den Kleiderschrank ab Level 18 |
 | `js/zuhause.js`, `js/figuren.js`, `js/zeichen.js` | Zimmer, Album, Kleiderschrank und alle Zeichnungen |
 | `js/geschenke.js`, `js/jahr.js` | Die zwei Geschenke in Zuhause (gehen am 24. Dezember 2026 um 16 Uhr auf) und „Dein Jahr 2026“ |
 | `js/eier.js` | Twis Nest. Zählt Drachen ab dem 24. Dezember 2026, alle 12 Drachen schlüpft ein Kuscheltier. Neue Kuscheltiere kommen in die Liste `TIERE`, vor die Lane-Bande |

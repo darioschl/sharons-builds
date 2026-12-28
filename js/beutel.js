@@ -12,7 +12,8 @@ import { lernHerzen } from "./lernen.js";
 import { NAMEN, puppe } from "./puppen.js";
 import { quizHerzen } from "./quiz.js";
 import { gemalt, sticker as zeichneSticker, zeichen } from "./zeichen.js";
-import { herzen, sticker, wochennummer, wochenziele } from "./ziele.js";
+import { stickerstand } from "./sammelstand.js";
+import { herzen, wochennummer, wochenziele } from "./ziele.js";
 import { FUNDE } from "./funde.js";
 import { dazugelernt } from "./koala.js";
 import { bilanz, mitIn, urteil } from "./gluecksbringer.js";
@@ -31,7 +32,8 @@ const zeile = (bild, titel, text = "", mehr = "", art = "") => `<li class="b-zei
 // ---------- Was drin ist ----------
 // Vorher und nachher werden gleich ausgerechnet, der Unterschied fällt aus dem Beutel
 function stand(l, jetzt) {
-  return { h: herzen(l, quizHerzen() + lernHerzen(), jetzt), k: kartenstand(l), n: ausgepackt("ei") ? nest(l) : null, st: sticker(l).filter((s) => s.da), z: wochenziele(l, wochennummer(jetzt)) };
+  const h = herzen(l, quizHerzen() + lernHerzen(), jetzt);
+  return { h, k: kartenstand(l), n: ausgepackt("ei") ? nest(l) : null, st: stickerstand(l, h.level).filter((s) => s.da), z: wochenziele(l, wochennummer(jetzt)) };
 }
 export function packeBeutel(runden, jetzt = Date.now()) {
   const neue = imBeutel(runden), vor = stand(ausgeleert(runden), jetzt), nach = stand(runden, jetzt), aus = [], r = neue[0], siege = neue.filter((x) => x.sieg).length;
@@ -44,7 +46,7 @@ export function packeBeutel(runden, jetzt = Date.now()) {
   if (plus > 0) aus.push(zeile(zeichen("herz"), mal(plus, "Herz", "Herzen"), hoch ? `<strong>Du bist jetzt Level ${nach.h.level}!</strong>` : `Noch ${nach.h.rest} bis Level ${nach.h.level + 1}`, balken(hoch ? 0 : vor.h.anteil, nach.h.anteil), "herz"));
   for (const x of neueSachen.slice(0, 2)) aus.push(zeile(zeichnung(x.id), esc(x.name), "Neu im Kleiderschrank. Wer zieht das an?"));
   if (nach.n?.ei && !vor.n.bereit && nach.n.warm > vor.n.warm) { const d = nach.n.zahl - vor.n.zahl; aus.push(zeile(eibild(Math.min(2, nach.n.stufe), nach.n.ei), nach.n.bereit ? "Da will jemand raus!" : `${mal(d, "Drache", "Drachen")} für das Ei`, nach.n.bereit ? "Tipp in Zuhause auf das Ei." : `Noch ${12 - nach.n.warm}, dann schlüpft jemand`, balken(vor.n.warm / 12, nach.n.warm / 12))); }
-  for (const s of nach.st.filter((s) => !vor.st.some((x) => x.id === s.id)).slice(0, 2)) aus.push(zeile(zeichneSticker(s), `Sticker „${esc(s.titel)}“`, esc(s.was)));
+  for (const s of nach.st.filter((s) => !vor.st.some((x) => x.id === s.id)).slice(0, 3)) aus.push(zeile(zeichneSticker(s), `Sticker „${esc(s.titel)}“`, esc(s.was)));
   for (const z of nach.z.filter((z) => z.fertig && !vor.z.find((x) => x.id === z.id)?.fertig)) aus.push(zeile(zeichen("stern"), "Wochenziel geschafft!", `${esc(z.text)}. Das gibt 25 Herzen extra.`, "", "stern"));
   // Der Spruch, den sie vor der ersten dieser Runden gesehen hat, und wer beim letzten Mal dabei war
   const o = aufgeloest(runden, neue.at(-1)), mit = mitIn(r), x = mit && bilanz(runden)[mit];

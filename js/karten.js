@@ -96,6 +96,12 @@ export function kartenstand(runden) {
   return { punkte: punkte - letzte, brauch: grenze(n) - letzte, fehlt: grenze(n) - punkte, rest: Math.max(1, Math.round((grenze(n) - punkte) / (schnitt || 10))), packs: n - S.auf, da: K.karten.filter((k) => S.hab[k.id]).length, von: K.karten.length, kekse: S.kekse, neu: S.neu.length };
 }
 
+// Für die Sticker: wie viele Karten sie hat
+export function kartenzahlen() {
+  if (!K || !(K.an || zeig)) return {};
+  const da = K.karten.filter((k) => S.hab[k.id]), n = (f) => da.filter(f).length;
+  return { karten: da.length, legendaer: n((k) => k.stufe === 3), mythisch: G() > 4 ? n((k) => k.stufe === 4) : 0, voll: n((k) => k.stufe < G() && level(k) >= HOECHSTES), packs: S.auf };
+}
 // Dario, Sharon und die Kater für Gericht und Comics. Ist das Schloss zu, gibt es eine Strichzeichnung.
 export const darstellerBild = (wer) => (K?.extra?.[wer] ? `<geheim-bild sofort n="${K.extra[wer]}"></geheim-bild>` : "");
 

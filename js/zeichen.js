@@ -1,6 +1,8 @@
 // Kleine Zeichnungen: Sticker, Knöpfe der Leiste und die Hefte.
 import { esc } from "./ansicht.js";
 import { bilder } from "./bilder.js";
+import { kopfbild } from "./puppen.js";
+import { BILDER } from "./stickerbilder.js";
 
 export const HERZ = "M12 20.500C5 15.500 2 11.800 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 3.800-3 7.500-10 12.500z";
 const blueten = (r, d) => [0, 72, 144, 216, 288].map((w) => `<circle cx="12" cy="${12 - d}" r="${r}" transform="rotate(${w} 12 12)"/>`).join("");
@@ -28,11 +30,15 @@ const ZACKEN = (() => {
   return `M${p[0]}${p.slice(1).concat([p[0]]).map((x) => `A12.500 12.500 0 0 1 ${x}`).join("")}Z`;
 })();
 export function sticker(s) {
-  const z = s.zeichen, champ = z.startsWith("@") && /^\D/.test(z.slice(1)) && z.slice(1);
+  // Aufbau der Kennungen: siehe stickerliste.js
+  const [z, schild] = s.zeichen.split("+"), champ = z.startsWith("@") && /^\D/.test(z.slice(1)) && z.slice(1);
   const innen = champ ? `<image href="bilder/champions/${champ.toLowerCase()}.webp" x="24" y="24" width="52" height="52" clip-path="inset(0 round 26px)"/>`
     : z.startsWith("@") ? `<text x="50" y="${z.length > 4 ? 59 : 61}" font-size="${z.length > 4 ? 25 : 32}">${esc(z.slice(1))}</text>`
+    : z.startsWith("*") ? `<g class="bunt" transform="translate(${schild ? "24 17" : "22 22"}) scale(${schild ? 0.52 : 0.56})">${BILDER[z.slice(1)]}</g>`
+    : z.startsWith("#") ? kopfbild(...z.slice(1).split(":"))
     : `<g transform="translate(26 26) scale(2)">${FORMEN[z]}</g>`;
-  return `<svg class="sticker${s.da ? "" : " zu"}" data-c="${s.farbe}" viewBox="-4 -4 108 108" aria-hidden="true"><path class="rand" d="${ZACKEN}"/><path class="grund" d="${ZACKEN}"/>${innen}</svg>`;
+  const b = schild ? 13 + schild.length * 10 : 0;
+  return `<svg class="sticker${s.da ? "" : " zu"}${s.gold ? " goldig" : ""}" data-c="${s.farbe}" viewBox="-4 -4 108 108" aria-hidden="true"><path class="rand" d="${ZACKEN}"/><path class="grund" d="${ZACKEN}"/>${innen}${schild ? `<g class="schild"><rect x="${50 - b / 2}" y="70" width="${b}" height="22" rx="11"/><text x="50" y="87">${esc(schild)}</text></g>` : ""}</svg>`;
 }
 // Freie Zeichnung im Stil der Figuren: braune Tinte und ringsum ein weißer Stickerrand
 export const gemalt = (feld, innen, klasse = "") => `<svg class="gemalt ${klasse}" viewBox="${feld}" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><g class="rand">${innen}</g><g class="tinte">${innen}</g></svg>`;

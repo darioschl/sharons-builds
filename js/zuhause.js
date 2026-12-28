@@ -2,7 +2,8 @@
 import { esc } from "./ansicht.js";
 import { FIGUREN, SACHEN, an, zieheAn, figur, zeichnung } from "./figuren.js";
 import { heft, sticker as zeichneSticker, zeichen, HERZ } from "./zeichen.js";
-import { FEHLT, herzen, wochenziele, wochennummer, sticker, stunde, tag } from "./ziele.js";
+import { stickerstand } from "./sammelstand.js";
+import { FEHLT, herzen, SEITEN, wochenziele, wochennummer, stunde, tag } from "./ziele.js";
 import { quizHerzen } from "./quiz.js";
 import { lernHerzen } from "./lernen.js";
 import { oeffne, neu, inhaltVon, schliesse } from "./blatt.js";
@@ -29,7 +30,7 @@ try { const x = JSON.parse(localStorage.getItem("sharon-gesehen")); if (x && !Ar
 const merke = (g) => { gesehen = g; sichere("sharon-gesehen", g); };
 
 export function lage(runden, jetzt = Date.now()) {
-  const l = runden?.runden || [], h = herzen(l, quizHerzen() + lernHerzen(), jetzt), st = sticker(l);
+  const l = runden?.runden || [], h = herzen(l, quizHerzen() + lernHerzen(), jetzt), st = stickerstand(l, h.level);
   if (!gesehen?.level) merke({ level: h.level, sticker: st.filter((s) => s.da).map((s) => s.id), post: gesehen?.post || "" });
   return { l, h, sticker: st, ziele: wochenziele(l, wochennummer(jetzt)), neueSticker: st.filter((s) => s.da && !gesehen.sticker.includes(s.id)), neueSachen: SACHEN.filter((x) => x.ab <= h.level && x.ab > gesehen.level) };
 }
@@ -119,10 +120,20 @@ export function fliegt(b, n) {
 export function merkeStufe(runden) { if (!probe && ausgepackt("ei")) { const { marke, bereit } = nest(runden); if (!bereit && marke !== gesehen?.ei) merke({ ...gesehen, ei: marke }); } }
 
 // ---------- Stickeralbum ----------
+// Oben steht, was neu ist und was am nächsten dran ist. Darunter kommen die Seiten. Von dem, was fehlt, zeigt jede Seite nur die nächsten drei,
+// so bleibt das Album übersichtlich und hinten wartet immer noch eine Überraschung.
 function album(g) {
-  const reihe = [...g.sticker].sort((a, b) => b.da - a.da), da = reihe.filter((s) => s.da), offen = reihe.filter((s) => !s.da).sort((a, b) => b.wert / b.ziel - a.wert / a.ziel), neue = new Set(g.neueSticker.map((s) => s.id));
-  const feld = (s) => `<li>${zeichneSticker(s)}${neue.has(s.id) ? "<mark>Neu</mark>" : ""}<b>${esc(s.titel)}</b><span>${esc(s.was)}</span>${s.da ? "" : `<span class="leiste"><i style="width:${Math.round((s.wert / s.ziel) * 100)}%"></i></span><span class="wert">${zahl(s.wert)} von ${zahl(s.ziel)}${s.einheit || ""}</span>`}</li>`;
-  return { titel: "Stickeralbum", farbe: "lila", male: () => `<h3>Eingeklebt</h3><ul class="album">${da.map(feld).join("")}</ul><h3>Fehlen noch</h3><ul class="album">${offen.map(feld).join("")}</ul>` };
+  const da = g.sticker.filter((s) => s.da), neue = new Set(g.neueSticker.map((s) => s.id)), weit = (s) => s.wert / s.ziel, offen = g.sticker.filter((s) => !s.da).sort((a, b) => weit(b) - weit(a) || a.ziel - b.ziel), ganz = new Set();
+  const feld = (s) => { const zu = !s.da && s.tipp; return `<li${s.gold && s.da ? ' class="goldig"' : ""}>${zeichneSticker(zu ? { ...s, zeichen: "@?" } : s)}${neue.has(s.id) ? "<mark>Neu</mark>" : ""}<b>${zu ? "Geheim" : esc(s.titel)}</b><span>${esc(zu ? s.tipp : s.was)}</span>${s.da || zu ? "" : `<span class="leiste"><i style="width:${Math.round(weit(s) * 100)}%"></i></span><span class="wert">${zahl(s.wert)} von ${zahl(s.ziel)}${s.einheit || ""}</span>`}</li>`; };
+  const reihe = (l) => `<ul class="album">${l.map(feld).join("")}</ul>`, fast = offen.filter((s) => !s.tipp && s.ziel > 1 && weit(s) >= 0.6).slice(0, 3);
+  const seite = ([id, name]) => {
+    const hat = da.filter((s) => s.seite === id).sort((a, b) => neue.has(b.id) - neue.has(a.id)), fehlt = offen.filter((s) => s.seite === id), mehr = fehlt.length - 3, alle = ganz.has(id) || mehr < 2;
+    return `<h3>${name} <small>${hat.length} von ${hat.length + fehlt.length}</small></h3>${reihe([...hat, ...(alle ? fehlt : fehlt.slice(0, 3))])}${alle ? "" : `<button type="button" class="leise" data-mehr="${id}">Noch ${mehr} weitere zeigen</button>`}`;
+  };
+  return { titel: "Stickeralbum", farbe: "lila",
+    male: () => `<div class="albumstand"><b>${da.length} von ${g.sticker.length}</b><span class="leiste"><i style="width:${Math.round((da.length / g.sticker.length) * 100)}%"></i></span></div>
+      ${neue.size ? `<h3>Frisch eingeklebt</h3>${reihe(g.neueSticker.slice(0, 6))}` : ""}${fast.length ? `<h3>Gleich geschafft</h3>${reihe(fast)}` : ""}${Object.entries(SEITEN).map(seite).join("")}`,
+    klick: (b) => { if (!b?.dataset.mehr) return; ganz.add(b.dataset.mehr); neu(); } };
 }
 
 // ---------- Kleiderschrank ----------

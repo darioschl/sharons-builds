@@ -17,6 +17,7 @@ try { const k = JSON.parse(localStorage.getItem("sharon-lernen")); if (Array.isA
 const merke = () => sichere("sharon-lernen", konto);
 export const gelernt = (id) => konto.gelernt.includes(id);
 export const sterne = (id) => konto.sterne[id] || 0;
+export const lernzahlen = () => ({ lektionen: konto.gelernt.length, sterne: Object.values(konto.sterne).reduce((a, b) => a + b, 0) });
 export const lernHerzen = () => konto.gelernt.length * FUER_LEKTION + Object.values(konto.sterne).reduce((a, b) => a + b, 0) * FUER_STERN;
 // Gibt zurück, wie viele Herzen dazugekommen sind
 export function merkeSterne(id, n) {

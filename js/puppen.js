@@ -11,7 +11,13 @@ const P = {
   koalaberni: { h: 964, a: [[355, 306], [650, 318]], r: 52, m: [505, 472], mb: 66, w: 0, f: "#a3abbc", f2: "#f4f1ea", kopf: [505, 88, 430] }
 };
 export const PUPPEN = Object.keys(P);
+export const RASTER = P;
 export const NAMEN = { berni: "Berni", twi: "Twi", polina: "Polina", pandoria: "Pandoria", teddy: "Teddy", koalaberni: "Koalaberni", brownie: "Brownie", jamescharlie: "James Charlie" };
+// Nur der Kopf, als Teil eines runden Stickers im Raster 100 x 100
+export function kopfbild(wer, augen, mu, kopf = "") {
+  const F = P[wer], [x, y, b] = F.kopf, mx = wer === "polina" ? x - 20 : x, k = b * (kopf ? 1.95 : 1.68), oben = y - b * (kopf ? 0.72 : 0.34);
+  return `<clipPath id="skreis"><circle cx="50" cy="50" r="42"/></clipPath><g class="kopf" clip-path="url(#skreis)"><svg x="6" y="6" width="88" height="88" viewBox="${z(mx - k / 2)} ${z(oben)} ${z(k)} ${z(k)}" stroke="${T}" stroke-width="9" fill="none"><filter id="pw" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter><image href="bilder/puppen/${wer}.webp" width="1000" height="${F.h}"/>${gesicht(wer, augen, mu)}${kopf ? hut(wer, kopf) : ""}</svg></g>`;
+}
 // Kopfbedeckungen, Raster: 0/0 ist die Stirnmitte, 400 breit
 const HUT = {
   peruecke: () => '<path fill="#fff" d="M-190 170C-230 0 -160 -150 0 -150C160 -150 230 0 190 170L130 160C150 40 100 -20 0 -20C-100 -20 -150 40 -130 160Z"/>' + [[-160, 60], [-160, 130], [160, 60], [160, 130], [-90, -90], [0, -120], [90, -90]].map(([x, y]) => kreis(x, y, 30, "#f1eee6")).join(""),
@@ -36,7 +42,7 @@ const linie = (d, w) => `<path d="${d}" fill="none" stroke-width="${z(w)}"/>`;
 const OHNE = 'stroke="none"', d = (...l) => l.map((x) => (typeof x === "number" ? z(x) : x)).join(" ");
 let nr = 0;
 
-function auge(x, y, q, art, links, f, [bx, by]) {
+export function auge(x, y, q, art, links, f, [bx, by]) {
   const s = links ? 1 : -1, fleck = oval(x, y, q * 1.02, q * 0.98, f, `${OHNE} filter="url(#pw)"`);
   if (["gross", "wut", "halb", "traurig", "traene"].includes(art)) {
     const px = x + bx * q * 0.42, py = y + by * q * 0.42, id = `pa${++nr}`;
@@ -48,7 +54,7 @@ function auge(x, y, q, art, links, f, [bx, by]) {
     if (art === "traene") g += `<path class="traene" d="${d("M", x - q * 0.5, y + q * 0.75, "C", x - q * 0.75, y + q * 1.8, x - q * 0.9, y + q * 2.6, x - q * 0.3, y + q * 3.1, "C", x + q * 0.4, y + q * 3.3, x + q * 0.7, y + q * 2, x + q * 0.5, y + q * 0.75, "Z")}" fill="#8fd6ff"/>`;
     return fleck + `<g class="auge">${g}</g>`;
   }
-  if (art === "schock") return kreis(x, y, q * 1.2, "#fffdf6") + kreis(x + bx * q * 0.4, y + by * q * 0.4, q * 0.26, "#17101c", OHNE);
+  if (art === "schock") return kreis(x, y, q * 1.2, "#fffdf6") + `<g class="pupille">${kreis(x + bx * q * 0.4, y + by * q * 0.4, q * 0.26, "#17101c", OHNE)}</g>`;
   if (art === "schiel") return kreis(x, y, q * 1.08, "#fffdf6") + kreis(x + s * q * 0.45, y + q * 0.18, q * 0.42, "#17101c", OHNE) + kreis(x + s * q * 0.45 - q * 0.14, y, q * 0.14, "#fff", OHNE);
   if (art === "herz") return fleck + `<path transform="translate(${d(x - q * 0.98, y - q * 0.9)}) scale(${z(q / 12.2)})" stroke-width="1.6" d="M12 20.500C5 15.500 2 11.800 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 3.800-3 7.500-10 12.500z" fill="#ff3f73"/>`;
   if (art === "stern") return fleck + `<path transform="translate(${d(x, y)}) scale(${z(q / 38)})" d="M0 -42L13 -14L44 -10L22 12L28 43L0 28L-28 43L-22 12L-44 -10L-13 -14Z" stroke-width="6" fill="#ffd257"/>`;
