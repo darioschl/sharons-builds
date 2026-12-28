@@ -316,6 +316,18 @@ assert(P.lp >= 0 && P.zuletzt.siege <= P.zuletzt.spiele);
 {
   const { vonDario } = await import("./dienst/stand.mjs"), a = vonDario(null, { umarmung: true }, 10000), b = vonDario(a, { umarmung: true }, 11000), c = vonDario(b, { umarmung: true, mehr: true }, 20000);
   assert.deepEqual([a.n, b.n, c.n, c.mehr, vonDario(c, { mehr: "ja" }, 1).mehr, vonDario(c, { mehr: false }, 1).mehr], [1, 1, 2, true, true, false]);
+  // Geschenkte Packs: eins pro Tipp, höchstens zehn ungeöffnete, zurücknehmen geht nur, solange sie es noch nicht geöffnet hat
+  let d = null; for (let i = 1; i <= 14; i++) d = vonDario(d, { pack: true }, i * 5000);
+  assert.deepEqual([d.p, vonDario(d, { pack: true }, 70001).p, vonDario(d, { pack: true }, 99999, 3).p, vonDario(d, { pack: false }, 99999, 3).p, vonDario(d, { pack: false }, 99999, 10).p, d.n], [10, 10, 11, 9, 10, 0]);
+}
+// Ein Pack zeigt höchstens einen Film, das Pack des Tages und ein geschenktes haben sicher eine mythische Karte, die noch fehlt
+{
+  const { ziehe, wuerfel } = await import("./js/karten.js"), { MUSTER } = await import("./werkzeug/karten-pruefen.mjs");
+  const st = [36, 29, 18, 10, 7, 0].map((chance, i) => ({ id: `s${i}`, chance, kekse: 1, preis: 1 })), karten = st.flatMap((_, s) => Array.from({ length: s === 5 ? 1 : 12 }, (_, i) => ({ id: `${s}-${i}`, stufe: s }))), D = { ...MUSTER, stufen: st, karten, pack: { karten: 3, sicher: 6 } }, w = wuerfel(5);
+  const z = { auf: 0, hab: {}, kekse: 0, ohne: 0, stern: {}, neu: [] }, zahl = (l) => l.filter((x) => x.id[0] === "4").length;
+  for (let i = 0; i < 12; i++) { const l = ziehe(z, D, w, i % 2 ? 5 : 3, true); assert(zahl(l) === 1 && l.find((x) => x.id[0] === "4").neu && l.length === (i % 2 ? 5 : 3) && new Set(l.map((x) => x.id)).size === l.length, "Pack des Tages"); }
+  let mit = 0; for (let i = 0; i < 4000; i++) { const l = ziehe(z, D, w, 5); assert(zahl(l) < 2 && l.every((x) => x.id[0] < 5), "Zwei Filme in einem Pack"); mit += zahl(l); }
+  assert(mit > 900 && mit < 2000, `Mythische in 4000 Packs: ${mit}`); assert.equal(zahl(ziehe(z, D, w, 3, true)), 1);
 }
 // Bernis Tagebuch: über ein Jahr hinweg passt jeder Text, alle Zahlen sind da, und solange es geht, wiederholt sich nichts
 {

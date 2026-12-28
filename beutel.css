@@ -53,6 +53,8 @@
 .u-schalter i{position:relative;width:58px;height:34px;border-radius:99px;background:color-mix(in oklab,var(--tinte) 26%,transparent);transition:background .2s}.u-schalter i::after{content:"";position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:translate .2s}
 .u-schalter[aria-checked=true] i{background:#2a9d5f}.u-schalter[aria-checked=true] i::after{translate:24px 0}
 .u-knopf:disabled,.u-schalter:disabled{opacity:.6}
+.u-log{display:grid;gap:8px;padding:12px 14px;border-radius:22px;background:color-mix(in oklab,var(--tinte) 8%,var(--blase))}.u-log h4{margin:0;font-size:18px;font-weight:800}.fuersharon .u-log .klein{margin:0}
+.u-log ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}.u-log li b{margin-right:8px}.u-log li>span{color:var(--leise)}.u-log .k-fertig{margin:6px 0 0;grid-template-columns:repeat(5,minmax(0,1fr))!important}.u-log .k-fertig .mini{grid-column:auto!important}
 @media(prefers-reduced-motion:reduce){.u-herzen i{animation:none;bottom:calc(var(--x)*.8%)}}
 /* Vor der Runde: Glücksbringer und Polinas Orakel */
 .vorrunde{padding:16px 0 14px;border-radius:26px;background:var(--blase);overflow:hidden}

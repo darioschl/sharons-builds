@@ -313,6 +313,8 @@ $("zuhause").onclick = (e) => {
   if (f?.dataset.haustier === "ei" && nest(l).bereit) return oeffneZuhause("geburt", { runden, fertig: male });
   if (f) return streichle(f, ruhig, l);
   if (b?.dataset.seite === "jahr") return zeigeJahr();
+  const k = e.target.closest("[data-karte]"); // Dario tippt bei „Zuletzt gezogen“ auf eine Karte
+  if (k) return oeffneZuhause(`karte:${k.dataset.karte}`, { runden, post, fertig: male });
   if (b) oeffneZuhause(b.dataset.seite, { runden, post, fertig: male, jahr: zeigeJahr });
 };
 // Die Fahne vom Jahresende bleibt, auch wenn der Rang im Januar neu anfängt

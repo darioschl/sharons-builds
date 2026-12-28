@@ -8,7 +8,7 @@ import { quizHerzen } from "./quiz.js";
 import { lernHerzen } from "./lernen.js";
 import { oeffne, neu, inhaltVon, schliesse } from "./blatt.js";
 import { geburt, nest, nestbuch, nestkarte, nestNeu, nestszene, tierSagt } from "./eier.js";
-import { albumSeite, freischalten, kartenstand, packknopf, packSeite } from "./karten.js";
+import { albumSeite, freischalten, kartenstand, packknopf, packSeite, zeigeKarte } from "./karten.js";
 import { ausgepackt, geschenkGruss, pakete } from "./geschenke.js";
 import { probe } from "./vorschau.js";
 import { schautNur, sichere } from "./stand.js";
@@ -56,7 +56,7 @@ function gruss(g, d, jetzt, fund) {
   if (schenk && !(d && wuchs)) return schenk;
   if (fund?.vor) return fund;
   if (wuchs) return wuchs;
-  if (kartenstand(g.l)?.packs) return { titel: "Ein Booster-Pack!", text: "Reiß es schnell auf, ich will sehen, wer drin ist." };
+  if (kartenstand(g.l)?.packs) { const s = kartenstand(g.l); return s.tages ? { titel: "Dein Pack des Tages ist da!", text: "Heute ist sicher eine mythische drin. Ich hab gelauscht." } : s.geschenkt ? { titel: "Ein Pack von Dario!", text: "Ich durfte es tragen. Es hat eine Schleife!" } : { titel: "Ein Booster-Pack!", text: "Reiß es schnell auf, ich will sehen, wer drin ist." }; }
   if (fund) return fund;
   const s = stunde(jetzt), r = g.l[0], heute = r && tag(r.zeit) === tag(jetzt), reihe = g.l.slice(0, 3);
   if (g.neueSachen.length) return { titel: `Level ${g.h.level}!`, text: `Im Kleiderschrank liegt etwas Neues: ${g.neueSachen.map((x) => x.name).join(" und ")}.` };
@@ -91,7 +91,7 @@ export function tafelZuhause({ runden, meldung, post, jetzt = Date.now() }) {
   const brief = post?.text ? `<button type="button" class="brief${gesehen?.post === post.text ? "" : " neu"}" data-seite="post"><svg viewBox="0 0 40 30" aria-hidden="true"><rect x="1.500" y="1.500" width="37" height="27" rx="4"/><path d="M2 4l18 13L38 4"/><path class="siegel" transform="translate(12.500 9) scale(.62)" d="${HERZ}"/></svg><span>Post von ${esc(post.von || "Dario")}</span></button>` : "";
   return `<div class="zuhause"><div class="szene">${zimmer(jetzt)}<div class="sprech" id="sprech" role="status"><b>${esc(w.titel)}</b>${w.text ? ` ${esc(w.text)}` : ""}</div>${brief}
       <div class="trio">${["twi", "berni", "polina"].map((f) => `<button type="button" class="kuschel" data-figur="${f}" aria-label="${FIGUREN[f].name} streicheln">${figur(f)}</button>`).join("")}</div>${pakete()}${d ? nestszene(d) : ""}${fundknopf(fund)}</div>
-    ${gastzeile()}${fuerSharon()}${kurierknopf(l, jetzt)}${packknopf(k)}${vorDerRunde(l, jetzt)}<div class="herzkonto"><span class="level">${zeichen("herz")}<b>${h.level}</b></span><div><p><b>Level ${h.level}</b><span>${zahl(h.herzen)} Herzen</span></p><span class="leiste"><i style="width:${Math.max(4, Math.round(h.anteil * 100))}%"></i></span><p class="klein">Noch ${h.rest} bis Level ${h.level + 1}${n ? n.ab === h.level + 1 ? `, dann gibt es: ${esc(n.name)}` : `. ${esc(n.name)} gibt es ab Level ${n.ab}` : ""}.</p></div></div>
+    ${gastzeile()}${fuerSharon(l)}${kurierknopf(l, jetzt)}${packknopf(k)}${vorDerRunde(l, jetzt)}<div class="herzkonto"><span class="level">${zeichen("herz")}<b>${h.level}</b></span><div><p><b>Level ${h.level}</b><span>${zahl(h.herzen)} Herzen</span></p><span class="leiste"><i style="width:${Math.max(4, Math.round(h.anteil * 100))}%"></i></span><p class="klein">Noch ${h.rest} bis Level ${h.level + 1}${n ? n.ab === h.level + 1 ? `, dann gibt es: ${esc(n.name)}` : `. ${esc(n.name)} gibt es ab Level ${n.ab}` : ""}.</p></div></div>
     ${d ? nestkarte(d) : ""}<section class="wochenziele"><h3>Diese Woche</h3><ul>${g.ziele.map((z) => `<li class="${z.fertig ? "fertig" : ""}"><span class="kreis" style="--p:${(z.wert / z.ziel).toFixed(3)}">${z.fertig ? zeichen("herz") : `<b>${z.wert}</b>`}</span><div><b>${esc(z.text)}</b><span>${z.fertig ? "Geschafft! 25 Herzen extra" : `${z.wert} von ${z.ziel}`}</span></div></li>`).join("")}</ul></section>
     <div class="hefte">${heft({ id: "album", titel: "Stickeralbum", text: `${da} von ${g.sticker.length}${g.neueSticker.length ? ", neu!" : ""}`, farbe: "lila", bild: zeichneSticker(g.neueSticker[0] || g.sticker.filter((s) => s.da).at(-1) || g.sticker[0]) })}${heft({ id: "schrank", titel: "Kleiderschrank", text: `${frei} von ${SACHEN.length}${g.neueSachen.length ? ", neu!" : ""}`, farbe: "rosa", bild: zeichnung((g.neueSachen[0] || SACHEN.filter((x) => x.ab <= h.level).at(-1)).id) })}${k ? heft({ id: "karten", titel: "Kartenalbum", text: `${k.da} von ${k.von} Karten${k.neu ? ", neu!" : ""}`, farbe: "lila", bild: '<span class="k-stapel"><i></i><i></i><i></i></span>', breit: true }) : ""}${regalheft()}</div>
     <p class="quelle">Für jede Runde gibt es 5 Herzen, für jeden Assist eins und für einen Sieg 10. Ein Wochenziel bringt 25, jede Lektion und jeder neue Stern beim Üben bringt 5, jede richtige Antwort im Quiz eins.</p>${standzeile()}</div>`;
@@ -169,6 +169,7 @@ export function oeffneZuhause(id, { runden, post, fertig, jahr }) {
   if (id === "schrank") { oeffne(schrank(g, fertig)); merke({ ...gesehen, level: g.h.level }); }
   if (id === "nest") { oeffne({ ...nestbuch(g.l), zu: fertig }); merkeStufe(g.l); }
   if (id === "pack" || id === "karten") oeffne((id === "pack" ? packSeite : albumSeite)(g.l, { ruhig, fertig }));
+  if (id.startsWith("karte:")) zeigeKarte(id.slice(6), g.l, { ruhig, fertig });
   if (id === "schloss") freischalten(document.querySelector('[data-seite="schloss"]')).then((auf) => auf && fertig());
   if (id === "geburt") oeffne(geburt(g.l, { ruhig, fertig, schliesse }));
   if (id === "post") { oeffne({ titel: `Post von ${post.von || "Dario"}`, farbe: "rosa", zu: fertig, male: () => `<div class="briefpapier">${post.text.split(/\n+/).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` }); merke({ ...gesehen, post: post.text }); }

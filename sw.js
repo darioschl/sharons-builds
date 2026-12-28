@@ -1,6 +1,6 @@
 // Macht die App offline nutzbar. Eigene Dateien kommen immer frisch aus dem Netz,
 // ohne Netz aus dem Speicher.
-const SPEICHER = "sharons-builds-62";
+const SPEICHER = "sharons-builds-63";
 const DATEIEN = [
   "./", "stil.css", "bereiche.css", "lernen.css", "ueben.css", "karten.css", "beutel.css", "graphen.css", "kurier.css", "konfig.js", "daten.json", "schule.json", "lektionen.json", "aufgaben.json", "momente.json", "clips.json", "karten.json", "champions.json", "laden.json", "spieler.json",
   "woche.json", "runden.json", "post.json", "manifest.json", "js/alltag.js", "js/beutel.js", "js/fund.js", "js/funde.js", "js/puppen.js", "js/orakel.js", "js/gluecksbringer.js", "js/regal.js", "js/tagebuch.js", "js/tagebuchtexte.js", "js/kritzel.js", "js/buehne.js", "js/koala.js", "js/koalatexte.js", "js/gericht.js", "js/gerichtstexte.js", "js/serie.js", "js/leben.js", "js/serientexte.js", "js/umarmung.js", "js/ansicht.js", "js/app.js", "js/auftrag.js", "js/bilder.js",

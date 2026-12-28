@@ -1,6 +1,7 @@
-// Dario schickt von seinem Handy eine Umarmung. Beim nächsten Öffnen rennt Berni bei Sharon ins Bild und richtet sie aus.
+// Dario schickt von seinem Handy eine Umarmung oder ein Pack. Beim nächsten Öffnen rennt Berni bei Sharon ins Bild und richtet sie aus.
 import { esc } from "./ansicht.js";
 import { alltag, merkeAlltag } from "./alltag.js";
+import { kartenstand, letztePacks, packbild } from "./karten.js";
 import { puppe } from "./puppen.js";
 import { schautNur, schicke, vonDario } from "./stand.js";
 import { vorschau } from "./vorschau.js";
@@ -42,20 +43,23 @@ export function umarme(ruhig, danach) {
 
 // ---------- Auf Darios Handy ----------
 const BERNI = ["Schon wieder? Na gut. Aber nur für Mama.", "Ist unterwegs. Widerwillig.", "Ich bin doch kein Postbote! … Bin schon weg.", "Das kostet dich einen Keks.", "Noch eine? Du bist ja schlimmer als ich.", "Die drück ich ihr. Meine drück ich doller.", "Notiert. Zugestellt wird, wenn sie die App aufmacht."];
-let zuletzt = "", wartet = false;
-export function fuerSharon() {
+const PACK = ["Eingepackt. Ich hab eine Schleife drangemacht. Schief.", "Liegt bereit. Ich hab nur kurz reingeguckt.", "Noch eins? Mama kriegt ja mehr als ich.", "Verpackt und versteckt. Ich weiß nur nicht mehr wo.", "Das wird Mama freuen. Mich hat keiner gefragt.", "Twi hat das Klebeband genommen. Und sich. Wir lösen ihn gerade."];
+let zuletzt = "", packzuletzt = "", wartet = false;
+export function fuerSharon(runden = []) {
   if (!schautNur()) return "";
+  const s = kartenstand(runden), liegt = s?.geschenkt || 0, log = letztePacks(2);
   const v = vonDario(), da = v.n && (alltag().umarmt || 0) >= v.n;
   return `<section class="fuersharon"><h3>Für Sharon</h3><p class="klein">Das siehst nur du.</p>
     <button type="button" class="u-knopf" data-dario="umarmung"${wartet ? " disabled" : ""}><span>${puppe("berni", { augen: "halb", mund: "strich", blick: [0.6, 0], nah: true })}</span><span><b>Umarmung schicken</b>${esc(zuletzt || (v.n ? (da ? "Die letzte ist angekommen." : "Die letzte wartet, bis sie die App öffnet.") : "Berni bringt sie vorbei, sobald sie die App öffnet."))}</span></button>
-    <button type="button" class="u-schalter" role="switch" aria-checked="${!!v.mehr}" data-dario="mehr"${wartet ? " disabled" : ""}><span><b>5 Karten pro Pack</b>${v.mehr ? "Eingeschaltet. In jedem neuen Pack sind fünf." : "Aus. In jedem Pack sind drei."}</span><i></i></button></section>`;
+    ${s ? `<button type="button" class="u-knopf" data-dario="pack"${wartet || liegt >= 10 ? " disabled" : ""}>${packbild("dario")}<span><b>Pack schenken</b>${esc(packzuletzt || (liegt ? "" : "Sie darf dann eins mehr öffnen. Eine mythische ist sicher drin."))}${liegt ? ` ${liegt === 1 ? "Eins wartet" : `${zahl[liegt]} warten`.replace(/^./, (c) => c.toUpperCase())} gerade auf sie.` : v.p ? " Alle geschenkten hat sie schon geöffnet." : ""}</span></button>${liegt ? `<button type="button" class="leise" data-dario="packweg"${wartet ? " disabled" : ""}>Eins zurücknehmen</button>` : ""}` : ""}
+    <button type="button" class="u-schalter" role="switch" aria-checked="${!!v.mehr}" data-dario="mehr"${wartet ? " disabled" : ""}><span><b>5 Karten pro Pack</b>${v.mehr ? "Eingeschaltet. In jedem neuen Pack sind fünf." : "Aus. In jedem Pack sind drei."}</span><i></i></button>${s ? `<div class="u-log"><h4>Zuletzt gezogen</h4>${log ? `<ul>${log}</ul>` : '<p class="klein">Sobald Sharon das nächste Pack öffnet, siehst du hier, was drin war.</p>'}<p class="klein">${s.heute ? "Ihr Pack des Tages hat sie heute schon geöffnet." : "Ihr Pack des Tages wartet heute noch auf sie."} Sie hat ${s.mythisch} mythische ${s.mythisch === 1 ? "Karte" : "Karten"}.</p><button type="button" class="leise" data-seite="karten">Ins Album schauen</button></div>` : ""}</section>`;
 }
 export async function darioKlick(was, neu) {
   if (wartet) return;
   wartet = true; neu();
   try {
-    const r = await schicke(was === "mehr" ? { mehr: !vonDario().mehr } : { umarmung: true });
-    if (was !== "mehr") zuletzt = BERNI[(r?.n || 0) % BERNI.length];
-  } catch { zuletzt = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."; }
+    const vorher = vonDario().p || 0, r = await schicke({ mehr: { mehr: !vonDario().mehr }, pack: { pack: true }, packweg: { pack: false } }[was] || { umarmung: true });
+    if (was === "pack") packzuletzt = (r?.p || 0) > vorher ? PACK[r.p % PACK.length] : "Das hat gerade nicht geklappt. Versuch es gleich nochmal."; else if (was === "packweg") packzuletzt = "Na gut, ich pack’s wieder aus."; else if (was !== "mehr") zuletzt = BERNI[(r?.n || 0) % BERNI.length];
+  } catch { if (was.startsWith("pack")) packzuletzt = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."; else zuletzt = "Das hat gerade nicht geklappt. Versuch es gleich nochmal."; }
   wartet = false; neu();
 }
