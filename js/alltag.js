@@ -26,7 +26,7 @@ export function derReiheNach(l, name, n) {
 
 // ---------- Beutel ----------
 // In der Vorschau liegen die letzten Runden im Beutel: ?vorschau=beutel oder ?vorschau=beutel3
-const wie = /^beutel(\d*)$/.exec(vorschau || "");
+const wie = vorschau === "theater" ? [0, 4] : /^beutel(\d*)$/.exec(vorschau || "");
 if (wie) A.beutel = -1;
 const grenze = (runden) => (A.beutel === -1 ? (echte(runden)[Number(wie[1] || 1)]?.zeit || 0) : A.beutel);
 // Runden, die noch im Beutel stecken, und die, die in Zuhause schon zählen

@@ -17,10 +17,12 @@ import { MOMENTE } from "./stueckmomente.js";
 import { MOMENTE2 } from "./stueckmomente2.js";
 import { MOMENTE3 } from "./stueckmomente3.js";
 import { rolleVon } from "./stueckrollen.js";
+import { vorschau } from "./vorschau.js";
 import { echte, tag } from "./ziele.js";
 
 // Was später dazukam, gilt erst für Runden ab diesem Zeitpunkt. So bleiben alle Stücke, die sie schon gesehen hat, genau wie sie waren.
-export const NEU = Date.UTC(2026, 11, 29, 13, 45);
+// Zum Ansehen: Mit ?vorschau=theater spielen auch alle alten Runden mit den neuen Szenen.
+export const NEU = vorschau === "theater" ? 0 : Date.UTC(2026, 11, 29, 13, 45);
 const dazu = (alt, ...neu) => [...alt, ...neu.flat().map((b) => ((b.ab = NEU), b))];
 const ANFAENGE = dazu(ANFANG, ANFANG2), LANES = dazu(LANE, LANE2), ALLE_MOMENTE = dazu(MOMENTE, MOMENTE2, MOMENTE3), SIEGE = dazu(SIEG, SIEG2), NIEDERLAGEN = dazu(NIEDERLAGE, NIEDERLAGE2), ABBRUECHE = dazu(ABBRUCH, ABBRUCH2), APPLAUSE = dazu(APPLAUS, APPLAUS2);
 const PLATZ = { top: 0, jungle: 1, mid: 2, adc: 3, support: 4 }, ECHT = { Neeko: "neeko", Vex: "vex", Amumu: "amumu", Morgana: "morgana" };
