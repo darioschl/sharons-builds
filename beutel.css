@@ -185,7 +185,7 @@
 /* Nachgespielt: die Eintrittskarte und die Bühne */
 .ng-karten{display:grid;gap:10px;margin:14px 0 4px}
 .ng-karte{position:relative;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;width:100%;margin:14px 0 0;padding:12px 26px 12px 20px;border-radius:14px;text-align:left;color:#3d0a1c;background:linear-gradient(100deg,#ffd257,#ffb347 55%,#ff8fa8);-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) 100% 0/51% 100% no-repeat}
-.ng-karten .ng-karte{margin:0}
+.ng-karten .ng-karte{margin:0}.ng-platz{min-height:104px}.ng-platz.klein{min-height:64px}
 .ng-karte:active{scale:.985}
 .ng-karte:focus-visible{outline:3px solid #3d0a1c;outline-offset:-5px}
 .ng-kopf{display:flex;width:112px}.ng-kopf svg{width:64px;height:64px;flex:none;border-radius:50%;background:#fff6e4;border:3px solid #fff6e4}.ng-kopf svg+svg{margin-left:-16px}

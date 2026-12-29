@@ -1,0 +1,23 @@
+// Handgriffe, die viele Szenen der nachgespielten Runden brauchen: reden, werfen, etwas vom Himmel fallen lassen, den Titel irgendwo draufschreiben.
+const BODEN = 1500, z = (n) => Math.round(n * 10) / 10, TINTE = "#1d1322";
+// Sagt einen von mehreren Sätzen, bei jeder Wiederkehr der Szene den nächsten. Pandorias Sätze stehen auf Englisch da.
+export const sagt = (a, t, k, l, o) => a.sag(t, a.s.c.v(l, k), a.wer === "pandoria" ? { en: a.s.c.v(l, k), ...o } : o);
+// Dasselbe für den Gegner. Den kann jeder spielen, also gibt es den Satz auch in Pandorias Art.
+export const gsagt = (a, t, k, l, en, o) => a.sag(t, a.s.c.v(l, k), { laut: a.wer === "twi", en: Array.isArray(en) ? a.s.c.v(en, `${k}e`) : en, ...o });
+export const zettel = (s, t, k, l, d) => s.tafel(t, s.c.v(l, k), d);
+export const wurf = (s, was, t, [x, y], [x2, y2], d = 0.5, { b = 150, h = 260, r = 360, art = "l", bleib = 0, zi } = {}) => { const o = s.ding(was, x, y, b, { von: t, ...(bleib === true ? {} : { bis: t + d + bleib + 0.03 }), ...(zi ? { zi } : { vorne: 1 }) }); o._(t, d, { x: x2, y: y2, h, r }, art); o.an = z((t + d) * 10) / 10; return o; };
+// Lässt Sachen von oben fallen. Sie bleiben liegen, solange nichts anderes dasteht.
+export const faellt = (s, liste, t, { x = [180, 1220], y = 1440, b = 140, d = 0.45, je = 0.14, bis, zi, knall = "staub" } = {}) => liste.map((w, i) => { const a = t + i * je, ziel = x[0] + ((x[1] - x[0]) * ((i * 0.618 + 0.13) % 1)), o = s.ding(w, ziel, -120, b, { von: a, bis, zi: zi || 2700 + i }); o._(a, d, { y: y - ((i * 37) % 60), r: ((i * 83) % 70) - 35 }, "p"); if (knall && i % 2 === 0) s.knall(knall, a + d * 0.7, ziel, y, 5); return o; });
+const ARTEN = {
+  tafel: { f: "#3f7a63", t: "#fff6e4", u: "#ffe14d", rand: "#a5653a", w: 26 }, neon: { f: "#1d1338", t: "#ff8fd0", u: "#7fe6e0", rand: "#4a3a80", w: 16 }, papier: { f: "#fffdf6", t: TINTE, u: "#c8324f", rund: 6 }, schirm: { f: "#26324f", t: "#8effc9", u: "#fff", rand: "#3b3542", w: 32 }, anzeige: { f: "#1d1b26", t: "#ffd257", u: "#fff", rand: "#7a7394", w: 20 },
+  banner: { f: "#ff6f9f", t: "#fff", u: "#fff3a8", rund: 4 }, holz: { f: "#d9a066", t: "#4a2a14", u: "#fff6e4", rund: 14 }, lippenstift: { t: "#e0304f", u: "#e0304f", nackt: 1 }, sand: { f: "#f2d08a", t: "#8a5230", u: "#c8324f", rund: 70 }, schnee: { t: "#5a8fd0", u: "#c8324f", nackt: 1 }, wolke: { t: "#5b6fd6", u: "#e0508a", nackt: 1 }, buch: { f: "#fff6e4", t: TINTE, u: "#c8324f", rund: 10 }, torte: { t: "#fff6ee", u: "#fff6ee", nackt: 1 }, segel: { t: "#c8324f", u: "#5b6fd6", nackt: 1 }, strasse: { f: "#2f6fd6", t: "#fff", u: "#fff", rand: "#fff", w: 12 }, plakat: { f: "#ffe14d", t: "#c8324f", u: TINTE, rund: 4 }
+};
+const zeilen = (titel, ab = 16) => { const w = titel.split(" "), h = titel.length / 2; if (titel.length <= ab || w.length < 2) return [titel]; let a = w.shift(); while (w.length > 1 && a.length + w[0].length / 2 < h) a += ` ${w.shift()}`; return [a, w.join(" ")]; };
+// Der Titel des Stücks auf Papier, Tafel, Bildschirm, Torte … (x, y) ist die Mitte
+export function titelauf(s, t, art, x, y, b = 900, { bis, r = 0, zi = 2900, fest, unter = s.c.unter, titel = s.c.titel, p = [0, 0] } = {}) {
+  const A = ARTEN[art], l = zeilen(titel), n = Math.max(...l.map((q) => q.length)), g = Math.min(140, (b - 90) / (n * 0.54)), H = l.length * g * 1.06 + (unter ? 120 : 60), m = (q) => q.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`), rand = A.w || 0, oben = Math.round(Math.max(200 + H / 2, 590 - H / 2 - rand)); if (!fest && y >= 540 && y <= 620) y = oben;
+  const T = (yy, q, gr, f) => `<text x="0" y="${z(yy)}" font-family="Gabarito" font-weight="800" font-size="${z(gr)}" text-anchor="middle" fill="${f}" ${art === "torte" || art === "segel" ? `stroke="${art === "torte" ? "#a5305a" : "#fff"}" stroke-width="10" paint-order="stroke"` : 'stroke="none"'}>${m(q)}</text>`;
+  const grund = A.nackt ? "" : `${rand ? `<rect x="${-b / 2 - rand}" y="${z(-H / 2 - rand)}" width="${b + 2 * rand}" height="${z(H + 2 * rand)}" rx="${rand}" fill="${A.rand}"/>` : ""}<rect x="${-b / 2}" y="${z(-H / 2)}" width="${b}" height="${z(H)}" rx="${A.rund ?? 10}" fill="${A.f}"/>${art === "buch" ? `<path d="M0 ${z(-H / 2)}V${z(H / 2)}M${-b / 2} ${z(H / 2)}Q${-b / 4} ${z(H / 2 + 40)} 0 ${z(H / 2)}Q${b / 4} ${z(H / 2 + 40)} ${b / 2} ${z(H / 2)}" fill="none"/>` : ""}`;
+  const o = s.bild(`<g transform="rotate(${r})">${grund}${l.map((q, i) => T(-H / 2 + (A.nackt ? 0 : 22) + g * (0.86 + i * 1.04), q, g, A.t)).join("")}${unter ? T(H / 2 - (A.nackt ? 10 : 34), unter, Math.min(52, (b - 80) / (unter.length * 0.5)), A.u) : ""}</g>`, [-b / 2 - 60, -H / 2 - 90, b + 120, H + 180], x, y, { von: t, bis, zi, auf: A.nackt ? 0 : undefined, p });
+  o.H = H; o.oben = oben; s.bis(t + 1.8); return o;
+}

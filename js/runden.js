@@ -6,7 +6,7 @@ import { herzenFuer, lob, schnitt, tipp } from "./ziele.js";
 import { zeichen } from "./zeichen.js";
 import { figur } from "./figuren.js";
 import { oeffne } from "./blatt.js";
-import { eintrittskarte, stueckSeite } from "./nachgespielt.js";
+import { eintrittskarte, fuelle, stueckSeite } from "./theater.js";
 
 const ZONE = { timeZone: "Europe/Berlin" };
 const tag = (ms) => new Intl.DateTimeFormat("de-DE", { ...ZONE, weekday: "long", day: "numeric", month: "long" }).format(ms);
@@ -54,6 +54,7 @@ export function rundenSeite(r, alle) {
     ${r.stand ? `<p class="stand"><b>${r.stand[0]}</b> Kills für euch, <b>${r.stand[1]}</b> für die anderen</p>` : ""}
     <div class="teams">${team("Dein Team", r.team, true)}${team("Gegner", r.gegner)}</div>
     ${werte.length && !r.abgebrochen ? `<dl class="kacheln klein">${werte.map(([x, t]) => `<div><dt>${esc(t)}</dt><dd>${x}</dd></div>`).join("")}</dl>` : ""}`,
+    da: (el) => fuelle(el, alle),
     klick: (k) => { if (k?.dataset.stueck) oeffne(stueckSeite(r, alle, { zurueck: () => oeffne(seite) })); } };
   return seite;
 }

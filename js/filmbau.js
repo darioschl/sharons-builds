@@ -6,7 +6,7 @@ import { hut, HUETE, PUPPEN } from "./puppen.js";
 import { BILDER } from "./stickerbilder.js";
 import { DINGE, dingsvg } from "./requisiten.js";
 
-export const KULISSEN = ["zimmer", "nacht", "wiese", "wald", "strand", "stadt", "stadtnacht", "weltall", "buehne", "gericht", "klasse", "unterwasser", "wueste", "winter", "vulkan", "museum", "bad", "laden", "lane", "disco", "labor", "halle", "jahrmarkt", "drachengrube", "dschungel", "nachtwald", "basis", "brunnen", "fluss", "kueche", "manege", "boxring", "redaktion", "abend", "regen", "kino", "strasse", "burg"];
+export const KULISSEN = ["zimmer", "nacht", "wiese", "wald", "strand", "stadt", "stadtnacht", "weltall", "buehne", "gericht", "klasse", "unterwasser", "wueste", "winter", "vulkan", "museum", "bad", "laden", "lane", "disco", "labor", "halle", "jahrmarkt", "drachengrube", "dschungel", "nachtwald", "basis", "brunnen", "fluss", "kueche", "manege", "boxring", "redaktion", "abend", "regen", "kino", "strasse", "burg", "restaurant", "garderobe", "flugzeug", "schiff", "zug", "friseur", "turnhalle", "praxis", "wolken", "garten", "dachboden", "spielplatz", "hoehle", "aufzug", "camping", "buero", "baeckerei", "bibliothek"];
 export const CHAMPS = { neeko: "froh lacht wow wut spaeht traum backt normal", vex: "nerv muede kapuze clown torte party krikel", amumu: "wein traurig gross medaille geschenk feuer kanne", morgana: "streng chibi klein zwinkert blick hexe" };
 for (const n in CHAMPS) CHAMPS[n] = CHAMPS[n].split(" ");
 // Menschen und Kater gibt es nur auf Geräten mit Zugangscode, ihre Bilder liegen verschlüsselt bei den Karten

@@ -18,7 +18,7 @@ import { FUNDE } from "./funde.js";
 import { dazugelernt } from "./koala.js";
 import { bilanz, mitIn, urteil } from "./gluecksbringer.js";
 import { aufgeloest } from "./orakel.js";
-import { eintrittskarte, stueckSeite } from "./nachgespielt.js";
+import { eintrittskarte, fuelle, stueckSeite } from "./theater.js";
 
 // ---------- Der Beutel selbst ----------
 const HERZCHEN = "M12 20.500C5 15.500 2 11.800 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 3.800-3 7.500-10 12.500z";
@@ -67,14 +67,14 @@ export function beutelSeite(runden, { ruhig, fertig, weiter }) {
   const b = packeBeutel(runden);
   leere(runden); merkeAlltag({ funde: (alltag().funde || 0) + 1 });
   let danach = "", gesehen = false;
-  const karten = b.runden.slice(0, 4).map((r) => eintrittskarte(r, runden, b.runden.length > 1)).join("");
+  const karten = () => b.runden.slice(0, 4).map((r) => eintrittskarte(r, runden, b.runden.length > 1)).join("");
   const seite = { titel: b.titel, farbe: "rosa", zu: () => (danach ? weiter(danach) : fertig()),
-    male: () => `<div class="b-buehne">${beutelbild(1, "gross")}${kopf(b)}</div>${karten ? `<div class="ng-karten">${karten}</div>` : ""}<ul class="b-liste">${b.aus.join("")}</ul><button type="button" class="haupt" data-b="${b.packs ? "pack" : "zu"}">${b.packs ? "Pack aufreißen" : "Alles einsammeln"}</button>${b.packs ? '<button type="button" class="leise" data-b="zu">Später</button>' : ""}`,
+    male: () => `<div class="b-buehne">${beutelbild(1, "gross")}${kopf(b)}</div>${b.runden.length ? `<div class="ng-karten">${karten()}</div>` : ""}<ul class="b-liste">${b.aus.join("")}</ul><button type="button" class="haupt" data-b="${b.packs ? "pack" : "zu"}">${b.packs ? "Pack aufreißen" : "Alles einsammeln"}</button>${b.packs ? '<button type="button" class="leise" data-b="zu">Später</button>' : ""}`,
     klick: (k) => {
       // Eintrittskarte: Das Stück läuft im selben Blatt, danach geht es hier weiter
       if (k?.dataset.stueck) { gesehen = true; const r = b.runden.find((x) => x.zeit === Number(k.dataset.stueck)); return r && oeffne(stueckSeite(r, runden, { zurueck: () => oeffne(seite), zu: seite.zu })); }
       if (!k?.dataset.b) return; if (k.dataset.b === "pack") danach = "pack"; schliesse(); },
-    da: (el) => { if (!ruhig.matches && !gesehen) schuette(el); } };
+    da: (el) => { fuelle(el, runden); if (!ruhig.matches && !gesehen) schuette(el); } };
   return seite;
 }
 // Der Beutel hüpft, geht auf, und eins nach dem anderen fliegt an seinen Platz

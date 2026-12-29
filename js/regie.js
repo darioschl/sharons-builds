@@ -55,6 +55,7 @@ class Akteur extends Stueck {
 export class Szene {
   constructor(c, kulisse) { this.c = c; this.k = Array.isArray(kulisse) ? kulisse : [[0, kulisse]]; this.figuren = []; this.dinge = []; this.effekte = []; this.sagt = []; this.zeilen = []; this.beben = []; this.kamera = []; this.ende = 0; this.redet = 0; this.zeile = 0; this.zaehl = 0; }
   bis(t) { this.ende = Math.max(this.ende, t); return r2(t); }
+  aus(t) { this.ende = r2(Math.max(t, this.redet - 0.04, this.zeile - 0.05)); return this; } // Schluss, auch wenn im Hintergrund noch etwas zappelt
   fig(wer, x, { ge = "gross|smile", y = BODEN, b = GROSS[wer], dazu = [], spiegel, r, von, bis, zi, hut, auf, blick, name } = {}) {
     b = Math.round(b * MASS); const o = { wer, name: name || `${wer}${this.figuren.length}`, x, y, b, r, spiegel, dazu, hut, gesicht: [blick ? [0, ge, blick] : [0, ge]], tief: zi ? 0 : 1, zi, auf, hoehe: (b * GELENKE[wer].h) / 1000, ...(von === undefined ? {} : { von }), ...(bis === undefined ? {} : { bis }) };
     this.figuren.push(o); return new Akteur(this, o);
@@ -72,7 +73,7 @@ export class Szene {
   knall(form, t, x = 700, y = 1200, n = 14) { this.effekte.push({ art: form, bei: r2(t), x: r2(x), y: r2(y), n }); this.bis(t + 0.6); return t; }
   wetter(art, von, bis, opt = {}) { this.effekte.push({ art, von: r2(von), bis: r2(bis), ...opt }); return this.bis(bis); }
   rums(t, k = 1) { this.beben.push([r2(t), r2(t + 0.35), k]); return t; }
-  nah(t, x, y, s = 1.3, d = 0.4) { this.kamera.push([r2(t), {}], [r2(t + d), { x, y, s }]); return t + d; }
+  nah(t, x, y, s = 1.3, d = 0.4) { this.kamera.push([r2(t), this.kamera.at(-1)?.[1] || { x: 700, y: 850, s: 1 }], [r2(t + d), { x, y, s }]); return t + d; }
   tafel(t, text, d) { const von = r2(Math.max(t, this.zeile)), l = d || Math.min(4, 0.9 + text.length * 0.04); this.zeilen.push({ text, von, bis: r2(von + l) }); this.zeile = r2(von + l + 0.05); return this.bis(von + l); }
 }
 
