@@ -14,7 +14,7 @@ import { rueckblick, jahresseiten } from "./js/jahr.js";
 import { ARTEN, drachenbild } from "./js/drache.js";
 import { vereine } from "./dienst/stand.mjs";
 import { PUPPEN } from "./js/puppen.js";
-import { eibild, JE, nest, nestkarte, nestszene, tierbild, TIERE } from "./js/eier.js";
+import { eibild, JE, nest, nestkarte, nestszene, sitzt, tierbild, TIERE } from "./js/eier.js";
 import * as Z from "./js/ziele.js";
 import { SACHEN, FIGUREN, figur, zeichnung, PUPPENPLATZ } from "./js/figuren.js";
 import { heft, planbild, sticker as zeichneSticker } from "./js/zeichen.js";
@@ -118,6 +118,14 @@ const mitDrachen = (n, arten) => ({ ...V.runden[0], abgebrochen: false, zeit: Da
 assert.equal(nest([{ ...mitDrachen(3), zeit: Date.UTC(2026, 11, 23, 20) }]).zahl, 0);
 assert.equal(nest([mitDrachen(3)]).zahl, 3);
 assert.deepEqual(nest([mitDrachen(3, { berg: 2, ahnen: 1 }), mitDrachen(1, { hoelle: 1 })]).arten, { berg: 2, ahnen: 1, hoelle: 1 });
+// Im Zimmer wechseln sich alle ab: Keiner verschwindet, wenn neue schlüpfen, und Teddy fehlt nie länger als zwei Wechsel
+for (let k = 1; k <= TIERE.length; k++) {
+  const n = { tiere: TIERE.slice(0, k), ei: TIERE[k] || null }, plaetze = Math.min(k, n.ei ? 3 : 4), da = {}; let weg = 0, laengste = 0;
+  for (let i = 0; i < 240; i++) { const l = sitzt(n, Date.UTC(2026, 11, 30) + i * 216e5).map((t) => t.id); assert.equal(new Set(l).size, plaetze, `${k} Tiere`); for (const x of l) da[x] = (da[x] || 0) + 1; weg = l.includes("teddy") ? 0 : weg + 1; laengste = Math.max(laengste, weg); }
+  assert.equal(Object.keys(da).length, k, `Bei ${k} Tieren kommt nicht jeder dran`); if (k > 1) assert(laengste <= (k > 5 ? 3 : 2), `Teddy fehlt ${laengste} Wechsel bei ${k} Tieren`);
+  if (k > 5) assert(sitzt(n, Date.UTC(2026, 11, 30), TIERE[k - 1].id).some((t) => t === TIERE[k - 1]), "Wer frisch geschlüpft ist, sitzt im Zimmer");
+  if (process.argv.includes("--zimmer")) console.log(k, laengste, Object.entries(da).map(([a, b]) => `${a} ${Math.round(b / 2.4)}%`).join(" "));
+}
 for (let da = 0; da <= TIERE.length; da++) for (const n of [0, 1, 4, 8, JE, JE * da, JE * da + 5, 400]) {
   const x = nest(n ? [mitDrachen(n, { wolke: n })] : [], TIERE.slice(0, da).map((t) => t.id));
   assert(!/undefined|NaN/.test(nestkarte(x) + nestszene(x)), `${da} ${n}`); assert.equal(x.bereit, da < TIERE.length && (!da || n >= JE * da), `${da} ${n}`);
@@ -371,7 +379,7 @@ assert(P.lp >= 0 && P.zuletzt.siege <= P.zuletzt.spiele);
 }
 // Quatsch-Feiertage und Besuche: Jeder Tag hat alles, was er braucht, die Termine liegen vernünftig, und jede Stelle zum Streicheln hat ihre Reaktion
 {
-  const { FESTE, festAm, festGruss, festSagt, festTrio, festTier, pauen, rosenmontag } = await import("./js/festtag.js"), { MAMA, besuchAm } = await import("./js/mama.js"), { AUFTRITTE } = await import("./js/leben.js"), { SACHEN } = await import("./js/figuren.js"), { PUPPEN } = await import("./js/puppen.js"), { TIERE, tierbild } = await import("./js/eier.js"), { POSEN } = await import("./js/posen.js"), { kann } = await import("./js/streicheln.js"), GANZ = [...PUPPEN, "bande"];
+  const { FESTE, festAm, festGruss, festSagt, festTrio, festTier, pauen, rosenmontag } = await import("./js/festtag.js"), { MAMA, besuchAm } = await import("./js/mama.js"), { AUFTRITTE, waehle } = await import("./js/leben.js"), { SACHEN } = await import("./js/figuren.js"), { PUPPEN } = await import("./js/puppen.js"), { TIERE, tierbild } = await import("./js/eier.js"), { POSEN } = await import("./js/posen.js"), { kann } = await import("./js/streicheln.js"), GANZ = [...PUPPEN, "bande"];
   for (const [id, f] of Object.entries(FESTE)) {
     assert(f.name && f.gruss.length && Object.keys(f.auftritte).length, id); for (const [t, x] of f.gruss) assert(t.length < 32 && x.length < 62, `${id}: Begrüßung zu lang: ${t} ${x}`);
     for (const w of GANZ) assert(f.sagt[w]?.length || (id === "doppel" && w === "berni"), `${id}: ${w} sagt nichts`); for (const [w, l] of Object.entries(f.sagt)) for (const t of l) assert(GANZ.includes(w) && t.length < 96, `${id}: ${t}`);
@@ -382,6 +390,11 @@ assert(P.lp >= 0 && P.zuletzt.siege <= P.zuletzt.spiele);
   assert(/^Pau, pau, pau\.$/.test(pauen("berni", "Ich mag dich sehr.")) && /POW/.test(pauen("pandoria", "THIS IS LOUD!")) && rosenmontag(2027) === "02-08" && rosenmontag(2028) === "02-28");
   const da = new Set(); let letzter = -99, besuche = 0; for (let t = Date.UTC(2026, 11, 29), n = 0; n < 1100; n++, t += 864e5) { const d = new Date(t).toISOString().slice(0, 10), f = festAm(d); if (f) { assert(n - letzter > 2 || FESTE[f].am || f === "fasching", `Zwei Feiertage dicht hintereinander: ${d}`); letzter = n; da.add(f); assert(!besuchAm(d)); } else if (besuchAm(d)) besuche++; }
   assert.equal(da.size, Object.values(FESTE).filter((f) => !f.privat).length); assert(besuche > 100 && besuche < 115, `${besuche} Besuche`);
+  // Teddy sagt nichts, also muss man ihn oft sehen: An einem normalen Tag spielt er in mindestens jedem sechsten Auftritt mit, ob er gerade im Zimmer sitzt oder nicht
+  const quelle = readFileSync(new URL("./js/leben.js", import.meta.url), "utf8"), spielt = Object.fromEntries(Object.entries(AUFTRITTE).map(([k, f]) => [k, [...f.toString().matchAll(/a\.hol\("(\w+)"/g)].map((m) => m[1])]));
+  let normal = Date.UTC(2027, 0, 5, 9); while (festAm(new Date(normal).toISOString().slice(0, 10))) normal += 864e5;
+  for (const [zeit, stunden] of [["morgens", 0], ["mittags", 4], ["abends", 10], ["nachts", 14]]) { let n = 0, weg = 0, max = 0; for (let i = 0; i < 6000; i++) { const k = waehle(normal + stunden * 36e5, null); if (spielt[k].includes("teddy")) { n++; weg = 0; } else max = Math.max(max, ++weg); } assert(n > 1000, `Teddy kommt ${zeit} zu selten: ${n} von 6000`); if (process.argv.includes("--zimmer")) console.log(zeit, `Teddy in ${(n / 60).toFixed(0)} % der Auftritte, längste Pause ${max}`); }
+  for (const k of ["raten", "seil", "gemaltes", "knuddel", "unsichtbar", "tablett", "zudecken", "walzer", "vorlesen", "pantomime"]) assert(!/a\.sag\(t, "(?!\()/.test(AUFTRITTE[k].toString()), `Teddy redet in ${k}`); assert(/"duttberni", "knuddel"/.test(quelle) && AUFTRITTE.duttberni);
   const text = readFileSync(new URL("./js/mama.js", import.meta.url), "utf8"); for (const [, w, p] of text.matchAll(/mensch\("(\w+)", "(\w+)"/g)) assert(POSEN[w][p], p); for (const [, p] of text.matchAll(/pose\(m, "(\w+)"/g)) assert(POSEN.sharon[p], p); assert(Object.keys(MAMA).length > 9);
   for (const w of PUPPEN) assert(kann(w, "nase") && kann(w, "lang") && !kann(w, ""), w);
 }

@@ -5,7 +5,7 @@ import { esc } from "./ansicht.js";
 import { an, kleidung, TIERPLATZ, traegtArt } from "./figuren.js";
 import { probe, vorschau } from "./vorschau.js";
 import { gemalt } from "./zeichen.js";
-import { echte, tag } from "./ziele.js";
+import { echte, stunde, tag } from "./ziele.js";
 import { sichere } from "./stand.js";
 
 export const AB = "2026-12-24", JE = 12; // ab hier zählen die Drachen, so viele braucht jedes Ei. Das erste ist ein Geschenk und schlüpft sofort.
@@ -88,7 +88,8 @@ export function eibild(stufe, t) {
 // ---------- Zählen ----------
 let da = []; // Kennungen von allen, die schon geschlüpft sind
 try { const alt = !probe && JSON.parse(localStorage.getItem("sharon-tiere")); da = Array.isArray(alt) ? alt.filter((id) => TIERE.some((t) => t.id === id)) : alt > 0 ? TIERE.slice(0, alt).map((t) => t.id) : []; } catch {}
-function schluepf(id) { if (da.includes(id)) return; da = [...da, id]; sichere("sharon-tiere", da); }
+const FRISCH = "sharon-frisch";
+function schluepf(id) { if (da.includes(id)) return; da = [...da, id]; sichere("sharon-tiere", da); sichere(FRISCH, { id, z: Date.now() }); }
 
 export function nest(runden, schon = da) {
   const arten = {};
@@ -115,8 +116,17 @@ export function nestNeu(n, zuletzt = 0) {
   return [n.tiere.length ? { titel: "Noch ein Ei!", text: "Schau mal, was Twi gefunden hat." } : null, { titel: "Das Ei wackelt!", text: "Ich glaub, da drin bewegt sich was." }, { titel: "Ein Riss!", text: "Da schauen zwei Augen heraus." }][n.stufe];
 }
 const drachen = (n) => `${n} ${n === 1 ? "Drache" : "Drachen"}`;
-// In der Szene sitzen die Neuesten, höchstens vier mit dem Ei
-export const nestszene = (n, bild) => { const l = [...n.tiere.slice(n.ei ? -3 : -4).map((t) => `<button type="button" class="haustier" data-haustier="${t.id}" aria-label="${t.name} streicheln">${bild ? bild(t) : tierbild(t, an(t.id))}</button>`), n.ei ? `<button type="button" class="haustier s${n.stufe}${n.bereit ? " bereit" : ""}" data-haustier="ei" aria-label="Das Ei streicheln">${eibild(Math.min(2, n.stufe), n.ei)}</button>` : ""].filter(Boolean); return `<div class="haustiere" style="--n:${l.length}">${l.join("")}</div>`; };
+// Im Zimmer ist Platz für vier, das Ei zählt mit. Sind mehr geschlüpft, wechseln sie sich alle sechs Stunden ab, damit niemand für immer verschwindet.
+// Die echten Kuscheltiere haben Vorrang, die Lane-Bande bekommt einen Platz. Wer gerade erst geschlüpft ist, bleibt einen Tag lang sitzen.
+const KUSCHLER = 5;
+export function sitzt(n, jetzt = Date.now(), frisch = null) {
+  const m = n.ei ? 3 : 4; if (n.tiere.length <= m) return n.tiere;
+  const runde = Math.round(Date.parse(tag(jetzt)) / 864e5) * 4 + Math.floor(stunde(jetzt) / 6), dran = (l, k) => (l.length <= k ? l : Array.from({ length: k }, (_, i) => l[(runde * k + i) % l.length]));
+  const neu = n.tiere.find((t) => t.id === frisch), rest = n.tiere.filter((t) => t !== neu), echt = rest.filter((t) => TIERE.indexOf(t) < KUSCHLER), bande = rest.filter((t) => !echt.includes(t)), k = m - (neu ? 1 : 0), b = bande.length ? Math.max(1, k - echt.length) : 0;
+  const l = [neu, ...dran(echt, k - b), ...dran(bande, b)]; return n.tiere.filter((t) => l.includes(t));
+}
+const ebenDa = (jetzt = Date.now()) => { try { const f = JSON.parse(localStorage.getItem(FRISCH)); return f && jetzt - f.z < 864e5 ? f.id : null; } catch { return null; } };
+export const nestszene = (n, bild, jetzt) => { const l = [...sitzt(n, jetzt, ebenDa(jetzt)).map((t) => `<button type="button" class="haustier" data-haustier="${t.id}" aria-label="${t.name} streicheln">${bild ? bild(t) : tierbild(t, an(t.id))}</button>`), n.ei ? `<button type="button" class="haustier s${n.stufe}${n.bereit ? " bereit" : ""}" data-haustier="ei" aria-label="Das Ei streicheln">${eibild(Math.min(2, n.stufe), n.ei)}</button>` : ""].filter(Boolean); return `<div class="haustiere" style="--n:${l.length}">${l.join("")}</div>`; };
 export function nestkarte(n, knopf = true) {
   const titel = !n.ei ? "Alle sind geschlüpft" : n.tiere.length ? `Ei Nummer ${n.tiere.length + 1}` : "Twis Ei";
   return `<section class="drachenkarte"><h3>${titel}</h3>${knopf ? '<button type="button" class="pille" data-seite="nest">Twis Nest</button>' : ""}
