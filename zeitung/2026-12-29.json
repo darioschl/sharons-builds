@@ -1,0 +1,563 @@
+{
+ "tag": "2026-12-29",
+ "titel": "Mama stellt 161 Augen auf, Brownie bringt sie zurück",
+ "von": "Berni",
+ "preis": "1 Stöckchen",
+ "bildtext": "Das Stöckchen war gut. Das Ei gehört leider jemandem.",
+ "text": [
+  "Mama hat gestern 161 Augen in die Kluft gestellt. Die stehen im Gebüsch und gucken, wer kommt. Leider sitzt jedes Auge auf einem Stock. Und wer Stöckchen wirft, will sie wiederhaben, sagt Brownie.",
+  "Das erklärt alle fünf Niederlagen. Kurz vor halb zwei ist er endlich eingeschlafen. Da blieben die Augen stehen, Neeko ist nur zweimal umgefallen, und Mama hat gewonnen. Das war Sieg Nummer drei.",
+  "Die zurückgebrachten Augen liegen jetzt in meinem Bett. Ich fühle mich sehr gesehen."
+ ],
+ "film": {
+  "kulisse": [
+   [
+    0,
+    "dschungel"
+   ]
+  ],
+  "dauer": 14.2,
+  "standbild": 12.4,
+  "figuren": [
+   {
+    "wer": "sharon",
+    "bild": "ausschau",
+    "x": 190,
+    "y": 1490,
+    "b": 330,
+    "zi": 29,
+    "posen": [
+     [
+      4.4,
+      "huefte",
+      280
+     ],
+     [
+      8.7,
+      "wiese",
+      280
+     ],
+     [
+      11.2,
+      "ausschau",
+      330
+     ]
+    ]
+   },
+   {
+    "wer": "neeko",
+    "x": 510,
+    "y": 1450,
+    "b": 290,
+    "zi": 30,
+    "gesicht": [
+     [
+      0,
+      "froh"
+     ],
+     [
+      4.4,
+      "wut"
+     ],
+     [
+      6.4,
+      "spaeht"
+     ],
+     [
+      8.8,
+      "wow"
+     ],
+     [
+      11.5,
+      "wut"
+     ]
+    ],
+    "arme": "huefte",
+    "gesten": [
+     [
+      0.5,
+      0.9,
+      "huepf",
+      0.6
+     ],
+     [
+      5.0,
+      5.4,
+      "huepf",
+      0.6
+     ],
+     [
+      10.6,
+      13.9,
+      "zitter",
+      0.5
+     ]
+    ]
+   },
+   {
+    "wer": "brownie",
+    "x": 900,
+    "y": 1470,
+    "b": 370,
+    "zi": 35,
+    "gesicht": [
+     [
+      0,
+      "stern|zunge"
+     ],
+     [
+      1.4,
+      "froh|lach"
+     ],
+     [
+      3.2,
+      "stern|zunge",
+      [
+       -0.6,
+       -0.4
+      ]
+     ],
+     [
+      5.2,
+      "stern|zunge"
+     ],
+     [
+      7.6,
+      "froh|lach"
+     ],
+     [
+      8.7,
+      "stern|zunge",
+      [
+       -0.6,
+       -0.4
+      ]
+     ],
+     [
+      10.7,
+      "gross|smile",
+      [
+       0.6,
+       -0.6
+      ]
+     ],
+     [
+      11.6,
+      "froh|zunge"
+     ]
+    ],
+    "weg": [
+     [
+      0,
+      {
+       "w": -1
+      }
+     ],
+     [
+      1.3
+     ],
+     [
+      2.1,
+      {
+       "x": 1060
+      },
+      "s"
+     ],
+     [
+      2.12,
+      {
+       "w": 1
+      },
+      "-"
+     ],
+     [
+      2.3
+     ],
+     [
+      3.1,
+      {
+       "x": 900
+      },
+      "o"
+     ],
+     [
+      5.3
+     ],
+     [
+      5.32,
+      {
+       "w": -1
+      },
+      "-"
+     ],
+     [
+      5.4
+     ],
+     [
+      6.2,
+      {
+       "x": 1700
+      },
+      "i"
+     ],
+     [
+      6.3,
+      {
+       "w": 1
+      },
+      "-"
+     ],
+     [
+      7.7
+     ],
+     [
+      8.6,
+      {
+       "x": 900
+      },
+      "o"
+     ]
+    ],
+    "gesten": [
+     [
+      0,
+      1.3,
+      "wedel",
+      1.2
+     ],
+     [
+      1.3,
+      2.1,
+      "lauf"
+     ],
+     [
+      2.3,
+      3.1,
+      "lauf"
+     ],
+     [
+      3.2,
+      5.2,
+      "wedel",
+      1.2
+     ],
+     [
+      5.4,
+      6.2,
+      "renn"
+     ],
+     [
+      7.7,
+      8.6,
+      "lauf"
+     ],
+     [
+      8.7,
+      10.6,
+      "wedel",
+      1.3
+     ],
+     [
+      12.2,
+      13.9,
+      "wedel",
+      1.3
+     ]
+    ]
+   }
+  ],
+  "dinge": [
+   {
+    "was": "svg",
+    "s": "<path d=\"M0 45 L0 170\" stroke=\"#1d1322\" stroke-width=\"30\" stroke-linecap=\"round\"/><path d=\"M0 45 L0 170\" stroke=\"#9a6236\" stroke-width=\"17\" stroke-linecap=\"round\"/><path d=\"M0 120 L26 98\" stroke=\"#1d1322\" stroke-width=\"20\" stroke-linecap=\"round\"/><path d=\"M0 120 L26 98\" stroke=\"#9a6236\" stroke-width=\"9\" stroke-linecap=\"round\"/><circle r=\"64\" fill=\"#fff\" stroke=\"#1d1322\" stroke-width=\"8\"/><circle cx=\"6\" cy=\"4\" r=\"35\" fill=\"#ffd257\" stroke=\"#1d1322\" stroke-width=\"5\"/><circle cx=\"8\" cy=\"5\" r=\"17\" fill=\"#1d1322\"/><circle cx=\"0\" cy=\"-5\" r=\"7\" fill=\"#fff\"/>",
+    "bb": [
+     -75,
+     -75,
+     150,
+     262
+    ],
+    "x": 650,
+    "y": 1020,
+    "vorne": true,
+    "bis": 5.95,
+    "weg": [
+     [
+      0
+     ],
+     [
+      0.6,
+      {
+       "r": -30
+      },
+      "a"
+     ],
+     [
+      0.9,
+      {
+       "x": 930,
+       "y": 640,
+       "r": 180
+      },
+      "l"
+     ],
+     [
+      1.2,
+      {
+       "x": 1230,
+       "y": 1290,
+       "r": 375
+      },
+      "l"
+     ],
+     [
+      1.3,
+      {
+       "r": 360
+      }
+     ],
+     [
+      2.2
+     ],
+     [
+      2.3,
+      {
+       "x": 1035,
+       "y": 1370,
+       "r": 440
+      }
+     ],
+     [
+      3.1,
+      {
+       "x": 725,
+       "y": 1370,
+       "r": 440
+      },
+      "o"
+     ],
+     [
+      3.35,
+      {
+       "x": 715,
+       "y": 1400,
+       "r": 450
+      },
+      "b"
+     ],
+     [
+      4.9
+     ],
+     [
+      5.1,
+      {
+       "x": 640,
+       "y": 1000,
+       "r": 330
+      },
+      "o"
+     ],
+     [
+      5.4,
+      {
+       "x": 1050,
+       "y": 560,
+       "r": 700
+      },
+      "l"
+     ],
+     [
+      5.9,
+      {
+       "x": 1660,
+       "y": 760,
+       "r": 1000
+      },
+      "l"
+     ]
+    ]
+   },
+   {
+    "was": "text",
+    "text": "RUMMS",
+    "x": 1080,
+    "y": 900,
+    "b": 150,
+    "r": -8,
+    "von": 6.7,
+    "bis": 7.6
+   },
+   {
+    "was": "drachenei",
+    "x": 1550,
+    "y": 1375,
+    "b": 190,
+    "vorne": true,
+    "von": 7.7,
+    "weg": [
+     [
+      7.7
+     ],
+     [
+      8.6,
+      {
+       "x": 725
+      },
+      "o"
+     ],
+     [
+      8.85,
+      {
+       "y": 1400
+      },
+      "b"
+     ]
+    ],
+    "gesten": [
+     [
+      9.4,
+      14.2,
+      "zitter",
+      0.7
+     ]
+    ]
+   },
+   {
+    "was": "drachenkopf",
+    "x": 1130,
+    "y": 2050,
+    "b": 700,
+    "zi": 1,
+    "von": 10.4,
+    "weg": [
+     [
+      10.5
+     ],
+     [
+      11.3,
+      {
+       "y": 1200
+      },
+      "p"
+     ]
+    ],
+    "gesten": [
+     [
+      11.5,
+      14.2,
+      "schnauf",
+      1
+     ]
+    ]
+   }
+  ],
+  "sagt": [
+   {
+    "von": 1.0,
+    "bis": 2.9,
+    "wer": "neeko",
+    "text": "Das Auge bleibt da stehen."
+   },
+   {
+    "von": 3.2,
+    "bis": 4.2,
+    "wer": "brownie",
+    "text": "Wuff!",
+    "x": 900,
+    "y": 900,
+    "zu": [
+     815,
+     1130
+    ]
+   },
+   {
+    "von": 4.4,
+    "bis": 6.3,
+    "wer": "neeko",
+    "text": "Nein! Nicht zurückbringen!"
+   },
+   {
+    "von": 8.9,
+    "bis": 10.5,
+    "wer": "neeko",
+    "text": "Das ist kein Auge."
+   },
+   {
+    "von": 11.6,
+    "bis": 13.7,
+    "wer": "neeko",
+    "text": "Brownie. JETZT zurückbringen!"
+   }
+  ],
+  "effekte": [
+   {
+    "art": "staub",
+    "bei": 1.2,
+    "x": 1230,
+    "y": 1460
+   },
+   {
+    "art": "staub",
+    "bei": 5.5,
+    "x": 900,
+    "y": 1470
+   },
+   {
+    "art": "staub",
+    "bei": 8.8,
+    "x": 690,
+    "y": 1480
+   },
+   {
+    "art": "blatt",
+    "von": 10.5,
+    "bis": 13.9
+   }
+  ],
+  "beben": [
+   [
+    6.7,
+    7.4,
+    0.5
+   ],
+   [
+    10.4,
+    11.4,
+    1
+   ]
+  ]
+ },
+ "extra": [
+  {
+   "titel": "Drei Fragen an Brownie",
+   "text": "Warum hast du das gemacht? „Wuff.“ Würdest du es wieder tun? „Wuff!“ Und woher ist das Ei? Brownie schaut lange aus dem Fenster."
+  }
+ ],
+ "wetter": "Clear view everywhere. Too clear. A bush stared at me this morning. I blinked first.",
+ "polina": "Pau. Pau pau? Pau! Wer zuerst blinzelt, muss abwaschen. Pau.",
+ "horoskop": {
+  "Neeko": "Neeko wird heute von allen Büschen beobachtet. Neeko winkt einfach zurück.",
+  "Vex": "Jemand wirft dir ein Stöckchen. Du lässt es liegen. Stark."
+ },
+ "koala": "Koalaberni erklärt das Kontrollauge: Das war schon beim Augenarzt.",
+ "james": "Oink. 161 Augen, und kein einziges hat gesehen, wie Dario mich plattgelegen hat. Oink.",
+ "teddy": "fernglas",
+ "anzeigen": [
+  [
+   "Gefunden:",
+   "ein Ei, grün, warm, klopft von innen. Abholung bitte SOFORT."
+  ],
+  [
+   "Tausche 40 Augen",
+   "gegen einen Keks. Sie gucken mir beim Essen zu. Berni"
+  ],
+  [
+   "WER STARRT DA SO?!",
+   "ICH ZIEHE MICH GERADE UM!!! Twi"
+  ],
+  [
+   "Lost:",
+   "my privacy. Last seen before all the eyes. Pandoria"
+  ]
+ ],
+ "tipp": "Stell ein Auge ins Gebüsch am Fluss, etwa eine Minute bevor der Drache kommt. Dann siehst du, wer sich anschleicht, und musst nicht selbst nachsehen."
+}
