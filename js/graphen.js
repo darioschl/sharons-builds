@@ -142,7 +142,11 @@ export function monate(l) {
 // Der Rang über die Zeit. Riot verrät nur den Stand von jetzt, deshalb sammelt statistik.mjs ihn seit dem 26. Dezember 2026.
 const LIGEN = ["Eisen", "Bronze", "Silber", "Gold", "Platin", "Smaragd", "Diamant"];
 const hoehe = ([, rang, lp]) => { const [s, n] = rang.split(" "), i = LIGEN.indexOf(s); return i < 0 ? 2800 + lp : i * 400 + (4 - (n || 1)) * 100 + lp; };
-export function rangweg(v = []) {
+// Fängt eine neue Season an, setzt Riot alle auf einmal weit nach unten. So tief fällt man sonst nie in einem Schritt. Ab da beginnt ein neuer Weg.
+export function neustart(v = []) { let i = 0; for (let n = 1; n < v.length; n++) if (hoehe(v[n - 1]) - hoehe(v[n]) >= 250) i = n; return i; }
+export const davor = (v = []) => { const l = v.slice(0, neustart(v)); return l.length ? l.reduce((b, x) => (hoehe(x) > hoehe(b) ? x : b)) : null; };
+export function rangweg(alle = []) {
+  const v = alle.slice(neustart(alle));
   const p = v.map((x) => [x[0], hoehe(x)]); if (p.length < 4) return "";
   const w = p.map(([, y]) => y), u = Math.floor((Math.min(...w) - 8) / 100) * 100, o = Math.max(u + 200, Math.ceil((Math.max(...w) + 8) / 100) * 100), t0 = p[0][0], t1 = p.at(-1)[0], x = (t) => 62 + ((t - t0) / (t1 - t0 || 1)) * 256, y = (h) => 150 - ((h - u) / (o - u)) * 134, d = w.at(-1) - w[0];
   const stufe = (h) => `${LIGEN[Math.floor(h / 400)] || "Meister"} ${4 - (Math.floor(h / 100) % 4)}`, kurz = (t) => `${Number(tag(t).slice(8))}. ${monatsname(tag(t)).slice(0, 3)}`;

@@ -142,7 +142,7 @@ export function nestbuch(runden) {
     return `${n.ei ? `<div class="drachenkopf">${eibild(Math.min(2, n.stufe), n.ei)}</div>${nestkarte(n, false)}` : ""}<p>Jeder Drache, bei dem du im Spiel mithilfst, wärmt das Ei. Nach ${JE} Drachen schlüpft jemand. Die Flecken verraten schon ein bisschen, wer.</p>
       <h3>${n.ei ? "Schon geschlüpft" : "Alle sind da"}</h3><ul class="tiere">${[...n.tiere, ...TIERE.filter((t) => !n.tiere.includes(t))].map((t, i) => (i < n.tiere.length ? `<li>${tierbild(t, an(t.id))}<b>${esc(t.name)}</b></li>` : `<li class="fehlt">${eibild(0, t)}<b>Wer ist das?</b></li>`)).join("")}</ul>
       <h3>Diese Drachen gibt es</h3><ul class="arten">${Object.entries(ARTEN).map(([id, x]) => { const k = n.arten[id] || 0; return `<li class="${k ? "" : "fehlt"}">${artbild(id)}<div><b>${x.name}</b><span>${k ? x.bringt : "Noch nicht dabei gewesen"}</span></div>${k ? `<em>${k}-mal</em>` : ""}</li>`; }).join("")}</ul>
-      ${zwei.length >= 10 ? `<p>In Runden mit mindestens zwei Drachen hast du diese Saison ${zwei.filter((r) => r.sieg).length} von ${zwei.length} gewonnen. Mitlaufen lohnt sich!</p>` : ""}
+      ${zwei.length >= 10 ? `<p>In Runden mit mindestens zwei Drachen hast du bisher ${zwei.filter((r) => r.sieg).length} von ${zwei.length} gewonnen. Mitlaufen lohnt sich!</p>` : ""}
       <p class="klein">Seit Heiligabend: ${drachen(n.zahl)}. Niemand hier wird je hungrig oder traurig, auch wenn du mal nicht spielst.</p>`;
   } };
 }

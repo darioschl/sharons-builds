@@ -112,6 +112,7 @@ export async function hole(alt = [], jetzt = Date.now()) {
     if (alle && treffer.length <= 80) for (const r of offen.values()) r.duo ??= null;
     console.log(`${treffer.length} Runden mit Dario nachgetragen`);
   }
+  const fremd = [...new Set(neu.length ? [...da.values()].filter((r) => r.modus === "Andere" && jetzt - r.zeit < 7 * 864e5).map((r) => r.nr) : [])]; if (fremd.length) console.log(`::notice title=Neuer Modus::${fremd.length} Runden der letzten Woche haben einen Modus, den dienst/runde.mjs noch nicht kennt.`);
   const e = (await riot("euw1", `/lol/league/v4/entries/by-puuid/${puuid}`)).find((x) => x.queueType === "RANKED_SOLO_5x5");
   const hoch = e && ["MASTER", "GRANDMASTER", "CHALLENGER"].includes(e.tier);
   const rang = e ? { rang: { rang: hoch ? STUFEN[e.tier] : `${STUFEN[e.tier]} ${STUFE[e.rank]}`, lp: e.leaguePoints, siege: e.wins, niederlagen: e.losses } } : {};

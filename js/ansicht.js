@@ -1,5 +1,5 @@
 // Baut die drei Tafeln und die Sprechblase als HTML. Kein eigener Zustand.
-import { form, monate, rangweg, REITER, vergleich } from "./graphen.js";
+import { davor, form, monate, rangweg, REITER, vergleich } from "./graphen.js";
 import { SYMBOLE, FARBEN, BAEUME } from "./symbole.js";
 import { bilder, portraet } from "./bilder.js";
 import { verlauf } from "./runden.js";
@@ -73,19 +73,19 @@ export function tafelStats({ spieler, daten, live, woche, runden, nur, statsteil
   const reiter = `<div class="reiter" role="group" aria-label="Bereich der Stats">${Object.entries(REITER).map(([id, n]) => `<button type="button" data-reiter="${id}" aria-pressed="${id === statsteil}">${n}</button>`).join("")}</div>`;
   if (statsteil === "vergleich") return `<div class="stats">${reiter}${vergleich(runden?.runden || [])}</div>`;
   if (statsteil === "runden") return `<div class="stats">${reiter}${verlauf(runden, nur) || '<p class="leer">Noch keine Runden da.</p>'}</div>`;
-  const neu = live.rang || woche?.rang, jetzt = neu || spieler, ziel = naechsterRang(jetzt.rang), siege = woche?.rang?.siege || spieler.saison?.siege;
+  const neu = live.rang || woche?.rang, alt = davor(woche?.rangverlauf), best = alt?.[1] || (neu ? "" : woche?.fahne) || "", jetzt = neu || (best ? { rang: "Neue Season", lp: null } : spieler), ziel = jetzt.lp === null ? "" : naechsterRang(jetzt.rang), siege = jetzt.lp === null ? 0 : woche?.rang?.siege || spieler.saison?.siege;
   const eigene = (runden?.runden?.length || 0) >= 20, besser = fortschritt(runden?.runden || []);
   const zeilen = jeChampion(spieler, runden).map(([n, c]) => {
     const p = Math.round((c.siege / c.spiele) * 100);
     return `<li><button type="button" data-champ="${esc(n)}" data-c="${esc(n)}" aria-pressed="${n === nur}">${portraet(n)}<b>${esc(n)}</b><strong>${p} %</strong><span class="leiste"><i style="width:${p}%"></i></span><span>${c.siege} von ${c.spiele} gewonnen</span><span title="Kills / Tode / Assists im Schnitt">${c.schnitt.map(komma).join(" / ")}</span></button></li>`;
   }).join("");
   const alle = echte(runden?.runden || []);
-  return `<div class="stats">${reiter}<div class="ueberblick"><div class="rang"><b>${esc(jetzt.rang)}</b><span>${jetzt.lp} LP</span>${ziel ? `<span class="leiste"><i style="width:${Math.min(100, jetzt.lp)}%"></i></span>` : ""}
-      <p>${ziel ? `<span>Noch ${Math.max(0, 100 - jetzt.lp)} LP bis ${esc(ziel)}</span>` : ""}${siege ? `<span>${siege} Siege in der Rangliste</span>` : ""}</p></div>
+  return `<div class="stats">${reiter}<div class="ueberblick"><div class="rang"><b>${esc(jetzt.rang)}</b>${jetzt.lp === null ? "" : `<span>${jetzt.lp} LP</span>`}${ziel ? `<span class="leiste"><i style="width:${Math.min(100, jetzt.lp)}%"></i></span>` : ""}
+      <p>${ziel ? `<span>Noch ${Math.max(0, 100 - jetzt.lp)} LP bis ${esc(ziel)}</span>` : ""}${best ? `<span>Letzte Season: ${esc(best)}</span>` : ""}${siege ? `<span>${siege} ${siege === 1 ? "Sieg" : "Siege"} in der Rangliste</span>` : ""}</p></div>
     ${besser ? `<div class="besser"><b>${esc(besser.titel)}!</b><p><s>${esc(besser.vorher)}</s> <strong>${esc(besser.jetzt)}</strong> ${esc(besser.was)}</p><small>Deine letzten 10 Runden gegen die 10 davor</small></div>` : ""}
     <div><ul class="champs">${zeilen}</ul>${runden?.runden?.length ? '<p class="tipp">Tipp auf einen Champion, um nur seine Runden zu sehen.</p>' : ""}</div></div>
     <div class="ueberblick">${rangweg(woche?.rangverlauf)}${form(alle)}${monate(alle)}</div>
-    <p class="quelle">Build für Patch ${esc(daten.patch)}. Die drei Zahlen sind Kills, Tode und Assists.${eigene ? " Gezählt sind alle Runden dieser Saison." : ` Champions vom ${esc(spieler.stand)}.`} Quellen: ${[...(neu ? ["Riot Games"] : []), ...daten.quellen].map(esc).join(", ")}. ${live.gesperrt ? "Laufende Runden gibt Riot gerade nicht heraus. " : ""}Sharons Builds ist kein offizielles Produkt von Riot Games und gibt nicht deren Ansichten wieder. Riot Games und alle zugehörigen Marken gehören Riot Games, Inc.</p></div>`;
+    <p class="quelle">Build für Patch ${esc(daten.patch)}. Die drei Zahlen sind Kills, Tode und Assists.${eigene ? " Gezählt sind alle Runden seit Januar 2026." : ` Champions vom ${esc(spieler.stand)}.`} Quellen: ${[...(neu ? ["Riot Games"] : []), ...daten.quellen].map(esc).join(", ")}. ${live.gesperrt ? "Laufende Runden gibt Riot gerade nicht heraus. " : ""}Sharons Builds ist kein offizielles Produkt von Riot Games und gibt nicht deren Ansichten wieder. Riot Games und alle zugehörigen Marken gehören Riot Games, Inc.</p></div>`;
 }
 
 export function hinweisStats({ spieler, live, woche }) {
