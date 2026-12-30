@@ -137,10 +137,14 @@ for (const w of PUPPEN) assert(PUPPENPLATZ[w]?.kopf && PUPPENPLATZ[w].hals && PU
 assert(!tierbild(TIERE[0]).includes("kleidung") && TIERE.map(tierbild).every((b) => !b.includes("kleidung")));
 assert(tierbild(TIERE.find((t) => t.id === "blinzel"), ["krone"]).length < tierbild(TIERE.find((t) => t.id === "blinzel"), ["schal", "krone"]).length);
 assert.equal(nest([], ["teddy"]).ei.id, "pandoria");
-// Töne: Jede Melodie, die die App spielen will, liegt da, und keine Datei bleibt ungenutzt
-{ const { DING, melodie, MELODIEN } = await import("./js/toene.js"), soll = Object.entries({ ...MELODIEN, ...DING }).flatMap(([w, l]) => l.map((x) => `${w}-${x}.mp3`)).sort();
-  assert.deepEqual(readdirSync(new URL("toene", import.meta.url)).sort(), soll, "toene/ und js/toene.js passen nicht zusammen");
-  for (const [w, t, laut, e] of [["polina", "Pau, pau?", false, "polina-frage"], ["twi", "WAS", true, "twi-laut"], ["jamescharlie", "Oink oink!", false, "jamescharlie-b"], ["shiggy", "Hallo", false, /^bande-/], ["teddy", "…", false, ""], ["sharon", "Hallo", false, ""], ["berni", "Mama!", false, "berni-kurz"]]) assert(e instanceof RegExp ? e.test(melodie(w, t, laut)) : melodie(w, t, laut) === e, `${w}: ${melodie(w, t, laut)}`); }
+// Töne: Alles, was die App spielen will, liegt da, und keine Datei bleibt ungenutzt
+{ const { KLAENGE } = await import("./js/klangliste.js"), K = await import("./js/klang.js");
+  assert.deepEqual(readdirSync(new URL("toene", import.meta.url)).sort(), Object.keys(KLAENGE).map((n) => `${n}.mp3`).sort(), "toene/ und js/klangliste.js passen nicht zusammen");
+  for (const f of readdirSync(new URL("js", import.meta.url))) for (const [, n] of readFileSync(new URL(`js/${f}`, import.meta.url), "utf8").matchAll(/klinge\("(\w+)"/g)) assert(KLAENGE[n], `${f}: Geräusch ${n} gibt es nicht`);
+  // Ein kleiner Film: Sprung, Sprechblase mit Krach, Regen
+  const f = { d: 8, g: "x", e: [{ k: "tier", w: "berni", x: 700, y: 1400, b: 400, f: [[1, {}], [2, { h: 300 }, "l"], [8, {}]], a: [[3, 4, "lauf"]] }, { k: "svg", s: '<text fill="#e0304f">HATSCHI!!!</text>', bb: [0, 0, 10, 10], p: [0, 0], zi: 5000, von: 5, bis: 6 }, { k: "teilchen", art: "regen", n: 20, von: 6, bis: 8 }], ton: [[7, "tada"]] }, s = K.tonspur(f), n = (t, w) => s.stellen.some((x) => Math.abs(x[0] - t) < 0.11 && x[1] === w);
+  assert(n(1, "boing") && n(2, "rums") | n(2, "plumps") && n(3.05, "tapp") && n(5.05, "hatschi") && n(7, "tada"), JSON.stringify(s)); assert.deepEqual(s.schleifen.map((x) => x[2]), ["regen"]);
+  assert.equal(K.faellig([[4, "plopp"]], 3.98, 4, 8).length, 1); assert.equal(K.faellig([[4, "plopp"]], 4, 4.1, 8).length, 0); assert.equal(K.faellig([[0, "plopp"]], 7.99, 0.01, 8).length, 1); }
 for (const t of TIERE.filter((t) => t.foto)) assert(existsSync(new URL(`bilder/${t.id}.webp`, import.meta.url)), t.id);
 for (const t of TIERE) { assert(!/undefined|NaN/.test(tierbild(t) + eibild(0, t) + eibild(1, t) + eibild(2, t)), t.id); assert(t.ruft.length > 2 && t.was, t.id); }
 for (const a of Object.keys(ARTEN)) if (a !== "ahnen") for (const st of [3, 4]) assert(!/undefined|NaN/.test(drachenbild(a, st)), a);

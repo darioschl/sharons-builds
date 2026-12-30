@@ -1,5 +1,6 @@
 // Der Beutel: Nach jeder Runde liegt er in Zuhause. Beim Aufmachen fällt alles heraus, was die Runde gebracht hat.
 // Bis dahin zählt Zuhause die Runde noch nicht mit, deshalb wächst hier wirklich etwas.
+import { klinge } from "./toene.js";
 import { esc } from "./ansicht.js";
 import { alltag, ausgeleert, derReiheNach, imBeutel, leere, merkeAlltag, waehle } from "./alltag.js";
 import { portraet } from "./bilder.js";
@@ -81,7 +82,7 @@ export function beutelSeite(runden, { ruhig, fertig, weiter }) {
 function schuette(el) {
   const sack = el.querySelector(".beutelbild"), o = sack.getBoundingClientRect(), x0 = o.left + o.width / 2, y0 = o.top + o.height * 0.2;
   sack.animate([{ transform: "none" }, { transform: "translateY(-16px) rotate(-6deg)", offset: 0.25 }, { transform: "scale(1.12,.84)", offset: 0.45 }, { transform: "translateY(-10px) scale(.94,1.1)", offset: 0.62 }, { transform: "none" }], { duration: 700, easing: "ease-in-out" });
-  setTimeout(() => sack.classList.add("offen"), 430);
+  klinge("huepf"); setTimeout(() => { sack.classList.add("offen"); klinge("zip"); }, 430);
   const billett = el.querySelector(".ng-karten"); billett?.animate([{ opacity: 0, transform: `translateY(-60px) scale(.2) rotate(-14deg)` }, { opacity: 1, transform: "scale(1.06) rotate(2deg)", offset: 0.7 }, { transform: "none" }], { duration: 620, delay: 480, easing: "ease-out", fill: "backwards" });
   const zeilen = [...el.querySelectorAll(".b-zeile")], schluss = [...el.querySelectorAll(".haupt,.leise")];
   for (const [i, li] of zeilen.entries()) {
@@ -90,7 +91,7 @@ function schuette(el) {
     bild.animate([{ transform: `translate(${dx}px,${dy}px) scale(.1)`, opacity: 0 }, { transform: `translate(${dx * 0.72}px,${dy - 70}px) scale(.9) rotate(${dreh}deg)`, opacity: 1, offset: 0.4 }, { transform: "translate(0,0) scale(1.16,.86)", offset: 0.86 }, { transform: "none" }], { duration: 640, delay: wann, easing: "ease-in", fill: "backwards" });
     li.lastElementChild.animate([{ opacity: 0, transform: "translateX(10px)" }, { opacity: 1, transform: "none" }], { duration: 260, delay: wann + 480, easing: "ease-out", fill: "backwards" });
     li.animate([{ backgroundColor: "transparent" }, {}], { duration: 260, delay: wann + 400, fill: "backwards" });
-    setTimeout(() => { if (!inhaltVon().contains(sack)) return; sack.animate([{ transform: "none" }, { transform: "scale(1.06,.95)" }, { transform: "none" }], { duration: 200 }); if (i > 3) li.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, wann);
+    setTimeout(() => { if (!inhaltVon().contains(sack)) return; klinge("plopp2", 0.9, 0.9 + i * 0.07); sack.animate([{ transform: "none" }, { transform: "scale(1.06,.95)" }, { transform: "none" }], { duration: 200 }); if (i > 3) li.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, wann);
   }
   for (const k of schluss) k.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 900 + zeilen.length * 420 + 200, fill: "backwards" });
 }

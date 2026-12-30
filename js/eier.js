@@ -1,5 +1,6 @@
 // Twis Nest: Erst schlüpfen die Kuscheltiere, die es bei Sharon wirklich gibt, danach die Lane-Bande. Jeder Drache,
 // bei dem sie im Spiel mithilft, wärmt das Ei. Gezählt wird aus runden.json, gemerkt wird nur, wer schon da ist.
+import { klinge } from "./toene.js";
 import { ARTEN, artbild } from "./drache.js";
 import { esc } from "./ansicht.js";
 import { an, kleidung, TIERPLATZ, traegtArt } from "./figuren.js";
@@ -151,6 +152,6 @@ export function geburt(runden, { ruhig, fertig, schliesse }) {
   const t = nest(runden).ei;
   return { titel: `${t.name} ist da!`, farbe: "eis", zu: fertig,
     male: () => `<div class="drachenkopf geburt">${tierbild(t)}</div><p class="mitte"><b>${esc(t.name)}, ${esc(t.was)}!</b> ${esc(t.ruft[0])}</p><button type="button" class="haupt" data-u="hallo">Hallo ${esc(t.name)}!</button>`,
-    da: (el) => { schluepf(t.id); if (!ruhig.matches) el.querySelector(".gemalt").animate([{ transform: "scale(.2) rotate(-12deg)", opacity: 0 }, { transform: "scale(1.12) rotate(4deg)", opacity: 1 }, { transform: "none" }], { duration: 700, easing: "cubic-bezier(.3,1.4,.5,1)" }); },
+    da: (el) => { schluepf(t.id); klinge("platz", 0.8); setTimeout(() => klinge("tada"), 350); if (!ruhig.matches) el.querySelector(".gemalt").animate([{ transform: "scale(.2) rotate(-12deg)", opacity: 0 }, { transform: "scale(1.12) rotate(4deg)", opacity: 1 }, { transform: "none" }], { duration: 700, easing: "cubic-bezier(.3,1.4,.5,1)" }); },
     klick: (b) => { if (b?.dataset.u) schliesse(); } };
 }

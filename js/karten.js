@@ -1,6 +1,7 @@
 // Kuschelkarten: Jeder Kill und jeder Assist ist ein Punkt. Bei zufälligen Punkteständen gibt es ein Booster-Pack
 // mit drei Karten. Dazu kommt jeden Tag das Pack des Tages mit einer neuen mythischen Karte, und Dario kann welche schenken. Doppelte Karten steigen ein Level auf und bringen Kekse. Alles über die Karten liegt verschlüsselt in
 // bilder/karten, siehe schloss.js. Solange in karten.json „an“ auf false steht, sieht Sharon davon nichts.
+import { klinge } from "./toene.js";
 import { esc } from "./ansicht.js";
 import { inhaltVon, neu, oeffne, stelle } from "./blatt.js";
 import { TIERE, tierbild } from "./eier.js";
@@ -194,7 +195,7 @@ export function packSeite(runden, { ruhig, fertig }) {
       if (art !== "punkte") S.gast++; if (art === "dario") S.gesch++; if (art === "tages") S.heute = tag(Date.now());
       S.log = [{ z: Date.now(), a: art, k: zug.map((y) => y.id) }, ...S.log].slice(0, 12);
       const x = bonus(); if (x) zug.push(x); merke(); // gleich sichern, dann geht beim Neuladen nichts verloren
-      if (!ruhig.matches) { b.classList.add("reisst"); await new Promise((r) => setTimeout(r, 900)); if (!el.contains(b)) return; }
+      klinge("ritsch"); if (!ruhig.matches) { b.classList.add("reisst"); await new Promise((r) => setTimeout(r, 900)); if (!el.contains(b)) return; }
       i = 0; offen = false; return neu(false);
     }
     if (p === "dreh" && offen && finde(zug[i].id).gross) return grossesBild(finde(zug[i].id));
@@ -205,7 +206,7 @@ export function packSeite(runden, { ruhig, fertig }) {
       offen = true; neu();
       return ruhig.matches ? undefined : enthuelle(el.querySelector(".k-zug"), stufe);
     }
-    if (p === "weiter") { i++; offen = false; return neu(false); }
+    if (p === "weiter") { klinge("karte"); i++; offen = false; return neu(false); }
     if (p === "noch") { zug = null; i = 0; return neu(false); }
     if (p === "album") oeffne(albumSeite(runden, { ruhig, fertig }));
   } };
@@ -215,16 +216,16 @@ const brumm = (l) => { try { navigator.vibrate?.(l); } catch {} };
 async function spannung(z, stufe) {
   const d = z.querySelector(".k-dreh"), n = stufe > 2 ? 16 : 8;
   z.classList.add("spannung"); if (stufe > 2) z.closest("dialog")?.classList.add("dunkel");
-  brumm(stufe > 2 ? [20, 60, 20, 50, 30, 40, 40, 30, 90] : [20, 50, 40]);
+  klinge(stufe > 2 ? "steig" : "huschs"); brumm(stufe > 2 ? [20, 60, 20, 50, 30, 40, 40, 30, 90] : [20, 50, 40]);
   await d.animate(Array.from({ length: n + 1 }, (_, i) => { const w = (i / n) * (stufe > 2 ? 7 : 4) * (i % 2 ? 1 : -1); return { transform: `translateX(${(w * 0.9).toFixed(1)}px) rotate(${(w * 0.55).toFixed(2)}deg) scale(${(1 - (i / n) * 0.09).toFixed(3)})` }; }), { duration: stufe > 2 ? 1150 : 560, easing: "linear" }).finished.catch(() => {});
 }
 function enthuelle(z, stufe) {
   const d = z.querySelector(".k-dreh"), runden = [0, 0, 1, 2, 3][stufe] ?? 2, dauer = [520, 640, 900, 1300, 1700][stufe] ?? 1300, blatt = z.closest("dialog");
-  z.classList.add("dreht");
+  z.classList.add("dreht"); klinge("umdrehen"); if (stufe > 1) klinge("dreh", 0.7);
   d.animate([{ transform: `rotateY(${180 + runden * 360}deg) scale(${stufe > 1 ? 0.8 : 0.92})` }, { transform: `rotateY(0) scale(${1.03 + stufe * 0.02})`, offset: 0.8 }, { transform: "none" }], { duration: dauer, easing: "cubic-bezier(.22,.75,.3,1)" }).onfinish = () => { z.classList.remove("dreht"); blatt?.classList.remove("dunkel"); };
   if (!stufe) return;
   setTimeout(() => {
-    if (!z.isConnected) return;
+    if (!z.isConnected) return; klinge(["", "glitzer", "glitzer2", "tada", "tada"][stufe] || "glitzer"); if (stufe > 3) klinge("feuerwerk", 0.6);
     const ring = document.createElement("i"); ring.className = "k-ring"; z.append(ring);
     ring.animate([{ transform: "translate(-50%,-50%) scale(.3)", opacity: 1 }, { transform: `translate(-50%,-50%) scale(${1.5 + stufe * 0.5})`, opacity: 0 }], { duration: 700 + stufe * 120, easing: "ease-out", fill: "both" }).onfinish = () => ring.remove();
     funkel(z, [0, 10, 26, 54, 90][stufe] ?? 54);

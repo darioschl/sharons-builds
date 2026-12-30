@@ -60,7 +60,7 @@ async function holeAusgabe(t, runden) {
 
 // ---------- Der Film oben ----------
 if (globalThis.customElements) customElements.define("kurier-film", class extends FilmElement {
-  standbild = true;
+  standbild = true; mitTon = true;
   hole() { return Promise.resolve(baueFilm(this.drehbuch, extraBilder())); }
   adresse(n) { return n.startsWith("kulissen/") ? new URL(`../bilder/${n}.webp`, import.meta.url).href : bildAdresse(n); }
 });

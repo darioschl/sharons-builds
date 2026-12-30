@@ -5,6 +5,7 @@ import { GELENKE } from "./gelenke.js";
 import { MODELLE } from "./modelle.js";
 import { auge, gesicht, RASTER } from "./puppen.js";
 import { bildAdresse, holeInhalt } from "./schloss.js";
+import { FilmTon, tonknopf } from "./toene.js";
 
 const B = 1400, H = 1700, TAU = Math.PI * 2, { sin, cos, abs, min, max, hypot } = Math, grenz = (x, a, b) => max(a, min(b, x));
 const TEILE = "bilder/puppen/teile/", CHAMPS = "bilder/champs/";
@@ -367,6 +368,7 @@ const stern = (c, s) => { c.beginPath(); for (let i = 0; i < 8; i++) { const r =
 // <mythos-film film="…"> spielt den Film, solange er zu sehen ist. Darunter liegt das Standbild, bis alles geladen ist.
 // Wer Bewegung im Gerät abgestellt hat, sieht auf der Karte das Standbild und den Film erst im großen Bild.
 const FILME = new Map(), Basis = globalThis.HTMLElement || class {};
+let klang = null; // Laufen mehrere Filme, hört man nur einen: den großen oder den zuletzt geöffneten
 export class FilmElement extends Basis {
   // Woher der Film und seine Bilder kommen
   hole() {
@@ -385,17 +387,21 @@ export class FilmElement extends Basis {
       this.film = new Film(this.buehne, structuredClone(d), (n) => this.adresse(n)); await this.film.fertig;
     } catch { this.buehne?.remove(); this.buehne = null; return; } // dann bleibt das Standbild
     this.seh = new ResizeObserver(() => { this.film.groesse(); this.film.zeige(this.t || 0); });
-    this.sicht = new IntersectionObserver((l) => { this.weg = !l.at(-1).isIntersecting; });
+    this.sicht = new IntersectionObserver((l) => { this.weg = !l.at(-1).isIntersecting; if (this.weg) this.ton?.still(); });
     this.t = ruhig ? d0(this.film) : 0; if (ruhig) this.seh.observe(this.buehne); else this.los();
-    this.film.zeige(this.t); this.classList.add("laeuft"); this.buehne.animate([{ opacity: 0 }, { opacity: 1 }], 200);
+    this.film.zeige(this.t); this.classList.add("laeuft"); if (this.hasAttribute("gross") || this.mitTon) this.insertAdjacentHTML("beforeend", tonknopf("film")); this.buehne.animate([{ opacity: 0 }, { opacity: 1 }], 200);
   }
   los() {
     if (this.lauf || !this.isConnected) return;
     this.seh.observe(this.buehne); this.sicht.observe(this.buehne); let vor = 0;
-    const schritt = (jetzt) => { if (vor && !this.weg) { this.t = (this.t + min(0.1, (jetzt - vor) / 1000)) % this.film.d.d; this.film.zeige(this.t); } vor = jetzt; this.lauf = requestAnimationFrame(schritt); };
+    const schritt = (jetzt) => { if (vor && !this.weg) { const alt = this.t; this.t = (this.t + min(0.1, (jetzt - vor) / 1000)) % this.film.d.d; this.film.zeige(this.t); this.toent(alt); } vor = jetzt; this.lauf = requestAnimationFrame(schritt); };
     this.lauf = requestAnimationFrame(schritt); // im Hintergrund hält der Browser das von selbst an
   }
-  disconnectedCallback() { cancelAnimationFrame(this.lauf); this.lauf = 0; this.seh?.disconnect(); this.sicht?.disconnect(); }
+  toent(alt) {
+    if (klang !== this) { if (klang?.lauf && !klang.weg && (klang.hasAttribute("gross") || !this.hasAttribute("gross"))) return; klang?.ton?.still(); klang = this; }
+    try { (this.ton ||= new FilmTon(this.film.d)).takt(alt, this.t); } catch { this.toent = () => {}; } // Lieber stumm als ein stehendes Bild
+  }
+  disconnectedCallback() { cancelAnimationFrame(this.lauf); this.lauf = 0; this.ton?.still(); if (klang === this) klang = null; this.seh?.disconnect(); this.sicht?.disconnect(); }
 }
 const d0 = (f) => f.d.p || 0;
 if (globalThis.customElements) customElements.define("mythos-film", FilmElement);

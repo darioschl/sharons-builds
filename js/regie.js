@@ -174,5 +174,5 @@ export function auffuehrung(szenen, { farbe, muster, art, nachspiel = 14, wechse
   for (const o of D.dinge) if (o.fest && !o.zi) o.zi = 40;
   return { D, marken, ende: r2(ende), dauer: d };
 }
-export const filmAus = (stueck, extra) => ({ ...baueFilm(stueck.D, extra), p: 3 });
+export const filmAus = (stueck, extra) => ({ ...baueFilm(stueck.D, extra), p: 3, ton: [[0.15, "tusch", 0.5], [(stueck.marken?.at(-1) ?? 0) + 0.8, "applaus", 0.8]] });
 export { farbeVon };

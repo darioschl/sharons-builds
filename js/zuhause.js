@@ -110,7 +110,7 @@ const filmknopf = (f) => `<button type="button" class="festfilm" data-seite="fes
 export const sage = (titel, text) => { document.getElementById("sprech").innerHTML = `<b>${esc(titel)}</b> ${esc(text)}`; };
 export function streichle(b, ruhig, runden, e, lang = false) {
   const wer = b.dataset.figur || b.dataset.haustier, l = SPRUECHE[b.dataset.figur], fest = festHeute(), name = l ? (wer === "berni" && an("berni").includes("dutt") ? "Dutt Berni" : FIGUREN[wer].name) : TIERE.find((t) => t.id === wer)?.name;
-  const sprich = (titel, text) => { sage(titel, text); klinge(wer, text, /[A-ZÄÖÜ]{4}/.test(text)); };
+  const sprich = (titel, text) => { sage(titel, text); klinge("tapp"); klinge("blase", 0.8); };
   // An manchen Feiertagen passiert beim Tippen etwas Besonderes: Jemand fliegt auf oder kommt aus dem Versteck
   const auf = l && fest?.tipp?.(wer, fest);
   if (auf) { sprich(...auf); b.innerHTML = festTrio(fest, wer); if (!ruhig.matches) { b.firstElementChild.animate([{ transform: "scale(.7)" }, { transform: "translateY(-16%) scale(1.06)", offset: 0.5 }, { transform: "none" }], { duration: 480, easing: "ease-out" }); fliegt(b, 8); } return; }

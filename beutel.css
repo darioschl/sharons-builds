@@ -203,3 +203,4 @@
 .ng-zettel{margin:0;text-align:center;font-size:15px;line-height:1.35}.ng-zettel b{display:block;font-size:17px}
 
 .tonknopf{position:absolute;z-index:6;right:12px;top:8px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:#4a0a2b}.tonknopf svg{width:36px;height:36px;padding:7px;border-radius:50%;background:#fffdf8e6;box-shadow:0 2px 6px #4a0a2b33}.tonknopf[aria-pressed=false]{color:#4a0a2b99}
+.tonknopf.film{right:auto;left:8px;top:auto;bottom:8px;z-index:60}
