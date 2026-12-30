@@ -85,13 +85,15 @@ export function tonspur(d) {
   for (const [t, n, g_ = 1, r = 1] of d.ton || []) if (KLAENGE[n]?.[2]) lang(t, t + (r === 1 ? 3 : r), n, g_); else dazu(t, n, g_, r, 3);
   // Gleiche Geräusche dicht hintereinander klingen matschig, und mehr als vier Dinge auf einmal hört niemand.
   // Was im Bild geschrieben steht oder von Hand dazukam, geht vor: Dann schweigen die allgemeinen Geräusche daneben
-  const klein = new Set(["tock", "plumps", "papier", "platz", "plopp", "plopp2", "stoff", "waechst", "rums", "huschs"]), vorrang = roh.filter((x) => x[4] > 1);
+  const nebenbei = new Set(["tapp", "stoff", "papier", "plopp2"]), klein = new Set(["tock", "plumps", "papier", "platz", "plopp", "plopp2", "stoff", "waechst", "rums", "huschs"]), vorrang = roh.filter((x) => x[4] > 1);
   const da = roh.filter((x) => x[4] > 1 || !klein.has(x[1]) || !vorrang.some((y) => abs(y[0] - x[0]) < 0.14)).sort((a, b) => a[0] - b[0] || b[4] - a[4] || b[2] - a[2]), aus = [];
   for (const x of da) {
     if (x[1] === "grillen1") { lang(x[0], x[0] + 1.6, "grillen", 1); continue; }
     const gleich = aus.filter((y) => y[1] === x[1]); if (gleich.some((y) => x[0] - y[0] < ((KLAENGE[x[1]]?.[1] || 0) > 0.8 ? 0.6 : 0.1))) continue;
-    if (!x[4] && aus.filter((y) => x[0] - y[0] < 0.07).length >= 4) continue; aus.push(x.slice(0, 4).map((n) => (typeof n === "number" ? round(n * 1000) / 1000 : n)));
+    if (!x[4] && aus.filter((y) => x[0] - y[0] < 0.07).length >= 4) continue; aus.push(x.slice(0, 4).map((n) => (typeof n === "number" ? round(n * 1000) / 1000 : n))); aus.at(-1).w = x[4] ? 9 : (nebenbei.has(x[1]) ? 0 : 1) + x[2];
   }
+  // Höchstens fünf Geräusche in einer Sekunde, sonst wird es Krach. Zuerst gehen Schritte und Rascheln
+  for (let i = 0; i < aus.length; i++) for (;;) { const f = aus.filter((y) => y[0] >= aus[i][0] && y[0] < aus[i][0] + 1); if (f.length <= 5) break; const r = f.filter((y) => y.w < 9).sort((y, z) => y.w - z.w)[0]; if (!r) break; aus.splice(aus.indexOf(r), 1); if (i >= aus.length) break; }
   const musik = schleifen.filter((s) => s[2] === "disko" || s[2] === "musik").sort((a) => (a[2] === "disko" ? -1 : 1)).slice(1);
   return { stellen: aus, schleifen: schleifen.filter((s) => !musik.includes(s)) };
 }
