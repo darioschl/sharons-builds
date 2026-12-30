@@ -4,6 +4,7 @@ import { esc } from "./ansicht.js";
 import { abend, alltag, merkeAlltag, waehle, zufall } from "./alltag.js";
 import { portraet } from "./bilder.js";
 import { oeffne, schliesse } from "./blatt.js";
+import { tonZu } from "./buehne.js";
 import { baueFilm } from "./filmbau.js";
 import { extraBilder } from "./karten.js";
 import { ANZEIGEN, AUFMACHER, BILDTEXT, BROWNIE, FILME, HOROSKOP, JAMES, KOALA, mal, POLINA, PREIS, WETTER } from "./kuriertexte.js";
@@ -102,15 +103,15 @@ function blattHtml(x, runden) {
 export function kurierSeite(runden, { fertig, tag: t = heute(), alt = false }) {
   let x = null;
   const da = (el) => { const f = el.querySelector("kurier-film"); if (f && x) { const neu = document.createElement("kurier-film"); neu.drehbuch = x.film; f.replaceWith(neu); } };
-  const seite = { titel: alt ? `Ausgabe vom ${tagName(t).split(", ")[1]}` : "Zeitung für Mama", farbe: "papier", zu: fertig, da, male: () => (x ? blattHtml(x, runden) : '<p class="mitte">Die Zeitung wird gedruckt …</p>') };
-  holeAusgabe(t, runden).then((a) => { x = { ...a, tag: t }; const el = document.getElementById("seiteInhalt"); if (!el || document.getElementById("seite").dataset.c !== "papier") return; el.innerHTML = blattHtml(x, runden); da(el); });
+  const seite = { titel: alt ? `Ausgabe vom ${tagName(t).split(", ")[1]}` : "Zeitung für Mama", farbe: "papier", zu: fertig, da: (el) => { da(el); if (!x) tonZu(el.firstElementChild).schleife("drucker", 4, 0.25); }, male: () => (x ? blattHtml(x, runden) : '<p class="mitte">Die Zeitung wird gedruckt …</p>') };
+  holeAusgabe(t, runden).then((a) => { x = { ...a, tag: t }; const el = document.getElementById("seiteInhalt"); if (!el || document.getElementById("seite").dataset.c !== "papier") return; el.innerHTML = blattHtml(x, runden); da(el); tonZu(el.firstElementChild).folge([[0, "papier", 0.5], [300, "blatt", 0.4]]); });
   if (!alt && !schautNur()) merkeAlltag({ kurier: { tag: t, art: geschrieben(t) ? "blatt" : "app" } });
   return seite;
 }
 // Im Regal: alle geschriebenen Ausgaben, neueste zuerst
 export function kurierArchiv({ fertig, weiter }) {
   let danach = "";
-  return { titel: "Der Kuschelkurier", farbe: "papier", zu: () => (danach ? weiter(danach) : fertig()),
+  return { titel: "Der Kuschelkurier", farbe: "papier", da: (el) => tonZu(el.firstElementChild).ton("papier", 0.45), zu: () => (danach ? weiter(danach) : fertig()),
     male: () => `<ul class="ku-archiv">${[...liste].sort((a, b) => (a.tag < b.tag ? 1 : -1)).map((a) => `<li><button type="button" data-ausgabe="${a.tag}"><small>Nr. ${nummer(a.tag)}, ${tagName(a.tag)}</small><b>${esc(a.titel)}</b></button></li>`).join("")}</ul>`,
     klick: (b) => { if (b?.dataset.ausgabe) { danach = `kurier:${b.dataset.ausgabe}`; schliesse(); } } };
 }

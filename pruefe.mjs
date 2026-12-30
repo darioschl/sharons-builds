@@ -138,13 +138,34 @@ assert(!tierbild(TIERE[0]).includes("kleidung") && TIERE.map(tierbild).every((b)
 assert(tierbild(TIERE.find((t) => t.id === "blinzel"), ["krone"]).length < tierbild(TIERE.find((t) => t.id === "blinzel"), ["schal", "krone"]).length);
 assert.equal(nest([], ["teddy"]).ei.id, "pandoria");
 // Töne: Alles, was die App spielen will, liegt da, und keine Datei bleibt ungenutzt
-{ const { KLAENGE } = await import("./js/klangliste.js"), K = await import("./js/klang.js");
+{ const { KLAENGE, VARIANTEN } = await import("./js/klangliste.js"), K = await import("./js/klang.js"), T = await import("./js/toene.js"), { baueFilm, KULISSEN, pruefeDrehbuch } = await import("./js/filmbau.js");
   assert.deepEqual(readdirSync(new URL("toene", import.meta.url)).sort(), Object.keys(KLAENGE).map((n) => `${n}.mp3`).sort(), "toene/ und js/klangliste.js passen nicht zusammen");
-  for (const f of readdirSync(new URL("js", import.meta.url))) for (const [, n] of readFileSync(new URL(`js/${f}`, import.meta.url), "utf8").matchAll(/klinge\("(\w+)"/g)) assert(KLAENGE[n], `${f}: Geräusch ${n} gibt es nicht`);
-  // Ein kleiner Film: Sprung, Sprechblase mit Krach, Regen
-  const f = { d: 8, g: "x", e: [{ k: "tier", w: "berni", x: 700, y: 1400, b: 400, f: [[1, {}], [2, { h: 300 }, "l"], [8, {}]], a: [[3, 4, "lauf"]] }, { k: "svg", s: '<text fill="#e0304f">HATSCHI!!!</text>', bb: [0, 0, 10, 10], p: [0, 0], zi: 5000, von: 5, bis: 6 }, { k: "teilchen", art: "regen", n: 20, von: 6, bis: 8 }], ton: [[7, "tada"]] }, s = K.tonspur(f), n = (t, w) => s.stellen.some((x) => Math.abs(x[0] - t) < 0.11 && x[1] === w);
-  assert(n(1, "boing") && n(2, "rums") | n(2, "plumps") && n(3.05, "tapp") && n(5.05, "hatschi") && n(7, "tada"), JSON.stringify(s)); assert.deepEqual(s.schleifen.map((x) => x[2]), ["regen"]);
-  assert.equal(K.faellig([[4, "plopp"]], 3.98, 4, 8).length, 1); assert.equal(K.faellig([[4, "plopp"]], 4, 4.1, 8).length, 0); assert.equal(K.faellig([[0, "plopp"]], 7.99, 0.01, 8).length, 1); }
+  for (const [n, z] of Object.entries(VARIANTEN)) for (let i = 1; i <= z; i++) assert(KLAENGE[i > 1 ? `${n}_${i}` : n], `${n}: Aufnahme ${i} fehlt`);
+  for (const f of readdirSync(new URL("js", import.meta.url))) for (const [, w, n] of readFileSync(new URL(`js/${f}`, import.meta.url), "utf8").matchAll(/\b(klinge|schleife|lade|klang)\((?:[^"()]*, )?"(\w+)"/g)) assert(KLAENGE[n] && !/_\d$/.test(n), `${f}: ${w}("${n}") gibt es nicht`);
+  for (const [f, r] of [["klang", /"([a-z0-9_]+(?: [a-z0-9_]+)+)"|\/, "([a-z0-9_]+)"/g], ["regie", /(?:DINGTON|ANGRIFFTON|AUFTAKT|SCHLUSS) = [^;]*/g], ["stueckhilfe", /TITELTON = [^;]*/g]]) for (const m of readFileSync(new URL(`js/${f}.js`, import.meta.url), "utf8").matchAll(r)) for (const [, w] of (m[1] || m[2] ? [["", m[1] || m[2]]] : m[0].matchAll(/"(\w+)"/g))) for (const n of w.split(" ")) assert(KLAENGE[n] || n === "grillen1", `js/${f}.js kennt „${n}“, das gibt es nicht`);
+  // Ein kleiner Film auf der Wiese: Sprung, Schritte, Sprechblase mit Krach, Regen
+  const film = (mehr = {}) => ({ d: 8, g: "kulissen/wiese", e: [{ k: "tier", w: "berni", x: 700, y: 1400, b: 400, f: [[1, {}], [2, { h: 300 }, "l"], [8, {}]], a: [[3, 4, "lauf"]] }, { k: "svg", s: '<text fill="#e0304f">HATSCHI!!!</text>', bb: [0, 0, 10, 10], p: [0, 0], zi: 5000, von: 5, bis: 6 }, { k: "teilchen", art: "regen", n: 20, von: 6, bis: 8 }], ton: [[7, "tada"]], ...mehr });
+  const s = K.tonspur(film()), n = (s, t, w) => s.stellen.some((x) => Math.abs(x[0] - t) < 0.11 && w.split(" ").includes(K.grundname(x[1])));
+  assert(n(s, 1, "boing schwupp huschs") && n(s, 2, "rums dumpf plumps") && n(s, 3.05, "schritt_gras tapp") && n(s, 5.07, "hatschi hatschi2") && n(s, 7, "tada"), JSON.stringify(s)); assert.deepEqual(s.schleifen.map((x) => x[2]).sort(), ["regen", "voegel"]);
+  assert(s.stellen.every((x) => KLAENGE[x[1]] && Object.values(x).every((y) => y === y)) && s.schleifen.every((x) => KLAENGE[x[2]][2])); assert.deepEqual(K.tonspur(film()), s, "jedes Mal gleich");
+  // Boden: Was im Film steht, gilt. Bei gebauten Filmen wird nicht am Namen geraten, und im Stillen ist es still
+  { assert(n(K.tonspur(film({ boden: [[0, "gras"], [2.5, "holz"]] })), 3.05, "schritt_holz")); assert(n(K.tonspur(film({ g: "film-regenwald" })), 3.05, "tapp")); }
+  assert.deepEqual(K.tonspur(film({ g: "film-regenwald", e: [] })).schleifen, []); assert.deepEqual(K.tonspur(film({ still: ["alles"], ton: [[7, "tada"]] })).stellen.map((x) => K.grundname(x[1])), ["tada"]); assert(!K.tonspur(film({ still: ["voegel", "regen"] })).schleifen.length);
+  // Musik: nur eine zur Zeit, von Hand Gesetztes geht vor, nacheinander darf alles bleiben
+  assert.deepEqual(K.tonspur(film({ e: [], g: "film-x", amb: [[0, "disko"]], ton: [[2, "musik", 0.5, 2], [6, "musik", 0.5, 1.5]] })).schleifen.map((x) => [x[2], x[0], x[1]]).sort((a, b) => a[1] - b[1]), [["disko", 0, 2], ["musik", 2, 4], ["disko", 4, 6], ["musik", 6, 7.5]]);
+  assert.equal(K.tonspur(film({ ton: [], e: [1, 2, 3].map((v) => ({ k: "teilchen", art: "regen", von: v, bis: 6 })) })).schleifen.filter((x) => x[2] === "regen").length, 1, "dreimal Regen ist einmal Regen");
+  // Keine Lücken und kein Krach: Von Hand Gesetztes bleibt immer, sonst höchstens fünf in einer Sekunde
+  const voll = K.tonspur(film({ e: film().e.concat(Array.from({ length: 30 }, (_, i) => ({ k: "svg", s: "<path/>", bb: [0, 0, 100, 100], p: [0, 0], von: 1 + i * 0.12, bis: 8 }))), ton: [[2, "tada"], [2.1, "tada"], [2.3, "ping"], [2.4, "holz"]] })), dicht = voll.stellen.map((x) => voll.stellen.filter((y) => y[0] >= x[0] && y[0] < x[0] + 1).length);
+  assert(Math.max(...dicht) <= 5, dicht.join()); for (const [t, w] of [[2, "tada"], [2.1, "tada"], [2.3, "ping"], [2.4, "holz"]]) assert(n(voll, t, w), `${w} fehlt`);
+  // Aufnahmen: nie dieselbe zweimal hintereinander, Tempo höchstens 6 % daneben
+  for (const [g, z] of Object.entries(VARIANTEN)) { let vor = ""; for (let i = 0; i < 12; i++) { const a = K.aufnahme(g, (i * 0.37) % 1, vor); assert(a !== vor && KLAENGE[a] && K.grundname(a) === g, `${g} ${a} ${z}`); vor = a; } }
+  const lauf = K.tonspur(film({ e: [{ ...film().e[0], f: [], a: [[0, 8, "lauf"]] }], ton: [] })).stellen; assert(lauf.length > 15 && lauf.every((x, i) => Math.abs(x[3] - 1) < 0.11 && (!i || x[1] !== lauf[i - 1][1] || !VARIANTEN[K.grundname(x[1])])), JSON.stringify(lauf));
+  assert.equal(K.faellig([[4, "plopp"]], 3.98, 4, 8).length, 1); assert.equal(K.faellig([[4, "plopp"]], 4, 4.1, 8).length, 0); assert.equal(K.faellig([[0, "plopp"]], 7.99, 0.01, 8).length, 1);
+  // Den Lautsprecher gibt es überall, an ist er erst nach dem Antippen. Ohne Ton tut nichts etwas, und nichts wirft
+  assert(T.tonknopf("film").includes('aria-pressed="false"') && !T.tonAn()); assert.equal(typeof T.schleife("regen", 3), "function"); T.schleife("gibtesnicht", 3)(); T.lade("tada", "gibtesnicht"); assert.equal(await T.klinge("tada"), "");
+  // Zeitung: eigene Geräusche kommen im Film an und werden geprüft
+  const D = { dauer: 8, kulisse: "wiese", figuren: [{ wer: "berni" }], ton: [[2, "tada", 0.5]] }; assert.deepEqual(baueFilm(D).ton, D.ton); assert.deepEqual(pruefeDrehbuch(D), []); assert.equal(pruefeDrehbuch({ ...D, ton: [[9, "tada"], [1, "gibtesnicht"], [1, "tada", 3], [1, "tada", 1, 9]] }).length, 4);
+  for (const k of KULISSEN) K.tonspur({ d: 6, g: `kulissen/${k}`, e: [] }).schleifen.forEach((x) => assert(KLAENGE[x[2]], k)); }
 for (const t of TIERE.filter((t) => t.foto)) assert(existsSync(new URL(`bilder/${t.id}.webp`, import.meta.url)), t.id);
 for (const t of TIERE) { assert(!/undefined|NaN/.test(tierbild(t) + eibild(0, t) + eibild(1, t) + eibild(2, t)), t.id); assert(t.ruft.length > 2 && t.was, t.id); }
 for (const a of Object.keys(ARTEN)) if (a !== "ahnen") for (const st of [3, 4]) assert(!/undefined|NaN/.test(drachenbild(a, st)), a);

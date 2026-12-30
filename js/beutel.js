@@ -5,6 +5,7 @@ import { esc } from "./ansicht.js";
 import { alltag, ausgeleert, derReiheNach, imBeutel, leere, merkeAlltag, waehle } from "./alltag.js";
 import { portraet } from "./bilder.js";
 import { inhaltVon, oeffne, schliesse } from "./blatt.js";
+import { KENNT, tonZu } from "./buehne.js";
 import { eibild, nest } from "./eier.js";
 import { zeichnung, SACHEN } from "./figuren.js";
 import { ausgepackt } from "./geschenke.js";
@@ -29,7 +30,8 @@ export const beutelbild = (n = 1, klasse = "") => gemalt("-6 -8 112 114", `<g cl
 
 const mal = (n, eins, viele) => `${n.toLocaleString("de-DE")} ${n === 1 ? eins : viele}`;
 const balken = (von, bis) => `<span class="leiste" style="--von:${Math.round(von * 100)}%;--bis:${Math.round(Math.max(0.03, bis) * 100)}%"><i></i></span>`;
-const zeile = (bild, titel, text = "", mehr = "", art = "") => `<li class="b-zeile ${art}"><span class="b-bild">${bild}</span><div><b>${titel}</b>${text ? `<span>${text}</span>` : ""}${mehr}</div></li>`;
+// ton: womit es an seinem Platz landet, etwa ["herz", 0.6]
+const zeile = (bild, titel, text = "", mehr = "", art = "", ton = null) => `<li class="b-zeile ${art}"${ton ? ` data-ton="${ton.join(" ")}"` : ""}><span class="b-bild">${bild}</span><div><b>${titel}</b>${text ? `<span>${text}</span>` : ""}${mehr}</div></li>`;
 
 // ---------- Was drin ist ----------
 // Vorher und nachher werden gleich ausgerechnet, der Unterschied fällt aus dem Beutel
@@ -41,24 +43,24 @@ export function packeBeutel(runden, jetzt = Date.now()) {
   const neue = imBeutel(runden), vor = stand(ausgeleert(runden), jetzt), nach = stand(runden, jetzt), aus = [], r = neue[0], siege = neue.filter((x) => x.sieg).length;
   if (nach.k) {
     const p = nach.k.packs - (vor.k?.packs || 0), punkte = neue.reduce((s, x) => s + (x.k || 0) + (x.a || 0), 0);
-    if (p > 0) aus.push(zeile(packbild(), p === 1 ? "Ein Booster-Pack!" : `${p} Booster-Packs!`, `Mit ${mal(punkte, "Punkt", "Punkten")} aus Kills und Assists.`, "", "gross"));
-    else aus.push(zeile('<span class="k-stapel"><i></i><i></i><i></i></span>', mal(punkte, "Punkt", "Punkte"), `Noch ${nach.k.fehlt} bis zum nächsten Pack`, balken(vor.k ? vor.k.punkte / vor.k.brauch : 0, nach.k.punkte / nach.k.brauch)));
+    if (p > 0) aus.push(zeile(packbild(), p === 1 ? "Ein Booster-Pack!" : `${p} Booster-Packs!`, `Mit ${mal(punkte, "Punkt", "Punkten")} aus Kills und Assists.`, "", "gross", ["tuete", 0.55]));
+    else aus.push(zeile('<span class="k-stapel"><i></i><i></i><i></i></span>', mal(punkte, "Punkt", "Punkte"), `Noch ${nach.k.fehlt} bis zum nächsten Pack`, balken(vor.k ? vor.k.punkte / vor.k.brauch : 0, nach.k.punkte / nach.k.brauch), "", ["karte", 0.65]));
   }
   const plus = nach.h.herzen - vor.h.herzen, hoch = nach.h.level - vor.h.level, neueSachen = SACHEN.filter((x) => x.ab > vor.h.level && x.ab <= nach.h.level);
-  if (plus > 0) aus.push(zeile(zeichen("herz"), mal(plus, "Herz", "Herzen"), hoch ? `<strong>Du bist jetzt Level ${nach.h.level}!</strong>` : `Noch ${nach.h.rest} bis Level ${nach.h.level + 1}`, balken(hoch ? 0 : vor.h.anteil, nach.h.anteil), "herz"));
-  for (const x of neueSachen.slice(0, 2)) aus.push(zeile(zeichnung(x.id), esc(x.name), "Neu im Kleiderschrank. Wer zieht das an?"));
-  if (nach.n?.ei && !vor.n.bereit && nach.n.warm > vor.n.warm) { const d = nach.n.zahl - vor.n.zahl; aus.push(zeile(eibild(Math.min(2, nach.n.stufe), nach.n.ei), nach.n.bereit ? "Da will jemand raus!" : `${mal(d, "Drache", "Drachen")} für das Ei`, nach.n.bereit ? "Tipp in Zuhause auf das Ei." : `Noch ${12 - nach.n.warm}, dann schlüpft jemand`, balken(vor.n.warm / 12, nach.n.warm / 12))); }
-  for (const s of nach.st.filter((s) => !vor.st.some((x) => x.id === s.id)).slice(0, 3)) aus.push(zeile(zeichneSticker(s), `Sticker „${esc(s.titel)}“`, esc(s.was)));
-  for (const z of nach.z.filter((z) => z.fertig && !vor.z.find((x) => x.id === z.id)?.fertig)) aus.push(zeile(zeichen("stern"), "Wochenziel geschafft!", `${esc(z.text)}. Das gibt 25 Herzen extra.`, "", "stern"));
+  if (plus > 0) aus.push(zeile(zeichen("herz"), mal(plus, "Herz", "Herzen"), hoch ? `<strong>Du bist jetzt Level ${nach.h.level}!</strong>` : `Noch ${nach.h.rest} bis Level ${nach.h.level + 1}`, balken(hoch ? 0 : vor.h.anteil, nach.h.anteil), "herz", hoch ? ["jingle_sieg", 0.45] : ["herz", 0.6]));
+  for (const x of neueSachen.slice(0, 2)) aus.push(zeile(zeichnung(x.id), esc(x.name), "Neu im Kleiderschrank. Wer zieht das an?", "", "", ["stoff", 0.6]));
+  if (nach.n?.ei && !vor.n.bereit && nach.n.warm > vor.n.warm) { const d = nach.n.zahl - vor.n.zahl; aus.push(zeile(eibild(Math.min(2, nach.n.stufe), nach.n.ei), nach.n.bereit ? "Da will jemand raus!" : `${mal(d, "Drache", "Drachen")} für das Ei`, nach.n.bereit ? "Tipp in Zuhause auf das Ei." : `Noch ${12 - nach.n.warm}, dann schlüpft jemand`, balken(vor.n.warm / 12, nach.n.warm / 12), "", nach.n.bereit ? ["klopf", 0.6] : ["tock", 0.5])); }
+  for (const s of nach.st.filter((s) => !vor.st.some((x) => x.id === s.id)).slice(0, 3)) aus.push(zeile(zeichneSticker(s), `Sticker „${esc(s.titel)}“`, esc(s.was), "", "", ["klett", 0.45]));
+  for (const z of nach.z.filter((z) => z.fertig && !vor.z.find((x) => x.id === z.id)?.fertig)) aus.push(zeile(zeichen("stern"), "Wochenziel geschafft!", `${esc(z.text)}. Das gibt 25 Herzen extra.`, "", "stern", ["stufe", 0.5]));
   // Der Spruch, den sie vor der ersten dieser Runden gesehen hat, und wer beim letzten Mal dabei war
   const o = aufgeloest(runden, neue.at(-1)), mit = mitIn(r), x = mit && bilanz(runden)[mit];
-  if (o) aus.push(zeile(puppe("polina", { augen: o.recht ? "stern" : "schiel", mund: "lach", nah: true }), o.recht ? "Polina hatte recht!" : "Polina hatte irgendwie recht", `Sie hat gesagt: „${esc(o.text)}“ ${esc(o.fazit)}`, "", "fund"));
-  if (x?.n) aus.push(zeile(puppe(mit, { augen: r.sieg ? "froh" : "traurig", mund: mit === "teddy" ? "" : r.sieg ? "lach" : "sad", nah: true }), `${NAMEN[mit]} war dabei`, `Zusammen ${x.s} von ${x.n} gewonnen. ${esc(urteil(mit, x))}`, "", "fund"));
+  if (o) aus.push(zeile(puppe("polina", { augen: o.recht ? "stern" : "schiel", mund: "lach", nah: true }), o.recht ? "Polina hatte recht!" : "Polina hatte irgendwie recht", `Sie hat gesagt: „${esc(o.text)}“ ${esc(o.fazit)}`, "", "fund", KENNT.polina));
+  if (x?.n) aus.push(zeile(puppe(mit, { augen: r.sieg ? "froh" : "traurig", mund: mit === "teddy" ? "" : r.sieg ? "lach" : "sad", nah: true }), `${NAMEN[mit]} war dabei`, `Zusammen ${x.s} von ${x.n} gewonnen. ${esc(urteil(mit, x))}`, "", "fund", KENNT[mit]));
   const g = dazugelernt(runden, neue.length);
-  if (g.length) aus.push(zeile(puppe("koalaberni", { augen: "stern", mund: "o", nah: true }), "Koalaberni hat was gelernt", `${esc(g[0])}${g.length > 1 ? ` Und noch ${g.length === 2 ? "etwas" : `${g.length - 1} Sachen`}, steht im Zeugnis.` : ""}`, "", "fund"));
+  if (g.length) aus.push(zeile(puppe("koalaberni", { augen: "stern", mund: "o", nah: true }), "Koalaberni hat was gelernt", `${esc(g[0])}${g.length > 1 ? ` Und noch ${g.length === 2 ? "etwas" : `${g.length - 1} Sachen`}, steht im Zeugnis.` : ""}`, "", "fund", KENNT.koalaberni));
   // Ganz unten liegt jedes zweite Mal noch irgendein Quatsch
   const f = derReiheNach(FUNDE, "fund", alltag().funde || 0);
-  if ((alltag().funde || 0) % 2 === 0) aus.push(zeile(puppe(f[1], { augen: f[3] || "gross", mund: f[4] ?? "lach", nah: true }), `Ganz unten: ${esc(f[0])}`, f[2].startsWith("(") ? `${NAMEN[f[1]]} ${esc(f[2])}` : `${NAMEN[f[1]]}: „${esc(f[2])}“`, "", "fund"));
+  if ((alltag().funde || 0) % 2 === 0) aus.push(zeile(puppe(f[1], { augen: f[3] || "gross", mund: f[4] ?? "lach", nah: true }), `Ganz unten: ${esc(f[0])}`, f[2].startsWith("(") ? `${NAMEN[f[1]]} ${esc(f[2])}` : `${NAMEN[f[1]]}: „${esc(f[2])}“`, "", "fund", KENNT[f[1]]));
   const titel = neue.length > 1 ? siege ? `${neue.length} Runden, ${mal(siege, "Sieg", "Siege")}` : `${neue.length} Runden geschafft!` : r.sieg ? `Sieg mit ${r.champion}!` : waehle(["Kopf hoch!", "Nächstes Mal!", "Macht nichts!", "Trotzdem was drin!"], String(r.zeit));
   return { titel, runden: neue, aus, packs: nach.k?.packs || 0, bereit: nach.n?.bereit };
 }
@@ -74,15 +76,15 @@ export function beutelSeite(runden, { ruhig, fertig, weiter }) {
     klick: (k) => {
       // Eintrittskarte: Das Stück läuft im selben Blatt, danach geht es hier weiter
       if (k?.dataset.stueck) { gesehen = true; const r = b.runden.find((x) => x.zeit === Number(k.dataset.stueck)); return r && oeffne(stueckSeite(r, runden, { zurueck: () => oeffne(seite), zu: seite.zu })); }
-      if (!k?.dataset.b) return; if (k.dataset.b === "pack") danach = "pack"; schliesse(); },
-    da: (el) => { fuelle(el, runden); if (!ruhig.matches && !gesehen) schuette(el); } };
+      if (!k?.dataset.b) return; if (k.dataset.b === "pack") danach = "pack"; else klinge("huschs", 0.5)?.catch?.(() => {}); schliesse(); },
+    da: (el) => { fuelle(el, runden); if (gesehen) return; if (ruhig.matches) tonZu(el.firstElementChild).ton("zip", 0.6); else schuette(el); } };
   return seite;
 }
 // Der Beutel hüpft, geht auf, und eins nach dem anderen fliegt an seinen Platz
 function schuette(el) {
   const sack = el.querySelector(".beutelbild"), o = sack.getBoundingClientRect(), x0 = o.left + o.width / 2, y0 = o.top + o.height * 0.2;
   sack.animate([{ transform: "none" }, { transform: "translateY(-16px) rotate(-6deg)", offset: 0.25 }, { transform: "scale(1.12,.84)", offset: 0.45 }, { transform: "translateY(-10px) scale(.94,1.1)", offset: 0.62 }, { transform: "none" }], { duration: 700, easing: "ease-in-out" });
-  klinge("huepf"); setTimeout(() => { sack.classList.add("offen"); klinge("zip"); }, 430);
+  const hoer = tonZu(sack); hoer.folge([[0, "huepf", 0.6], [430, "zip", 0.65]]); setTimeout(() => sack.classList.add("offen"), 430);
   const billett = el.querySelector(".ng-karten"); billett?.animate([{ opacity: 0, transform: `translateY(-60px) scale(.2) rotate(-14deg)` }, { opacity: 1, transform: "scale(1.06) rotate(2deg)", offset: 0.7 }, { transform: "none" }], { duration: 620, delay: 480, easing: "ease-out", fill: "backwards" });
   const zeilen = [...el.querySelectorAll(".b-zeile")], schluss = [...el.querySelectorAll(".haupt,.leise")];
   for (const [i, li] of zeilen.entries()) {
@@ -91,7 +93,7 @@ function schuette(el) {
     bild.animate([{ transform: `translate(${dx}px,${dy}px) scale(.1)`, opacity: 0 }, { transform: `translate(${dx * 0.72}px,${dy - 70}px) scale(.9) rotate(${dreh}deg)`, opacity: 1, offset: 0.4 }, { transform: "translate(0,0) scale(1.16,.86)", offset: 0.86 }, { transform: "none" }], { duration: 640, delay: wann, easing: "ease-in", fill: "backwards" });
     li.lastElementChild.animate([{ opacity: 0, transform: "translateX(10px)" }, { opacity: 1, transform: "none" }], { duration: 260, delay: wann + 480, easing: "ease-out", fill: "backwards" });
     li.animate([{ backgroundColor: "transparent" }, {}], { duration: 260, delay: wann + 400, fill: "backwards" });
-    setTimeout(() => { if (!inhaltVon().contains(sack)) return; klinge("plopp2", 0.9, 0.9 + i * 0.07); sack.animate([{ transform: "none" }, { transform: "scale(1.06,.95)" }, { transform: "none" }], { duration: 200 }); if (i > 3) li.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, wann);
+    setTimeout(() => { if (!inhaltVon().contains(sack)) return; const [n, laut] = li.dataset.ton?.split(" ") || ["plopp2", 0.8]; hoer.ton(n, Number(laut), 0, n === "plopp2" ? 0.9 + i * 0.07 : 1); sack.animate([{ transform: "none" }, { transform: "scale(1.06,.95)" }, { transform: "none" }], { duration: 200 }); if (i > 3) li.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, wann);
   }
   for (const k of schluss) k.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 900 + zeilen.length * 420 + 200, fill: "backwards" });
 }

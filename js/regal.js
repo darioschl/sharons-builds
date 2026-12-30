@@ -1,4 +1,5 @@
 // Bernis Regal: alles, was sich mit der Zeit füllt, an einem Ort, damit Zuhause übersichtlich bleibt.
+import { tonZu } from "./buehne.js";
 import { ausgepackt } from "./geschenke.js";
 import { paketJahr } from "./jahr.js";
 import { puppe } from "./puppen.js";
@@ -19,6 +20,6 @@ const faecher = (runden) => [
 export const regalheft = () => heft({ id: "regal", titel: "Bernis Regal", text: "Hier sammelt sich einiges an", farbe: "minze", bild: `<span class="regalbild">${["berni", "koalaberni", "twi"].map((w) => puppe(w, { augen: w === "twi" ? "gross" : "froh", mund: "smile", nah: true })).join("")}</span>`, breit: true });
 export function regalSeite(runden, { fertig, weiter }) {
   let danach = "";
-  return { titel: "Bernis Regal", farbe: "minze", zu: () => (danach ? weiter(danach) : fertig()), male: () => `<div class="hefte">${faecher(runden).map(heft).join("")}</div>`,
+  return { titel: "Bernis Regal", farbe: "minze", da: (el) => tonZu(el.firstElementChild).folge([[60, "brett", 0.4], [330, "buch", 0.4]]), zu: () => (danach ? weiter(danach) : fertig()), male: () => `<div class="hefte">${faecher(runden).map(heft).join("")}</div>`,
     klick: (b) => { if (b?.dataset.seite) { danach = b.dataset.seite; document.getElementById("seite").close(); } } };
 }

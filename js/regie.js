@@ -6,17 +6,26 @@ import { kostuem, mamakostuem, sache, farbeVon } from "./stueckbilder.js";
 import { rolleVon } from "./stueckrollen.js";
 import { NAMEN } from "./puppen.js";
 import { champMass } from "./mythisch.js";
+import { KLAENGE } from "./klangliste.js";
+import { gibt } from "./klang.js";
 
 const BODEN = 1500, GROSS = { berni: 400, twi: 390, polina: 360, pandoria: 420, teddy: 330, jamescharlie: 360, koalaberni: 330, brownie: 470 }, MASS = 1.16;
 const r2 = (n) => Math.round(n * 100) / 100, grenz = (x, a, b) => Math.max(a, Math.min(b, x));
 export const pau = (t) => { const n = grenz(Math.ceil(t.split(" ").length / 2.6), 1, 3), e = /[!?…]/.exec(t.slice(-1))?.[0] || "."; return ["Pau", "pau", "pau"].slice(0, n).join(", ") + e; };
 const LAUTE = { brownie: ["Wuff!", "Wuff, wuff!", "Wuff?", "Wau!"], jamescharlie: ["Oink.", "Oink, oink!", "Oink?", "Oiiink!"], koalaberni: ["Äh …", "Hm?", "Chrrr …", "Hä?"] };
 
+// Was man an Dingen hört, die man nicht am Bild erkennt: wenn sie auftauchen (da), sich in Bewegung setzen (los) oder zittern. Jedes Ding höchstens einmal, Schleifen so lange, wie es dauert.
+const DINGTON = {
+  da: { regenschirm: "schirm", schirm: "schirm", topfdeckel: "topf", wasser: "giessen", fernseher: "stromda", popcorn: "tuete", ticket: "papier", urkunde: "papier", zettel: "papier", karte: "karte", buch: "buch", laterne: "streichholz", kerze: "streichholz", strohhalm: "strohhalm", kasse: "kasse", tee: "teller", kakao: "teller", hantel: "metall", decke: "stoff", rose: "herz", strauss: "herz", medaille: "pling", spiegel: "glitzer" },
+  los: { taxi: "fahren", wagen: "fahren", roller: "fahren", krankenwagen: "sirene", schubkarre: "schlitten", kiste: "schlitten", podest: "schlitten", bowlingkugel: "schlitten", staubsauger: "sauger", boot: "wellen", rakete: "wuschl", anker: "kette", fisch: "fisch", sofa: "sofa", kasse: "kasse", besen: "wisch", stempel: "brett", klappe: "brett", giesskanne: "giessen", tuer: "tuer_auf", angel: "seil", ballon: "ballon_quietsch", gong: "gong", pinata: "poltern", buch: "buch", decke: "flattern", fahne: "flattern", ball: "ballon_tipp", kochtopf: "topf", pfanne: "topf", trophaee: "metall", schere: "schere", mikrofon: "funk", regenwolke: "wind" },
+  zittern: { kochtopf: "blubbern", mikrowelle: "luefter", bombe: "uhrs", dose: "eiswuerfel", megafon: "funk", taxi: "auto_innen", lagerfeuer: "feuer", flamme: "feuer", pfanne: "besteck", staubsauger: "sauger", foen: "luefter", wecker: "wecker" }
+};
 // Alles, was sich bewegt. Zeiten zählen ab Beginn der Szene, jede Methode gibt zurück, wann sie fertig ist.
 class Stueck {
   constructor(s, o) { this.s = s; this.o = o; this.x = o.x; this.y = o.y; this.r = o.r || 0; this.gr = 1; this.tw = o.von || 0; o.weg = [[0, {}]]; o.gesten = []; }
-  _(t, d, z, art) { t = r2(Math.max(t, this.tw)); this.o.weg.push([t, {}], [r2(t + d), z, art]); this.tw = r2(t + d); for (const f of ["x", "y", "r"]) if (f in z) this[f] = z[f]; if ("s" in z) this.gr = z.s; return this.s.bis(this.tw); }
-  tut(von, bis, geste, k = 1) { if (bis > von + 0.05) this.o.gesten.push([r2(von), r2(bis), geste, k]); return this.s.bis(bis); }
+  toent(wann, t, d) { const n = !this.lebt && !this.laut && gibt(DINGTON[wann][this.o.was] || ""); if (n) { this.laut = 1; this.s.klang(t, n, 0.5, KLAENGE[n]?.[2] ? d : 1); } }
+  _(t, d, z, art) { t = r2(Math.max(t, this.tw)); if (Math.abs((z.x ?? this.x) - this.x) + Math.abs((z.y ?? this.y) - this.y) > 90) this.toent("los", t, d); this.o.weg.push([t, {}], [r2(t + d), z, art]); this.tw = r2(t + d); for (const f of ["x", "y", "r"]) if (f in z) this[f] = z[f]; if ("s" in z) this.gr = z.s; return this.s.bis(this.tw); }
+  tut(von, bis, geste, k = 1) { if (/zitter|puls|wackel/.test(geste)) this.toent("zittern", von, bis - von); if (bis > von + 0.05) this.o.gesten.push([r2(von), r2(bis), geste, k]); return this.s.bis(bis); }
   zu(t, x, d = 0.6, { y = this.y, art = "s", gang = "lauf", h } = {}) { const a = Math.max(t, this.tw); if (gang && this.lebt) this.tut(a, a + d, gang); return this._(t, d, { x, y, ...(h ? { h } : {}) }, art); }
   spring(t, x = this.x, d = 0.5, h = 260, y = this.y) { return this._(t, d, { x, y, h }, "l"); }
   dreh(t, r, d = 0.3, art = "s") { return this._(t, d, { r }, art); }
@@ -53,8 +62,9 @@ class Akteur extends Stueck {
 }
 
 export class Szene {
-  constructor(c, kulisse) { this.c = c; this.k = Array.isArray(kulisse) ? kulisse : [[0, kulisse]]; this.figuren = []; this.dinge = []; this.effekte = []; this.sagt = []; this.zeilen = []; this.beben = []; this.kamera = []; this.ende = 0; this.redet = 0; this.zeile = 0; this.zaehl = 0; }
+  constructor(c, kulisse) { this.c = c; this.k = Array.isArray(kulisse) ? kulisse : [[0, kulisse]]; this.figuren = []; this.dinge = []; this.effekte = []; this.sagt = []; this.toene = []; this.zeilen = []; this.beben = []; this.kamera = []; this.ende = 0; this.redet = 0; this.zeile = 0; this.zaehl = 0; }
   bis(t) { this.ende = Math.max(this.ende, t); return r2(t); }
+  klang(t, name, laut = 0.6, tempo = 1) { const n = gibt(name); if (n) this.toene.push([r2(Math.max(0, t)), n, laut, r2(tempo)]); return t; } // ein Geräusch, das sich nicht von selbst ergibt. Bei Schleifen ist das Letzte die Dauer
   aus(t) { this.ende = r2(Math.max(t, this.redet - 0.04, this.zeile - 0.05)); return this; } // Schluss, auch wenn im Hintergrund noch etwas zappelt
   fig(wer, x, { ge = "gross|smile", y = BODEN, b = GROSS[wer], dazu = [], spiegel, r, von, bis, zi, hut, auf, blick, name } = {}) {
     b = Math.round(b * MASS); const o = { wer, name: name || `${wer}${this.figuren.length}`, x, y, b, r, spiegel, dazu, hut, gesicht: [blick ? [0, ge, blick] : [0, ge]], tief: zi ? 0 : 1, zi, auf, hoehe: (b * GELENKE[wer].h) / 1000, ...(von === undefined ? {} : { von }), ...(bis === undefined ? {} : { bis }) };
@@ -66,7 +76,7 @@ export class Szene {
   // Riots eigenes Modell als Gast, nie von mir gemalt
   champ(name, x, { bild, b = 300, arme, beine = "steht", ...opt } = {}) { b *= 1.12; const q = b / 2, g = `${name}-${bild || CHAMPS[name][0]}`, o = { wer: name, name: `${name}${this.figuren.length}`, x, y: opt.y || BODEN, b, arme, beine, gesicht: [[0, bild || CHAMPS[name][0]]], tief: 1, stumm: 1, hoehe: champMass(g, q, beine).h, ...(opt.von === undefined ? {} : { von: opt.von }) }; this.figuren.push(o); const a = new Akteur(this, o); a.champ = true; return a; }
   mensch(wer, x, { bild, b, y = BODEN + 20 } = {}) { const o = { wer, name: `${wer}${this.figuren.length}`, x, y, b, bild, hoehe: 700, tief: 1 }; this.figuren.push(o); const a = new Akteur(this, o); a.mensch = true; a.o.gesicht = []; a.ge = (t) => t; return a; }
-  ding(was, x, y, b = 160, { von, bis, r, zi, spiegel, vorne } = {}) { const o = { was, bild: sache(was) || undefined, x, y, b, r, zi: zi || (vorne ? 3000 : undefined), spiegel, ...(von === undefined ? {} : { von: r2(von) }), ...(bis === undefined ? {} : { bis: r2(bis) }) }; this.dinge.push(o); if (bis) this.bis(bis); return new Stueck(this, o); }
+  ding(was, x, y, b = 160, { von, bis, r, zi, spiegel, vorne } = {}) { const o = { was, bild: sache(was) || undefined, x, y, b, r, zi: zi || (vorne ? 3000 : undefined), spiegel, ...(von === undefined ? {} : { von: r2(von) }), ...(bis === undefined ? {} : { bis: r2(bis) }) }; this.dinge.push(o); if (bis) this.bis(bis); const neu = new Stueck(this, o); if (von > 0.05) neu.toent("da", von, 1); return neu; }
   bild(s, bb, x, y, { von, bis, r, zi, p = [0, 0], auf, fest } = {}) { const o = { was: "svg", s, bb, p, x, y, r, zi, auf, fest, ...(von === undefined ? {} : { von: r2(von) }), ...(bis === undefined ? {} : { bis: r2(bis) }) }; this.dinge.push(o); return new Stueck(this, o); }
   item(id, x, y, b, opt) { return this.bild(`<rect x="-52" y="-52" width="104" height="104" rx="14" fill="#1d1322"/><image href="bilder/items/${Number(id)}.png" x="-46" y="-46" width="92" height="92"/>`.replace(/^/, `<g transform="scale(${r2(b / 100)})">`) + "</g>", [-b * 0.56, -b * 0.56, b * 1.12, b * 1.12], x, y, opt); }
   text(t, d, wort, x = 700, y = 560, b = 130, farbe = "#ffd257", r = -4) { const o = { was: "text", text: String(wort), x, y: y > 440 && y < 850 ? Math.max(395, y - 170) : y, b: Math.min(b, 1900 / Math.max(5, String(wort).length)), farbe, r, zi: 3200, von: r2(t), bis: r2(t + d) }; this.dinge.push(o); this.bis(t + d); return new Stueck(this, o); }
@@ -79,12 +89,14 @@ export class Szene {
 
 // ---------- Angriffe: zwanzig Arten, jede kann treffen oder danebengehen ----------
 const FARBE = { licht: "#fff3a8", blitz: "#ffe14d", stern: "#ffe9b0", ball: "#c9a6ff", feder: "#fff3c4", schatten: "#8f7be8", nagel: "#ffb84d" };
+// Was man beim Angriff hört, dazu das, was von selbst entsteht
+const ANGRIFFTON = { strahl: [0.4, "zapp"], haken: [0.35, "kette"], feuer: [0.3, "streichholz"], eis: [0.4, "klirr"], zauber: [0.35, "zauber"], weg: [0.2, "puff"], welle: [0.4, "platscher"], wolke: [0.35, "spruehen"], klon: [0.25, "puff"], schild: [0.65, "blech"], falle: [0.45, "schloss_auf"], hand: [0.8, "flutsch"] };
 export function angriff(s, t, A, B, R, trifft) {
   const v = Math.sign(B.x - A.x) || -1, f = R.flug, ax = A.x + v * A.b * 0.42, ay = BODEN - A.h * 0.55, bx = B.x, by = BODEN - B.h * 0.5, hinter = grenz(B.x + v * 260, 130, 1270);
   const weh = (z, k = 1) => { s.knall("stern", z, bx, by, 14); s.rums(z, 0.7 * k); if (!B.champ) B.ge(z, "kneif|zaehne"); return B.fall(z + 0.05, v); };
   const aus = (z) => { if (!B.champ) { B.ge(z, "schock|o"); B.ge(z + 0.5, "froh|lach"); } return B.spring(z, B.x, 0.55, 330); };
   const fl = (z, x0, y0, x1, y1, d, b = 130, opt = {}) => { const o = s.ding(f, x0, y0, b, { von: z, bis: z + d + 0.12, vorne: 1, spiegel: v < 0 && ["pfeil", "speer", "stachel", "nagel", "fisch", "rakete", "kraehe"].includes(f) }); o._(z + 0.05, d, { x: x1, y: y1, ...(opt.h ? { h: opt.h } : {}), ...(opt.dreh ? { r: opt.dreh } : {}) }, opt.art || "l"); return z + d; };
-  A.tut(t, t + 0.35, "schrei", 0.5);
+  A.tut(t, t + 0.35, "schrei", 0.5); const ton = ANGRIFFTON[R.art]; if (ton) s.klang(t + ton[0], ton[1], 0.6);
   switch (R.art) {
     case "geschoss": { let z = t + 0.3; for (let i = 0; i < 3; i++) fl(z + i * 0.22, ax, ay, trifft ? bx : hinter + v * 700, trifft ? by - 40 + i * 40 : by - 160 + i * 60, trifft ? 0.38 : 0.6, 110); A.tut(z, z + 0.8, "boxen", 0.6); return trifft ? weh(z + 0.75) : aus(z + 0.1); }
     case "wurf": { const z = fl(t + 0.35, ax, ay - 60, trifft ? bx : hinter + v * 400, trifft ? by : BODEN - 40, 0.75, 190, { h: 330, dreh: v * 540 }); return trifft ? weh(z) : (B.ge(z - 0.5, "gross|o", [0, -1]), s.knall("staub", z, hinter, BODEN, 8), B.tut(z, z + 0.7, "nein"), z + 0.7); }
@@ -145,7 +157,7 @@ function umbruch(t, n = 47) { if (t.length <= n) return [t]; const w = t.split("
 
 // Alle Szenen hintereinander, dazwischen Vorhang, Blende oder ein schneller Schnitt
 export function auffuehrung(szenen, { farbe, muster, art, nachspiel = 14, wechsel = [] }) {
-  const D = { figuren: [], dinge: [], effekte: [], sagt: [], beben: [], kamera: [], kulisse: [], oben: 215, seite: 84, bl: [[-9, 700, 900]] }, marken = [], zu = [];
+  const D = { figuren: [], dinge: [], effekte: [], sagt: [], ton: [], beben: [], kamera: [], kulisse: [], oben: 215, seite: 84, bl: [[-9, 700, 900]] }, marken = [], zu = [];
   let t = 0;
   szenen.forEach((s, i) => {
     const art_ = i ? wechsel[i - 1] || "vorhang" : "auf", vor = i === 0 ? 0.55 : art_ === "vorhang" ? 0.95 : 0.42, auf = i === 0 ? 0.15 : art_ === "vorhang" ? 0.55 : 0; // auf: ab hier geht der Vorhang auf
@@ -159,6 +171,7 @@ export function auffuehrung(szenen, { farbe, muster, art, nachspiel = 14, wechse
     for (const o of s.dinge) D.dinge.push({ ...o, ...zeit(o), weg: wege(o.weg || [[0, {}]]), gesten: (o.gesten || []).map(([a, b, g, k]) => [m(a), letzte && b >= s.ende - 0.35 ? r2(bis) : m(b), g, k]) });
     for (const e of s.effekte) D.effekte.push(e.bei === undefined ? { ...e, von: m(e.von), bis: letzte && e.bis >= s.ende - 0.35 ? r2(bis) : m(e.bis) } : { ...e, bei: m(e.bei) });
     for (const x of s.sagt) D.sagt.push({ ...x, wer: `${i}.${x.wer}`, von: m(x.von), bis: m(x.bis) });
+    for (const [x, ...rest] of s.toene) D.ton.push([m(x), ...rest]);
     for (const [a, b, k] of s.beben) D.beben.push([m(a), m(b), k]);
     if (s.kamera.length) { D.kamera.push([schnitt, 700, 850, 1, "-"]); for (const [x, z] of s.kamera) D.kamera.push([m(x), z.x, z.y, z.s]); D.kamera.push([r2(bis - 0.02), 700, 850, 1, "-"]); }
     for (const z of s.zeilen) { const l = umbruch(z.text), g = Math.min(58, 1290 / Math.max(...l.map((x) => x.length)) / 0.5); D.dinge.push({ was: "svg", s: l.map((x, n) => `<text x="700" y="${r2(l.length > 1 ? 1624 + n * 56 : 1654)}" font-family="Gabarito" font-weight="800" font-size="${r2(Math.min(g, l.length > 1 ? 50 : 58))}" text-anchor="middle" fill="#fff6e4" stroke="none">${maske(x)}</text>`).join(""), bb: [0, 1580, 1400, 118], p: [700, 1640], fest: 1, x: 700, y: 1640, von: m(z.von), bis: m(z.bis), auf: 0 }); }
@@ -172,7 +185,12 @@ export function auffuehrung(szenen, { farbe, muster, art, nachspiel = 14, wechse
   for (const r of [1, -1]) D.dinge.push({ was: "svg", s: tuch, bb: [-20, -20, 760, 1760], p: [0, 850], x: r > 0 ? 0 : 1400, y: 850, fest: 1, zi: 20, weg: keys(r) });
   D.dinge.push({ was: "svg", s: borte(farbe, art) + lippe(farbe, art), bb: [-20, -20, 1440, 1760], p: [700, 850], x: 700, y: 850, fest: 1, zi: 30, weg: [[0, {}]] });
   for (const o of D.dinge) if (o.fest && !o.zi) o.zi = 40;
-  return { D, marken, ende: r2(ende), dauer: d };
+  D.ton.sort((a, b) => a[0] - b[0]); return { D, marken, ende: r2(ende), dauer: d, sieg: szenen.length > 2 ? szenen[0].c?.sieg : undefined };
 }
-export const filmAus = (stueck, extra) => ({ ...baueFilm(stueck.D, extra), p: 3, ton: [[0.15, "tusch", 0.5], [(stueck.marken?.at(-1) ?? 0) + 0.8, "applaus", 0.8]] });
+// Vor jeder Vorstellung klingt es anders, vor dem Applaus nach Sieg oder nach Schade
+const AUFTAKT = ["tusch", "jingle_froh", "gong", "trommel", "jingle_spannend", "glocke"], SCHLUSS = { true: ["jingle_sieg", "tada", "troete"], false: ["jingle_ohje", "traurig", "ohno"] };
+export const filmAus = (stueck, extra) => {
+  const f = baueFilm(stueck.D, extra), nr = stueck.nummer || 0, m = stueck.marken || [], s = SCHLUSS[stueck.sieg];
+  return { ...f, p: 3, ton: [...(f.ton || []), [0.15, AUFTAKT[nr % AUFTAKT.length], 0.5], ...(s && m.length > 2 ? [[m.at(-2) + 0.7, s[nr % s.length], 0.6]] : []), [(m.at(-1) ?? 0) + 0.8, "applaus", 0.8]] };
+};
 export { farbeVon };

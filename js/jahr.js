@@ -1,5 +1,6 @@
 // „Dein Jahr 2026“: zehn Seiten zum Durchtippen, ausgerechnet aus runden.json. Gezeigt wird nur, was schön ist.
 import { esc } from "./ansicht.js";
+import { tonZu } from "./buehne.js";
 import { portraet } from "./bilder.js";
 import { EIGENE } from "./champions.js";
 import { gemalt, HERZ } from "./zeichen.js";
@@ -126,10 +127,18 @@ async function verschicke(j, knopf) {
   } catch (f) { if (f?.name !== "AbortError") { knopf.textContent = "Hat nicht geklappt, nochmal?"; setTimeout(() => { knopf.textContent = vorher; }, 2500); } } finally { knopf.disabled = false; }
 }
 
+// Zu jeder Seite ein kleines Geräusch: erst wird umgeblättert, dann kommt, was auf ihr passiert
+function klingt(el, s, i) {
+  const hat = (x) => s.bild?.includes(`class="${x}"`), hoer = tonZu(el), l = s.art === "start" ? [[150, "jingle_froh", 0.5]] : s.art === "ende" ? [[250, "jingle_sieg", 0.5], [1000, "konfetti", 0.45]]
+    : s.male ? [[250, "hochzaehlen", 0.45], [700, "rieseln", 0.35], [2350, "herz", 0.75]] : hat("kette") ? [[300, "stufe", 0.4], [650, "stufe", 0.45, 1.1], [1000, "stufe", 0.5, 1.2]] : hat("paar") ? [[250, "hochzaehlen", 0.35, 1.3], [1050, "herz", 0.75]]
+    : hat("waage") ? [[300, "pfeife_runter", 0.35], [1300, "pfeife_hoch", 0.45]] : hat("flug") ? [[250, "schwupp", 0.45], [650, "schwupp", 0.45, 1.1], [1050, "zack", 0.4]] : hat("wuchs") ? [[250, "waechst", 0.4], [850, "waechst", 0.5, 1.15]]
+    : hat("gipfel") ? [[300, "flattern", 0.45], [1000, "tusch", 0.45]] : s.wort ? [[300, "tada", 0.5]] : [[300, "glitzer2", 0.5]];
+  hoer.folge([...(i ? [[0, "blatt", 0.4]] : []), ...l]); if (s.art === "ende") hoer.schleife("applaus", 2.8, 0.25);
+}
 export function starteJahr({ runden, fahne, ruhig, fertig }) {
   const j = rueckblick(runden || []);
   if (!j) return false;
-  starteSeiten(jahresseiten(j, { fahne }), ruhig, { name: `Dein Jahr ${j.jahr}`, knopf: (b) => verschicke(j, b), zu: fertig });
+  starteSeiten(jahresseiten(j, { fahne }).map((s, i) => ({ ...s, male: (el, r) => { s.male?.(el, r); klingt(el, s, i); } })), ruhig, { name: `Dein Jahr ${j.jahr}`, knopf: (b) => verschicke(j, b), zu: fertig });
   return true;
 }
 export const paketJahr = () => gemalt("-6 -8 92 84", `<rect x="4" y="6" width="72" height="66" rx="14" fill="#ffd25e"/><text x="40" y="48" text-anchor="middle" font-size="27" font-weight="900" stroke="none" fill="#3d2600">2026</text>`);

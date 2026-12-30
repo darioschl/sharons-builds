@@ -156,7 +156,7 @@ Bilder: Riots Data Dragon, Version 16.24.1. Porträts zum Schulen der Erkennung:
 
 Schrift: Gabarito, SIL Open Font License (`schrift/LIZENZ.txt`).
 
-Töne (`toene/`): Soundeffekte aus dem [SFX Kit](https://github.com/wyzowl/sfx-kit) von Wyzowl (CC0), einzelne gemeinfreie Aufnahmen (CC0) aus [ESC-50](https://github.com/karolpiczak/ESC-50) und zwei kleine Musikstücke aus Einzeltönen des SoundFonts FluidR3 GM von Frank Wen über [midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts), CC BY 3.0. Wann was klingt, liest `js/klang.js` aus der Beschreibung eines Films ab.
+Töne (`toene/`): 548 kleine Geräusche und Musikstücke, nichts Gesprochenes. Aufnahmen aus dem [SFX Kit](https://github.com/wyzowl/sfx-kit) von Wyzowl (CC0), von [Kenney](https://kenney.nl) (CC0), aus der [FilmCow Royalty Free Sound Effects Library](https://filmcow.itch.io/filmcow-sfx) (lizenzfrei nutzbar, hier zugeschnitten und nur als Teil der App) und einzelne gemeinfreie Aufnahmen (CC0) aus [ESC-50](https://github.com/karolpiczak/ESC-50). Die Musikschleifen sind eigene kleine Stücke aus Einzeltönen des SoundFonts FluidR3 GM von Frank Wen über [midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts), CC BY 3.0. Wann was klingt, liest `js/klang.js` aus der Beschreibung eines Films ab. Der Ton ist am Anfang aus und wird mit dem Lautsprecher eingeschaltet.
 
 ## Rechtliches
 

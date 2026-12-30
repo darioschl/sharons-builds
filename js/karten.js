@@ -4,6 +4,7 @@
 import { klinge } from "./toene.js";
 import { esc } from "./ansicht.js";
 import { inhaltVon, neu, oeffne, stelle } from "./blatt.js";
+import { tonZu } from "./buehne.js";
 import { TIERE, tierbild } from "./eier.js";
 import { hatCode } from "./dienst.js";
 import { figur } from "./figuren.js";
@@ -37,7 +38,7 @@ export async function holeKarten(x = schild, fragen = false) {
 const SCHLOSSFEHLER = { kein_code: "Ohne Code bleiben sie zu. Tipp nochmal drauf, wenn du ihn hast.", falscher_code: "Der Code stimmt nicht. Tipp nochmal drauf und gib ihn neu ein.", offline: "Dafür brauchst du kurz Internet.", zu_oft: "Das waren zu viele Versuche. Morgen geht es wieder." };
 export async function freischalten(b) { // Knopf „Kuschelkarten freischalten“
   const t = b.querySelector("[role=status]"); b.disabled = true;
-  try { return await holeKarten(schild, true); } catch (f) { t.textContent = SCHLOSSFEHLER[f?.code] || "Das hat gerade nicht geklappt. Versuch es gleich nochmal."; return false; } finally { b.disabled = false; }
+  try { const auf = await holeKarten(schild, true); if (auf) piep("schloss_auf", 0.6); return auf; } catch (f) { t.textContent = SCHLOSSFEHLER[f?.code] || "Das hat gerade nicht geklappt. Versuch es gleich nochmal."; return false; } finally { b.disabled = false; }
 }
 // Beim Öffnen der App: Ist das Gerät schon freigeschaltet, geht alles von selbst auf. Sonst kommt die Frage einmal gleich am Anfang.
 export async function starteKarten(x) {
@@ -46,6 +47,8 @@ export async function starteKarten(x) {
   try { if (sessionStorage.getItem("sharon-gefragt")) return; sessionStorage.setItem("sharon-gefragt", "1"); } catch {}
   await holeKarten(x, true).catch(() => {});
 }
+// Ein Geräusch, das nie etwas aufhält
+const piep = (...x) => { klinge(...x)?.catch?.(() => {}); };
 const schlossknopf = () => (!K && schild?.schluessel && (schild.an || zeig) ? `<button type="button" class="packknopf" data-seite="schloss">${packbild()}<span><b>Kuschelkarten freischalten</b><small role="status">Gib einmal den Zugangscode ein, dann gehört das Album dir.</small></span></button>` : "");
 
 // ---------- Wann das nächste Pack kommt ----------
@@ -169,7 +172,7 @@ export function packknopf(s, art = 'button type="button"') {
 function grossesBild(k) {
   const d = document.createElement("dialog"); d.className = "k-gross"; d.setAttribute("aria-label", k.titel);
   d.innerHTML = `<button type="button" aria-label="Schließen"><span class="k-ganz"><geheim-bild sofort n="${k.gross}" alt="${esc(k.titel)}"></geheim-bild>${champs(k, "g")}${film(k, true)}</span><b>${esc(k.titel)}</b></button>`;
-  d.onclick = () => d.close(); d.onclose = () => d.remove(); document.body.append(d); d.showModal();
+  piep("schwupp", 0.4); d.onclick = () => d.close(); d.onclose = () => d.remove(); document.body.append(d); d.showModal();
 }
 const WERTFRAGE = (k) => `<div class="k-wahl"><p><b>Level ${HOECHSTES}!</b> Such dir einen Extra-Stern aus:</p><div>${Object.entries(K.werte).filter(([id]) => k.werte[id] < 5).map(([id, n]) => `<button type="button" class="pille" data-stern="${id}">${n}</button>`).join("")}</div></div>`;
 const brauchtStern = (k) => !schautNur() && level(k) >= HOECHSTES && !S.stern[k.id] && Object.keys(K.werte).some((id) => k.werte[id] < 5);
@@ -186,28 +189,28 @@ export function packSeite(runden, { ruhig, fertig }) {
     return `<div class="k-zug s-${st.id}${offen ? " offen" : ""}">${k.stufe > 1 ? '<i class="k-strahl"></i>' : ""}<button type="button" class="k-dreh" data-p="dreh" aria-label="${offen ? esc(k.titel) : "Karte umdrehen"}"><span class="k-hinten">${ruecken(st)}</span><span class="k-vorn">${offen ? karte(k, z.level) : ""}</span></button></div>
       <p class="mitte k-satz" role="status">${offen ? satz(z, k) : `Karte ${i + 1} von ${zug.length}. Tipp zum Umdrehen.`}</p>${offen ? `${z.auf && z.level === HOECHSTES && brauchtStern(k) ? WERTFRAGE(k) : ""}<button type="button" class="haupt" data-p="weiter">${i + 1 < zug.length ? "Nächste Karte" : "Fertig"}</button>` : ""}`;
   };
-  return { titel: "Booster-Pack", farbe: "lila", zu: fertig, male, klick: async (b) => {
+  return { titel: "Booster-Pack", farbe: "lila", zu: fertig, da: (el) => tonZu(el.firstElementChild).ton("tuete", 0.35, 120), male, klick: async (b) => {
     const p = b?.dataset.p, el = inhaltVon();
-    if (b?.dataset.stern) { const k = finde(zug[i].id); S.stern[k.id] = b.dataset.stern; merke(); return neu(); }
+    if (b?.dataset.stern) { const k = finde(zug[i].id); S.stern[k.id] = b.dataset.stern; merke(); piep("glitzer3", 0.5); return neu(); }
     if (b?.dataset.karte) return oeffne(kartenSeite(finde(b.dataset.karte), runden, { ruhig, fertig }));
     if (p === "auf" && !zug && pack()) {
       const art = sorte(); zug = ziehe(S, K, undefined, proPack(), art !== "punkte");
       if (art !== "punkte") S.gast++; if (art === "dario") S.gesch++; if (art === "tages") S.heute = tag(Date.now());
       S.log = [{ z: Date.now(), a: art, k: zug.map((y) => y.id) }, ...S.log].slice(0, 12);
       const x = bonus(); if (x) zug.push(x); merke(); // gleich sichern, dann geht beim Neuladen nichts verloren
-      klinge("ritsch"); if (!ruhig.matches) { b.classList.add("reisst"); await new Promise((r) => setTimeout(r, 900)); if (!el.contains(b)) return; }
+      tonZu(b).folge([[0, art === "dario" ? "gummi" : "tuete", 0.5], [180, "ritsch", 0.85], [660, art === "punkte" ? "glitzer" : "glitzer2", 0.45]]); if (!ruhig.matches) { b.classList.add("reisst"); await new Promise((r) => setTimeout(r, 900)); if (!el.contains(b)) return; }
       i = 0; offen = false; return neu(false);
     }
     if (p === "dreh" && offen && finde(zug[i].id).gross) return grossesBild(finde(zug[i].id));
     if (p === "dreh" && !offen) {
       if (dreht) return;
-      const stufe = finde(zug[i].id).stufe;
+      const z = zug[i], stufe = finde(z.id).stufe, danach = z.auf ? ["stufe", 0.55, z.level === HOECHSTES ? 1.15 : 1] : z.neu ? (stufe < 3 ? ["pling", 0.35] : null) : ["knusper", 0.45]; // Level hoch, neu, oder nur Kekse
       if (!ruhig.matches && stufe > 1) { dreht = true; await spannung(el.querySelector(".k-zug"), stufe); dreht = false; if (!el.contains(b)) return; }
       offen = true; neu();
-      return ruhig.matches ? undefined : enthuelle(el.querySelector(".k-zug"), stufe);
+      return ruhig.matches ? piep(stufe > 2 ? "tada" : "umdrehen", 0.7) : enthuelle(el.querySelector(".k-zug"), stufe, danach);
     }
-    if (p === "weiter") { klinge("karte"); i++; offen = false; return neu(false); }
-    if (p === "noch") { zug = null; i = 0; return neu(false); }
+    if (p === "weiter") { i++; piep(i < zug.length ? "karte" : "mischen", i < zug.length ? 0.8 : 0.45); offen = false; return neu(false); }
+    if (p === "noch") { piep("kiste", 0.4); zug = null; i = 0; return neu(false); }
     if (p === "album") oeffne(albumSeite(runden, { ruhig, fertig }));
   } };
 }
@@ -216,16 +219,17 @@ const brumm = (l) => { try { navigator.vibrate?.(l); } catch {} };
 async function spannung(z, stufe) {
   const d = z.querySelector(".k-dreh"), n = stufe > 2 ? 16 : 8;
   z.classList.add("spannung"); if (stufe > 2) z.closest("dialog")?.classList.add("dunkel");
-  klinge(stufe > 2 ? "steig" : "huschs"); brumm(stufe > 2 ? [20, 60, 20, 50, 30, 40, 40, 30, 90] : [20, 50, 40]);
+  // Legendär steigt es an, ab mythisch gibt es einen Trommelwirbel bis zum Umdrehen
+  tonZu(z).folge(stufe > 3 ? [[0, "trommel", 0.55]] : stufe > 2 ? [[1150, "steig", 0.7]] : [[100, "huschs", 0.5], [560, "schwupp", 0.35, 1.15]]); brumm(stufe > 2 ? [20, 60, 20, 50, 30, 40, 40, 30, 90] : [20, 50, 40]);
   await d.animate(Array.from({ length: n + 1 }, (_, i) => { const w = (i / n) * (stufe > 2 ? 7 : 4) * (i % 2 ? 1 : -1); return { transform: `translateX(${(w * 0.9).toFixed(1)}px) rotate(${(w * 0.55).toFixed(2)}deg) scale(${(1 - (i / n) * 0.09).toFixed(3)})` }; }), { duration: stufe > 2 ? 1150 : 560, easing: "linear" }).finished.catch(() => {});
 }
-function enthuelle(z, stufe) {
-  const d = z.querySelector(".k-dreh"), runden = [0, 0, 1, 2, 3][stufe] ?? 2, dauer = [520, 640, 900, 1300, 1700][stufe] ?? 1300, blatt = z.closest("dialog");
-  z.classList.add("dreht"); klinge("umdrehen"); if (stufe > 1) klinge("dreh", 0.7);
+function enthuelle(z, stufe, danach) {
+  const d = z.querySelector(".k-dreh"), runden = [0, 0, 1, 2, 3][stufe] ?? 2, dauer = [520, 640, 900, 1300, 1700][stufe] ?? 1300, blatt = z.closest("dialog"), hoer = tonZu(z);
+  z.classList.add("dreht"); hoer.ton("umdrehen", 0.85, 0, 1 - stufe * 0.04); if (stufe > 1) hoer.ton("dreh", 0.5, 120, 1.1 - stufe * 0.08); if (danach) hoer.ton(danach[0], danach[1], dauer + (stufe > 2 ? 900 : 120), danach[2]);
   d.animate([{ transform: `rotateY(${180 + runden * 360}deg) scale(${stufe > 1 ? 0.8 : 0.92})` }, { transform: `rotateY(0) scale(${1.03 + stufe * 0.02})`, offset: 0.8 }, { transform: "none" }], { duration: dauer, easing: "cubic-bezier(.22,.75,.3,1)" }).onfinish = () => { z.classList.remove("dreht"); blatt?.classList.remove("dunkel"); };
   if (!stufe) return;
   setTimeout(() => {
-    if (!z.isConnected) return; klinge(["", "glitzer", "glitzer2", "tada", "tada"][stufe] || "glitzer"); if (stufe > 3) klinge("feuerwerk", 0.6);
+    if (!z.isConnected) return; hoer.folge([[], [[0, "glitzer", 0.7]], [[0, "zauber", 0.55]], [[0, "tada", 0.75], [450, "glitzer3", 0.35]], [[0, "tada", 0.8], [250, "feuerwerk", 0.45]], [[0, "jingle_sieg", 0.7], [600, "feuerwerk", 0.5]]][stufe] || [[0, "glitzer", 0.7]]);
     const ring = document.createElement("i"); ring.className = "k-ring"; z.append(ring);
     ring.animate([{ transform: "translate(-50%,-50%) scale(.3)", opacity: 1 }, { transform: `translate(-50%,-50%) scale(${1.5 + stufe * 0.5})`, opacity: 0 }], { duration: 700 + stufe * 120, easing: "ease-out", fill: "both" }).onfinish = () => ring.remove();
     funkel(z, [0, 10, 26, 54, 90][stufe] ?? 54);
@@ -258,7 +262,7 @@ export function albumSeite(runden, ctx) {
   const s = kartenstand(runden), chancen = K.stufen.slice(0, G()), extra = K.karten.some((k) => k.sonder), proz = (n) => `${String(n).replace(".", ",")}\u00a0%`;
   const TEILE = [["unsere", "Unsere"], ["sonder", "Sonder"], ["kluft", "Kluft"], ["mythisch", "Mythisch"]].filter(([id]) => K.karten.some((k) => teilVon(k) === id));
   const da = (x) => { const l = K.karten.filter((k) => teilVon(k) === x); return `${l.filter((k) => S.hab[k.id]).length} von ${l.length} gesammelt`; };
-  return { titel: "Kartenalbum", farbe: "lila", zu: () => { S.neu = []; merke(); ctx.fertig(); },
+  return { titel: "Kartenalbum", farbe: "lila", da: (el) => tonZu(el.firstElementChild).ton("blatt", 0.4), zu: () => { S.neu = []; merke(); ctx.fertig(); },
     male: () => `${packknopf(s, "div")}<div class="k-konto"><p><b>${s.da}/${s.von}</b>Karten</p><p><b>${S.kekse}</b>${S.kekse === 1 ? "Keks" : "Kekse"}</p></div>${schautNur() ? `<button type="button" class="u-schalter" role="switch" aria-checked="${spicken}" data-spicken data-fokus="spicken"><span><b>Spicken</b>${spicken ? "Du siehst alle Karten, auch die, die ihr noch fehlen." : "Zeigt dir auch die Karten, die ihr noch fehlen."}</span><i></i></button>` : ""}${s.packs ? `<p class="k-danach"><b>${nochPunkte(s)}</b> bis zum nächsten Pack danach.${weg(s)}</p>` : ""}
       ${extra ? `<div class="schalter albumteil" style="--n:${TEILE.length};--i:${Math.max(0, TEILE.findIndex(([id]) => id === teil))}" role="group" aria-label="Welche Karten">${TEILE.map(([id, n]) => `<button type="button" data-teil="${id}" data-fokus="teil-${id}" aria-pressed="${id === teil}">${n}${id !== teil && S.neu.some((x) => finde(x) && teilVon(finde(x)) === id) ? "<i></i>" : ""}</button>`).join("")}</div><p class="mitte klein">${da(teil)}</p>` : ""}
       ${extra && teil !== "unsere" ? chancen.map((x, i) => [x, K.karten.filter((k) => teilVon(k) === teil && k.stufe === i)]).filter(([, l]) => l.length).reverse().map(([x, l]) => `<section class="k-reihe"><h3>${x.name}</h3><p>${l.filter((k) => S.hab[k.id]).length} von ${l.length}</p><div>${l.map(mini).join("")}</div></section>`).join("") : ""}${Object.entries(K.figuren).filter(([id]) => !extra || (id !== "sonder" && teil === "unsere")).map(([id, f]) => `<section class="k-reihe"><h3>${esc(f.name)}</h3><p>${esc(f.art)}</p><div>${K.karten.filter((k) => k.figur === id).map(mini).join("")}</div></section>`).join("")}
@@ -284,12 +288,12 @@ function kartenSeite(k, runden, ctx) {
       ${l && !level(k) ? '<p class="mitte"><b>Die hat Sharon noch nicht.</b> Nicht verraten!</p>' : ""}${l && brauchtStern(k) ? WERTFRAGE(k) : ""}${l && kann ? `<p class="mitte">Noch ${HOECHSTES - l === 1 ? "eine doppelte" : `${HOECHSTES - l} doppelte`} bis Level ${HOECHSTES}.</p>` : ""}
       ${kann ? `<button type="button" class="haupt" data-k="keks" ${genug ? "" : "disabled"}>${genug ? `${l ? "Füttern" : "Holen"} für ${st.preis} Kekse` : `${l ? "Füttern" : "Holen"} kostet ${st.preis} Kekse, du hast ${S.kekse}`}</button>` : ""}<button type="button" class="leise" data-k="album">Zum Album</button>`;
   };
-  return { titel: level(k) || (spicken && schautNur()) ? k.titel : "Fehlt noch", farbe: "lila", zu: ctx.fertig, male, klick: (b) => {
-    if (b?.dataset.stern) { S.stern[k.id] = b.dataset.stern; merke(); return neu(); }
+  return { titel: level(k) || (spicken && schautNur()) ? k.titel : "Fehlt noch", farbe: "lila", zu: ctx.fertig, da: (el) => { if (!k.film) tonZu(el.firstElementChild).ton("karte", 0.45); }, male, klick: (b) => {
+    if (b?.dataset.stern) { S.stern[k.id] = b.dataset.stern; merke(); piep("glitzer3", 0.5); return neu(); }
     if (b?.dataset.k === "gross") return grossesBild(k);
     if (b?.dataset.k === "album") return zumAlbum(k, runden, ctx);
     if (b?.dataset.k === "keks" && S.kekse >= st.preis && level(k) < HOECHSTES) {
-      S.kekse -= st.preis; const war = S.kekse; nimm(S, k, K.stufen); S.kekse = war; bonus(); merke(); oeffne(kartenSeite(k, runden, ctx));
+      const hatte = level(k); S.kekse -= st.preis; const war = S.kekse; nimm(S, k, K.stufen); S.kekse = war; bonus(); merke(); oeffne(kartenSeite(k, runden, ctx)); tonZu(inhaltVon().firstElementChild).folge([[150, "knusper", 0.55], [620, hatte ? "stufe" : "tada", 0.55, hatte + 1 >= HOECHSTES ? 1.15 : 1]]);
       if (!ctx.ruhig.matches) { const el = inhaltVon().querySelector(".k-einzeln"); el.animate([{ transform: "scale(.8) rotate(-4deg)" }, { transform: "scale(1.06) rotate(2deg)" }, { transform: "none" }], { duration: 480 }); funkel(el, 14); }
     }
   } };

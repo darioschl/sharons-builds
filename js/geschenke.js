@@ -1,4 +1,5 @@
 // Zwei Geschenke in Zuhause: von Polina „Dein Jahr 2026“, von Twi ein Ei. Aufmachen geht ab Heiligabend, 16 Uhr.
+import { tonZu } from "./buehne.js";
 import { gemalt } from "./zeichen.js";
 import { probe, vorschau } from "./vorschau.js";
 import { sichere } from "./stand.js";
@@ -39,10 +40,11 @@ export function tippeAn(b, { ruhig, sage, herzen, danach }) {
   const id = b.dataset.geschenk, jetzt = Date.now();
   if (b.classList.contains("auf")) return;
   if (jetzt < AUF) {
+    tonZu(b).folge([[60, "kiste", 0.45], [330, "wabbel", 0.35]]);
     if (!ruhig.matches) b.firstElementChild.animate([0, -7, 7, -5, 5, 0].map((w) => ({ transform: `rotate(${w}deg)` })), { duration: 460 });
     return sage(MAHNUNG[versuch++ % MAHNUNG.length], wieLange(jetzt));
   }
-  b.classList.add("auf");
+  b.classList.add("auf"); tonZu(b).folge([[60, "papier_reiss", 0.6], [380, "plopp3", 0.5], [640, "glitzer2", 0.55]]);
   if (!ruhig.matches) herzen(b, 12);
   setTimeout(() => { packeAus(id); danach(id); }, ruhig.matches ? 0 : 900);
 }

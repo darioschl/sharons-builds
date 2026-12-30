@@ -1,9 +1,11 @@
 // Vor dem Spiel nimmt sie ein Kuscheltier mit. Danach wird ganz ernsthaft gezählt, wie oft sie mit ihm gewinnt.
 import { esc } from "./ansicht.js";
 import { abend, alltag, LOS, merkeAlltag } from "./alltag.js";
+import { KENNT, tierlaut, tonZu } from "./buehne.js";
 import { orakel } from "./orakel.js";
 import { NAMEN, puppe } from "./puppen.js";
 import { schautNur } from "./stand.js";
+import { klinge } from "./toene.js";
 import { echte } from "./ziele.js";
 
 const WER = ["berni", "twi", "polina", "pandoria", "teddy", "koalaberni", "brownie", "jamescharlie"];
@@ -38,10 +40,13 @@ export const urteil = (w, x) => (x.n < 2 ? "" : x.s / x.n >= 0.5 ? T[w].gut : T[
 export function nimmMit(wer) {
   if (schautNur()) return;
   const jetzt = Date.now(), l = wahlen(), letzte = l.at(-1);
+  klinge(...(dabei() === wer ? ["weg", 0.6] : KENNT[wer]))?.catch?.(() => {});
   // Umentscheiden innerhalb von zwei Minuten zählt nicht als neue Wahl
   const alt = letzte && jetzt - letzte[0] < 120000 ? l.slice(0, -1) : l;
   merkeAlltag({ wahl: dabei() === wer ? alt === l ? [...l, [jetzt, ""]] : alt : [...alt, [jetzt, wer]].slice(-500) });
 }
+// Tippt man auf das Orakel, trommelt Polina ihren Spruch nochmal
+globalThis.document?.addEventListener("click", (e) => { const o = e.target.closest?.(".v-orakel"); if (o) tonZu(o).folge(tierlaut(o.querySelector("b").textContent)); });
 let spruch = {};
 export function vorDerRunde(runden, jetzt = Date.now()) {
   const wer = dabei(jetzt), b = bilanz(runden), o = orakel(runden), nur = schautNur();
@@ -55,6 +60,6 @@ export function vorDerRunde(runden, jetzt = Date.now()) {
 // Die ganze Rangliste, im Regal
 export function gluecksSeite(runden, { fertig }) {
   const b = bilanz(runden), l = WER.map((w) => ({ w, ...b[w], q: b[w].n ? b[w].s / b[w].n : -1 })).sort((x, y) => y.q - x.q || y.n - x.n), gespielt = l.filter((x) => x.n);
-  return { titel: "Glücksbringer", farbe: "pfirsich", zu: fertig, male: () => `<p>${gespielt.length ? "Streng wissenschaftlich gezählt. Berni hat nachgerechnet, bis drei." : "Nimm vor der Runde jemanden mit, dann steht hier, wer dir Glück bringt."}</p>
+  return { titel: "Glücksbringer", farbe: "pfirsich", zu: fertig, da: (el) => { if (l[0].q >= 0.5) tonZu(el.firstElementChild).folge([[150, "jingle_sieg", 0.45], [1500, ...KENNT[l[0].w]]]); }, male: () => `<p>${gespielt.length ? "Streng wissenschaftlich gezählt. Berni hat nachgerechnet, bis drei." : "Nimm vor der Runde jemanden mit, dann steht hier, wer dir Glück bringt."}</p>
     <ol class="g-liste">${l.map((x, i) => `<li class="${!x.n ? "leer" : !i && x.q >= 0.5 ? "gold" : ""}">${puppe(x.w, { nah: true, ...(x.n ? { augen: !i && x.q >= 0.5 ? "stern" : x.q >= 0.5 ? "froh" : "traurig", mund: x.w === "teddy" ? "" : x.q >= 0.5 ? "lach" : "sad" } : {}) })}<div><b>${NAMEN[x.w]}</b><span>${x.n ? `${x.s} von ${x.n} gewonnen. ${esc(urteil(x.w, x))}` : "War noch nie dabei."}</span>${x.n ? `<span class="leiste"><i style="width:${Math.max(3, Math.round(x.q * 100))}%"></i></span>` : ""}</div></li>`).join("")}</ol>` };
 }

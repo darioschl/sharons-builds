@@ -1,5 +1,7 @@
 // Zuhause bei Berni, Twi und Polina: Herzen, Wochenziele, Stickeralbum und Kleiderschrank.
 import { esc } from "./ansicht.js";
+import { KENNT, tierlaut, tonZu } from "./buehne.js";
+import { RASCHELT } from "./kleider.js";
 import { FIGUREN, SACHEN, an, zieheAn, figur, zeichnung } from "./figuren.js";
 import { heft, sticker as zeichneSticker, zeichen, HERZ } from "./zeichen.js";
 import { stickerstand } from "./sammelstand.js";
@@ -108,17 +110,20 @@ const filmknopf = (f) => `<button type="button" class="festfilm" data-seite="fes
 
 // ---------- Streicheln ----------
 export const sage = (titel, text) => { document.getElementById("sprech").innerHTML = `<b>${esc(titel)}</b> ${esc(text)}`; };
+// Wer an einem Feiertag auffliegt, und was im Ei zu hören ist: erst wackelt es, dann knackt es, dann klopft jemand
+const TIPPT = { versteck: { twi: ["stoff", 0.65], berni: ["kiste", 0.6], polina: ["busch", 0.6] }, doppel: { twi: ["jingle_ohje", 0.45], berni: ["jingle_froh", 0.45], polina: ["bongo", 0.7] } }, EI_KLINGT = [[[60, "wabbel", 0.4]], [[60, "tock", 0.45], [330, "knusper", 0.35, 1.3]], [[60, "klopf", 0.55], [800, "tock", 0.4, 1.2]], [[60, "klopf", 0.6]]];
 export function streichle(b, ruhig, runden, e, lang = false) {
   const wer = b.dataset.figur || b.dataset.haustier, l = SPRUECHE[b.dataset.figur], fest = festHeute(), name = l ? (wer === "berni" && an("berni").includes("dutt") ? "Dutt Berni" : FIGUREN[wer].name) : TIERE.find((t) => t.id === wer)?.name;
-  const sprich = (titel, text) => { sage(titel, text); klinge("tapp"); klinge("blase", 0.8); };
+  // Pau trommelt, Oink quietscht. Spricht keiner, weil alles in Klammern steht, klingt das Tier selbst, sonst nur die Sprechblase.
+  const hoer = tonZu(b), sprich = (titel, text, ton) => { sage(titel, text); klinge("tapp", 0.8); const l = ton || tierlaut(text); hoer.folge(l.length || ton ? l : [[0, ...(/^\(.*\)$/.test(text) && KENNT[wer] ? KENNT[wer] : ["blase", 0.7])]]); };
   // An manchen Feiertagen passiert beim Tippen etwas Besonderes: Jemand fliegt auf oder kommt aus dem Versteck
   const auf = l && fest?.tipp?.(wer, fest);
-  if (auf) { sprich(...auf); b.innerHTML = festTrio(fest, wer); if (!ruhig.matches) { b.firstElementChild.animate([{ transform: "scale(.7)" }, { transform: "translateY(-16%) scale(1.06)", offset: 0.5 }, { transform: "none" }], { duration: 480, easing: "ease-out" }); fliegt(b, 8); } return; }
+  if (auf) { const alle = fest.id === "versteck" && fest.weg?.size === 3; sprich(...auf, [[0, ...(TIPPT[fest.id]?.[wer] || ["plopp3", 0.6])], ...(alle ? [[750, "tada", 0.6]] : [])]); b.innerHTML = festTrio(fest, wer); if (!ruhig.matches) { b.firstElementChild.animate([{ transform: "scale(.7)" }, { transform: "translateY(-16%) scale(1.06)", offset: 0.5 }, { transform: "none" }], { duration: 480, easing: "ease-out" }); fliegt(b, 8); } return; }
   const wo = lang ? "lang" : stelle(b, wer, e?.clientX, e?.clientY), trifft = kann(wer, wo) && !fest?.trio?.(wer, fest);
-  if (trifft) { const t = reagiere(b, wer, wo, ruhig.matches); if (fest && !lang) { const s = festSagt(fest, wer, name); sprich(s.titel, s.text); } else sprich(name, festWort(fest, wer, t)); if (!ruhig.matches) fliegt(b, lang ? 3 : 4); if (!l) merkeStufe(runden); return; }
+  if (trifft) { const t = reagiere(b, wer, wo, ruhig.matches); if (fest && !lang) { const s = festSagt(fest, wer, name); sprich(s.titel, s.text); } else sprich(name, festWort(fest, wer, t), []); if (!ruhig.matches) fliegt(b, lang ? 3 : 4); if (!l) merkeStufe(runden); return; }
   if (fest && name) { const s = festSagt(fest, wer, name); sprich(s.titel, s.text); }
   else if (l) { zuletzt[wer] = ((zuletzt[wer] ?? Math.floor(Math.random() * l.length)) + 1) % l.length; sprich(name, l[zuletzt[wer]]); }
-  else { const s = tierSagt(nest(runden), wer); sprich(s.titel, s.text); merkeStufe(runden); }
+  else { const s = tierSagt(nest(runden), wer); sprich(s.titel, s.text, wer === "ei" && EI_KLINGT[nest(runden).stufe]); merkeStufe(runden); }
   if (ruhig.matches) return;
   b.firstElementChild.animate([{ transform: "none" }, { transform: "translateY(-9%) rotate(-4deg)" }, { transform: "scale(1.05,.94)" }, { transform: "none" }], { duration: 420, easing: "ease-out" });
   fliegt(b, 6);
@@ -147,7 +152,7 @@ function album(g) {
     const hat = da.filter((s) => s.seite === id).sort((a, b) => neue.has(b.id) - neue.has(a.id)), fehlt = offen.filter((s) => s.seite === id), mehr = fehlt.length - 3, alle = ganz.has(id) || mehr < 2;
     return `<h3>${name} <small>${hat.length} von ${hat.length + fehlt.length}</small></h3>${reihe([...hat, ...(alle ? fehlt : fehlt.slice(0, 3))])}${alle ? "" : `<button type="button" class="leise" data-mehr="${id}">Noch ${mehr} weitere zeigen</button>`}`;
   };
-  return { titel: "Stickeralbum", farbe: "lila",
+  return { titel: "Stickeralbum", farbe: "lila", da: (el) => tonZu(el.firstElementChild).folge([[0, "buch", 0.5], ...(neue.size ? [[520, "klett", 0.45], [1100, "glitzer", 0.45]] : [])]),
     male: () => `<div class="albumstand"><b>${da.length} von ${g.sticker.length}</b><span class="leiste"><i style="width:${Math.round((da.length / g.sticker.length) * 100)}%"></i></span></div>
       ${neue.size ? `<h3>Frisch eingeklebt</h3>${reihe(g.neueSticker.slice(0, 6))}` : ""}${fast.length ? `<h3>Gleich geschafft</h3>${reihe(fast)}` : ""}${Object.entries(SEITEN).map(seite).join("")}`,
     klick: (b) => { if (!b?.dataset.mehr) return; ganz.add(b.dataset.mehr); neu(); } };
@@ -159,14 +164,14 @@ function schrank(g, fertig) {
   const tiere = ausgepackt("ei") ? nest(g.l).tiere : [], leute = [...["twi", "berni", "polina"].map((id) => ({ id, name: FIGUREN[id].name, bild: () => figur(id), kopf: () => puppe(id, { nah: true }) })), ...tiere.map((t) => ({ id: t.id, name: t.name, bild: () => tierbild(t, an(t.id)), kopf: () => (PUPPEN.includes(t.id) ? puppe(t.id, { nah: true }) : tierbild(t)) }))];
   let wer = "twi", roll = 0;
   const neue = new Set(g.neueSachen.map((x) => x.id)), ART = { kopf: "Für den Kopf", augen: "Brillen", hals: "Für den Hals" };
-  return { titel: "Kleiderschrank", farbe: "rosa", zu: fertig,
+  return { titel: "Kleiderschrank", farbe: "rosa", zu: fertig, da: (el) => tonZu(el.firstElementChild).ton("schranktuer", 0.55, 60),
     male: () => { const trae = an(wer), dran = leute.find((x) => x.id === wer); return `<div class="probe"><div class="werziehtan" role="group" aria-label="Wen anziehen">${leute.map((x) => `<button type="button" data-wer="${x.id}" data-fokus="${x.id}" aria-pressed="${x.id === wer}"><i>${x.kopf()}</i><span>${esc(x.name)}</span></button>`).join("")}</div>
       <div class="spiegel">${dran.bild()}</div></div>${schautNur() ? '<p class="mitte">Umziehen kann sie nur Sharon.</p>' : ""}
       ${Object.entries(ART).map(([art, t]) => `<h3>${t}</h3><div class="sachen">${SACHEN.filter((x) => x.art === art).map((x) => (x.ab <= g.h.level ? `<button type="button" data-ding="${x.id}" data-fokus="${x.id}" aria-pressed="${trae.includes(x.id)}">${zeichnung(x.id)}${neue.has(x.id) ? "<mark>Neu</mark>" : ""}<span>${esc(x.name)}</span></button>` : `<div class="zu">${zeichnung(x.id)}<span>Ab Level ${x.ab}</span></div>`)).join("")}</div>`).join("")}
       ${tiere.length < TIERE.length && ausgepackt("ei") ? '<p class="klein">Wer noch im Ei sitzt, kommt dazu, sobald er schlüpft.</p>' : ""}`; },
     klick: (b) => {
       const reihe = () => inhaltVon().querySelector(".werziehtan"); roll = reihe()?.scrollLeft || 0;
-      if (b?.dataset.wer) wer = b.dataset.wer; else if (b?.dataset.ding && !schautNur()) zieheAn(wer, b.dataset.ding); else return;
+      if (b?.dataset.wer) wer = b.dataset.wer; else if (b?.dataset.ding && !schautNur()) { zieheAn(wer, b.dataset.ding); klinge(...(an(wer).includes(b.dataset.ding) ? [RASCHELT[b.dataset.ding] || "stoff", 0.55] : ["weg", 0.6]))?.catch?.(() => {}); } else return;
       neu(); const r = reihe(); if (r) { r.scrollLeft = roll; if (b.dataset.wer) r.querySelector("[aria-pressed=true]")?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); }
       if (b.dataset.ding) inhaltVon().querySelector(".spiegel>*")?.animate?.([{ transform: "scale(.96)" }, { transform: "scale(1.03)" }, { transform: "none" }], { duration: 260 });
     } };
@@ -197,5 +202,5 @@ export function oeffneZuhause(id, { runden, post, fertig, jahr }) {
   if (id.startsWith("karte:")) zeigeKarte(id.slice(6), g.l, { ruhig, fertig });
   if (id === "schloss") freischalten(document.querySelector('[data-seite="schloss"]')).then((auf) => auf && fertig());
   if (id === "geburt") oeffne(geburt(g.l, { ruhig, fertig, schliesse }));
-  if (id === "post") { oeffne({ titel: `Post von ${post.von || "Dario"}`, farbe: "rosa", zu: fertig, male: () => `<div class="briefpapier">${post.text.split(/\n+/).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` }); merke({ ...gesehen, post: post.text }); }
+  if (id === "post") { oeffne({ titel: `Post von ${post.von || "Dario"}`, farbe: "rosa", zu: fertig, da: (el) => tonZu(el.firstElementChild).folge([[0, "papier_reiss", 0.45], [450, "papier", 0.45], [1000, "herz", 0.6]]), male: () => `<div class="briefpapier">${post.text.split(/\n+/).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` }); merke({ ...gesehen, post: post.text }); }
 }

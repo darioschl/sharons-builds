@@ -2,9 +2,10 @@
 import { esc } from "./ansicht.js";
 import { alltag, derReiheNach, LOS, merkeAlltag } from "./alltag.js";
 import { schliesse } from "./blatt.js";
-import { szene } from "./buehne.js";
+import { szene, tierlaut, tonZu } from "./buehne.js";
 import { FAECHER, GELERNT } from "./koalatexte.js";
 import { puppe } from "./puppen.js";
+import { klinge } from "./toene.js";
 import { gemalt } from "./zeichen.js";
 import { echte } from "./ziele.js";
 
@@ -22,7 +23,7 @@ const BEMERKUNG = ["He was present. That is all I can say.", "He tries. I think.
 export function zeugnisSeite(l, { fertig, ruhig }) {
   const s = stand(l), je = Object.fromEntries(Object.keys(FAECHER).map((f) => [f, [s.gelernt.filter((x) => x[0] === f).length, GELERNT.filter((x) => x[0] === f).length]]));
   const alle = [...s.gelernt].reverse();
-  return { titel: "Koalabernis Zeugnis", farbe: "eis", zu: fertig, male: () => `<article class="z-blatt"><header>${puppe("koalaberni", { augen: s.im ? "stern" : "gross", mund: "smile", nah: true })}<div><h3>Zeugnis</h3><p>für Koalaberni, ${s.jahr + 1}. Schuljahr</p></div></header>
+  return { titel: "Koalabernis Zeugnis", farbe: "eis", zu: fertig, da: (el) => tonZu(el.firstElementChild).folge([[0, "papier", 0.5], [500, "stift", 0.3], [1900, "wabbel", 0.4]]), male: () => `<article class="z-blatt"><header>${puppe("koalaberni", { augen: s.im ? "stern" : "gross", mund: "smile", nah: true })}<div><h3>Zeugnis</h3><p>für Koalaberni, ${s.jahr + 1}. Schuljahr</p></div></header>
       <dl>${Object.entries(FAECHER).map(([id, name]) => { const [a, b] = je[id], note = id === "nabel" ? "1 mit Stern" : NOTE(a / b); return `<div><dt>${name}</dt><dd class="${note === "noch nicht" ? "offen" : ""}">${note}</dd></div>`; }).join("")}</dl>
       <p class="z-note" lang="en"><b>Remarks</b>„${esc(BEMERKUNG[(s.jahr * 3 + Math.floor(s.im / 13)) % BEMERKUNG.length])}“<i>P. Andoria, teacher</i></p></article>
     <span class="leiste z-leiste"><i style="width:${Math.max(2, Math.round((s.im / GANZ) * 100))}%"></i></span><p class="mitte"><b>${s.im} von ${GANZ}</b> gelernt. ${s.im ? `Noch ${GANZ - s.im} Runden bis zur Abschlussfeier.` : "In jeder Runde kommt etwas dazu."}</p>
@@ -42,8 +43,8 @@ export function feierSeite({ fertig, ruhig, l = null }) {
   const male = () => `${szene({ grund: "buehne", klasse: "gross", figuren: [{ wer: "berni", x: 13, b: 25, y: 3, augen: "froh", mund: "lach" }, { wer: "twi", x: 28, b: 21, y: 2, augen: "traene", mund: "lach" }, { wer: "teddy", x: 72, b: 17, y: 2, augen: "herz", mund: "smile" }, { wer: "pandoria", x: 88, b: 19, y: 3, augen: "traene", mund: "strich" }, { wer: "koalaberni", x: 50, b: 38, y: 10, augen: "stern", mund: "lach", hut: "doktor", klasse: "huepft" }], blasen: [{ t: reden[i].t, x: 50, y: 6, b: 74, en: reden[i].en }] })}
     <h3 class="mitte z-dr">Dr. Koalaberni</h3><p class="mitte">Er hat alles gelernt, was es zu lernen gab. Morgen früh hat er es wieder vergessen, dann geht es von vorne los.</p>
     <button type="button" class="haupt" data-f="${i + 1 < reden.length ? "mehr" : "zu"}">${i + 1 < reden.length ? "Noch eine Rede" : "Hoch die Pfoten!"}</button>`;
-  return { titel: "Abschlussfeier!", farbe: "eis", zu: fertig, male, da: (el) => { if (!ruhig.matches) konfetti(el); },
-    klick: (b) => { if (b?.dataset.f === "zu") return schliesse(); if (b?.dataset.f === "mehr") { i++; import("./blatt.js").then(({ neu, inhaltVon }) => { neu(); if (!ruhig.matches) konfetti(inhaltVon()); }); } } };
+  return { titel: "Abschlussfeier!", farbe: "eis", zu: fertig, male, da: (el) => { const hoer = tonZu(el.firstElementChild); hoer.folge([[100, "jingle_sieg", 0.55], [700, "konfetti", 0.5], [1300, "troete", 0.4]]); hoer.schleife("applaus", 3, 0.25); if (!ruhig.matches) konfetti(el); },
+    klick: (b) => { if (b?.dataset.f === "zu") { klinge("tusch", 0.5)?.catch?.(() => {}); return schliesse(); } if (b?.dataset.f === "mehr") { i++; import("./blatt.js").then(({ neu, inhaltVon }) => { neu(); const l = tierlaut(reden[i].t); tonZu(inhaltVon().firstElementChild).folge([...(l.length ? l : [[0, reden[i].wer === "teddy" ? "brett" : "blase", 0.6]]), [650, "konfetti", 0.4]]); if (!ruhig.matches) konfetti(inhaltVon()); }); } } };
 }
 export function konfetti(el, n = 46) {
   const wo = el.querySelector(".szenchen") || el;

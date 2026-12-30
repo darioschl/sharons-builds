@@ -1,4 +1,5 @@
 // Streicheln an verschiedenen Stellen: Die Nase niest, der Bauch kichert, und wer lange gestreichelt wird, schläft ein.
+import { tonZu } from "./buehne.js";
 import { gesicht } from "./puppen.js";
 
 // So liegt das Gesicht aus puppen.js auf den Bildern im Zimmer: Größe, Versatz x und y. Berni schaut dort nach oben und zeigt nur ein Auge.
@@ -33,6 +34,15 @@ const WEG = {
   drehen: [[{ transform: "none" }, { transform: "scaleX(-1)", offset: 0.25 }, { transform: "scaleX(-1)", offset: 0.6 }, { transform: "none", offset: 0.85 }, { transform: "none" }], { duration: 1300, easing: "steps(12)" }],
   boing: [[{ transform: "none" }, { transform: "scale(1.22,.76)" }, { transform: "scale(.84,1.2) translateY(-8%)" }, { transform: "scale(1.12,.9)" }, { transform: "scale(.95,1.06)" }, { transform: "none" }], { duration: 760, easing: "ease-out" }]
 };
+// Wie es dabei klingt, ohne Stimmen: erst was für die Bewegung immer gilt, dann die Ausnahmen. [ms, Name, laut, Tempo]
+const KLINGT = {
+  niesen: [[500, "hatschi", 0.6]], kichern: [[0, "wabbel", 0.45, 1.15], [430, "wabbel", 0.4, 1.35]], huepfen: [[60, "huepf", 0.4], [480, "dumpf", 0.45]], drehen: [[0, "dreh", 0.45], [900, "wuff", 0.45]], boing: [[60, "boing", 0.6]], lang: [[300, "stoff", 0.4], [900, "schnarch", 0.4]],
+  berni: { pfote: [[250, "klatscher", 0.5]] }, twi: { nase: [[500, "hatschi2", 0.65, 1.1]], stacheln: [[0, "zapp", 0.35], [60, "huepf", 0.35]], fuss: [[0, "quietsch", 0.35], [420, "wabbel", 0.4, 1.3]] },
+  polina: { nase: [[60, "bongo", 0.5], [260, "bongo", 0.55, 1.1], [520, "hatschi", 0.55, 1.25]], fuss: [[0, "wabbel", 0.45, 1.3], [380, "bongo", 0.55]] }, pandoria: { nase: [[500, "hatschi", 0.5, 1.12]] },
+  teddy: { nase: [[520, "flattern", 0.4]], fuss: [[80, "schwupp", 0.45], [900, "stoff", 0.4]], bauch: [[0, "wabbel", 0.4], [430, "stoff", 0.35]], lang: [[200, "stoff", 0.5], [900, "flattern", 0.25]] }, // Teddy macht auch hier keinen Mucks
+  jamescharlie: { nase: [[60, "quietschtier", 0.45], [500, "hatschi", 0.6, 0.92]], ohr: [[60, "gummi", 0.45], [480, "quietschtier", 0.4]], lang: [[200, "quietschtier", 0.35, 0.85], [900, "sofa", 0.35]] },
+  brownie: { nase: [[500, "hatschi", 0.55, 0.95], [1050, "wuff", 0.4]], ohr: [[0, "kratzen", 0.45], [800, "wuff", 0.4]], bauch: [[0, "wabbel", 0.4], [500, "wuff", 0.4]] }, koalaberni: { nase: [[400, "jingle_frage", 0.35]], ohr: [[60, "gummi", 0.4]] }
+};
 const KREIS = 1.05, zaehl = {}, dran = (k, l) => l[(zaehl[k] = ((zaehl[k] ?? -1) + 1) % l.length)];
 const puppenbild = (b) => b.querySelector("svg.puppe");
 
@@ -66,7 +76,8 @@ function einAuge(art) {
 }
 // Spielt die Reaktion ab und gibt zurück, was dazu gesagt wird
 export function reagiere(b, wer, wo, ruhig) {
-  const [augen, mu, weg, texte] = MACHT[wer][wo];
+  const [augen, mu, weg, texte] = MACHT[wer][wo], hoer = tonZu(b), klang = KLINGT[wer]?.[wo] || KLINGT[weg || wo]; if (klang) hoer.folge(klang);
+  if (wo === "lang" && wer !== "teddy") hoer.schleife("schlaflied", 3.6, 0.28); if (wer === "koalaberni" && wo === "ohr") hoer.schleife("wellen", 3, 0.28); // Er hört das Meer
   if (!ruhig) {
     grimasse(b, wer, augen, mu, wo === "lang" ? 3600 : 1500);
     if (WEG[weg]) b.firstElementChild.animate(...WEG[weg]);

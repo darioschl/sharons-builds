@@ -1,6 +1,6 @@
 // Twis Nest: Erst schlüpfen die Kuscheltiere, die es bei Sharon wirklich gibt, danach die Lane-Bande. Jeder Drache,
 // bei dem sie im Spiel mithilft, wärmt das Ei. Gezählt wird aus runden.json, gemerkt wird nur, wer schon da ist.
-import { klinge } from "./toene.js";
+import { KENNT, tonZu } from "./buehne.js";
 import { ARTEN, artbild } from "./drache.js";
 import { esc } from "./ansicht.js";
 import { an, kleidung, TIERPLATZ, traegtArt } from "./figuren.js";
@@ -138,7 +138,7 @@ export function nestkarte(n, knopf = true) {
 // ---------- Twis Nest ----------
 export function nestbuch(runden) {
   const alle = echte(runden).filter((r) => typeof r.drachen === "number"), zwei = alle.filter((r) => r.drachen >= 2);
-  return { titel: "Twis Nest", farbe: "eis", male: () => {
+  return { titel: "Twis Nest", farbe: "eis", da: (el) => tonZu(el.firstElementChild).folge([[60, "busch", 0.4], [650, "tock", 0.35]]), male: () => {
     const n = nest(runden);
     return `${n.ei ? `<div class="drachenkopf">${eibild(Math.min(2, n.stufe), n.ei)}</div>${nestkarte(n, false)}` : ""}<p>Jeder Drache, bei dem du im Spiel mithilfst, wärmt das Ei. Nach ${JE} Drachen schlüpft jemand. Die Flecken verraten schon ein bisschen, wer.</p>
       <h3>${n.ei ? "Schon geschlüpft" : "Alle sind da"}</h3><ul class="tiere">${[...n.tiere, ...TIERE.filter((t) => !n.tiere.includes(t))].map((t, i) => (i < n.tiere.length ? `<li>${tierbild(t, an(t.id))}<b>${esc(t.name)}</b></li>` : `<li class="fehlt">${eibild(0, t)}<b>Wer ist das?</b></li>`)).join("")}</ul>
@@ -152,6 +152,6 @@ export function geburt(runden, { ruhig, fertig, schliesse }) {
   const t = nest(runden).ei;
   return { titel: `${t.name} ist da!`, farbe: "eis", zu: fertig,
     male: () => `<div class="drachenkopf geburt">${tierbild(t)}</div><p class="mitte"><b>${esc(t.name)}, ${esc(t.was)}!</b> ${esc(t.ruft[0])}</p><button type="button" class="haupt" data-u="hallo">Hallo ${esc(t.name)}!</button>`,
-    da: (el) => { schluepf(t.id); klinge("platz", 0.8); setTimeout(() => klinge("tada"), 350); if (!ruhig.matches) el.querySelector(".gemalt").animate([{ transform: "scale(.2) rotate(-12deg)", opacity: 0 }, { transform: "scale(1.12) rotate(4deg)", opacity: 1 }, { transform: "none" }], { duration: 700, easing: "cubic-bezier(.3,1.4,.5,1)" }); },
+    da: (el) => { schluepf(t.id); tonZu(el.firstElementChild).folge([[0, "platz", 0.7], [200, "knusper", 0.5], [520, "tada", 0.75], [1500, ...KENNT[t.id]]]); if (!ruhig.matches) el.querySelector(".gemalt").animate([{ transform: "scale(.2) rotate(-12deg)", opacity: 0 }, { transform: "scale(1.12) rotate(4deg)", opacity: 1 }, { transform: "none" }], { duration: 700, easing: "cubic-bezier(.3,1.4,.5,1)" }); },
     klick: (b) => { if (b?.dataset.u) schliesse(); } };
 }

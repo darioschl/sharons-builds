@@ -5,6 +5,7 @@ import { GELENKE } from "./gelenke.js";
 import { hut, HUETE, PUPPEN } from "./puppen.js";
 import { BILDER } from "./stickerbilder.js";
 import { DINGE, dingsvg } from "./requisiten.js";
+import { KLAENGE } from "./klangliste.js";
 
 export const KULISSEN = ["zimmer", "nacht", "wiese", "wald", "strand", "stadt", "stadtnacht", "weltall", "buehne", "gericht", "klasse", "unterwasser", "wueste", "winter", "vulkan", "museum", "bad", "laden", "lane", "disco", "labor", "halle", "jahrmarkt", "drachengrube", "dschungel", "nachtwald", "basis", "brunnen", "fluss", "kueche", "manege", "boxring", "redaktion", "abend", "regen", "kino", "strasse", "burg", "restaurant", "garderobe", "flugzeug", "schiff", "zug", "friseur", "turnhalle", "praxis", "wolken", "garten", "dachboden", "spielplatz", "hoehle", "aufzug", "camping", "buero", "baeckerei", "bibliothek"];
 export const CHAMPS = { neeko: "froh lacht wow wut spaeht traum backt normal", vex: "nerv muede kapuze clown torte party krikel", amumu: "wein traurig gross medaille geschenk feuer kanne", morgana: "streng chibi klein zwinkert blick hexe" };
@@ -120,7 +121,7 @@ export function baueFilm(D, extra = null) {
   const g = Array.isArray(D.kulisse) ? D.kulisse.map(([t, n]) => [t, `kulissen/${n}`]) : `kulissen/${D.kulisse || "wiese"}`;
   // Am Anfang und Ende schließt sich immer der schwarze Kreis, darum muss niemand an seinen Platz zurück
   const bl = D.bl || [[0, 700, 930], ...(D.blenden || []).map((b) => (Array.isArray(b) ? b : [b, 700, 930]))];
-  return JSON.parse(JSON.stringify({ d, g, e, p: D.standbild ?? d * 0.6, bl, ...(D.beben ? { beben: D.beben } : {}), ...(D.kamera ? { kam: D.kamera } : {}) }));
+  return JSON.parse(JSON.stringify({ d, g, e, p: D.standbild ?? d * 0.6, bl, ...(D.beben ? { beben: D.beben } : {}), ...(D.kamera ? { kam: D.kamera } : {}), ...(D.ton ? { ton: D.ton } : {}), ...(D.still ? { still: D.still } : {}) }));
 }
 
 // ---------- Prüfen ----------
@@ -149,6 +150,7 @@ export function pruefeDrehbuch(D) {
   }
   for (const o of D.dinge || []) { if (o.was !== "text" && !o.bild && !o.s && !BILDER[o.was] && !DINGE.includes(o.was)) sag(`Ding „${o.was}“ gibt es nicht`); if (o.was === "text" && !o.text) sag("Ein Text ohne Text"); wege(o.was, o.weg); gesten(o.was, o.gesten); }
   for (const p of D.effekte || []) { if (KNALLE.includes(p.art) ? !ok(p.bei) : !EFFEKTE.includes(p.art)) sag(`Effekt „${p.art}“ passt nicht (${KNALLE.join(", ")} brauchen „bei“)`); }
+  for (const x of D.ton || []) { const [t, n, laut = 1, tempo = 1] = Array.isArray(x) ? x : []; if (!ok(t)) sag(`Geräusch „${n}“: Zeit ${t}`); if (!KLAENGE[n] || /_\d+$/.test(n)) sag(`Geräusch „${n}“ gibt es nicht`); if (!(laut > 0 && laut <= 1)) sag(`Geräusch „${n}“: Lautstärke ${laut}`); if (!KLAENGE[n]?.[2] && !(tempo >= 0.5 && tempo <= 2)) sag(`Geräusch „${n}“: Tempo ${tempo}`); }
   const s = [...(D.sagt || [])].sort((a, b) => a.von - b.von);
   for (const x of s) { if (!ok(x.von) || !(x.bis > x.von) || !ok(x.bis)) sag(`Sprechblase „${x.text}“: Zeiten`); if (!x.text || x.text.length > (x.laut ? 44 : 64)) sag(`Sprechblase zu lang (${x.text?.length}): „${x.text}“`); if (x.text && x.bis - x.von < 0.6 + x.text.length * 0.035) sag(`Sprechblase „${x.text}“ steht zu kurz da`); }
   for (let i = 1; i < s.length; i++) if (s[i].von < s[i - 1].bis - 0.05 && s[i].y === undefined && s[i - 1].y === undefined) sag(`Zwei Sprechblasen gleichzeitig: „${s[i - 1].text}“ und „${s[i].text}“`);

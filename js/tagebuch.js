@@ -3,6 +3,7 @@
 import { esc } from "./ansicht.js";
 import { abend, alltag, LOS, merkeAlltag, zufall } from "./alltag.js";
 import { inhaltVon, neu } from "./blatt.js";
+import { tonZu } from "./buehne.js";
 import { mitIn } from "./gluecksbringer.js";
 import { kritzel } from "./kritzel.js";
 import { NAMEN } from "./puppen.js";
@@ -74,10 +75,10 @@ export function tagebuchSeite(runden, { ruhig, fertig, ganz = false }) {
   return { titel: "Bernis Tagebuch", farbe: "pfirsich", zu: fertig,
     male: () => (!l.length ? `<p class="mitte">Hier steht noch nichts. Sobald du einen Abend gespielt hast, schreibt Berni am nächsten Morgen hinein.</p><div class="t-bild">${kritzel("berni")}</div>`
       : `${schautNur() ? '<p class="t-verbot">Geheim!!! Nich für Dario!!!</p>' : ""}${blattSeite(l[i])}<div class="t-blaettern"><button type="button" class="leise" data-t="-1" data-fokus="t-1"${i ? "" : " disabled"}>Zurück</button><span>Seite ${i + 1} von ${l.length}</span><button type="button" class="leise" data-t="1" data-fokus="t1"${i < l.length - 1 ? "" : " disabled"}>Weiter</button></div>`),
-    da: lies,
+    da: (el) => { lies(); tonZu(el.firstElementChild).folge(l.length ? [[0, "buch", 0.6], [420, "blatt", 0.4], [1100, "stift", 0.25]] : [[0, "buch", 0.6]]); },
     klick: (b) => {
       if (!b?.dataset.t) return;
-      const w = Number(b.dataset.t); i += w; lies(); neu(false);
+      const w = Number(b.dataset.t); i += w; lies(); neu(false); tonZu(inhaltVon().firstElementChild).folge([[0, "blatt", 0.55], [620, "stift", 0.22, 1.05]]);
       if (!ruhig.matches) inhaltVon().querySelector(".t-seite").animate([{ transform: `perspective(900px) rotateY(${w * 38}deg)`, transformOrigin: w > 0 ? "0 50%" : "100% 50%", opacity: 0.2 }, { transform: "none", transformOrigin: w > 0 ? "0 50%" : "100% 50%", opacity: 1 }], { duration: 320, easing: "ease-out" });
     } };
 }

@@ -2,7 +2,7 @@
 import { esc } from "./ansicht.js";
 import { alltag, LOS, merkeAlltag } from "./alltag.js";
 import { inhaltVon, neu } from "./blatt.js";
-import { szene } from "./buehne.js";
+import { szene, tierlaut, tonZu } from "./buehne.js";
 import { puppe } from "./puppen.js";
 import { schautNur } from "./stand.js";
 import { FOLGEN } from "./serientexte.js";
@@ -45,15 +45,20 @@ export function folge(i) {
   const [titel, ...bilder] = FOLGEN[i];
   return `<article class="comic"><header><small>Berni und Twi, Folge ${i + 1}</small><h3>${esc(titel)}</h3></header><div class="c-bilder">${bilder.map((b) => szene(lies(b))).join("")}</div></article>`;
 }
+// Aufschlagen, umblättern, und dann meldet sich der Erste, der in der Folge etwas ruft
+function klingt(i, auf) {
+  const el = inhaltVon().querySelector(".comic"); if (!el) return; const blasen = FOLGEN[i].slice(1).flatMap((b) => lies(b).blasen).filter((b) => b.art !== "text"), l = blasen.map((b) => tierlaut(b.t, 0.8)).find((x) => x.length) || [[0, blasen.some((b) => b.art === "laut") ? "blase2" : "blase", 0.45]];
+  tonZu(el).folge([[0, auf ? "buch" : "blatt", 0.55], ...l.slice(0, 3).map(([ms, ...x]) => [ms + 620, ...x])]);
+}
 export function serienSeite(l, { ruhig, fertig, ganz = false }) {
   const n = erschienen(l); let i = ganz ? n - 1 : Math.min(n - 1, alltag().folge || 0);
   const gelesen = () => { if (!schautNur() && i + 1 > (alltag().folge || 0)) merkeAlltag({ folge: i + 1 }); };
-  return { titel: "Berni und Twi", farbe: "beere", zu: fertig, da: gelesen,
+  return { titel: "Berni und Twi", farbe: "beere", zu: fertig, da: () => { gelesen(); klingt(i, true); },
     male: () => (!n ? `<p class="mitte">Die erste Folge erscheint nach deiner nächsten Runde.</p><div class="c-leer">${puppe("berni", { augen: "gross", mund: "lach" })}${puppe("twi", { augen: "schock", mund: "schrei" })}</div>`
       : `${folge(i)}<div class="t-blaettern"><button type="button" class="leise" data-t="-1" data-fokus="t-1"${i ? "" : " disabled"}>Zurück</button><span>Folge ${i + 1} von ${n}</span><button type="button" class="leise" data-t="1" data-fokus="t1"${i < n - 1 ? "" : " disabled"}>Weiter</button></div>${i === n - 1 && bisNaechste(l) ? `<p class="mitte klein">Die nächste Folge kommt in ${bisNaechste(l) === 1 ? "einer Runde" : `${bisNaechste(l)} Runden`}.</p>` : ""}`),
     klick: (b) => {
       if (!b?.dataset.t) return;
-      i += Number(b.dataset.t); gelesen(); neu(false);
+      i += Number(b.dataset.t); gelesen(); neu(false); klingt(i);
       if (!ruhig.matches) inhaltVon().querySelectorAll(".szenchen").forEach((s, j) => s.animate([{ opacity: 0, transform: "scale(.94)" }, { opacity: 1, transform: "none" }], { duration: 240, delay: j * 90, fill: "backwards", easing: "ease-out" }));
     } };
 }
