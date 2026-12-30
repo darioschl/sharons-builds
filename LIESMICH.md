@@ -156,6 +156,8 @@ Bilder: Riots Data Dragon, Version 16.24.1. Porträts zum Schulen der Erkennung:
 
 Schrift: Gabarito, SIL Open Font License (`schrift/LIZENZ.txt`).
 
+Töne (`toene/`): kleine Melodien aus Einzeltönen des SoundFonts FluidR3 GM von Frank Wen, als Aufnahmen von [midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts), CC BY 3.0. Welche Melodie wann kommt, steht in `js/toene.js`.
+
 ## Rechtliches
 
 Sharons Builds ist kein offizielles Produkt von Riot Games. Riot Games und alle zugehörigen Marken gehören Riot Games, Inc.

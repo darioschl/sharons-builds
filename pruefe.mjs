@@ -137,6 +137,10 @@ for (const w of PUPPEN) assert(PUPPENPLATZ[w]?.kopf && PUPPENPLATZ[w].hals && PU
 assert(!tierbild(TIERE[0]).includes("kleidung") && TIERE.map(tierbild).every((b) => !b.includes("kleidung")));
 assert(tierbild(TIERE.find((t) => t.id === "blinzel"), ["krone"]).length < tierbild(TIERE.find((t) => t.id === "blinzel"), ["schal", "krone"]).length);
 assert.equal(nest([], ["teddy"]).ei.id, "pandoria");
+// Töne: Jede Melodie, die die App spielen will, liegt da, und keine Datei bleibt ungenutzt
+{ const { DING, melodie, MELODIEN } = await import("./js/toene.js"), soll = Object.entries({ ...MELODIEN, ...DING }).flatMap(([w, l]) => l.map((x) => `${w}-${x}.mp3`)).sort();
+  assert.deepEqual(readdirSync(new URL("toene", import.meta.url)).sort(), soll, "toene/ und js/toene.js passen nicht zusammen");
+  for (const [w, t, laut, e] of [["polina", "Pau, pau?", false, "polina-frage"], ["twi", "WAS", true, "twi-laut"], ["jamescharlie", "Oink oink!", false, "jamescharlie-b"], ["shiggy", "Hallo", false, /^bande-/], ["teddy", "…", false, ""], ["sharon", "Hallo", false, ""], ["berni", "Mama!", false, "berni-kurz"]]) assert(e instanceof RegExp ? e.test(melodie(w, t, laut)) : melodie(w, t, laut) === e, `${w}: ${melodie(w, t, laut)}`); }
 for (const t of TIERE.filter((t) => t.foto)) assert(existsSync(new URL(`bilder/${t.id}.webp`, import.meta.url)), t.id);
 for (const t of TIERE) { assert(!/undefined|NaN/.test(tierbild(t) + eibild(0, t) + eibild(1, t) + eibild(2, t)), t.id); assert(t.ruft.length > 2 && t.was, t.id); }
 for (const a of Object.keys(ARTEN)) if (a !== "ahnen") for (const st of [3, 4]) assert(!/undefined|NaN/.test(drachenbild(a, st)), a);
