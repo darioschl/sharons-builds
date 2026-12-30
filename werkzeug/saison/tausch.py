@@ -69,7 +69,7 @@ for n in items + runen:
         if n in runen: b.convert("RGBA").resize((160, 160), Image.LANCZOS).save(ziel, "WEBP", quality=86, method=6)
         else: b.convert("RGB").resize((64, 64), Image.LANCZOS).save(ziel, "WEBP", quality=88, method=6)
         aus.append(f"Bild dazu: {ziel.name}")
-    if f'"bilder/riot/{klein(n)}.webp"' not in sw: sw = sw.replace('  "bilder/riot/aftershock.webp",', f'  "bilder/riot/{klein(n)}.webp", "bilder/riot/aftershock.webp",', 1)
+    if f'"bilder/riot/{klein(n)}.webp"' not in sw: sw = sw.replace('"bilder/riot/aftershock.webp"', f'"bilder/riot/{klein(n)}.webp", "bilder/riot/aftershock.webp"', 1)
 
 sa = json.loads((roh / "items.json").read_text("utf8"))["items"]
 nummer = {i["en"]: nr for nr, i in reversed(list(sa.items()))}
