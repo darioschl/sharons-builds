@@ -25,8 +25,12 @@ const neu = (a, b) => Object.keys(a).filter((n) => !(n in b)), bericht = {
 };
 mkdirSync(`${ziel}/saison`, { recursive: true });
 const lade = async (u, f) => { const r = await fetch(u); if (r.ok) writeFileSync(`${ziel}/saison/${f}`, Buffer.from(await r.arrayBuffer())); else console.log("fehlt", u); }, klein = (n) => n.toLowerCase().replace(/[^a-z]/g, "");
-for (const n of [...gebraucht, ...bericht.itemsNeu.map((x) => x.en), ...(process.env.ITEMS || "").split(",").filter(Boolean)]) if (items[n]) await lade(`${DD}/cdn/${version}/img/item/${items[n].id}.png`, `item-${klein(n)}.png`);
-for (const n of [...gerunt, ...bericht.runenNeu.map((x) => x.en), ...(process.env.RUNEN || "").split(",").filter(Boolean)]) if (dateien[n]) await lade(dateien[n], `rune-${klein(n)}.png`);
+for (const n of [...gebraucht, ...bericht.itemsNeu.map((x) => x.en), ...(process.env.ITEMS || "").split(",").map((x) => x.trim()).filter(Boolean)]) if (items[n]) await lade(`${DD}/cdn/${version}/img/item/${items[n].id}.png`, `item-${klein(n)}.png`);
+// Bauteile der möglichen Neuzugänge, damit die Einkaufshilfe sie zeigen kann
+mkdirSync(`${ziel}/items`, { recursive: true });
+const teil = async (id) => { if (!existsSync(`${ziel}/items/${id}.png`)) { const r = await fetch(`${DD}/cdn/${version}/img/item/${id}.png`); if (r.ok) writeFileSync(`${ziel}/items/${id}.png`, Buffer.from(await r.arrayBuffer())); } for (const t of iEn.data[id]?.from || []) await teil(t); };
+for (const n of [...bericht.itemsNeu.map((x) => x.en), ...(process.env.ITEMS || "").split(",")].map((x) => x.trim())) if (items[n]) await teil(items[n].id);
+for (const n of [...gerunt, ...bericht.runenNeu.map((x) => x.en), ...(process.env.RUNEN || "").split(",").map((x) => x.trim()).filter(Boolean)]) if (dateien[n]) await lade(dateien[n], `rune-${klein(n)}.png`);
 writeFileSync(`${ziel}/saison/runen.json`, JSON.stringify(Object.fromEntries(Object.entries(runen).map(([n, r]) => [n, r.baum]))));
 writeFileSync(`${ziel}/saison/patch.json`, JSON.stringify(bericht, null, 1)); writeFileSync(`${ziel}/saison/stand.json`, JSON.stringify(stand));
 console.log(JSON.stringify({ version, neueItems: bericht.itemsNeu.length, neueRunen: bericht.runenNeu.length, fehlt: bericht.fehltImSpiel, nameAnders: bericht.nameAnders.length }));

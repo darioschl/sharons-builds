@@ -55,7 +55,8 @@ for n in runen:
     if zeichen(n) not in teil and n in baeume:
         neu_teil, z = re.subn(rf'(name: "{re.escape(baeume[n])}"[^\n]*runen: \[)', lambda m: f"{m[1]}{zeichen(n)}, ", teil, count=1)
         if z: sy = sy.replace(teil, neu_teil)
-        else: aus.append(f"ACHTUNG: {n} gehört zum Baum {baeume[n]}, der in js/symbole.js (BAEUME) noch fehlt. Bitte mit Farbe von Hand ergänzen.")
+        else:  # ein Baum, den die App noch nicht hatte
+            sy = sy.replace(teil, teil.replace("\n];", f',\n  {{ name: "{baeume[n]}", farbe: "#a07c2c", runen: [{zeichen(n)}] }}\n];', 1)); aus.append(f"Runenbaum dazu: {baeume[n]}")
 setz("js/symbole.js", sy)
 
 # Bilder und die Liste für unterwegs
@@ -69,6 +70,12 @@ for n in items + runen:
         else: b.convert("RGB").resize((64, 64), Image.LANCZOS).save(ziel, "WEBP", quality=88, method=6)
         aus.append(f"Bild dazu: {ziel.name}")
     if f'"bilder/riot/{klein(n)}.webp"' not in sw: sw = sw.replace('  "bilder/riot/aftershock.webp",', f'  "bilder/riot/{klein(n)}.webp", "bilder/riot/aftershock.webp",', 1)
+
+sa = json.loads((roh / "items.json").read_text("utf8"))["items"]
+nummer = {i["en"]: nr for nr, i in reversed(list(sa.items()))}
+def braucht(nr): return [nr] + [x for t in sa[nr].get("v") or [] for x in braucht(t)]
+ohne = [nr for n in items if n in nummer for nr in braucht(nummer[n]) if not (roh / "items" / f"{nr}.png").exists()]
+if ohne: sys.exit(f"Bilder der Bauteile {', '.join(ohne)} fehlen. Ablauf wissen.yml mit dem neuen Item im Feld items starten, dann git checkout . und noch einmal.")
 
 # Preise und Bauteile, danach alle Teile in die Liste für unterwegs
 subprocess.run([sys.executable, str(app / "werkzeug/wissen_einbauen.py"), str(roh)], check=True, stdout=subprocess.DEVNULL)
