@@ -27,5 +27,6 @@ mkdirSync(`${ziel}/saison`, { recursive: true });
 const lade = async (u, f) => { const r = await fetch(u); if (r.ok) writeFileSync(`${ziel}/saison/${f}`, Buffer.from(await r.arrayBuffer())); else console.log("fehlt", u); }, klein = (n) => n.toLowerCase().replace(/[^a-z]/g, "");
 for (const n of [...gebraucht, ...bericht.itemsNeu.map((x) => x.en), ...(process.env.ITEMS || "").split(",").filter(Boolean)]) if (items[n]) await lade(`${DD}/cdn/${version}/img/item/${items[n].id}.png`, `item-${klein(n)}.png`);
 for (const n of [...gerunt, ...bericht.runenNeu.map((x) => x.en), ...(process.env.RUNEN || "").split(",").filter(Boolean)]) if (dateien[n]) await lade(dateien[n], `rune-${klein(n)}.png`);
+writeFileSync(`${ziel}/saison/runen.json`, JSON.stringify(Object.fromEntries(Object.entries(runen).map(([n, r]) => [n, r.baum]))));
 writeFileSync(`${ziel}/saison/patch.json`, JSON.stringify(bericht, null, 1)); writeFileSync(`${ziel}/saison/stand.json`, JSON.stringify(stand));
 console.log(JSON.stringify({ version, neueItems: bericht.itemsNeu.length, neueRunen: bericht.runenNeu.length, fehlt: bericht.fehltImSpiel, nameAnders: bericht.nameAnders.length }));
