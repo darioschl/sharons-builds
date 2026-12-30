@@ -1,0 +1,60 @@
+{
+  "tag": "2026-12-30",
+  "titel": "Mama macht 50-mal „Toter Hund“, Hundeschule verneigt sich",
+  "von": "Koalaberni",
+  "preis": "1 Pfote",
+  "bildtext": "Morgana hat wochenlang geprobt. Der Sieger hat nichts davon mitbekommen.",
+  "text": [
+    "Ich erkläre das mal. In der Hundeschule gibt es eine Übung, die heißt „Toter Hund“. Man fällt um, und alle sind begeistert. Mama hat sie gestern 50-mal vorgeführt. Allein in der letzten Runde 19-mal, und zwischendurch hat sie noch 17-mal geholfen.",
+    "Vier Runden, kein Sieg. Direktor Brownie sagt dazu: Wuff. Das heißt, das WLAN war schuld, und gewertet wird sowieso nur das Aufstehen. Mama ist 50-mal wieder aufgestanden. Das ist der schwere Teil. Den kann hier sonst keiner, ich auch nicht.",
+    "Den Pokal habe trotzdem ich bekommen. Wofür, weiß ich nicht. Er gehört Mama, sie kann ihn jederzeit abholen. Ich liege drauf."
+  ],
+  "film": {
+    "kulisse": [[0, "turnhalle"]],
+    "dauer": 15.4,
+    "standbild": 11.9,
+    "figuren": [
+      { "wer": "sharon", "bild": "seite", "x": 1000, "y": 1440, "b": 240, "zi": 10,
+        "posen": [[4.6, "wiese", 270], [6.9, "huefte", 270], [8.8, "ganz", 300], [11.2, "wiese", 270], [13.4, "seite", 240]] },
+      { "wer": "morgana", "x": 540, "y": 1450, "b": 240, "zi": 20,
+        "gesicht": [[0, "streng"], [2, "zwinkert"], [5.4, "blick"], [6.7, "streng"], [9.6, "zwinkert"], [11.2, "streng"]],
+        "arme": "huefte",
+        "weg": [[0], [4.1], [4.4, { "r": 9 }, "a"], [4.9, { "r": -86, "y": 1525 }, "b"], [6.6], [7.0, { "r": 0, "y": 1450 }, "p"], [7.5], [7.9, { "y": 1200, "r": 180 }, "o"], [8.3, { "y": 1525, "r": 274 }, "b"], [11.2], [11.5, { "r": 360, "y": 1450 }, "p"]],
+        "gesten": [[11.6, 13.0, "stampf", 0.8]] },
+      { "wer": "koala", "x": 850, "y": 1515, "b": 250, "zi": 30,
+        "gesicht": [[0, "zu|smile"], [13.3, "halb|o"], [14.4, "zu|smile"]],
+        "gesten": [[0, 13.2, "schlaf"], [14.5, 15.4, "schlaf"]] },
+      { "wer": "brownie", "x": 1190, "y": 1470, "b": 330, "zi": 40, "hut": "zylinder",
+        "gesicht": [[0, "gross|strich", [-0.6, 0]], [0.5, "froh|lach"], [1.7, "gross|strich", [-0.6, 0]], [5.3, "halb|schief", [-0.6, 0]], [6.9, "gross|strich", [-0.6, 0]], [8.4, "stern|zunge"], [10.1, "gross|o", [-0.5, 0.4]], [10.5, "stern|zunge"]],
+        "weg": [[0, { "w": 1 }], [8.9], [9.5, { "x": 640 }, "s"], [10.3], [10.9, { "x": 1190 }, "s"]],
+        "gesten": [[0.5, 1.5, "huepf", 0.5], [5.4, 6.5, "nein"], [8.9, 9.5, "lauf"], [9.6, 10.3, "schnauf"], [10.3, 10.9, "lauf"], [11.2, 13, "wedel", 1.3]] }
+    ],
+    "dinge": [
+      { "was": "pokal", "x": 1030, "y": 500, "b": 150, "zi": 41, "von": 8.4, "weg": [[8.4, { "y": 250 }], [8.8, { "y": 1290 }, "b"], [8.9], [9.5, { "x": 480 }, "s"], [10.3], [10.9, { "x": 1030 }, "s"], [11.2, { "x": 1010, "y": 1430 }, "b"]] }
+    ],
+    "sagt": [
+      { "von": 0.5, "bis": 1.7, "wer": "brownie", "text": "Wuff!", "x": 1260, "y": 960, "zu": [1130, 1180] },
+      { "von": 1.9, "bis": 4.0, "wer": "morgana", "text": "Toter Hund? Bitte sehr." },
+      { "von": 5.4, "bis": 6.6, "wer": "brownie", "text": "Wuff.", "x": 1260, "y": 960, "zu": [1130, 1180] },
+      { "von": 9.0, "bis": 10.2, "wer": "morgana", "text": "Na endlich.", "x": 330, "y": 860, "zu": [330, 1170] },
+      { "von": 11.5, "bis": 13.2, "wer": "morgana", "text": "Der schläft doch nur!" },
+      { "von": 13.4, "bis": 15.1, "wer": "koala", "text": "Geht die Schule bald los?", "x": 590, "y": 840, "zu": [800, 1240] }
+    ],
+    "effekte": [
+      { "art": "zzz", "r": [820, 960, 1000, 1180], "von": 0, "bis": 13.1 },
+      { "art": "staub", "bei": 4.8, "x": 300, "y": 1460 },
+      { "art": "staub", "bei": 8.2, "x": 300, "y": 1460 },
+      { "art": "stern", "bei": 8.3, "x": 330, "y": 1300 },
+      { "art": "konfetti", "von": 11.2, "bis": 14 }
+    ],
+    "beben": [[4.8, 5.2, 0.5], [8.2, 8.7, 0.9]]
+  },
+  "extra": [{ "titel": "Mamas Zeugnis", "text": "Toter Hund: sehr gut, 50-mal gezeigt. Aufstehen: noch besser. Pfote geben: 34-mal, heißt hier Assist. Revier bewachen: 84 Augen. Bleib: 37 Minuten am Stück. Hört auf Zuruf: nur bei Pizza." }],
+  "wetter": "Raining cats and dogs. Mostly dogs. One of them is a bear. Please do not tell him.",
+  "polina": "Pau, pau, pau. Heute ausnahmsweise mit Akzent: Wau. Pau.",
+  "horoskop": { "Amumu": "Heute läuft dir jemand hinterher. Er will nur dein Wurstbrot. Teil es, dann bleibt er.", "Morgana": "Du fällst heute sehr elegant um. Leider schaut gerade keiner." },
+  "brownie": "Wuff. Wuff, wuff. Wuff! (Die Rede des Direktors wurde aus Platzgründen gekürzt.)",
+  "james": "Oink. Dario kann auch ein Kommando. Platz. Leider immer auf mir. Oink.",
+  "teddy": "pfote",
+  "anzeigen": [["Tausche Hundekekse", "gegen Kekse. Hab es erst nach der dritten Tüte gemerkt. Berni"], ["WER BELLT HIER SO FRÜH?!", "ACH SO. DAS WAR ICH!!! Twi"], ["For the record:", "I do not fetch. I do not roll over. I was already lying here. Pandoria"], ["Suche Nachhilfe", "im Aufstehen. Bitte nicht vor zwölf. Koalaberni"]]
+}
