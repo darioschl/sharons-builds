@@ -175,3 +175,8 @@ mythos-film .m-buehne{opacity:1}.k-ganz mythos-film{border-radius:16px}
 .k-schimmer{position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .28s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),#ffffffd9 0,#ffffff66 9%,transparent 20%),repeating-linear-gradient(118deg,#ff8fc4 0 7%,#ffd36b 7% 14%,#8ff0c0 14% 21%,#7fd0ff 21% 28%,#c39bff 28% 35%);background-position:0 0,var(--gx,50%) var(--gy,50%);background-size:auto,190% 190%;-webkit-mask:radial-gradient(circle at var(--gx,50%) var(--gy,50%),#0009 0,#0006 22%,transparent 50%);mask:radial-gradient(circle at var(--gx,50%) var(--gy,50%),#0009 0,#0006 22%,transparent 50%)}
 .beruehrt .k-schimmer{opacity:1}
 @media(prefers-reduced-motion:no-preference){.karte.beruehrt{transform:perspective(900px) rotateX(var(--kx,0deg)) rotateY(var(--ky,0deg)) scale(1.012);transition-duration:.06s}}
+.karte.wunschruecken .k-innen{background:radial-gradient(circle at 50% 38%,#6b3f8c,#1a1850);color:#fff6ff}.w-mitte{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px}
+.wunschruecken strong{font-size:clamp(3.4rem,19vw,5.4rem);line-height:1;color:#ffd257;text-shadow:0 3px 0 #1d1322,0 0 22px #ffd25788}
+.wunschruecken small{font-size:1.05rem;font-weight:700}
+.k-reihe.wuensche{border-radius:20px;padding:12px;background:linear-gradient(160deg,#2b2560,#6b3f8c);color:#fff6ff}
+.k-reihe.wuensche h3,.k-reihe.wuensche>p{color:inherit}

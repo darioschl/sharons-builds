@@ -14,7 +14,7 @@ import { einkaufSeite } from "./einkauf.js";
 import { alsNaechstes, laeuftSeit, lade, schlageAuf, stelleUhr, tafelSchule, tagestipp } from "./schule.js";
 import { fliegt, merkeStufe, oeffneZuhause, sage, streichle, tafelZuhause } from "./zuhause.js";
 import { nest } from "./eier.js";
-import { starteKarten } from "./karten.js";
+import { starteKarten, zeigeWuensche } from "./karten.js";
 import { AUF, ausgepackt, tippeAn } from "./geschenke.js";
 import { ausgeleert, imBeutel } from "./alltag.js";
 import { darioKlick, umarme } from "./umarmung.js";
@@ -38,7 +38,7 @@ const [wochenzahlen, alleRunden, laden, post] = await Promise.all(["woche.json",
 // roh und rohWoche: so, wie sie von GitHub kamen. runden und woche: aufgeräumt und mit allem, was danach noch dazukam.
 let roh = alleRunden, rohWoche = wochenzahlen, { runden, woche } = fertig(roh, rohWoche);
 let S = null, L = null; // Inhalte der Schule, kommen gleich nach
-lade("karten.json").then((x) => starteKarten(x).then(() => { if (ansicht === "zuhause") male(); }), () => {});
+lade("karten.json").then((x) => starteKarten(x).then(() => { if (ansicht === "zuhause") male(); setTimeout(schauWunsch, 1200); }), () => {});
 const schauKurier = () => starteKurier().then((neu) => { if (neu && ansicht === "zuhause" && !document.querySelector("dialog[open]")) male(); });
 schauKurier(); document.addEventListener("visibilitychange", () => { if (!document.hidden) schauKurier(); });
 lade("schule.json").then((x) => { S = x; male(); }, () => {});
@@ -434,6 +434,10 @@ male();
 // Wartet eine Umarmung von Dario, geht sie vor. Mitten im Spiel nicht.
 const schauUmarmung = () => { if (ansicht === "zuhause" && !document.hidden) umarme(ruhig, male); };
 setTimeout(schauUmarmung, 900);
+// Neujahrswünsche: gleich beim Öffnen, beim Zurückkommen und auch, wenn die App gerade offen ist
+function schauWunsch(neuDa = false) { if (!document.querySelector("dialog[open]")) zeigeWuensche(runden?.runden || [], { ruhig, fertig: male }, neuDa === true); }
+setInterval(schauWunsch, 10000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(() => schauWunsch(true), 700); });
 addEventListener("vondario", () => { if (ansicht === "zuhause" && !document.querySelector("dialog[open]")) male(); schauUmarmung(); });
 starteLeben(ruhig);
 bleibWach();

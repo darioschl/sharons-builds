@@ -10,9 +10,10 @@ import { DINGE } from "../js/requisiten.js";
 
 export function pruefeKarten(D) {
   setzeKarten(D);
-  const g = geheime(D), l = D.karten, sammelbar = l.filter((k) => k.stufe < g);
+  const g = geheime(D), l = D.karten, wuensche = l.filter((k) => k.wunsch), sammelbar = l.filter((k) => k.stufe < g && !k.wunsch);
   assert.equal(new Set(l.map((k) => k.id)).size, l.length, "Nummer doppelt vergeben");
-  assert.equal(l.length - sammelbar.length, 1, "genau eine geheime Karte");
+  assert(new Set(wuensche.map((k) => k.wunsch)).size === wuensche.length && wuensche.every((k) => k.film && k.stufe === g - 1 && Date.parse(k.ab) > 0), "Neujahrswünsche brauchen Nummer, Film und Uhrzeit");
+  assert.equal(l.length - sammelbar.length - wuensche.length, 1, "genau eine geheime Karte");
   for (let s = 0; s < g; s++) assert(sammelbar.filter((k) => k.stufe === s).length >= D.pack.karten, `zu wenige Karten: ${D.stufen[s].name}`);
   for (const f of Object.keys(D.figuren)) assert(l.some((k) => k.figur === f), `${f} hat keine Karte`);
   for (const k of l) {
@@ -32,7 +33,7 @@ export function pruefeKarten(D) {
   const w = wuerfel(7); // hier fest, damit die Prüfung immer gleich ausfällt
   for (let i = 0; i < 9000; i++) {
     const zug = ziehe(z, D, w), a = zug.map((x) => l.find((k) => k.id === x.id));
-    assert(zug.length === D.pack.karten && new Set(zug.map((x) => x.id)).size === zug.length && a.some((k) => k.stufe > 0) && a.every((k) => k.stufe < g), String(i));
+    assert(zug.length === D.pack.karten && new Set(zug.map((x) => x.id)).size === zug.length && a.some((k) => k.stufe > 0) && a.every((k) => k.stufe < g && !k.wunsch), String(i));
     laenge = a.some((k) => k.stufe >= 3) ? 0 : laenge + 1; laengste = Math.max(laengste, laenge);
   }
   assert(laengste < D.pack.sicher && Object.keys(z.hab).length === sammelbar.length && z.kekse > 0, "nicht jede Karte kommt vor");

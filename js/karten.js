@@ -3,7 +3,7 @@
 // bilder/karten, siehe schloss.js. Solange in karten.json „an“ auf false steht, sieht Sharon davon nichts.
 import { klinge } from "./toene.js";
 import { esc } from "./ansicht.js";
-import { inhaltVon, neu, oeffne, stelle } from "./blatt.js";
+import { inhaltVon, neu, oeffne, schliesse, stelle } from "./blatt.js";
 import { tonZu } from "./buehne.js";
 import { TIERE, tierbild } from "./eier.js";
 import { hatCode } from "./dienst.js";
@@ -65,7 +65,9 @@ let S = structuredClone(LEER);
 try { const alt = !probe && JSON.parse(localStorage.getItem("sharon-karten")); if (alt && typeof alt === "object") S = { ...S, ...alt }; } catch {}
 const merke = () => sichere("sharon-karten", S);
 export const levelVon = (n) => Math.min(HOECHSTES, n || 0);
-const level = (k) => levelVon(S.hab[k.id]), sammelbar = () => K.karten.filter((k) => k.stufe < G());
+const level = (k) => levelVon(S.hab[k.id]), sammelbar = () => K.karten.filter((k) => k.stufe < G() && !k.wunsch);
+// Neujahrswünsche stecken nicht in Packs. Im Album stehen sie erst, wenn sie aufgegangen sind.
+const imAlbumDa = (k) => !k.wunsch || !!S.hab[k.id];
 
 // Gibt der Karte ein Exemplar dazu und sagt, was sich dadurch geändert hat
 export function nimm(z, k, stufen) {
@@ -80,7 +82,7 @@ export function nimm(z, k, stufen) {
 // Ausgelost wird erst beim Aufreißen und sofort gespeichert, neu laden bringt also nichts
 const echterZufall = () => crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296;
 export function ziehe(z, daten, w = echterZufall, anzahl = daten.pack.karten, mythisch = false) {
-  const g = geheime(daten), l = daten.karten.filter((k) => k.stufe < g), st = daten.stufen, zug = [];
+  const g = geheime(daten), l = daten.karten.filter((k) => k.stufe < g && !k.wunsch), st = daten.stufen, zug = [];
   if (mythisch && g > 4) { const alle = l.filter((k) => k.stufe === 4), fehlt = alle.filter((k) => !z.hab[k.id]), aus = fehlt.length ? fehlt : alle; zug.push(aus[Math.floor(w() * aus.length)]); }
   for (let i = zug.length; i < anzahl; i++) {
     const letzte = i === anzahl - 1 && !mythisch, voll = 100 - (g > 4 && zug.some((k) => k.stufe === 4) ? st[4].chance : 0);
@@ -98,12 +100,12 @@ const bonus = () => { const b = K.karten.find((k) => k.stufe === G()); if (S.hab
 
 export function kartenstand(runden) {
   if (!K || !(K.an || zeig)) return null;
-  if (ALLE && !S.kekse) { S.kekse = 40; for (const [i, k] of K.karten.entries()) S.hab[k.id] = k.stufe < G() ? 1 + (i % 3) : 1; }
+  if (ALLE && !S.kekse) { S.kekse = 40; for (const [i, k] of K.karten.entries()) S.hab[k.id] = k.stufe < G() && !k.wunsch ? 1 + (i % 3) : 1; }
   const ab = Date.parse(K.ab) || 0, punkte = zeig ? (vorschau === "karten-viele" ? grenze(60) + 12 : 0) : echte(runden).filter((r) => r.zeit >= ab).reduce((s, r) => s + (r.k || 0) + (r.a || 0), 0);
   const offen = S.auf - S.gast, geschenkt = zeig ? (vorschau === "karten-geschenk" ? 2 : 0) : Math.max(0, (vonDario().p || 0) - S.gesch), tages = G() > 4 && S.heute !== tag(Date.now());
   let n = offen; while (grenze(n) <= punkte) n++;
   const letzte = grenze(Math.max(0, n - 1)), l = echte(runden).slice(0, 20), schnitt = l.reduce((s, r) => s + (r.k || 0) + (r.a || 0), 0) / (l.length || 1);
-  return { punkte: punkte - letzte, brauch: grenze(n) - letzte, fehlt: grenze(n) - punkte, rest: Math.max(1, Math.round((grenze(n) - punkte) / (schnitt || 10))), packs: n - offen + geschenkt + tages, geschenkt, tages, mythisch: K.karten.filter((k) => k.stufe === 4 && G() > 4 && S.hab[k.id]).length, heute: S.heute === tag(Date.now()), log: S.log, da: K.karten.filter((k) => S.hab[k.id]).length, von: K.karten.length, kekse: S.kekse, neu: S.neu.length };
+  return { punkte: punkte - letzte, brauch: grenze(n) - letzte, fehlt: grenze(n) - punkte, rest: Math.max(1, Math.round((grenze(n) - punkte) / (schnitt || 10))), packs: n - offen + geschenkt + tages, geschenkt, tages, mythisch: K.karten.filter((k) => k.stufe === 4 && G() > 4 && S.hab[k.id]).length, heute: S.heute === tag(Date.now()), log: S.log, da: K.karten.filter((k) => S.hab[k.id]).length, von: K.karten.filter(imAlbumDa).length, kekse: S.kekse, neu: S.neu.length };
 }
 
 // Verschlüsselte Bilder von Menschen und Katern für die Filme der Zeitung. Ohne Zugangscode gibt es sie nicht.
@@ -133,7 +135,7 @@ function bild(k, klein) {
   if (k.figur === "alle") return `<span class="k-alle">${BANDE.map((f) => figur(f, [])).join("")}${TIERE.slice(0, 4).map((t) => tierbild(t)).join("")}</span>`;
   return `<span class="k-figur ${k.figur}">${BANDE.includes(k.figur) ? figur(k.figur, k.an) : tierbild(TIERE.find((t) => t.id === k.figur))}</span>${k.ding ? `<span class="k-ding">${requisit(k.ding)}</span>` : ""}`;
 }
-const nummer = (k) => String(K.karten.indexOf(k) + 1).padStart(2, "0"), punkte = (n) => `<i class="k-punkte" aria-hidden="true">${"<b></b>".repeat(n)}</i>`;
+const nummer = (k) => { const l = K.karten.filter((x) => !x.wunsch); return k.wunsch ? `Wunsch ${k.wunsch} von 50` : `${String(l.indexOf(k) + 1).padStart(2, "0")} von ${l.length}`; }, punkte = (n) => `<i class="k-punkte" aria-hidden="true">${"<b></b>".repeat(n)}</i>`;
 export function karte(k, l = Math.max(1, level(k))) {
   const f = K.figuren[k.figur], st = K.stufen[k.stufe], en = k.englisch || f?.englisch ? ' lang="en"' : "", w = { ...k.werte }, plus = S.stern[k.id];
   if (plus && l >= HOECHSTES) w[plus] = Math.min(5, w[plus] + 1);
@@ -141,7 +143,7 @@ export function karte(k, l = Math.max(1, level(k))) {
     <p class="k-stufe"><b>${st.name}</b>${punkte(k.stufe + 1)}</p>
     <dl>${Object.entries(K.werte).map(([id, name]) => `<div><dt>${name}</dt><dd>${sterne(w[id], plus === id && l >= HOECHSTES)}</dd></div>`).join("")}</dl>
     <p class="k-text"${en}><b>${esc(k.faehigkeit)}${/[.!?]$/.test(k.faehigkeit) ? "" : "."}</b> ${esc(k.text)}</p>
-    <p class="k-fuss"><span>${nummer(k)} von ${K.karten.length}</span>${k.stufe < G() ? `<span>Level ${l}</span>` : ""}</p></div></article>`;
+    <p class="k-fuss"><span>${nummer(k)}</span>${k.stufe < G() ? `<span>Level ${l}</span>` : ""}</p></div></article>`;
 }
 const ruecken = (st) => `<div class="karte ruecken s-${st.id}"><div class="k-innen">${zeichen("herz")}<b>Kuschelkarten</b></div></div>`;
 const mini = (k) => { const hat = level(k), l = hat || (spicken && schautNur() ? 1 : 0), st = K.stufen[k.stufe]; return `<button type="button" class="mini s-${st.id} l${l}${k.sonder ? " sonder" : ""}${l ? "" : " fehlt"}${l && !hat ? " gespickt" : ""}" data-karte="${k.id}" aria-label="${l ? `${esc(k.titel)}, ${st.name}, Level ${l}` : `Fehlt noch: ${k.sonder ? "Sonderedition, " : ""}${st.name}`}"><span class="k-bild">${l ? bild(k, true) : "<b>?</b>"}</span>${l && k.stufe < G() ? punkte(l) : ""}${S.neu.includes(k.id) ? "<mark>Neu</mark>" : ""}</button>`; };
@@ -184,7 +186,7 @@ export function packSeite(runden, { ruhig, fertig }) {
   const satz = (z, k) => (z.neu ? "<b>Neu!</b> Die kommt direkt ins Album." : z.auf ? `<b>Doppelt, also Level ${z.level}!</b> ${z.level === 2 ? "Sie glitzert jetzt." : "Sie hat jetzt einen goldenen Rand."}` : "<b>Doppelt!</b> Mehr Level geht nicht, aber Kekse gehen immer.") + (z.kekse ? ` Dazu gibt es ${z.kekse} ${z.kekse === 1 ? "Keks" : "Kekse"}.` : "") + (k.stufe === G() ? " Du hast alle zusammen!" : "");
   const male = () => {
     if (!zug) return `<button type="button" class="p-gross" data-p="auf" aria-label="Pack aufreißen">${packbild(sorte())}</button><p class="mitte"><b>${sorte() === "punkte" ? "Tipp auf das Pack!" : SORTE[sorte()].titel}</b> ${ZAHL[proPack()]} Karten sind drin, eine davon ist ${sorte() === "punkte" ? "mindestens selten" : "sicher mythisch"}.</p>`;
-    if (i >= zug.length) { const n = pack(); return `<div class="k-fertig">${zug.map((z) => mini(finde(z.id))).join("")}</div><p class="mitte">${zug.some((z) => z.neu) ? `Du hast jetzt <b>${kartenstand(runden).da} von ${K.karten.length}</b> Karten.` : `Alles doppelt? Dafür hast du jetzt <b>${S.kekse} Kekse</b>.`}</p>${n ? `<button type="button" class="haupt" data-p="noch">${n === 1 ? "Noch ein Pack" : `Noch ${n} Packs`}</button>` : `<p class="mitte k-danach"><b>${nochPunkte(kartenstand(runden))}</b> bis zum nächsten Pack.${weg(kartenstand(runden))}</p>`}<button type="button" class="${n ? "leise" : "haupt"}" data-p="album">Zum Album</button>`; }
+    if (i >= zug.length) { const n = pack(); return `<div class="k-fertig">${zug.map((z) => mini(finde(z.id))).join("")}</div><p class="mitte">${zug.some((z) => z.neu) ? `Du hast jetzt <b>${kartenstand(runden).da} von ${kartenstand(runden).von}</b> Karten.` : `Alles doppelt? Dafür hast du jetzt <b>${S.kekse} Kekse</b>.`}</p>${n ? `<button type="button" class="haupt" data-p="noch">${n === 1 ? "Noch ein Pack" : `Noch ${n} Packs`}</button>` : `<p class="mitte k-danach"><b>${nochPunkte(kartenstand(runden))}</b> bis zum nächsten Pack.${weg(kartenstand(runden))}</p>`}<button type="button" class="${n ? "leise" : "haupt"}" data-p="album">Zum Album</button>`; }
     const z = zug[i], k = finde(z.id), st = K.stufen[k.stufe];
     return `<div class="k-zug s-${st.id}${offen ? " offen" : ""}">${k.stufe > 1 ? '<i class="k-strahl"></i>' : ""}<button type="button" class="k-dreh" data-p="dreh" aria-label="${offen ? esc(k.titel) : "Karte umdrehen"}"><span class="k-hinten">${ruecken(st)}</span><span class="k-vorn">${offen ? karte(k, z.level) : ""}</span></button></div>
       <p class="mitte k-satz" role="status">${offen ? satz(z, k) : `Karte ${i + 1} von ${zug.length}. Tipp zum Umdrehen.`}</p>${offen ? `${z.auf && z.level === HOECHSTES && brauchtStern(k) ? WERTFRAGE(k) : ""}<button type="button" class="haupt" data-p="weiter">${i + 1 < zug.length ? "Nächste Karte" : "Fertig"}</button>` : ""}`;
@@ -261,11 +263,11 @@ const teilVon = (k) => (k.film ? "mythisch" : k.kluft ? "kluft" : k.sonder ? "so
 export function albumSeite(runden, ctx) {
   const s = kartenstand(runden), chancen = K.stufen.slice(0, G()), extra = K.karten.some((k) => k.sonder), proz = (n) => `${String(n).replace(".", ",")}\u00a0%`;
   const TEILE = [["unsere", "Unsere"], ["sonder", "Sonder"], ["kluft", "Kluft"], ["mythisch", "Mythisch"]].filter(([id]) => K.karten.some((k) => teilVon(k) === id));
-  const da = (x) => { const l = K.karten.filter((k) => teilVon(k) === x); return `${l.filter((k) => S.hab[k.id]).length} von ${l.length} gesammelt`; };
+  const da = (x) => { const l = K.karten.filter((k) => teilVon(k) === x && imAlbumDa(k)); return `${l.filter((k) => S.hab[k.id]).length} von ${l.length} gesammelt`; };
   return { titel: "Kartenalbum", farbe: "lila", da: (el) => tonZu(el.firstElementChild).ton("blatt", 0.4), zu: () => { S.neu = []; merke(); ctx.fertig(); },
     male: () => `${packknopf(s, "div")}<div class="k-konto"><p><b>${s.da}/${s.von}</b>Karten</p><p><b>${S.kekse}</b>${S.kekse === 1 ? "Keks" : "Kekse"}</p></div>${schautNur() ? `<button type="button" class="u-schalter" role="switch" aria-checked="${spicken}" data-spicken data-fokus="spicken"><span><b>Spicken</b>${spicken ? "Du siehst alle Karten, auch die, die ihr noch fehlen." : "Zeigt dir auch die Karten, die ihr noch fehlen."}</span><i></i></button>` : ""}${s.packs ? `<p class="k-danach"><b>${nochPunkte(s)}</b> bis zum nächsten Pack danach.${weg(s)}</p>` : ""}
       ${extra ? `<div class="schalter albumteil" style="--n:${TEILE.length};--i:${Math.max(0, TEILE.findIndex(([id]) => id === teil))}" role="group" aria-label="Welche Karten">${TEILE.map(([id, n]) => `<button type="button" data-teil="${id}" data-fokus="teil-${id}" aria-pressed="${id === teil}">${n}${id !== teil && S.neu.some((x) => finde(x) && teilVon(finde(x)) === id) ? "<i></i>" : ""}</button>`).join("")}</div><p class="mitte klein">${da(teil)}</p>` : ""}
-      ${extra && teil !== "unsere" ? chancen.map((x, i) => [x, K.karten.filter((k) => teilVon(k) === teil && k.stufe === i)]).filter(([, l]) => l.length).reverse().map(([x, l]) => `<section class="k-reihe"><h3>${x.name}</h3><p>${l.filter((k) => S.hab[k.id]).length} von ${l.length}</p><div>${l.map(mini).join("")}</div></section>`).join("") : ""}${Object.entries(K.figuren).filter(([id]) => !extra || (id !== "sonder" && teil === "unsere")).map(([id, f]) => `<section class="k-reihe"><h3>${esc(f.name)}</h3><p>${esc(f.art)}</p><div>${K.karten.filter((k) => k.figur === id).map(mini).join("")}</div></section>`).join("")}
+      ${teil === "mythisch" ? wunschReihe() : ""}${extra && teil !== "unsere" ? chancen.map((x, i) => [x, K.karten.filter((k) => teilVon(k) === teil && k.stufe === i && !k.wunsch)]).filter(([, l]) => l.length).reverse().map(([x, l]) => `<section class="k-reihe"><h3>${x.name}</h3><p>${l.filter((k) => S.hab[k.id]).length} von ${l.length}</p><div>${l.map(mini).join("")}</div></section>`).join("") : ""}${Object.entries(K.figuren).filter(([id]) => !extra || (id !== "sonder" && teil === "unsere")).map(([id, f]) => `<section class="k-reihe"><h3>${esc(f.name)}</h3><p>${esc(f.art)}</p><div>${K.karten.filter((k) => k.figur === id).map(mini).join("")}</div></section>`).join("")}
       ${teil === "mythisch" ? `<p class="mitte klein">Mythische Karten leben. Mach eine auf und schau ihr zu.</p>` : ""}${extra && teil !== "unsere" ? "" : `<section class="k-reihe geheim"><h3>Geheime Karte</h3><p>Die gibt es nur, wenn alle anderen im Album sind.</p><div>${K.karten.filter((k) => k.stufe === G()).map(mini).join("")}</div></section>`}
       <h3>So geht's</h3><ul class="k-regeln"><li>Jeder Kill und jeder Assist ist ein Punkt. Alle ${K.pack.von} bis ${K.pack.bis} Punkte gibt es ein Booster-Pack, der Abstand ist jedes Mal anders.</li>${G() > 4 ? "<li>Jeden Tag wartet dein Pack des Tages. Darin steckt immer eine mythische Karte, und zwar eine, die dir noch fehlt. Geöffnet wird es am selben Tag, ansammeln lässt es sich nicht.</li>" : ""}<li>Neue Runden zählen, sobald die App sie geholt hat. Das dauert meistens etwa eine Stunde.</li><li>Eine doppelte Karte steigt ein Level auf, bis Level ${HOECHSTES}. Dazu gibt es Kekse.</li><li>Mit Keksen holst du dir eine Karte, die dir fehlt, oder fütterst eine hoch.</li><li>So oft sind sie im Pack: ${chancen.map((x) => `${x.name} ${proz(x.chance)}`).join(", ")}. Welche Sorte es wird, entscheidet der Zufall. Eine Karte je Pack ist mindestens selten, spätestens im ${K.pack.sicher}. Pack ist eine legendäre dabei.${G() > 4 ? " Mythisch ist höchstens eine pro Pack." : ""}</li></ul>`,
     klick: (b) => { if (b?.dataset.spicken !== undefined) { schalteSpicken(); neu(); } else if (b?.dataset.teil) { teil = b.dataset.teil; neu(); } else if (b?.dataset.karte) { imAlbum = stelle(); oeffne(kartenSeite(finde(b.dataset.karte), runden, ctx)); } else if (b?.dataset.seite === "pack" && !schautNur()) oeffne(packSeite(runden, ctx)); } };
@@ -297,4 +299,51 @@ function kartenSeite(k, runden, ctx) {
       if (!ctx.ruhig.matches) { const el = inhaltVon().querySelector(".k-einzeln"); el.animate([{ transform: "scale(.8) rotate(-4deg)" }, { transform: "scale(1.06) rotate(2deg)" }, { transform: "none" }], { duration: 480 }); funkel(el, 14); }
     }
   } };
+}
+
+// ---------- Neujahrswünsche ----------
+// An Silvester 2026 geht ab 14 Uhr alle halbe Stunde etwas auf, das letzte um Mitternacht. Wann, steht bei jeder Karte in „ab“.
+// Was sie verpasst, wartet. Auf Darios Handy geht nichts auf, sonst wäre es bei ihr schon weg. Er sieht sie im Album beim Spicken.
+const WUNSCH = vorschau === "karten-wunsch", ENDE = Date.parse("2027-01-01T00:00:00+01:00"), HALB = 1800000;
+const wuensche = () => (K ? K.karten.filter((k) => k.wunsch).sort((a, b) => a.wunsch - b.wunsch) : []);
+export const faelligeWuensche = (jetzt = Date.now()) => (schautNur() ? [] : wuensche().filter((k) => !S.hab[k.id] && (WUNSCH || Date.parse(k.ab) <= jetzt)));
+const uhrzeit = (z) => (z === ENDE ? "um Mitternacht" : `um ${new Date(z).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" })} Uhr`);
+export function naechsterWunsch(jetzt = Date.now()) { const z = Math.max(ENDE - 20 * HALB, (Math.floor(jetzt / HALB) + 1) * HALB); return z > ENDE ? "" : z === ENDE ? "Um Mitternacht kommt das große Finale." : `Der nächste kommt ${uhrzeit(z)}.`; }
+function wunschReihe() {
+  const alle = wuensche(), da = alle.filter((k) => S.hab[k.id]), l = spicken && schautNur() ? alle : da;
+  return l.length ? `<section class="k-reihe wuensche"><h3>Wünsche für 2027</h3><p>${da.length} von 50</p><div>${l.map(mini).join("")}</div></section>` : "";
+}
+const wunschRuecken = () => `<div class="karte ruecken s-mythisch wunschruecken"><div class="k-innen"><span class="w-mitte"><small>Ein Wunsch für</small><strong>2027</strong><small>von uns, für dich</small></span></div></div>`;
+export function wunschSeite(runden, { ruhig, fertig }) {
+  const l = faelligeWuensche(), finale = l.some((k) => Date.parse(k.ab) >= ENDE); let i = 0, offen = false, dreht = false;
+  return { titel: finale ? "Frohes neues Jahr!" : "Neujahrswünsche", farbe: "lila", zu: fertig, da: (el) => tonZu(el.firstElementChild).folge([[0, "jingle_froh", 0.5], [500, "glitzer2", 0.45]]),
+    male: () => {
+      if (i >= l.length) return `<div class="k-fertig">${l.map(mini).join("")}</div><p class="mitte"><b>${l.length === 1 ? "Der gehört" : "Die gehören"} jetzt dir.</b> ${naechsterWunsch() || "Das waren alle. Frohes neues Jahr!"}</p><button type="button" class="haupt" data-w="zu">Bis gleich!</button><button type="button" class="leise" data-w="album">Zum Album</button>`;
+      const k = l[i];
+      return `<div class="k-zug s-mythisch${offen ? " offen" : ""}"><i class="k-strahl"></i><button type="button" class="k-dreh" data-w="dreh" aria-label="${offen ? esc(k.titel) : "Wunsch öffnen"}"><span class="k-hinten">${wunschRuecken()}</span><span class="k-vorn">${offen ? karte(k, 1) : ""}</span></button></div>
+        <p class="mitte k-satz" role="status">${offen ? "Tipp auf die Karte, dann siehst du den ganzen Film." : l.length > 1 ? `<b>Post von uns!</b> Wunsch ${i + 1} von ${l.length}. Tipp drauf.` : "<b>Post von uns!</b> Tipp drauf."}</p>${offen ? `<button type="button" class="haupt" data-w="weiter">${i + 1 < l.length ? "Nächster Wunsch" : "Fertig"}</button>` : ""}`;
+    },
+    klick: async (b) => {
+      const w = b?.dataset.w, el = inhaltVon();
+      if (b?.dataset.karte) return oeffne(kartenSeite(finde(b.dataset.karte), runden, { ruhig, fertig }));
+      if (w === "dreh" && offen) return grossesBild(l[i]);
+      if (w === "dreh") {
+        if (dreht) return;
+        if (!ruhig.matches) { dreht = true; await spannung(el.querySelector(".k-zug"), 4); dreht = false; if (!el.contains(b)) return; }
+        nimm(S, l[i], K.stufen); merke(); // erst beim Umdrehen, vorher weggelegte kommen wieder
+        offen = true; neu();
+        return ruhig.matches ? piep("tada", 0.7) : enthuelle(el.querySelector(".k-zug"), 4);
+      }
+      if (w === "weiter") { i++; offen = false; piep(i < l.length ? "karte" : "jingle_sieg", 0.6); return neu(false); }
+      if (w === "zu") return schliesse();
+      if (w === "album") { teil = "mythisch"; oeffne(albumSeite(runden, { ruhig, fertig })); }
+    } };
+}
+// Ploppt auf, sobald etwas da ist und kein anderes Fenster offen ist. Weggelegt kommt es wieder, wenn sie die App neu öffnet oder der nächste Wunsch da ist.
+let gezeigt = "";
+export function zeigeWuensche(runden, ctx, neuDa = false) {
+  if (neuDa) gezeigt = "";
+  const l = faelligeWuensche(), was = l.map((k) => k.id).join();
+  if (!l.length || was === gezeigt || document.hidden || document.querySelector("dialog[open]")) return false;
+  gezeigt = was; oeffne(wunschSeite(runden, ctx)); return true;
 }
