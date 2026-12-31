@@ -179,7 +179,8 @@ export class Film {
       (e.fest ? this.fest : this.welt).append(t.o); this.teile.push(t);
     });
     this.kam = spur((daten.kam || []).map(([t, x, y, s, a]) => [t, { x, y, s }, a]), { x: B / 2, y: H / 2 });
-    for (const w of [this.welt, this.fest]) for (const t of w.querySelectorAll("text")) Object.assign(t.style, { fontFamily: "Gabarito,sans-serif", fontSize: `${t.getAttribute("font-size")}px`, fontWeight: t.getAttribute("font-weight"), fill: t.getAttribute("fill"), letterSpacing: "normal" }); // Schriftregeln der Seite gelten hier nicht
+    for (const w of [this.welt, this.fest]) for (const t of w.querySelectorAll("text")) Object.assign(t.style, { fontFamily: "Gabarito,sans-serif", fontSize: `${t.getAttribute("font-size")}px`, fontWeight: t.getAttribute("font-weight"), fill: t.getAttribute("fill"), letterSpacing: "normal", textRendering: "geometricPrecision" }); // Schriftregeln der Seite gelten hier nicht. geometricPrecision: Safari merkt sich sonst die Schriftgröße vom allerersten, noch winzigen Bild, und das Feld bleibt leer
+    for (const t of this.teile) t.schrift = !!t.o.querySelector("text");
     ort.replaceChildren(this.welt, this.fest);
     if (daten.bl) { this.iris = el("m-iris"); ort.append(this.iris); }
     this.fertig = Promise.all(this.warten);
@@ -304,6 +305,7 @@ export class Film {
       if (T.teilchen) { T.teilchen(t); if (e.f) { const p = lies(T.f, t); setze(T.o, "transform", `translate(${r1(p.x * u)}px,${r1(p.y * u)}px)`); } if (e.von !== undefined && e.art !== "knall") setze(T.o, "opacity", String(r1(min(1, (t - e.von) / 0.4, (e.bis - t) / 0.4)))); continue; }
       const p = lies(T.f, t), z = haltung(e, t, this.d.d, T.lebt, T.lebt && !e.starr ? T.f : null); let s = p.s;
       if (e.von !== undefined && e.auf !== 0) s *= ART.b(min(1, (t - e.von) / 0.24)) * (0.6 + 0.4 * da);
+      if (T.schrift) s = max(s, 0.25); // Schrift nie winzig messen lassen
       if (T.mimik) { const b = T.blick?.(t); T.mimik(t, b); if (b) { z.kx += b[0] * 0.012; z.ky += b[1] * 0.009; z.kopf += b[0] * 1.6; } }
       if (T.glieder) T.glieder(z);
       if (e.tief) { const n = String(Math.round(p.boden ?? p.y)); setze(T.o, "zIndex", n); if (T.sch) setze(T.sch, "zIndex", n); } // wer weiter vorn steht, verdeckt die anderen
