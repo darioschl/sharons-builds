@@ -1,0 +1,689 @@
+{
+ "tag": "2026-12-31",
+ "titel": "Morgana fesselt das alte Jahr, Silvester verspätet sich",
+ "von": "Twi",
+ "preis": "66.000 Sekunden",
+ "bildtext": "Generalprobe für Mitternacht. Es wurde dann doch eher Juli.",
+ "text": [
+  "WAS?! HEUTE IST SILVESTER, UND IHR SCHLAFT NOCH?! Ich zähle seit 5:40 Uhr runter. Da waren es noch 66.000 Sekunden. Bei 64.212 hat Berni gefragt, wie viele Kekse noch da sind. Vier. Jetzt weiß ich nicht mehr, wo ich war. ICH FANGE VON VORN AN!!!",
+  "Dann die Generalprobe: Morgana fesselt die Uhr. Grund ist Mamas letzte Runde, gestern um 22:06 Uhr, 20 Minuten, verloren. „So endet kein Jahr“, sagt sie. Zum Glück hält sie immer nur drei Sekunden fest.",
+  "Berni findet, das alte Jahr darf ruhig noch bleiben. Da war Mama drin. Ich habe nachgesehen: IM NEUEN IST SIE AUCH!!!"
+ ],
+ "film": {
+  "kulisse": [
+   [
+    0,
+    "stadtnacht"
+   ],
+   [
+    8.8,
+    "winter"
+   ],
+   [
+    9.15,
+    "wiese"
+   ],
+   [
+    9.5,
+    "strand"
+   ]
+  ],
+  "dauer": 14.6,
+  "standbild": 12.6,
+  "figuren": [
+   {
+    "wer": "sharon",
+    "bild": "stand",
+    "x": 165,
+    "y": 1480,
+    "b": 320,
+    "zi": 20,
+    "posen": [
+     [
+      2.8,
+      "greif",
+      330
+     ],
+     [
+      5.1,
+      "stufen",
+      265
+     ],
+     [
+      8.2,
+      "ausschau",
+      285
+     ],
+     [
+      11.0,
+      "zeigt",
+      330,
+      0,
+      60
+     ],
+     [
+      13.2,
+      "stand",
+      320
+     ]
+    ]
+   },
+   {
+    "wer": "twi",
+    "name": "twi1",
+    "x": 430,
+    "y": 1465,
+    "b": 290,
+    "zi": 45,
+    "hut": "party",
+    "bis": 7.0,
+    "gesicht": [
+     [
+      0,
+      "stern|lach",
+      [
+       0.5,
+       -0.4
+      ]
+     ],
+     [
+      2.7,
+      "schock|o",
+      [
+       0.6,
+       -0.4
+      ]
+     ],
+     [
+      5.1,
+      "wut|schrei",
+      [
+       0.8,
+       0
+      ]
+     ]
+    ],
+    "gesten": [
+     [
+      0.4,
+      2.2,
+      "huepf",
+      0.8
+     ],
+     [
+      2.8,
+      4.9,
+      "guck"
+     ],
+     [
+      5.1,
+      6.9,
+      "schrei",
+      1.1
+     ]
+    ]
+   },
+   {
+    "wer": "twi",
+    "name": "twi2",
+    "x": 430,
+    "y": 1465,
+    "b": 290,
+    "zi": 45,
+    "hut": "party",
+    "von": 7.0,
+    "auf": 0,
+    "schweb": true,
+    "gesicht": [
+     [
+      7.0,
+      "kneif|zaehne"
+     ],
+     [
+      8.2,
+      "wirr|schrei"
+     ],
+     [
+      11.0,
+      "wirr|welle"
+     ]
+    ],
+    "weg": [
+     [
+      7.0
+     ],
+     [
+      7.4,
+      {
+       "x": 690,
+       "y": 850,
+       "r": -12
+      },
+      "o"
+     ],
+     [
+      7.6,
+      {
+       "r": -20
+      }
+     ],
+     [
+      7.75,
+      {
+       "r": -6
+      }
+     ],
+     [
+      7.9,
+      {
+       "r": -24
+      }
+     ],
+     [
+      8.1,
+      {
+       "r": -12
+      }
+     ],
+     [
+      10.2,
+      {
+       "r": 1890
+      },
+      "s"
+     ],
+     [
+      10.5,
+      {
+       "x": 560,
+       "y": 420,
+       "r": 2000
+      },
+      "l"
+     ],
+     [
+      10.95,
+      {
+       "x": 430,
+       "y": 1150,
+       "r": 2340
+      },
+      "i"
+     ]
+    ],
+    "gesten": [
+     [
+      11.3,
+      13.2,
+      "strampel",
+      0.8
+     ]
+    ]
+   },
+   {
+    "wer": "morgana",
+    "x": 985,
+    "y": 1450,
+    "b": 215,
+    "zi": 22,
+    "stumm": true,
+    "arme": "huefte",
+    "gesicht": [
+     [
+      0,
+      "blick"
+     ],
+     [
+      2.2,
+      "streng"
+     ],
+     [
+      8.1,
+      "blick"
+     ],
+     [
+      11.0,
+      "streng"
+     ],
+     [
+      13.0,
+      "zwinkert"
+     ]
+    ],
+    "gesten": [
+     [
+      2.2,
+      2.6,
+      "stampf",
+      0.8
+     ]
+    ]
+   },
+   {
+    "wer": "berni",
+    "x": 1220,
+    "y": 1470,
+    "b": 310,
+    "zi": 25,
+    "hut": "party",
+    "gesicht": [
+     [
+      0,
+      "froh|smile",
+      [
+       -0.6,
+       -0.3
+      ]
+     ],
+     [
+      2.8,
+      "gross|o",
+      [
+       -0.6,
+       -0.2
+      ]
+     ],
+     [
+      4.9,
+      "froh|smile"
+     ],
+     [
+      8.3,
+      "schock|o",
+      [
+       -0.6,
+       -0.5
+      ]
+     ],
+     [
+      11.2,
+      "gross|smile",
+      [
+       -0.7,
+       0.1
+      ]
+     ],
+     [
+      13.4,
+      "froh|zunge"
+     ]
+    ],
+    "gesten": [
+     [
+      0.3,
+      2.4,
+      "iss"
+     ],
+     [
+      4.9,
+      7.9,
+      "iss"
+     ],
+     [
+      13.4,
+      14.4,
+      "iss"
+     ]
+    ]
+   }
+  ],
+  "dinge": [
+   {
+    "was": "svg",
+    "s": "<path d=\"M0 150 L0 610\" stroke=\"#1d1322\" stroke-width=\"58\"/><path d=\"M0 150 L0 606\" stroke=\"#7a6a8c\" stroke-width=\"40\"/><path d=\"M-80 612 L80 612 L56 566 L-56 566Z\" fill=\"#7a6a8c\" stroke=\"#1d1322\" stroke-width=\"9\" stroke-linejoin=\"round\"/><circle r=\"176\" fill=\"#ffd257\" stroke=\"#1d1322\" stroke-width=\"9\"/><circle r=\"152\" fill=\"#fffaf0\" stroke=\"#1d1322\" stroke-width=\"7\"/><path d=\"M0 -142 L0 -104\" transform=\"rotate(0)\" stroke=\"#1d1322\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M0 -142 L0 -118\" transform=\"rotate(30)\" stroke=\"#1d1322\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M0 -142 L0 -118\" transform=\"rotate(60)\" stroke=\"#1d1322\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M0 -142 L0 -104\" transform=\"rotate(90)\" stroke=\"#1d1322\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M0 -142 L0 -118\" transform=\"rotate(120)\" stroke=\"#1d1322\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M0 -142 L0 -118\" transform=\"rotate(150)\" stroke=\"#1d1322\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M0 -142 L0 -104\" transform=\"rotate(180)\" stroke=\"#1d1322\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M0 -142 L0 -118\" transform=\"rotate(210)\" stroke=\"#1d1322\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M0 -142 L0 -118\" transform=\"rotate(240)\" stroke=\"#1d1322\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M0 -142 L0 -104\" transform=\"rotate(270)\" stroke=\"#1d1322\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M0 -142 L0 -118\" transform=\"rotate(300)\" stroke=\"#1d1322\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M0 -142 L0 -118\" transform=\"rotate(330)\" stroke=\"#1d1322\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M0 0 L-6 -72\" stroke=\"#1d1322\" stroke-width=\"18\" stroke-linecap=\"round\"/>",
+    "bb": [
+     -190,
+     -190,
+     380,
+     815
+    ],
+    "x": 690,
+    "y": 850,
+    "zi": 5
+   },
+   {
+    "was": "svg",
+    "s": "<path d=\"M0 30 L0 -132\" stroke=\"#e0304f\" stroke-width=\"11\" stroke-linecap=\"round\"/><circle r=\"15\" fill=\"#e0304f\" stroke=\"#1d1322\" stroke-width=\"6\"/>",
+    "bb": [
+     -140,
+     -140,
+     280,
+     280
+    ],
+    "x": 690,
+    "y": 850,
+    "zi": 6,
+    "r": -36,
+    "weg": [
+     [
+      0,
+      {
+       "r": -36
+      }
+     ],
+     [
+      0.7
+     ],
+     [
+      0.8,
+      {
+       "r": -24
+      },
+      "p"
+     ],
+     [
+      1.5
+     ],
+     [
+      1.6,
+      {
+       "r": -12
+      },
+      "p"
+     ],
+     [
+      8.1
+     ],
+     [
+      10.2,
+      {
+       "r": 1890
+      },
+      "s"
+     ]
+    ]
+   },
+   {
+    "was": "svg",
+    "s": "<circle r=\"42\" fill=\"#7a2fd0\" stroke=\"#1d1322\" stroke-width=\"8\"/><circle r=\"22\" fill=\"#d9a8ff\"/>",
+    "bb": [
+     -50,
+     -50,
+     100,
+     100
+    ],
+    "x": 940,
+    "y": 1180,
+    "zi": 46,
+    "von": 2.4,
+    "bis": 2.8,
+    "auf": 0,
+    "weg": [
+     [
+      2.4
+     ],
+     [
+      2.75,
+      {
+       "x": 690,
+       "y": 850
+      },
+      "i"
+     ]
+    ]
+   },
+   {
+    "was": "svg",
+    "s": "<g transform=\"rotate(28)\"><rect x=\"-210\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#1d1322\" stroke-width=\"22\"/><rect x=\"-210\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#a45cf0\" stroke-width=\"11\"/><rect x=\"-152\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#1d1322\" stroke-width=\"22\"/><rect x=\"-152\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#a45cf0\" stroke-width=\"11\"/><rect x=\"-94\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#1d1322\" stroke-width=\"22\"/><rect x=\"-94\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#a45cf0\" stroke-width=\"11\"/><rect x=\"-36\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#1d1322\" stroke-width=\"22\"/><rect x=\"-36\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#a45cf0\" stroke-width=\"11\"/><rect x=\"22\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#1d1322\" stroke-width=\"22\"/><rect x=\"22\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#a45cf0\" stroke-width=\"11\"/><rect x=\"80\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#1d1322\" stroke-width=\"22\"/><rect x=\"80\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#a45cf0\" stroke-width=\"11\"/><rect x=\"138\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#1d1322\" stroke-width=\"22\"/><rect x=\"138\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#a45cf0\" stroke-width=\"11\"/></g><g transform=\"rotate(-28)\"><rect x=\"-210\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#1d1322\" stroke-width=\"22\"/><rect x=\"-210\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#a45cf0\" stroke-width=\"11\"/><rect x=\"-152\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#1d1322\" stroke-width=\"22\"/><rect x=\"-152\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#a45cf0\" stroke-width=\"11\"/><rect x=\"-94\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#1d1322\" stroke-width=\"22\"/><rect x=\"-94\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#a45cf0\" stroke-width=\"11\"/><rect x=\"-36\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#1d1322\" stroke-width=\"22\"/><rect x=\"-36\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#a45cf0\" stroke-width=\"11\"/><rect x=\"22\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#1d1322\" stroke-width=\"22\"/><rect x=\"22\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#a45cf0\" stroke-width=\"11\"/><rect x=\"80\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#1d1322\" stroke-width=\"22\"/><rect x=\"80\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#a45cf0\" stroke-width=\"11\"/><rect x=\"138\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#1d1322\" stroke-width=\"22\"/><rect x=\"138\" y=\"-17\" width=\"72\" height=\"34\" rx=\"17\" fill=\"none\" stroke=\"#a45cf0\" stroke-width=\"11\"/></g>",
+    "bb": [
+     -230,
+     -150,
+     460,
+     300
+    ],
+    "x": 690,
+    "y": 850,
+    "zi": 8,
+    "von": 2.75,
+    "bis": 8.1,
+    "weg": [
+     [
+      2.75,
+      {
+       "s": 1.3
+      }
+     ],
+     [
+      3.0,
+      {
+       "s": 1
+      },
+      "p"
+     ]
+    ],
+    "gesten": [
+     [
+      3,
+      5,
+      "zitter",
+      0.3
+     ],
+     [
+      7.4,
+      8.1,
+      "zitter",
+      1.2
+     ]
+    ]
+   },
+   {
+    "was": "svg",
+    "s": "<path d=\"M0 0 L0 -106\" stroke=\"#1d1322\" stroke-width=\"12\" stroke-linecap=\"round\"/>",
+    "bb": [
+     -115,
+     -115,
+     230,
+     230
+    ],
+    "x": 690,
+    "y": 850,
+    "zi": 6,
+    "r": -2,
+    "weg": [
+     [
+      8.1
+     ],
+     [
+      10.2,
+      {
+       "r": 590
+      },
+      "s"
+     ]
+    ]
+   },
+   {
+    "was": "svg",
+    "s": "<path d=\"M-190 60 Q-120 -20 -60 -38 Q0 -62 66 -36 Q130 -16 190 60Z\" fill=\"#ffe0a0\" stroke=\"#1d1322\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M-200 64 L200 64\" stroke=\"#ffe0a0\" stroke-width=\"16\"/>",
+    "bb": [
+     -205,
+     -70,
+     410,
+     145
+    ],
+    "x": 430,
+    "y": 1465,
+    "zi": 48,
+    "von": 10.95,
+    "auf": 0,
+    "weg": [
+     [
+      10.95,
+      {
+       "s": 0.6
+      }
+     ],
+     [
+      11.2,
+      {
+       "s": 1
+      },
+      "p"
+     ]
+    ]
+   },
+   {
+    "was": "keks",
+    "x": 1090,
+    "y": 1200,
+    "b": 95,
+    "zi": 47,
+    "bis": 8.8
+   },
+   {
+    "was": "eis",
+    "x": 1088,
+    "y": 1170,
+    "b": 130,
+    "zi": 47,
+    "von": 9.5,
+    "auf": 0
+   }
+  ],
+  "sagt": [
+   {
+    "von": 0.4,
+    "bis": 2.2,
+    "wer": "twi1",
+    "text": "Drei! Zwei!",
+    "laut": true,
+    "x": 330,
+    "y": 560
+   },
+   {
+    "von": 3.0,
+    "bis": 5.0,
+    "wer": "morgana",
+    "text": "Halt. So endet das Jahr nicht.",
+    "x": 1080,
+    "y": 500
+   },
+   {
+    "von": 5.1,
+    "bis": 6.9,
+    "wer": "twi1",
+    "text": "Lass das Jahr los!",
+    "laut": true,
+    "x": 400,
+    "y": 540
+   },
+   {
+    "von": 11.8,
+    "bis": 14.0,
+    "wer": "berni",
+    "text": "Schönes Jahr. Bisschen kurz.",
+    "x": 1080,
+    "y": 560
+   }
+  ],
+  "effekte": [
+   {
+    "art": "schnee",
+    "von": 0,
+    "bis": 8.8
+   },
+   {
+    "art": "stern",
+    "bei": 2.75,
+    "x": 690,
+    "y": 850,
+    "farben": [
+     "#a45cf0",
+     "#d9a8ff"
+    ]
+   },
+   {
+    "art": "fetzen",
+    "bei": 8.1,
+    "x": 690,
+    "y": 850,
+    "farben": [
+     "#a45cf0",
+     "#d9a8ff",
+     "#7a2fd0"
+    ],
+    "n": 22
+   },
+   {
+    "art": "wind",
+    "von": 8.4,
+    "bis": 10.3
+   },
+   {
+    "art": "staub",
+    "bei": 10.95,
+    "x": 430,
+    "y": 1450
+   }
+  ],
+  "beben": [
+   [
+    2.75,
+    3.1,
+    0.5
+   ],
+   [
+    8.1,
+    8.5,
+    0.6
+   ],
+   [
+    10.95,
+    11.4,
+    0.9
+   ]
+  ],
+  "ton": [
+   [
+    2.8,
+    "kette",
+    0.7
+   ],
+   [
+    8.1,
+    "kette",
+    0.6,
+    1.3
+   ],
+   [
+    10.4,
+    "pfeife_runter",
+    0.5
+   ]
+  ]
+ },
+ "extra": [
+  {
+   "titel": "Gute Vorsätze der Redaktion",
+   "text": "Berni: weniger Kekse übrig lassen. Pandoria: no. Koalaberni: endlich ausschlafen. James Charlie: Oink, und zwar woanders. Polina: Pau, aber regelmäßiger. Brownie: das Ei nicht mehr erwähnen. Twi: LEISER WERDEN!!!"
+  }
+ ],
+ "wetter": "Tonight: loud, with sparkles. Tomorrow: same weather, new number. Wake me in March.",
+ "polina": "Pau! Pau! Pau! Und um Mitternacht dann alle zusammen: Pau. Pau pau.",
+ "horoskop": {
+  "Vex": "Um Mitternacht wollen dich alle umarmen. Geh um 23:58 Uhr aufs Klo. Nimm ein Buch mit.",
+  "Amumu": "Heute zählen alle mit dir zusammen rückwärts. So viele Freunde hattest du noch nie."
+ },
+ "koala": "Koalaberni erklärt Silvester: Das Jahr ist voll. Man macht es zu und nimmt ein neues aus der Packung.",
+ "james": "Oink. Mein Vorsatz: Dario kauft sich ein Kissen. Oink.",
+ "teddy": "feuerwerk",
+ "anzeigen": [
+  [
+   "Suche die Sekunde,",
+   "die beim Üben runtergefallen ist. MUSS HEUTE NACHT WIEDER DRAN SEIN!!! Twi"
+  ],
+  [
+   "Zu verschenken:",
+   "ein Kalender, fast leer. Ein Blatt ist noch dran. B."
+  ],
+  [
+   "For sale:",
+   "one party hat. Worn for four seconds. Pandoria"
+  ],
+  [
+   "Gefunden:",
+   "Sand. In meinem Partyhut. Im Dezember. Berni"
+  ]
+ ],
+ "tipp": "Triffst du mit Morganas Q, leg sofort dein W darunter. Wer festsitzt, muss im brennenden Kreis stehen bleiben."
+}
