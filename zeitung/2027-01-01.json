@@ -1,0 +1,682 @@
+{
+ "tag": "2027-01-01",
+ "titel": "Neues Jahr hat 365 Türchen, in keinem ist Schokolade",
+ "von": "Berni",
+ "preis": "1 Schokolade, dringend",
+ "bildtext": "Es ist kein Adventskalender. Man hat es ihr dreimal gesagt.",
+ "text": [
+  "Das neue Jahr ist da! Es hängt in der Küche und hat 365 Türchen. Dario sagt, das ist ein normaler Kalender. Dario sagt viel.",
+  "Hinter der 1 lag Pandoria und hatte Feiertag. In der 2 stand Twi, einen Tag zu früh. In der 4 wohnt ein Montag. Und am 24. Dezember war ich selber drin, mit Schokolade im Gesicht. Ich sah sehr glücklich aus. Darauf freue ich mich jetzt.",
+  "Mamas Runde gestern Mittag ging leider verloren. 36 Minuten mit Neeko, 11-mal geholfen. Aber das war noch das alte Jahr, und das ist zu. Im neuen hat sie noch kein einziges Mal verloren. So gut fing noch keins an."
+ ],
+ "film": {
+  "kulisse": "kueche",
+  "dauer": 16,
+  "oben": 280,
+  "standbild": 13,
+  "figuren": [
+   {
+    "wer": "sharon",
+    "bild": "boden",
+    "x": 165,
+    "y": 1490,
+    "b": 280,
+    "zi": 30,
+    "posen": [
+     [
+      2.9,
+      "zopf",
+      205
+     ],
+     [
+      5.9,
+      "cola",
+      240,
+      0,
+      60
+     ],
+     [
+      8.8,
+      "ausschau",
+      270
+     ],
+     [
+      12.0,
+      "greif",
+      315
+     ],
+     [
+      14.2,
+      "boden",
+      280
+     ]
+    ]
+   },
+   {
+    "wer": "berni",
+    "x": 470,
+    "y": 1485,
+    "b": 300,
+    "zi": 30,
+    "gesicht": [
+     [
+      0,
+      "stern|lach",
+      [
+       0.3,
+       -0.6
+      ]
+     ],
+     [
+      2.9,
+      "gross|o",
+      [
+       0,
+       -0.8
+      ]
+     ],
+     [
+      4.8,
+      "froh|smile"
+     ],
+     [
+      5.9,
+      "schock|o",
+      [
+       0,
+       -0.8
+      ]
+     ],
+     [
+      7.7,
+      "froh|smile"
+     ],
+     [
+      8.9,
+      "traurig|schief",
+      [
+       0,
+       -0.8
+      ]
+     ],
+     [
+      10.85,
+      "kneif|zaehne"
+     ],
+     [
+      11.1,
+      "gross|strich",
+      [
+       0.6,
+       -0.3
+      ]
+     ],
+     [
+      12.05,
+      "schock|o",
+      [
+       0,
+       -0.8
+      ]
+     ],
+     [
+      13.9,
+      "froh|lach"
+     ]
+    ],
+    "weg": [
+     [
+      0
+     ],
+     [
+      2.5
+     ],
+     [
+      2.7,
+      {
+       "y": 1420
+      },
+      "o"
+     ],
+     [
+      2.9,
+      {
+       "y": 1485
+      },
+      "b"
+     ],
+     [
+      4.95
+     ],
+     [
+      5.5,
+      {
+       "x": 725
+      },
+      "s"
+     ],
+     [
+      5.6
+     ],
+     [
+      5.8,
+      {
+       "y": 1420
+      },
+      "o"
+     ],
+     [
+      6.0,
+      {
+       "y": 1485
+      },
+      "b"
+     ],
+     [
+      7.8
+     ],
+     [
+      8.4,
+      {
+       "x": 980
+      },
+      "s"
+     ],
+     [
+      8.5
+     ],
+     [
+      8.7,
+      {
+       "y": 1420
+      },
+      "o"
+     ],
+     [
+      8.9,
+      {
+       "y": 1485
+      },
+      "b"
+     ],
+     [
+      11.1
+     ],
+     [
+      11.65,
+      {
+       "x": 1215
+      },
+      "s"
+     ],
+     [
+      11.7
+     ],
+     [
+      11.9,
+      {
+       "y": 1420
+      },
+      "o"
+     ],
+     [
+      12.1,
+      {
+       "y": 1485
+      },
+      "b"
+     ]
+    ],
+    "gesten": [
+     [
+      0.3,
+      2.3,
+      "klatsch"
+     ],
+     [
+      4.95,
+      5.5,
+      "lauf"
+     ],
+     [
+      6.0,
+      7.4,
+      "zitter",
+      0.6
+     ],
+     [
+      7.8,
+      8.4,
+      "lauf"
+     ],
+     [
+      11.1,
+      11.65,
+      "lauf"
+     ],
+     [
+      14,
+      15.8,
+      "wackel",
+      0.8
+     ]
+    ]
+   },
+   {
+    "wer": "pandoria",
+    "x": 470,
+    "y": 932,
+    "b": 185,
+    "zi": 10,
+    "bis": 5.05,
+    "gesicht": [
+     [
+      0,
+      "zu|strich"
+     ],
+     [
+      3.1,
+      "halb|strich"
+     ],
+     [
+      4.6,
+      "zu|strich"
+     ]
+    ],
+    "gesten": [
+     [
+      0,
+      2.9,
+      "schlaf"
+     ]
+    ]
+   },
+   {
+    "wer": "twi",
+    "x": 725,
+    "y": 932,
+    "b": 185,
+    "zi": 10,
+    "von": 5.0,
+    "auf": 0,
+    "gesicht": [
+     [
+      5,
+      "schock|schrei"
+     ],
+     [
+      7.8,
+      "wut|strich"
+     ],
+     [
+      12.1,
+      "schock|o",
+      [
+       0.8,
+       0
+      ]
+     ]
+    ],
+    "gesten": [
+     [
+      5.9,
+      7.7,
+      "schrei",
+      0.9
+     ],
+     [
+      7.9,
+      10.5,
+      "nein",
+      0.5
+     ]
+    ]
+   },
+   {
+    "wer": "vex",
+    "x": 980,
+    "y": 932,
+    "b": 115,
+    "zi": 10,
+    "von": 8,
+    "bis": 10.95,
+    "auf": 0,
+    "stumm": true,
+    "arme": "zu",
+    "gesicht": [
+     [
+      8,
+      "nerv"
+     ]
+    ]
+   },
+   {
+    "wer": "berni",
+    "name": "dez",
+    "x": 1215,
+    "y": 932,
+    "b": 185,
+    "zi": 10,
+    "von": 11,
+    "auf": 0,
+    "hut": "muetze",
+    "gesicht": [
+     [
+      11,
+      "froh|zunge"
+     ]
+    ],
+    "gesten": [
+     [
+      11.9,
+      15.9,
+      "iss",
+      0.7
+     ]
+    ]
+   }
+  ],
+  "dinge": [
+   {
+    "was": "svg",
+    "s": "<rect x=\"330\" y=\"420\" width=\"1045\" height=\"1010\" rx=\"26\" fill=\"#d8434f\" stroke=\"#1d1322\" stroke-width=\"10\"/><text x=\"852\" y=\"585\" font-family=\"Gabarito\" font-weight=\"800\" font-size=\"150\" text-anchor=\"middle\" fill=\"#ffe9b8\" stroke=\"none\">2027</text><rect x=\"365.0\" y=\"650\" width=\"210\" height=\"290\" rx=\"8\" fill=\"#2c3566\" stroke=\"#1d1322\" stroke-width=\"7\"/><rect x=\"620.0\" y=\"650\" width=\"210\" height=\"290\" rx=\"8\" fill=\"#f2a24a\" stroke=\"#1d1322\" stroke-width=\"7\"/><rect x=\"875.0\" y=\"650\" width=\"210\" height=\"290\" rx=\"8\" fill=\"#5b5866\" stroke=\"#1d1322\" stroke-width=\"7\"/><rect x=\"1130.0\" y=\"650\" width=\"210\" height=\"290\" rx=\"8\" fill=\"#8c2f3b\" stroke=\"#1d1322\" stroke-width=\"7\"/><rect x=\"352\" y=\"968\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#f3c55b\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"453\" y=\"968\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#8ecf9a\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"554\" y=\"968\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#f6ead2\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"655\" y=\"968\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#8fc4ea\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"756\" y=\"968\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#f3c55b\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"857\" y=\"968\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#8ecf9a\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"958\" y=\"968\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#f6ead2\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"1059\" y=\"968\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#8fc4ea\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"1160\" y=\"968\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#f3c55b\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"1261\" y=\"968\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#8ecf9a\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"352\" y=\"1080\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#8fc4ea\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"453\" y=\"1080\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#f3c55b\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"554\" y=\"1080\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#8ecf9a\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"655\" y=\"1080\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#f6ead2\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"756\" y=\"1080\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#8fc4ea\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"857\" y=\"1080\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#f3c55b\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"958\" y=\"1080\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#8ecf9a\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"1059\" y=\"1080\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#f6ead2\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"1160\" y=\"1080\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#8fc4ea\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"1261\" y=\"1080\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#f3c55b\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"352\" y=\"1192\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#f6ead2\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"453\" y=\"1192\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#8fc4ea\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"554\" y=\"1192\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#f3c55b\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"655\" y=\"1192\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#8ecf9a\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"756\" y=\"1192\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#f6ead2\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"857\" y=\"1192\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#8fc4ea\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"958\" y=\"1192\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#f3c55b\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"1059\" y=\"1192\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#8ecf9a\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"1160\" y=\"1192\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#f6ead2\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"1261\" y=\"1192\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#8fc4ea\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"352\" y=\"1304\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#8ecf9a\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"453\" y=\"1304\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#f6ead2\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"554\" y=\"1304\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#8fc4ea\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"655\" y=\"1304\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#f3c55b\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"756\" y=\"1304\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#8ecf9a\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"857\" y=\"1304\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#f6ead2\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"958\" y=\"1304\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#8fc4ea\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"1059\" y=\"1304\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#f3c55b\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"1160\" y=\"1304\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#8ecf9a\" stroke=\"#1d1322\" stroke-width=\"5\"/><rect x=\"1261\" y=\"1304\" width=\"92\" height=\"100\" rx=\"6\" fill=\"#f6ead2\" stroke=\"#1d1322\" stroke-width=\"5\"/>",
+    "bb": [
+     320,
+     410,
+     1065,
+     1030
+    ],
+    "x": 0,
+    "y": 0,
+    "zi": 5
+   },
+   {
+    "was": "svg",
+    "s": "<rect x=\"0\" y=\"0\" width=\"210\" height=\"290\" rx=\"8\" fill=\"#f3c55b\" stroke=\"#1d1322\" stroke-width=\"7\"/><text x=\"105.0\" y=\"160\" font-family=\"Gabarito\" font-weight=\"800\" font-size=\"130\" text-anchor=\"middle\" fill=\"#1d1322\" stroke=\"none\">1</text><text x=\"105.0\" y=\"225\" font-family=\"Gabarito\" font-weight=\"800\" font-size=\"50\" text-anchor=\"middle\" fill=\"#1d1322\" stroke=\"none\">JAN</text><circle cx=\"186\" cy=\"250\" r=\"9\" fill=\"#1d1322\"/>",
+    "bb": [
+     -8,
+     -8,
+     226,
+     306
+    ],
+    "x": 365,
+    "y": 650,
+    "zi": 12,
+    "weg": [
+     [
+      2.8
+     ],
+     [
+      3.1,
+      {
+       "w": -0.2
+      },
+      "o"
+     ],
+     [
+      4.85
+     ],
+     [
+      4.99,
+      {
+       "w": 1
+      },
+      "i"
+     ]
+    ]
+   },
+   {
+    "was": "svg",
+    "s": "<rect x=\"0\" y=\"0\" width=\"210\" height=\"290\" rx=\"8\" fill=\"#8ecf9a\" stroke=\"#1d1322\" stroke-width=\"7\"/><text x=\"105.0\" y=\"160\" font-family=\"Gabarito\" font-weight=\"800\" font-size=\"130\" text-anchor=\"middle\" fill=\"#1d1322\" stroke=\"none\">2</text><text x=\"105.0\" y=\"225\" font-family=\"Gabarito\" font-weight=\"800\" font-size=\"50\" text-anchor=\"middle\" fill=\"#1d1322\" stroke=\"none\">JAN</text><circle cx=\"186\" cy=\"250\" r=\"9\" fill=\"#1d1322\"/>",
+    "bb": [
+     -8,
+     -8,
+     226,
+     306
+    ],
+    "x": 620,
+    "y": 650,
+    "zi": 12,
+    "weg": [
+     [
+      5.85
+     ],
+     [
+      6.15,
+      {
+       "w": -0.2
+      },
+      "o"
+     ]
+    ]
+   },
+   {
+    "was": "svg",
+    "s": "<rect x=\"0\" y=\"0\" width=\"210\" height=\"290\" rx=\"8\" fill=\"#8fc4ea\" stroke=\"#1d1322\" stroke-width=\"7\"/><text x=\"105.0\" y=\"160\" font-family=\"Gabarito\" font-weight=\"800\" font-size=\"130\" text-anchor=\"middle\" fill=\"#1d1322\" stroke=\"none\">4</text><text x=\"105.0\" y=\"225\" font-family=\"Gabarito\" font-weight=\"800\" font-size=\"50\" text-anchor=\"middle\" fill=\"#1d1322\" stroke=\"none\">JAN</text><circle cx=\"186\" cy=\"250\" r=\"9\" fill=\"#1d1322\"/>",
+    "bb": [
+     -8,
+     -8,
+     226,
+     306
+    ],
+    "x": 875,
+    "y": 650,
+    "zi": 12,
+    "weg": [
+     [
+      8.75
+     ],
+     [
+      9.05,
+      {
+       "w": -0.2
+      },
+      "o"
+     ],
+     [
+      10.75
+     ],
+     [
+      10.89,
+      {
+       "w": 1
+      },
+      "i"
+     ]
+    ]
+   },
+   {
+    "was": "svg",
+    "s": "<rect x=\"0\" y=\"0\" width=\"210\" height=\"290\" rx=\"8\" fill=\"#f6ead2\" stroke=\"#1d1322\" stroke-width=\"7\"/><text x=\"105.0\" y=\"160\" font-family=\"Gabarito\" font-weight=\"800\" font-size=\"130\" text-anchor=\"middle\" fill=\"#1d1322\" stroke=\"none\">24</text><text x=\"105.0\" y=\"225\" font-family=\"Gabarito\" font-weight=\"800\" font-size=\"50\" text-anchor=\"middle\" fill=\"#1d1322\" stroke=\"none\">DEZ</text><circle cx=\"186\" cy=\"250\" r=\"9\" fill=\"#1d1322\"/>",
+    "bb": [
+     -8,
+     -8,
+     226,
+     306
+    ],
+    "x": 1130,
+    "y": 650,
+    "zi": 12,
+    "weg": [
+     [
+      11.95
+     ],
+     [
+      12.25,
+      {
+       "w": -0.2
+      },
+      "o"
+     ]
+    ]
+   },
+   {
+    "was": "pralinen",
+    "x": 1290,
+    "y": 885,
+    "b": 80,
+    "zi": 11,
+    "von": 11.9,
+    "auf": 0
+   }
+  ],
+  "sagt": [
+   {
+    "von": 0.3,
+    "bis": 2.3,
+    "wer": "berni",
+    "text": "365 Türchen! Mit Schokolade!",
+    "x": 900,
+    "y": 1080
+   },
+   {
+    "von": 3,
+    "bis": 4.7,
+    "wer": "pandoria",
+    "text": "Closed. Public holiday.",
+    "x": 640,
+    "y": 480
+   },
+   {
+    "von": 6,
+    "bis": 7.7,
+    "wer": "twi",
+    "text": "Ich bin|erst morgen!",
+    "laut": true,
+    "x": 725,
+    "y": 465
+   },
+   {
+    "von": 8.9,
+    "bis": 10.7,
+    "wer": "vex",
+    "text": "Ich bin ein Montag. Mach zu.",
+    "x": 900,
+    "y": 480
+   },
+   {
+    "von": 12.1,
+    "bis": 13.8,
+    "wer": "dez",
+    "text": "Die Schokolade war gut.",
+    "x": 1000,
+    "y": 480
+   },
+   {
+    "von": 13.9,
+    "bis": 15.8,
+    "wer": "berni",
+    "text": "Puh. Ich dachte schon, sie ist weg.",
+    "x": 760,
+    "y": 1090
+   }
+  ],
+  "effekte": [
+   {
+    "art": "staub",
+    "bei": 10.85,
+    "x": 980,
+    "y": 800
+   },
+   {
+    "art": "fetzen",
+    "bei": 12.6,
+    "x": 1240,
+    "y": 850,
+    "farben": [
+     "#6b3a1e",
+     "#8a5230"
+    ],
+    "v": 260,
+    "n": 9
+   },
+   {
+    "art": "fetzen",
+    "bei": 14.3,
+    "x": 1240,
+    "y": 850,
+    "farben": [
+     "#6b3a1e",
+     "#8a5230"
+    ],
+    "v": 260,
+    "n": 9
+   }
+  ],
+  "beben": [
+   [
+    6,
+    7.2,
+    0.4
+   ],
+   [
+    10.85,
+    11.2,
+    0.8
+   ]
+  ],
+  "ton": [
+   [
+    2.8,
+    "schranktuer",
+    0.6
+   ],
+   [
+    4.95,
+    "tuer_zu",
+    0.4
+   ],
+   [
+    5.85,
+    "schranktuer",
+    0.6
+   ],
+   [
+    8.75,
+    "knarz",
+    0.6
+   ],
+   [
+    10.85,
+    "tuer_zu",
+    0.9
+   ],
+   [
+    11.95,
+    "schranktuer",
+    0.6
+   ]
+  ]
+ },
+ "wetter": "Brand new year, still wrapped in plastic. Light fog, mostly in my head. Please close the little door.",
+ "polina": "Pau! Pau pau. Jetzt habe ich aus Versehen noch Pau 2026 geschrieben. Pau.",
+ "horoskop": {
+  "Vex": "Am 4. Januar ist Montag. Endlich ein Tag, der dich versteht.",
+  "Neeko": "Neeko verkleidet sich heute als Sonntag. Alle fallen darauf rein und bleiben liegen."
+ },
+ "brownie": "Wuff. (Hat 365 Türchen gesehen. Will durch jedes einmal raus.)",
+ "james": "Oink. Ich habe nachgesehen: 365 Nächte, und hinter jeder liegt Dario. Oink.",
+ "teddy": "kalender",
+ "anzeigen": [
+  [
+   "Zu verkaufen:",
+   "365 Türchen, einmal geöffnet. Inhalt: lauter Tage. Berni"
+  ],
+  [
+   "WER HAT MEINE TÜR OFFEN GELASSEN?!",
+   "ES ZIEHT BIS IN DEN FEBRUAR!!! Twi"
+  ],
+  [
+   "Umtausch:",
+   "Habe ein ganzes Jahr bekommen. Wollte nur ein Nickerchen. Koalaberni"
+  ],
+  [
+   "Notice:",
+   "The first of January is occupied. Try the third. Pandoria"
+  ],
+  [
+   "Gefunden:",
+   "Mama. Sie ist in allen 365 drin. Bestes Jahr. Berni"
+  ]
+ ]
+}
