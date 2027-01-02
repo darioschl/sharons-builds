@@ -1,0 +1,4846 @@
+{
+ "version": "16.24.1",
+ "items": {
+  "1001": {
+   "n": "Stiefel",
+   "en": "Boots",
+   "k": "Erhöht Lauftempo leicht",
+   "t": "25&nbsp;Lauftempo",
+   "g": 300,
+   "z": 300,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatMovementSpeedMod": 25
+   }
+  },
+  "1004": {
+   "n": "Feenamulett",
+   "en": "Faerie Charm",
+   "k": "Erhöht Manaregeneration leicht",
+   "t": "50&nbsp;% Grundwert für Manaregeneration",
+   "g": 200,
+   "z": 200,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "1006": {
+   "n": "Perle der Verjüngung",
+   "en": "Rejuvenation Bead",
+   "k": "Erhöht Lebensregeneration leicht",
+   "t": "100&nbsp;% Grundwert für Lebensregeneration",
+   "g": 300,
+   "z": 300,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "1011": {
+   "n": "Gürtel des Riesen",
+   "en": "Giant's Belt",
+   "k": "Erhöht Leben stark",
+   "t": "350&nbsp;Leben",
+   "g": 900,
+   "z": 500,
+   "v": [
+    "1028"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 350
+   }
+  },
+  "1018": {
+   "n": "Mantel des Geschicks",
+   "en": "Cloak of Agility",
+   "k": "Erhöht die Chance auf kritische Treffer",
+   "t": "15&nbsp;% Chance auf kritische Treffer",
+   "g": 600,
+   "z": 600,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatCritChanceMod": 0.15
+   }
+  },
+  "1026": {
+   "n": "Zauberstab",
+   "en": "Blasting Wand",
+   "k": "Erhöht Fähigkeitsstärke moderat",
+   "t": "45&nbsp;Fähigkeitsstärke",
+   "g": 850,
+   "z": 850,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 45
+   }
+  },
+  "1027": {
+   "n": "Saphirkristall",
+   "en": "Sapphire Crystal",
+   "k": "Erhöht Mana",
+   "t": "300&nbsp;Mana",
+   "g": 300,
+   "z": 300,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatMPPoolMod": 300
+   }
+  },
+  "1028": {
+   "n": "Rubinkristall",
+   "en": "Ruby Crystal",
+   "k": "Erhöht Leben",
+   "t": "150&nbsp;Leben",
+   "g": 400,
+   "z": 400,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 150
+   }
+  },
+  "1029": {
+   "n": "Stoffrüstung",
+   "en": "Cloth Armor",
+   "k": "Erhöht Rüstung leicht",
+   "t": "15&nbsp;Rüstung",
+   "g": 300,
+   "z": 300,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatArmorMod": 15
+   }
+  },
+  "1031": {
+   "n": "Kettenweste",
+   "en": "Chain Vest",
+   "k": "Erhöht Rüstung stark",
+   "t": "40&nbsp;Rüstung",
+   "g": 800,
+   "z": 500,
+   "v": [
+    "1029"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatArmorMod": 40
+   }
+  },
+  "1033": {
+   "n": "Nullmagie-Mantel",
+   "en": "Null-Magic Mantle",
+   "k": "Erhöht Magieresistenz leicht",
+   "t": "20&nbsp;Magieresistenz",
+   "g": 400,
+   "z": 400,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 20
+   }
+  },
+  "1036": {
+   "n": "Langschwert",
+   "en": "Long Sword",
+   "k": "Erhöht Angriffsschaden leicht",
+   "t": "10&nbsp;Angriffsschaden",
+   "g": 350,
+   "z": 350,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 10
+   }
+  },
+  "1037": {
+   "n": "Spitzhacke",
+   "en": "Pickaxe",
+   "k": "Erhöht Angriffsschaden moderat",
+   "t": "25&nbsp;Angriffsschaden",
+   "g": 875,
+   "z": 875,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 25
+   }
+  },
+  "1038": {
+   "n": "Riesenschwert",
+   "en": "B. F. Sword",
+   "k": "Erhöht Angriffsschaden stark",
+   "t": "40&nbsp;Angriffsschaden",
+   "g": 1300,
+   "z": 1300,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 40
+   }
+  },
+  "1042": {
+   "n": "Dolch",
+   "en": "Dagger",
+   "k": "Erhöht Angriffstempo leicht",
+   "t": "10&nbsp;% Angriffstempo",
+   "g": 250,
+   "z": 250,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "PercentAttackSpeedMod": 0.1
+   }
+  },
+  "1043": {
+   "n": "Rekursivbogen",
+   "en": "Recurve Bow",
+   "k": "Erhöht Angriffstempo stark",
+   "t": "15&nbsp;% Angriffstempo Stechen Angriffe verursachen 15&nbsp;zusätzlichen normalen Schaden bei Treffern.",
+   "g": 700,
+   "z": 450,
+   "v": [
+    "1042"
+   ],
+   "kaufbar": true,
+   "st": {
+    "PercentAttackSpeedMod": 0.15
+   }
+  },
+  "1052": {
+   "n": "Verstärkender Wälzer",
+   "en": "Amplifying Tome",
+   "k": "Erhöht Fähigkeitsstärke leicht",
+   "t": "20&nbsp;Fähigkeitsstärke",
+   "g": 400,
+   "z": 400,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 20
+   }
+  },
+  "1053": {
+   "n": "Vampirisches Zepter",
+   "en": "Vampiric Scepter",
+   "k": "Normale Angriffe stellen Leben wieder her",
+   "t": "15&nbsp;Angriffsschaden 7&nbsp;% Lebensraub",
+   "g": 900,
+   "z": 550,
+   "v": [
+    "1036"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 15,
+    "PercentLifeStealMod": 0.07
+   }
+  },
+  "1054": {
+   "n": "Dorans Schild",
+   "en": "Doran's Shield",
+   "k": "Guter defensiver Start-Gegenstand",
+   "t": "110&nbsp;Leben Dauerhafter Fokus Stellt alle 5&nbsp;Sekunden 4&nbsp;Leben wieder her. Nachdem du durch einen Champion Schaden erlitten hast, stellst du über 8&nbsp;Sekunden hinweg Leben wieder her. Helfende Hand Angriffe fügen Vasallen 5&nbsp;zusätzlichen normalen Schaden zu.",
+   "g": 450,
+   "z": 450,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 110,
+    "FlatHPRegenMod": 0.8
+   }
+  },
+  "1055": {
+   "n": "Dorans Klinge",
+   "en": "Doran's Blade",
+   "k": "Guter Start-Gegenstand für Angreifer",
+   "t": "10&nbsp;Angriffsschaden 80&nbsp;Leben 2.5&nbsp;% Omnivampir",
+   "g": 450,
+   "z": 450,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 80,
+    "FlatPhysicalDamageMod": 10
+   }
+  },
+  "1056": {
+   "n": "Dorans Ring",
+   "en": "Doran's Ring",
+   "k": "Guter Start-Gegenstand für Magier",
+   "t": "18&nbsp;Fähigkeitsstärke 90&nbsp;Leben Entzug Stellt jede Sekunde 1 Mana wieder her. Dieser Wert wird 5 Sekunden lang auf 2 Mana pro Sekunde erhöht, nachdem du einem gegnerischen Champion Schaden zugefügt hast. Wenn du kein Mana erhalten kannst, heilst du dich stattdessen um 45 % des Betrags. Helfende Hand Angriffe fügen Vasallen 5 zusätzlichen normalen Schaden zu.",
+   "g": 400,
+   "z": 400,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 90,
+    "FlatMagicDamageMod": 18
+   }
+  },
+  "1057": {
+   "n": "Negatron-Mantel",
+   "en": "Negatron Cloak",
+   "k": "Erhöht Magieresistenz moderat",
+   "t": "45&nbsp;Magieresistenz",
+   "g": 850,
+   "z": 450,
+   "v": [
+    "1033"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 45
+   }
+  },
+  "1058": {
+   "n": "Übergroßer Stab",
+   "en": "Needlessly Large Rod",
+   "k": "Erhöht Fähigkeitsstärke stark",
+   "t": "65&nbsp;Fähigkeitsstärke",
+   "g": 1200,
+   "z": 1200,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 65
+   }
+  },
+  "1082": {
+   "n": "Dunkles Siegel",
+   "en": "Dark Seal",
+   "k": "Bietet zusätzliche Fähigkeitsstärke und Mana. Effekt erhöht sich mit der Anzahl an Kills.",
+   "t": "15&nbsp;Fähigkeitsstärke 50&nbsp;Leben Ruhm Kills/Unterstützungen gewähren Ruhm (bis zu 10).5 Ruhm geht beim Tod verloren. Du erhältst pro Ruhm 4&nbsp;Fähigkeitsstärke.",
+   "g": 350,
+   "z": 350,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 50,
+    "FlatMagicDamageMod": 15
+   }
+  },
+  "1083": {
+   "n": "Sichel",
+   "en": "Cull",
+   "k": "Bietet Schaden und Lebensraub bei einem Treffer - das Töten von Vasallen gewährt zusätzliches Gold",
+   "t": "7&nbsp;Angriffsschaden Ernte Du stellst bei Treffern 3&nbsp;Leben wieder her. Wenn du Vasallen tötest, erhältst du 1&nbsp;Gold (maximal 100). Wenn du die Obergrenze erreichst, erhältst du nochmal 350&nbsp;Gold.",
+   "g": 450,
+   "z": 450,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 7
+   }
+  },
+  "1086": {
+   "n": "Dorans Bogen",
+   "en": "Doran's Bow",
+   "k": "",
+   "t": "7&nbsp;Angriffsschaden 15&nbsp;% Angriffstempo 1.5&nbsp;% Omnivampir",
+   "g": 400,
+   "z": 400,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 7,
+    "PercentAttackSpeedMod": 0.15
+   }
+  },
+  "1101": {
+   "n": "Brandklauenwelpe",
+   "en": "Scorchclaw Pup",
+   "k": "",
+   "t": "Dschungelbegleiter Du beschwörst eine Brandklaue, die dir im Kampf gegen Monster hilft. Der Begleiter wächst, während du Monster jagst, und verstärkt dein Zerschmettern. Wenn er ausgewachsen ist, schließt er deine Dschungel-Quest ab und verstärkt regelmäßig deinen nächsten Angriff oder deine nächste Fähigkeit, um Gegner zu verbrennen und zu verlangsamen. Wenn du große Monster tötest, ist dieser Effekt sofort bereit.",
+   "g": 450,
+   "z": 450,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "1102": {
+   "n": "Windläuferschlüpfling",
+   "en": "Gustwalker Hatchling",
+   "k": "",
+   "t": "Dschungelbegleiter Du beschwörst eine Windläuferin, die dir im Kampf gegen Monster hilft. Der Begleiter wächst, während du Monster jagst, und verstärkt dein Zerschmettern. Wenn er ausgewachsen ist, schließt er deine Dschungel-Quest ab und du erhältst Lauftempo, wenn du hohes Gras betrittst (wird erhöht, wenn du große Monster tötest).",
+   "g": 450,
+   "z": 450,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "1103": {
+   "n": "Mooshüpfersetzling",
+   "en": "Mosstomper Seedling",
+   "k": "",
+   "t": "Dschungelbegleiter Du beschwörst einen Mooshüpfer, der dir im Kampf gegen Monster hilft. Der Begleiter wächst, während du Monster jagst, und verstärkt dein Zerschmettern. Wenn er ausgewachsen ist, schließt er deine Dschungel-Quest ab und du erhältst einen Schild, wenn du nicht im Kampf bist und nach dem Töten großer Monster.",
+   "g": 450,
+   "z": 450,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "1105": {
+   "n": "Mooshüpfersetzling",
+   "en": "Mosstomper Seedling",
+   "k": "",
+   "t": "Dschungelbegleiter Du beschwörst einen Mooshüpfer, der dir im Kampf gegen Monster hilft. Der Begleiter wächst, während du Monster jagst, und verstärkt dein Zerschmettern. Wenn er ausgewachsen ist, schließt er deine Dschungel-Quest ab und du erhältst einen Schild, wenn du nicht im Kampf bist und nach dem Töten großer Monster.",
+   "g": 450,
+   "z": 450,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "1106": {
+   "n": "Windläuferschlüpfling",
+   "en": "Gustwalker Hatchling",
+   "k": "",
+   "t": "Dschungelbegleiter Du beschwörst eine Windläuferin, die dir im Kampf gegen Monster hilft. Der Begleiter wächst, während du Monster jagst, und verstärkt dein Zerschmettern. Wenn er ausgewachsen ist, schließt er deine Dschungel-Quest ab und du erhältst Lauftempo, wenn du hohes Gras betrittst (wird erhöht, wenn du große Monster tötest).",
+   "g": 450,
+   "z": 450,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "1107": {
+   "n": "Brandklauenwelpe",
+   "en": "Scorchclaw Pup",
+   "k": "",
+   "t": "Dschungelbegleiter Du beschwörst eine Brandklaue, die dir im Kampf gegen Monster hilft. Der Begleiter wächst, während du Monster jagst, und verstärkt dein Zerschmettern. Wenn er ausgewachsen ist, schließt er deine Dschungel-Quest ab und verstärkt regelmäßig deinen nächsten Angriff oder deine nächste Fähigkeit, um Gegner zu verbrennen und zu verlangsamen. Wenn du große Monster tötest, ist dieser Effekt sofort bereit.",
+   "g": 450,
+   "z": 450,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "1120": {
+   "n": "Dorans Helm",
+   "en": "Doran's Helm",
+   "k": "",
+   "t": "150&nbsp;Leben 8&nbsp;Rüstung 8&nbsp;Magieresistenz Helfende Hand Angriffe fügen Vasallen 5 zusätzlichen normalen Schaden zu.",
+   "g": 450,
+   "z": 450,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 8,
+    "FlatHPPoolMod": 150,
+    "FlatArmorMod": 8
+   }
+  },
+  "1501": {
+   "n": "Befestigung",
+   "en": "Fortification",
+   "k": "",
+   "t": "",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "1502": {
+   "n": "Verstärkte Rüstung",
+   "en": "Reinforced Armor",
+   "k": "",
+   "t": "Verstärkt Türme erleiden 80&nbsp;% weniger Schaden (einschließlich absoluter Schaden), wenn keine gegnerischen Lane-Vasallen oder der Herold der Kluft in der Nähe sind. Nahkampfschwäche Türme erleiden 20&nbsp;% mehr Schaden durch Nahkampf-Champions.",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "1503": {
+   "n": "Auge des Beschützers",
+   "en": "Warden's Eye",
+   "k": "",
+   "t": "",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "1505": {
+   "n": "Verstärkte Rüstung",
+   "en": "Reinforced Armor",
+   "k": "",
+   "t": "Verstärkt Türme erleiden 80&nbsp;% weniger Schaden (einschließlich absoluter Schaden), wenn keine gegnerischen Lane-Vasallen oder der Herold der Kluft in der Nähe sind. Nahkampfschwäche Türme erleiden 20&nbsp;% mehr Schaden durch Nahkampf-Champions. Regeneration Inhibitor-Türme verfügen über Lebensregeneration, können aber nur den aktuellen Abschnitt bei 30&nbsp;%, 75&nbsp;% und 100&nbsp;% Leben regenerieren.",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "1506": {
+   "n": "Verstärkte Rüstung",
+   "en": "Reinforced Armor",
+   "k": "",
+   "t": "Verstärkt Türme erleiden 80&nbsp;% weniger Schaden (einschließlich absoluter Schaden), wenn keine gegnerischen Lane-Vasallen oder der Herold der Kluft in der Nähe sind. Nahkampfschwäche Türme erleiden 20&nbsp;% mehr Schaden durch Nahkampf-Champions. Regeneration Inhibitor-Türme verfügen über Lebensregeneration, können aber nur den aktuellen Abschnitt bei 30&nbsp;%, 75&nbsp;% und 100&nbsp;% Leben regenerieren.",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "1507": {
+   "n": "Überladen",
+   "en": "Overcharged",
+   "k": "",
+   "t": "",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "1508": {
+   "n": "Turmabwehr-Socken",
+   "en": "Anti-tower Socks",
+   "k": "",
+   "t": "",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "1509": {
+   "n": "Begeisterung",
+   "en": "Gusto",
+   "k": "",
+   "t": "",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "1510": {
+   "n": "MAXIMale Begeisterung",
+   "en": "Phreakish Gusto",
+   "k": "",
+   "t": "",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "1511": {
+   "n": "Super Mech-Rüstung",
+   "en": "Super Mech Armor",
+   "k": "",
+   "t": "",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "1512": {
+   "n": "Super Mech-Kraftfeld",
+   "en": "Super Mech Power Field",
+   "k": "",
+   "t": "",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "1515": {
+   "n": "Turmpanzerung",
+   "en": "Turret Plating",
+   "k": "",
+   "t": "",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "1516": {
+   "n": "Gebäude-Kopfgeld",
+   "en": "Structure Bounty",
+   "k": "",
+   "t": "",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "1517": {
+   "n": "Gebäude-Kopfgeld",
+   "en": "Structure Bounty",
+   "k": "",
+   "t": "",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "1518": {
+   "n": "Gebäude-Kopfgeld",
+   "en": "Structure Bounty",
+   "k": "",
+   "t": "",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "1519": {
+   "n": "Gebäude-Kopfgeld",
+   "en": "Structure Bounty",
+   "k": "",
+   "t": "",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "1520": {
+   "n": "Überladen (HS)",
+   "en": "OvererchargedHA",
+   "k": "",
+   "t": "",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "1521": {
+   "n": "Befestigung",
+   "en": "Fortification",
+   "k": "",
+   "t": "",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "1522": {
+   "n": "Turm-Nachrüstung",
+   "en": "Tower Power-Up",
+   "k": "",
+   "t": "",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "1523": {
+   "n": "Überladen",
+   "en": "Overcharged",
+   "k": "",
+   "t": "",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "1524": {
+   "n": "Überwucherung",
+   "en": "Overgrowth",
+   "k": "",
+   "t": "",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "2001": {
+   "n": "Rückruf",
+   "en": "Recall",
+   "k": "",
+   "t": "Teleportiert deinen Champion nach 8 Sekunden zur Beschwörerplattform. Jeglicher erlittene Schaden bricht die Teleportation ab.",
+   "g": 60,
+   "z": 60,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "2003": {
+   "n": "Heiltrank",
+   "en": "Health Potion",
+   "k": "Verbrauchen, um Leben über Zeit wiederherzustellen",
+   "t": "Verbrauchen Stellt über 15&nbsp;Sekunden hinweg 120&nbsp;Leben wieder her.",
+   "g": 50,
+   "z": 50,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "2007": {
+   "n": "Kein Rückruf",
+   "en": "Disabled Recall",
+   "k": "",
+   "t": "",
+   "g": 60,
+   "z": 60,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "2010": {
+   "n": "Absoluter Keks des unvergänglichen Willens",
+   "en": "Total Biscuit of Everlasting Will",
+   "k": "",
+   "t": "Aktiv&nbsp;– Konsumieren: Iss den Keks, um Leben über einen Zeitraum von 5&nbsp;Sekunden wiederherzustellen, erhöht basierend auf deinem fehlenden Leben. Wenn du einen Keks isst oder verkaufst, erhältst du dauerhaft 30&nbsp;max. Leben.",
+   "g": 50,
+   "z": 50,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "2019": {
+   "n": "Stahlsiegel",
+   "en": "Steel Sigil",
+   "k": "",
+   "t": "15&nbsp;Angriffsschaden 30&nbsp;Rüstung",
+   "g": 1100,
+   "z": 150,
+   "v": [
+    "1029",
+    "1036",
+    "1029"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatArmorMod": 30,
+    "FlatPhysicalDamageMod": 15
+   }
+  },
+  "2020": {
+   "n": "Der Brutalisierer",
+   "en": "The Brutalizer",
+   "k": "",
+   "t": "25&nbsp;Angriffsschaden 10&nbsp;Fähigkeitstempo 5&nbsp;Tödlichkeitsfaktor",
+   "g": 1337,
+   "z": 212,
+   "v": [
+    "2022",
+    "1037"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 25
+   }
+  },
+  "2021": {
+   "n": "Tunnelgräber",
+   "en": "Tunneler",
+   "k": "",
+   "t": "15&nbsp;Angriffsschaden 250&nbsp;Leben",
+   "g": 1150,
+   "z": 400,
+   "v": [
+    "1036",
+    "1028"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 250,
+    "FlatPhysicalDamageMod": 15
+   }
+  },
+  "2022": {
+   "n": "Glühendes Partikel",
+   "en": "Glowing Mote",
+   "k": "",
+   "t": "5&nbsp;Fähigkeitstempo",
+   "g": 250,
+   "z": 250,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "2031": {
+   "n": "Nachfüllbarer Trank",
+   "en": "Refillable Potion",
+   "k": "Stellt Leben über Zeit wieder her. Lädt sich beim Händler wieder auf.",
+   "t": "Aktiv (2&nbsp;Aufladungen) Stellt über 12&nbsp;Sekunden hinweg 100&nbsp;Leben wieder her. Lädt sich bei Besuch des Händlers wieder auf.",
+   "g": 150,
+   "z": 150,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "2033": {
+   "n": "Verderbender Trank",
+   "en": "Corrupting Potion",
+   "k": "Stellt Leben und Mana über Zeit wieder her und steigert Kampfkraft - Lädt sich beim Händler wieder auf",
+   "t": "Aktiv&nbsp;– Konsumieren: Verbraucht eine Ladung, um 100&nbsp;Leben und 75&nbsp;Mana über 12&nbsp;Sekunden wiederherzustellen. Schadensverursachende Fähigkeiten und Angriffe fügen gegnerischen Champions in diesem Zeitraum über 3&nbsp;Sekunden 15&nbsp;magischen Verbrennungsschaden zu (20, wenn du kein Mana erhalten kannst). Fasst bis zu 3&nbsp;Ladungen und lädt sich beim nächsten Besuch des Händlers wieder auf. Bei Fähigkeiten mit Flächenwirkung oder Fähigkeiten, die regelmäßig Schaden verursachen, ist der Verbrennungsschaden auf 50&nbsp;% verringert.",
+   "g": 500,
+   "z": 350,
+   "v": [
+    "2031"
+   ],
+   "kaufbar": false,
+   "st": {}
+  },
+  "2051": {
+   "n": "Horn des Beschützers",
+   "en": "Guardian's Horn",
+   "k": "Guter Start-Gegenstand für Tanks.",
+   "t": "150&nbsp;Leben Erholung: Stellt alle 5&nbsp;Sekunden 20&nbsp;Leben wieder her.Unerschrocken: Wehrt 15&nbsp;Schaden durch Angriffe und Fähigkeiten von Champions ab (25&nbsp;% Effektivität gegen Fähigkeiten, die Schaden über Zeit verursachen).",
+   "g": 950,
+   "z": 950,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 150,
+    "FlatHPRegenMod": 4
+   }
+  },
+  "2052": {
+   "n": "Poro-Snacks",
+   "en": "Poro-Snax",
+   "k": "",
+   "t": "Aktiv&nbsp;– Konsumieren: Dient einem Poro in der Nähe als Leckerchen, das ihn größer werden lässt. Diese schmackhafte Mischung aus Avarosa-Hühnchen und heimischen Kräutern aus Freljord – täglich geerntet und schockgefroren – enthält alle wichtigen Nährstoffe, die dein Poro braucht, um gelassen und ausgeglichen zu bleiben. Der gesamte Erlös wird für den Schutz des Lebensraums des vom Aussterben bedrohten Gefleckten Poros gespendet.",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "2055": {
+   "n": "Kontroll-Auge",
+   "en": "Control Ward",
+   "k": "Wird verwendet, um Augen und unsichtbare Fallen in einem Gebiet auszuschalten.",
+   "t": "Konsumieren Platziert ein Auge, das Sicht gewährt und gegnerische getarnte Augen, Fallen und camouflierte Gegner aufdeckt.",
+   "g": 75,
+   "z": 75,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "2065": {
+   "n": "Shurelyas Kampfhymne",
+   "en": "Shurelya's Battlesong",
+   "k": "Kann aktiviert werden, um das Lauftempo von Verbündeten in der Nähe zu erhöhen.",
+   "t": "50&nbsp;Fähigkeitsstärke 15&nbsp;Fähigkeitstempo 4&nbsp;% Lauftempo 125&nbsp;% Grundwert für Manaregeneration Inspirierende Rede Gewährt Verbündeten in der Nähe 4&nbsp;Sekunden lang 30&nbsp;% Lauftempo.",
+   "g": 2200,
+   "z": 400,
+   "v": [
+    "3113",
+    "4642"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 50,
+    "PercentMovementSpeedMod": 0.04
+   }
+  },
+  "2138": {
+   "n": "Elixier des Metalls",
+   "en": "Elixir of Iron",
+   "k": "Erhöht kurzfristig die Verteidigung. Hinterlässt eine Spur, der Verbündete folgen können.",
+   "t": "Verbrauchen Gewährt 3&nbsp;Minuten lang 300&nbsp;Leben, 25&nbsp;% Zähigkeit und Größe. Während der Effekt aktiv ist, hinterlässt du eine Spur, die das Lauftempo von verbündeten Champions um 15&nbsp;% erhöht.",
+   "g": 500,
+   "z": 500,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "2139": {
+   "n": "Elixier der Zauberei",
+   "en": "Elixir of Sorcery",
+   "k": "Gewährt vorübergehend Fähigkeitsstärke und zusätzlichen Schaden gegen Champions und Türme.",
+   "t": "Verbrauchen Gewährt 3&nbsp;Minuten lang 50&nbsp;Fähigkeitsstärke und 15&nbsp;% Manaregeneration. Während der Effekt aktiv ist, fügst du Champions oder Türmen 25&nbsp;zusätzlichen absoluten Schaden zu (5&nbsp;Sek. gegen Champions).",
+   "g": 500,
+   "z": 500,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "2140": {
+   "n": "Elixier des Zorns",
+   "en": "Elixir of Wrath",
+   "k": "Gewährt vorübergehend Angriffsschaden und heilt dich, wenn du normalen Schaden an Champions verursachst.",
+   "t": "Verbrauchen Gewährt 3&nbsp;Minuten lang 30&nbsp;Angriffsschaden und 12&nbsp;% Normalvampir (gegen Champions).",
+   "g": 500,
+   "z": 500,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "2141": {
+   "n": "Cappa-Trank",
+   "en": "Cappa Juice",
+   "k": "",
+   "t": "Hilft dir, den Kopf oben zu halten.Aktiv&nbsp;– Konsumieren: Dieser Trank macht gar nichts.",
+   "g": 300,
+   "z": 300,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "2150": {
+   "n": "Elixier des Könnens",
+   "en": "Elixir of Skill",
+   "k": "",
+   "t": "Verbrauchen Gewährt 1&nbsp;Fähigkeitspunkt. Dieser Gegenstand erhöht nicht deine Stufe und ermöglicht es dir nicht, Fähigkeitspunkte über das normale Maximum einer Fähigkeit hinaus zu verteilen.",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "2151": {
+   "n": "Elixier der Habgier",
+   "en": "Elixir of Avarice",
+   "k": "",
+   "t": "Verbrauchen Gewährt 60&nbsp;Sekunden lang 5&nbsp;absoluten Schaden bei Treffern gegen Vasallen. Wenn dieser Effekt endet, erhältst du 60&nbsp;Gold.",
+   "g": 50,
+   "z": 50,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "2152": {
+   "n": "Elixier der Kraft",
+   "en": "Elixir of Force",
+   "k": "",
+   "t": "Verbrauchen Gewährt 60&nbsp;Sekunden lang 25&nbsp;adaptive Kraft.",
+   "g": 50,
+   "z": 50,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "2403": {
+   "n": "Vasallenauflöser",
+   "en": "Minion Dematerializer",
+   "k": "",
+   "t": "Aktiv&nbsp;– Konsumieren: Töte den anvisierten Lane-Vasallen. (0&nbsp;Sek.)",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "2420": {
+   "n": "Armschutz des Suchenden",
+   "en": "Seeker's Armguard",
+   "k": "Aktivieren, um unverwundbar, aber handlungsunfähig zu werden.",
+   "t": "40&nbsp;Fähigkeitsstärke 25&nbsp;Rüstung Zeit anhalten (einmalige Anwendung) Du wirst 2.5&nbsp;Sekunden lang in Stase versetzt.",
+   "g": 1600,
+   "z": 500,
+   "v": [
+    "1052",
+    "1029",
+    "1052"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 40,
+    "FlatArmorMod": 25
+   }
+  },
+  "2421": {
+   "n": "Zerbrochener Armschutz",
+   "en": "Shattered Armguard",
+   "k": "Wird zur Stoppuhr aufgewertet.",
+   "t": "40&nbsp;Fähigkeitsstärke 25&nbsp;Rüstung Zerbrochene Zeit Der Armschutz ist kaputt, kann jedoch aufgewertet werden. Wenn dein Armschutz kaputt ist, verkauft dir der Händler nur noch kaputten Armschutz.",
+   "g": 1600,
+   "z": 500,
+   "v": [
+    "1052",
+    "1029",
+    "1052"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 40,
+    "FlatArmorMod": 25
+   }
+  },
+  "2422": {
+   "n": "Leicht magisches Schuhwerk",
+   "en": "Slightly Magical Footwear",
+   "k": "",
+   "t": "25&nbsp;Lauftempo Gewährt zusätzlich 10&nbsp;Lauftempo. Stiefel, die auf dem „leicht magischen Schuhwerk“ aufbauen, behalten dieses zusätzliche Lauftempo.",
+   "g": 300,
+   "z": 300,
+   "v": [],
+   "kaufbar": false,
+   "st": {
+    "FlatMovementSpeedMod": 25
+   }
+  },
+  "2501": {
+   "n": "Blutpanzer des Gebieters",
+   "en": "Overlord's Bloodmail",
+   "k": "",
+   "t": "40&nbsp;Angriffsschaden 550&nbsp;Leben Tyrannei Du erhältst Angriffsschaden in Höhe von 2.5&nbsp;% deines zusätzlichen Lebens. Vergeltung Dein Angriffsschaden wird um bis zu 10&nbsp;% erhöht (abhängig von deinem prozentualen fehlenden Leben).",
+   "g": 3300,
+   "z": 1000,
+   "v": [
+    "2021",
+    "2021"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 550,
+    "FlatPhysicalDamageMod": 40
+   }
+  },
+  "2502": {
+   "n": "Endlose Verzweiflung",
+   "en": "Unending Despair",
+   "k": "",
+   "t": "400&nbsp;Leben 50&nbsp;Rüstung 15&nbsp;Fähigkeitstempo Qual Du fügst im Kampf mit Champions alle 4&nbsp;Sekunden nahen gegnerischen Champions magischen Schaden zu und heilst dich um 250&nbsp;% des verursachten Schadens.",
+   "g": 2800,
+   "z": 800,
+   "v": [
+    "1031",
+    "3067",
+    "1028"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 400,
+    "FlatArmorMod": 50
+   }
+  },
+  "2503": {
+   "n": "Schwarzfeuer-Fackel",
+   "en": "Blackfire Torch",
+   "k": "",
+   "t": "80&nbsp;Fähigkeitsstärke 600&nbsp;Mana 20&nbsp;Fähigkeitstempo Unheilvolle Glut Schadensverursachende Fähigkeiten verursachen 3&nbsp;Sekunden lang zusätzlichen magischen Schaden. Schwarzfeuer Für jeden gegnerischen Champion und jedes epische oder große Monster, das von deiner Unheilvollen Glut betroffen ist, erhältst du 4&nbsp;% Fähigkeitsstärke.",
+   "g": 2800,
+   "z": 700,
+   "v": [
+    "3802",
+    "2508"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMPPoolMod": 600,
+    "FlatMagicDamageMod": 80
+   }
+  },
+  "2504": {
+   "n": "Kaenischer Rookern",
+   "en": "Kaenic Rookern",
+   "k": "",
+   "t": "400&nbsp;Leben 80&nbsp;Magieresistenz 100&nbsp;% Grundwert für Lebensregeneration Magieächtung Nachdem du 15&nbsp;Sekunden lang keinen magischen Schaden erlitten hast, erhältst du einen Magieschild.",
+   "g": 2900,
+   "z": 800,
+   "v": [
+    "3211",
+    "1057"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 80,
+    "FlatHPPoolMod": 400
+   }
+  },
+  "2508": {
+   "n": "Schicksalhafte Asche",
+   "en": "Fated Ashes",
+   "k": "",
+   "t": "30&nbsp;Fähigkeitsstärke Entfachen Schaden verursachende Fähigkeiten verursachen über 3&nbsp;Sekunden hinweg 15&nbsp;zusätzlichen magischen Schaden. Verursacht zusätzlichen 45 magischen Schaden an Monstern.",
+   "g": 900,
+   "z": 500,
+   "v": [
+    "1052"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 30
+   }
+  },
+  "2510": {
+   "n": "Tag und Nacht",
+   "en": "Dusk and Dawn",
+   "k": "",
+   "t": "300&nbsp;Leben 60&nbsp;Fähigkeitsstärke 20&nbsp;Fähigkeitstempo 20&nbsp;% Angriffstempo Zauberklinge (0&nbsp;Sek.) Nachdem du eine Fähigkeit eingesetzt hast, verursacht dein nächster Angriff bei Treffern 0&nbsp;zusätzlichen magischen Schaden, heilt dich um 0 und löst dann bei Treffern Treffereffekte ein weiteres Mal aus.",
+   "g": 3100,
+   "z": 300,
+   "v": [
+    "3057",
+    "1026",
+    "3067",
+    "1042"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 300,
+    "FlatMagicDamageMod": 60,
+    "PercentAttackSpeedMod": 0.2
+   }
+  },
+  "2512": {
+   "n": "Unholdjägerbolzen",
+   "en": "Fiendhunter Bolts",
+   "k": "",
+   "t": "45&nbsp;% Angriffstempo 25&nbsp;% Chance auf kritische Treffer 4&nbsp;% Lauftempo Nachtwache Du erhältst 30&nbsp;Fähigkeitstempo für die ultimative Fähigkeit. Eröffnungstrommelfeuer Nach dem Einsatz deiner ultimativen Fähigkeit erhalten deine nächsten 3&nbsp;normalen Angriffe 50&nbsp;% Angriffstempo und treffen 8&nbsp;Sekunden lang in Höhe von 80&nbsp;% deines normalen kritischen Trefferschadens kritisch. Wenn ein Angriff bereits kritisch treffen würde, verursacht er stattdessen 15&nbsp;% zusätzlichen absoluten Schaden.",
+   "g": 2650,
+   "z": 850,
+   "v": [
+    "3086",
+    "3144"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatCritChanceMod": 0.25,
+    "PercentAttackSpeedMod": 0.45,
+    "PercentMovementSpeedMod": 0.04
+   }
+  },
+  "2517": {
+   "n": "Endloser Hunger",
+   "en": "Endless Hunger",
+   "k": "",
+   "t": "65&nbsp;Angriffsschaden 5&nbsp;% Omnivampir 20&nbsp;% Zähigkeit Hunger Du erhältst abhängig von deinem zusätzlichen Angriffsschaden Fähigkeitstempo. Fraß Stirbt ein Champion, dem du vor Kurzem Schaden zugefügt hast, erhältst du einige Zeit lang Omnivampir.",
+   "g": 3100,
+   "z": 825,
+   "v": [
+    "3133",
+    "1037",
+    "1036"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 65
+   }
+  },
+  "2520": {
+   "n": "Bastionsbrecher",
+   "en": "Bastionbreaker",
+   "k": "",
+   "t": "55&nbsp;Angriffsschaden 18&nbsp;Tödlichkeitsfaktor 15&nbsp;Fähigkeitstempo Hohlladung (0&nbsp;Sek.) Fähigkeitsschaden gegen einen Champion oder ein episches Monster verursacht zusätzlich 0&nbsp;absoluten Schaden. Sabotage Wenn du einen Champion innerhalb von 3&nbsp;Sekunden besiegst, nachdem du ihm Schaden zugefügt hast, erhältst du für 25000&nbsp;Sekunden Sabotage. Solange Sabotage aktiv ist, verursacht dein nächster Angriff gegen ein episches Monster oder einen Turm für 3&nbsp;Sekunden zusätzlich 0&nbsp;absoluten Schaden.",
+   "g": 3000,
+   "z": 663,
+   "v": [
+    "2020",
+    "3134"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 55
+   }
+  },
+  "2522": {
+   "n": "Verwirklicher",
+   "en": "Actualizer",
+   "k": "",
+   "t": "90&nbsp;Fähigkeitsstärke 300&nbsp;Mana 10&nbsp;Fähigkeitstempo Real gewordenes Mana (0&nbsp;Sek.) Dein Mana wird für 8&nbsp;Sekunden verstärkt. Während du verstärkt bist, kosten deine Zauber 100&nbsp;% mehr Mana, du erhältst 0 mehr Fähigkeitsschaden, Schildstärke und Heilung, und die Abklingzeiten deiner Grundfähigkeiten schreiten 30&nbsp;% schneller voran.",
+   "g": 2800,
+   "z": 750,
+   "v": [
+    "3802",
+    "1026"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMPPoolMod": 300,
+    "FlatMagicDamageMod": 90
+   }
+  },
+  "2523": {
+   "n": "Hexoptik C44",
+   "en": "Hexoptics C44",
+   "k": "",
+   "t": "55&nbsp;Angriffsschaden 25&nbsp;% Chance auf kritische Treffer Vergrößerung Du verursachst bis zu 10&nbsp;% erhöhten Schaden mit Angriffen, abhängig davon, wie weit dein Ziel von dir entfernt ist (max. Schaden bei 500 Reichweite). Arkanes Zielen Stirbt ein Champion, dem du innerhalb der letzten 3&nbsp;Sekunden Schaden zugefügt hast, erhältst du 8&nbsp;Sekunden lang zusätzlich 100&nbsp;Angriffsreichweite.",
+   "g": 2800,
+   "z": 275,
+   "v": [
+    "1037",
+    "6670",
+    "1036"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatCritChanceMod": 0.25,
+    "FlatPhysicalDamageMod": 55
+   }
+  },
+  "2524": {
+   "n": "Bandlesack",
+   "en": "Bandlepipes",
+   "k": "",
+   "t": "200&nbsp;Leben 15&nbsp;Fähigkeitstempo 20&nbsp;Rüstung 20&nbsp;Magieresistenz Fanfare Wenn du einen gegnerischen Champion verlangsamst oder bewegungsunfähig machst, erhältst du 0&nbsp;Sekunden lang „Fanfare“. „Fanfare“ gewährt dir 20&nbsp;Lauftempo. Solange „Fanfare“ aktiv ist, erhalten Verbündete in der Nähe, dich eingeschlossen, 0&nbsp;Angriffstempo.",
+   "g": 2300,
+   "z": 800,
+   "v": [
+    "3067",
+    "1029",
+    "1033"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 20,
+    "FlatHPPoolMod": 200,
+    "FlatArmorMod": 20
+   }
+  },
+  "2525": {
+   "n": "Protoplasma-Gurt",
+   "en": "Protoplasm Harness",
+   "k": "",
+   "t": "600&nbsp;Leben 20&nbsp;Fähigkeitstempo Rettungsanker (0&nbsp;Sek.) Wenn du Schaden erleidest, durch den dein Leben unter 30&nbsp;% fallen würde, erhältst du 5&nbsp;Sekunden lang 0&nbsp;maximales Leben und heilst währenddessen 0&nbsp;Leben. Während du Leben regenerierst, erhältst du 15&nbsp;% mehr Größe, 10&nbsp;% Lauftempo und 25&nbsp;% Zähigkeit.",
+   "g": 2600,
+   "z": 900,
+   "v": [
+    "3067",
+    "1011"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 600
+   }
+  },
+  "2526": {
+   "n": "Flüsterreif",
+   "en": "Whispering Circlet",
+   "k": "",
+   "t": "200&nbsp;Leben 8&nbsp;% Heil- und Schildkraft 75&nbsp;% Grundwert für Manaregeneration 300&nbsp;Mana Harmonie Du erhältst 0&nbsp;% Heil- und Schildkraft. Manafluss (8&nbsp;Sek., maximal 5&nbsp;Ladungen) Treffer mit Fähigkeiten gewähren 4&nbsp;maximales Mana (gegen Champions wird dieser Wert verdoppelt). Verwandelt sich bei 360&nbsp;maximalem Mana in Diadem der Lieder.",
+   "g": 2250,
+   "z": 850,
+   "v": [
+    "3114",
+    "1028",
+    "3070"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMPPoolMod": 300,
+    "FlatHPPoolMod": 200
+   }
+  },
+  "2530": {
+   "n": "Diadem der Lieder",
+   "en": "Diadem of Songs",
+   "k": "",
+   "t": "200&nbsp;Leben 8&nbsp;% Heil- und Schildkraft 1000&nbsp;Mana 100&nbsp;% Grundwert für Manaregeneration Harmonie Du erhältst 0&nbsp;% Heil- und Schildkraft. Gleichklang Während du oder ein Verbündeter, den du in den letzten 3&nbsp;Sekunden geheilt oder mit einem Schild beschützt hast, gegen Champions kämpft, heilst du jede Sekunde den verbündeten Champion mit dem niedrigsten Leben in der Nähe.",
+   "g": 2250,
+   "z": 2250,
+   "v": [],
+   "kaufbar": false,
+   "st": {
+    "FlatMPPoolMod": 1000,
+    "FlatHPPoolMod": 200
+   }
+  },
+  "3002": {
+   "n": "Pionier",
+   "en": "Trailblazer",
+   "k": "",
+   "t": "250&nbsp;Leben 40&nbsp;Rüstung 4&nbsp;% Lauftempo Den Kurs vorgeben Während du in Bewegung bist, baust du bis zu 20&nbsp;zusätzliches Lauftempo auf. Bei maximalem Tempo:Du erschaffst eine Spur, die das Lauftempo von verbündeten Champions um 15&nbsp;% deines eigenen Lauftempos erhöht. Wenn du ein Nahkämpfer bist, verlangsamt dein nächster Angriff das Ziel 1&nbsp;Sekunden lang um 50&nbsp;%.",
+   "g": 2400,
+   "z": 800,
+   "v": [
+    "3066",
+    "1031"
+   ],
+   "kaufbar": false,
+   "st": {
+    "FlatHPPoolMod": 250,
+    "FlatArmorMod": 40,
+    "PercentMovementSpeedMod": 0.04
+   }
+  },
+  "3003": {
+   "n": "Stab des Erzengels",
+   "en": "Archangel's Staff",
+   "k": "Erhöht die Fähigkeitsstärke abhängig vom maximalen Mana",
+   "t": "70&nbsp;Fähigkeitsstärke 600&nbsp;Mana 25&nbsp;Fähigkeitstempo Ehrfurcht Du erhältst Fähigkeitsstärke in Höhe von 1&nbsp;% des zusätzlichen Manas. Manafluss (8&nbsp;Sek., maximal 5&nbsp;Aufladungen) Treffer mit Fähigkeiten gewähren 5&nbsp;maximales Mana (gegen Champions wird dieser Wert verdoppelt). Verwandelt sich bei 360&nbsp;maximalem Mana in Umarmung des Seraphen.",
+   "g": 2900,
+   "z": 450,
+   "v": [
+    "3070",
+    "3802",
+    "3108"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMPPoolMod": 600,
+    "FlatMagicDamageMod": 70
+   }
+  },
+  "3004": {
+   "n": "Manamune",
+   "en": "Manamune",
+   "k": "Erhöht den Angriffsschaden abhängig vom maximalen Mana",
+   "t": "35&nbsp;Angriffsschaden 500&nbsp;Mana 15&nbsp;Fähigkeitstempo Ehrfurcht Du erhältst 0&nbsp;zusätzlichen Angriffsschaden. Manafluss (8&nbsp;Sek., maximal 4&nbsp;Aufladungen) Treffer mit Angriffen und Fähigkeiten gewähren 3&nbsp;maximales Mana (gegen Champions wird dieser Wert verdoppelt). Verwandelt sich bei 360&nbsp;maximalem Mana in Muramana.",
+   "g": 2900,
+   "z": 1100,
+   "v": [
+    "3070",
+    "3133",
+    "1036"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMPPoolMod": 500,
+    "FlatPhysicalDamageMod": 35
+   }
+  },
+  "3006": {
+   "n": "Beinschienen des Berserkers",
+   "en": "Berserker's Greaves",
+   "k": "Verbessert das Lauf- und Angriffstempo",
+   "t": "30&nbsp;% Angriffstempo 45&nbsp;Lauftempo",
+   "g": 1100,
+   "z": 300,
+   "v": [
+    "1001",
+    "1042",
+    "1042"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMovementSpeedMod": 45,
+    "PercentAttackSpeedMod": 0.3
+   }
+  },
+  "3008": {
+   "n": "Unersättliche Beinschienen",
+   "en": "Gluttonous Greaves",
+   "k": "Erhöht den Angriffsschaden abhängig vom maximalen Mana",
+   "t": "45&nbsp;Lauftempo 4&nbsp;% Omnivampir Töten Du erhältst 0.6&nbsp;% Omnivampir bei Champion-Vollstreckung. Bis zu 10-mal steigerbar.",
+   "g": 1100,
+   "z": 800,
+   "v": [
+    "1001"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMovementSpeedMod": 45
+   }
+  },
+  "3009": {
+   "n": "Stiefel der Wendigkeit",
+   "en": "Boots of Swiftness",
+   "k": "Verbessert Lauftempo und verringert den Effekt von Verlangsamungen",
+   "t": "55&nbsp;Lauftempo Leichtfüßig Verringert die Effektivität von Verlangsamungen um 25&nbsp;%.",
+   "g": 1000,
+   "z": 700,
+   "v": [
+    "1001"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMovementSpeedMod": 55
+   }
+  },
+  "3010": {
+   "n": "Symbiotische Sohlen",
+   "en": "Symbiotic Soles",
+   "k": "Gib Mana aus, um Leben zurückzugewinnen",
+   "t": "40&nbsp;Lauftempo Synchronie Du erhältst außerhalb des Kampfes 10&nbsp;Lauftempo. Symbiose Verwandelt sich, nachdem du eine Entfernung von 150000&nbsp;Einheiten zurückgelegt hast, in Synchronisierte Seelen.",
+   "g": 900,
+   "z": 600,
+   "v": [
+    "1001"
+   ],
+   "kaufbar": false,
+   "st": {
+    "FlatMovementSpeedMod": 40
+   }
+  },
+  "3011": {
+   "n": "Chemtech-Verpester",
+   "en": "Chemtech Putrifier",
+   "k": "",
+   "t": "35&nbsp;Fähigkeitsstärke 10&nbsp;% Heil- und Schildkraft 75&nbsp;% Grundwert für Manaregeneration 15&nbsp;Fähigkeitstempo Poffpilz-Toxin: Schaden belegt Champions 3&nbsp;Sekunden lang mit 40&nbsp;% Klaffenden Wunden. Klaffende Wunden verringern die Effektivität von Heil- und Regenerationseffekten.",
+   "g": 1900,
+   "z": 500,
+   "v": [
+    "3916",
+    "3114"
+   ],
+   "kaufbar": false,
+   "st": {
+    "FlatMagicDamageMod": 35
+   }
+  },
+  "3013": {
+   "n": "Synchronisierte Seelen",
+   "en": "Synchronized Souls",
+   "k": "",
+   "t": "45&nbsp;Lauftempo Leerengeboren Dein Rückruf ist verstärkt. Synchronie Du erhältst außerhalb des Kampfes 45&nbsp;Lauftempo.",
+   "g": 900,
+   "z": 0,
+   "v": [
+    "3010"
+   ],
+   "kaufbar": false,
+   "st": {
+    "FlatMovementSpeedMod": 45
+   }
+  },
+  "3020": {
+   "n": "Zaubererschuhe",
+   "en": "Sorcerer's Shoes",
+   "k": "Verbessert Lauftempo und magischen Schaden",
+   "t": "12&nbsp;Magiedurchdringung 45&nbsp;Lauftempo",
+   "g": 1100,
+   "z": 800,
+   "v": [
+    "1001"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMovementSpeedMod": 45
+   }
+  },
+  "3024": {
+   "n": "Eisiger Faustschild",
+   "en": "Glacial Buckler",
+   "k": "Erhöht Rüstung und Abklingzeitverringerung",
+   "t": "25&nbsp;Rüstung 300&nbsp;Mana 10&nbsp;Fähigkeitstempo",
+   "g": 900,
+   "z": 50,
+   "v": [
+    "1029",
+    "1027",
+    "2022"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMPPoolMod": 300,
+    "FlatArmorMod": 25
+   }
+  },
+  "3026": {
+   "n": "Schutzengel",
+   "en": "Guardian Angel",
+   "k": "Belebt den Champion regelmäßig wieder, nachdem er gestorben ist",
+   "t": "55&nbsp;Angriffsschaden 45&nbsp;Rüstung Wiedergeburt Wenn du tödlichen Schaden erleidest, werden nach einer Stase von 4&nbsp;Sekunden 50&nbsp;% Grundleben und 100&nbsp;% des max. Manas wiederhergestellt.",
+   "g": 3200,
+   "z": 800,
+   "v": [
+    "2019",
+    "1038"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatArmorMod": 45,
+    "FlatPhysicalDamageMod": 55
+   }
+  },
+  "3031": {
+   "n": "Klinge der Unendlichkeit",
+   "en": "Infinity Edge",
+   "k": "Verbessert kritische Treffer außerordentlich",
+   "t": "75&nbsp;Angriffsschaden 25&nbsp;% Chance auf kritische Treffer 30&nbsp;% kritischer Trefferschaden",
+   "g": 3500,
+   "z": 725,
+   "v": [
+    "1038",
+    "1037",
+    "1018"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatCritChanceMod": 0.25,
+    "FlatPhysicalDamageMod": 75
+   }
+  },
+  "3032": {
+   "n": "Yun Tal-Wildpfeile",
+   "en": "Yun Tal Wildarrows",
+   "k": "",
+   "t": "50&nbsp;Angriffsschaden 45&nbsp;% Angriffstempo 0&nbsp;% Chance auf kritische Treffer Übung macht tödlich Beim Angriff erhältst du dauerhafte Chance auf kritische Treffer (bis zu 25&nbsp;%). Unruhe Wenn du einen gegnerischen Champion angreifst, erhältst du 6&nbsp;Sekunden lang 30&nbsp;% Angriffstempo (30&nbsp;Sekunden Abklingzeit). Angriffe verringern diese Abklingzeit um 1&nbsp;Sekunden, erhöht auf 2&nbsp;Sekunden für kritische Treffer.",
+   "g": 3000,
+   "z": 750,
+   "v": [
+    "1038",
+    "3144",
+    "1036"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 50,
+    "PercentAttackSpeedMod": 0.45
+   }
+  },
+  "3033": {
+   "n": "Sterbliche Mahnung",
+   "en": "Mortal Reminder",
+   "k": "Überwindet Gegner mit viel Lebenswiederherstellung und Rüstung",
+   "t": "35&nbsp;Angriffsschaden 30&nbsp;% Rüstungsdurchdringung 25&nbsp;% Chance auf kritische Treffer Klaffende Wunden Normaler Schaden belegt gegnerische Champions 3&nbsp;Sekunden lang mit 40&nbsp;% Wunden.",
+   "g": 3000,
+   "z": 150,
+   "v": [
+    "3123",
+    "3035",
+    "1018"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatCritChanceMod": 0.25,
+    "FlatPhysicalDamageMod": 35
+   }
+  },
+  "3035": {
+   "n": "Letzter Atemzug",
+   "en": "Last Whisper",
+   "k": "Überwindet Gegner mit viel Rüstung",
+   "t": "20&nbsp;Angriffsschaden 18&nbsp;% Rüstungsdurchdringung",
+   "g": 1450,
+   "z": 750,
+   "v": [
+    "1036",
+    "1036"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 20
+   }
+  },
+  "3036": {
+   "n": "Lord Dominiks Grüße",
+   "en": "Lord Dominik's Regards",
+   "k": "Überwindet Gegner mit viel Leben und Rüstung.",
+   "t": "35&nbsp;Angriffsschaden 35&nbsp;% Rüstungsdurchdringung 25&nbsp;% Chance auf kritische Treffer Riesenschlächter Du fügst Champions abhängig von ihrem zusätzlichen Leben bis zu 15&nbsp;% zusätzlichen Schaden zu. Maximaler Schadensbonus erreicht bei 1500 zusätzlichem Leben.",
+   "g": 3300,
+   "z": 550,
+   "v": [
+    "3035",
+    "6670"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatCritChanceMod": 0.25,
+    "FlatPhysicalDamageMod": 35
+   }
+  },
+  "3040": {
+   "n": "Umarmung des Seraphen",
+   "en": "Seraph's Embrace",
+   "k": "",
+   "t": "70&nbsp;Fähigkeitsstärke 1000&nbsp;Mana 25&nbsp;Fähigkeitstempo Ehrfurcht Du erhältst 0&nbsp;Fähigkeitsstärke. Rettungsanker (0&nbsp;Sek.) Wenn du Schaden erleidest, durch den dein Leben unter 30&nbsp;% fallen würde, erhältst du 3&nbsp;Sekunden lang einen Schild in Höhe von 0.",
+   "g": 2900,
+   "z": 2900,
+   "v": [],
+   "kaufbar": false,
+   "st": {
+    "FlatMPPoolMod": 1000,
+    "FlatMagicDamageMod": 70
+   }
+  },
+  "3041": {
+   "n": "Mejais Seelenstehler",
+   "en": "Mejai's Soulstealer",
+   "k": "Gewährt bei Kills und Unterstützungen Fähigkeitsstärke.",
+   "t": "20&nbsp;Fähigkeitsstärke 100&nbsp;Leben Ruhm Kills/Unterstützungen gewähren Ruhm (bis zu 25). 10 Ruhm geht beim Tod verloren. Du erhältst ab 10 oder mehr Ruhm pro Ruhm 5&nbsp;Fähigkeitsstärke und 10&nbsp;Lauftempo.",
+   "g": 1500,
+   "z": 1150,
+   "v": [
+    "1082"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 100,
+    "FlatMagicDamageMod": 20
+   }
+  },
+  "3042": {
+   "n": "Muramana",
+   "en": "Muramana",
+   "k": "",
+   "t": "35&nbsp;Angriffsschaden 1000&nbsp;Mana 15&nbsp;Fähigkeitstempo Ehrfurcht Du erhältst 2&nbsp;% max. Mana als Angriffsschaden. Schock Angriffe gegen Champions verursachen zusätzlich 1.2&nbsp;normalen Schadenbei Treffern. Schadensverursachende Fähigkeiten gegen Champions verursachen zusätzlichen normalen Schaden in Höhe von 3&nbsp;%–4&nbsp;% des maximalen Mana.",
+   "g": 2900,
+   "z": 2900,
+   "v": [],
+   "kaufbar": false,
+   "st": {
+    "FlatMPPoolMod": 1000,
+    "FlatPhysicalDamageMod": 35
+   }
+  },
+  "3044": {
+   "n": "Phage",
+   "en": "Phage",
+   "k": "Angriffe und Kills gewähren kurzzeitig Lauftempo.",
+   "t": "15&nbsp;Angriffsschaden 200&nbsp;Leben Zorn Angriffe gewähren 2&nbsp;Sekunden lang Lauftempo.",
+   "g": 1100,
+   "z": 350,
+   "v": [
+    "1028",
+    "1036"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 200,
+    "FlatPhysicalDamageMod": 15
+   }
+  },
+  "3046": {
+   "n": "Phantomtänzer",
+   "en": "Phantom Dancer",
+   "k": "Du bewegst dich schneller, wenn du Gegner angreifst, und erhältst einen Schild, wenn du über wenig Leben verfügst.",
+   "t": "65&nbsp;% Angriffstempo 25&nbsp;% Chance auf kritische Treffer 10&nbsp;% Lauftempo Geisterhafter Walzer Du erhältst Geist.",
+   "g": 2650,
+   "z": 950,
+   "v": [
+    "1042",
+    "3086",
+    "1042"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatCritChanceMod": 0.25,
+    "PercentAttackSpeedMod": 0.65,
+    "PercentMovementSpeedMod": 0.1
+   }
+  },
+  "3047": {
+   "n": "Beschichtete Stahlkappen",
+   "en": "Plated Steelcaps",
+   "k": "Verbessert Lauftempo und verringert Schaden von normalen Angriffen",
+   "t": "25&nbsp;Rüstung 45&nbsp;Lauftempo Panzerung Verringert den eingehenden Schaden von Angriffen um 10&nbsp;%.",
+   "g": 1200,
+   "z": 600,
+   "v": [
+    "1001",
+    "1029"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMovementSpeedMod": 45,
+    "FlatArmorMod": 25
+   }
+  },
+  "3050": {
+   "n": "Zekes Konvergenz",
+   "en": "Zeke's Convergence",
+   "k": "Gewährt dir und deinem Verbündeten Boni, wenn du deine ultimative Fähigkeit einsetzt.",
+   "t": "300&nbsp;Leben 25&nbsp;Rüstung 25&nbsp;Magieresistenz 10&nbsp;Fähigkeitstempo Frostfeuer-Orkan Wenn du deine Ult wirkst, erzeugst du 5&nbsp;Sekunden lang einen Sturm um dich herum. Der Sturm fügt gegnerischen Champions 30&nbsp;magischen Schaden pro Sekunde zu und verlangsamt sie um 30&nbsp;%.",
+   "g": 2200,
+   "z": 700,
+   "v": [
+    "3067",
+    "1029",
+    "1033"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 25,
+    "FlatHPPoolMod": 300,
+    "FlatArmorMod": 25
+   }
+  },
+  "3051": {
+   "n": "Axt der Herdgebundenen",
+   "en": "Hearthbound Axe",
+   "k": "",
+   "t": "20&nbsp;Angriffsschaden 20&nbsp;% Angriffstempo",
+   "g": 1200,
+   "z": 250,
+   "v": [
+    "1036",
+    "1042",
+    "1036"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 20,
+    "PercentAttackSpeedMod": 0.2
+   }
+  },
+  "3053": {
+   "n": "Steraks Pegel",
+   "en": "Sterak's Gage",
+   "k": "Schirmt große Schadensspitzen ab",
+   "t": "400&nbsp;Leben 20&nbsp;% Zähigkeit Die kratzenden Krallen Du erhältst zusätzlichen Angriffsschaden. Rettungsanker Wenn du Schaden erleidest, durch den dein Leben unter 30&nbsp;% fallen würde, erhältst du 4.5&nbsp;Sekunden lang einen abfallenden Schild.",
+   "g": 3200,
+   "z": 775,
+   "v": [
+    "1037",
+    "2021",
+    "1028"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 400
+   }
+  },
+  "3057": {
+   "n": "Glanz",
+   "en": "Sheen",
+   "k": "Gewährt nach Zaubern einen Bonus auf den nächsten Angriff",
+   "t": "10&nbsp;Fähigkeitstempo Zauberklinge Nach dem Einsatz einer Fähigkeit verursacht dein nächster Angriff zusätzlichen normalen Schaden bei Treffern.",
+   "g": 900,
+   "z": 650,
+   "v": [
+    "2022"
+   ],
+   "kaufbar": true,
+   "st": {}
+  },
+  "3065": {
+   "n": "Geistessicht",
+   "en": "Spirit Visage",
+   "k": "Erhöht Leben und Heileffekte",
+   "t": "400&nbsp;Leben 50&nbsp;Magieresistenz 10&nbsp;Fähigkeitstempo 100&nbsp;% Grundwert für Lebensregeneration Grenzenlose Vitalität Deine Heilungen und Schilde sind um 25&nbsp;% erhöht.",
+   "g": 2700,
+   "z": 650,
+   "v": [
+    "3211",
+    "3067"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 50,
+    "FlatHPPoolMod": 400
+   }
+  },
+  "3066": {
+   "n": "Geflügelter Mondpanzer",
+   "en": "Winged Moonplate",
+   "k": "",
+   "t": "200&nbsp;Leben 4&nbsp;% Lauftempo",
+   "g": 800,
+   "z": 400,
+   "v": [
+    "1028"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 200,
+    "PercentMovementSpeedMod": 0.04
+   }
+  },
+  "3067": {
+   "n": "Zündjuwel",
+   "en": "Kindlegem",
+   "k": "Erhöht Leben und Abklingzeitverringerung",
+   "t": "200&nbsp;Leben 10&nbsp;Fähigkeitstempo",
+   "g": 800,
+   "z": 150,
+   "v": [
+    "1028",
+    "2022"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 200
+   }
+  },
+  "3068": {
+   "n": "Sonnenfeuer-Ägide",
+   "en": "Sunfire Aegis",
+   "k": "Hohe Rüstung. Fügt nahen Gegnern konstant Schaden zu. Mache Gegner bewegungsunfähig, um eine Feuerwelle freizusetzen, die Schaden verursacht.",
+   "t": "350&nbsp;Leben 50&nbsp;Rüstung 10&nbsp;Fähigkeitstempo Brennen Nachdem du Schaden verursacht oder erlitten hast, fügst du Gegnern in der Nähe 3&nbsp;Sekunden lang jede Sekunde magischen Schaden zu.",
+   "g": 2800,
+   "z": 700,
+   "v": [
+    "6660",
+    "1031",
+    "1028"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 350,
+    "FlatArmorMod": 50
+   }
+  },
+  "3070": {
+   "n": "Träne der Göttin",
+   "en": "Tear of the Goddess",
+   "k": "Erhöht maximales Mana, während Mana verbraucht wird",
+   "t": "240&nbsp;Mana Manafluss (8&nbsp;Sek., maximal 4&nbsp;Aufladungen) Treffer mit Fähigkeiten gewähren 3&nbsp;maximales Mana (gegen Champions wird dieser Wert verdoppelt), bis zu 360. Helfende Hand Angriffe fügen Vasallen zusätzlich 5&nbsp;normalen Schaden zu.",
+   "g": 400,
+   "z": 400,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatMPPoolMod": 240
+   }
+  },
+  "3071": {
+   "n": "Schwarzes Beil",
+   "en": "Black Cleaver",
+   "k": "Normaler Schaden an gegnerischen Champions verringert deren Rüstung.",
+   "t": "45&nbsp;Angriffsschaden 400&nbsp;Leben 20&nbsp;Fähigkeitstempo Aufschlitzen Nachdem du einem Champion normalen Schaden zugefügt hast, wird seine Rüstung 6 Sekunden lang um 6 % verringert (bis zu 5 Steigerungen). Inbrunst Wenn du normalen Schaden verursachst, erhältst du 2 Sekunden lang 0 Lauftempo.",
+   "g": 3000,
+   "z": 225,
+   "v": [
+    "3044",
+    "3067",
+    "1037"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 400,
+    "FlatPhysicalDamageMod": 45
+   }
+  },
+  "3072": {
+   "n": "Blutdürster",
+   "en": "Bloodthirster",
+   "k": "Gewährt Angriffsschaden und Lebensraub, der über das Maximum hinaus heilen kann",
+   "t": "80&nbsp;Angriffsschaden 15&nbsp;% Lebensraub Ichorschild Du wandelst überschüssige Heilung durch deinen Lebensraub in einen Schild um.",
+   "g": 3400,
+   "z": 325,
+   "v": [
+    "1038",
+    "1037",
+    "1053"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 80,
+    "PercentLifeStealMod": 0.15
+   }
+  },
+  "3073": {
+   "n": "Experimentelle Hexpanzerung",
+   "en": "Experimental Hexplate",
+   "k": "Erhöht maximales Mana, während Mana verbraucht wird",
+   "t": "40&nbsp;Angriffsschaden 20&nbsp;% Angriffstempo 450&nbsp;Leben Hexladung Du erhältst 30&nbsp;Fähigkeitstempo für deine ultimative Fähigkeit. Übertaktet Nachdem du deine ultimative Fähigkeit aktivierst, erhältst du 8&nbsp;Sekunden lang 0&nbsp;% Angriffstempo und 0&nbsp;% Lauftempo.",
+   "g": 3000,
+   "z": 500,
+   "v": [
+    "2021",
+    "1042",
+    "3044"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 450,
+    "FlatPhysicalDamageMod": 40,
+    "PercentAttackSpeedMod": 0.2
+   }
+  },
+  "3074": {
+   "n": "Gefräßige Hydra",
+   "en": "Ravenous Hydra",
+   "k": "Nahkampfangriffe treffen Gegner in der Nähe, verursachen dabei Schaden und stellen Leben wieder her",
+   "t": "65&nbsp;Angriffsschaden 15&nbsp;Fähigkeitstempo 12&nbsp;% Lebensraub Durchschlag Angriffe fügen nahen Gegnern normalen Schaden zu. Gefräßiger Sichelschlag Du fügst Gegnern um dich herum normalen Schaden zu. Dein Lebensraub gilt für diesen Schaden.",
+   "g": 3300,
+   "z": 150,
+   "v": [
+    "3077",
+    "1053",
+    "3133"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 65,
+    "PercentLifeStealMod": 0.12
+   }
+  },
+  "3075": {
+   "n": "Dornenpanzer",
+   "en": "Thornmail",
+   "k": "",
+   "t": "150&nbsp;Leben 75&nbsp;Rüstung Dornen Wenn du von einem Angriff getroffen wirst, fügst du dem Angreifer magischen Schaden zu und belegst ihn 3&nbsp;Sekunden lang mit 40&nbsp;% Wunden, wenn es sich um einen Champion handelt.",
+   "g": 2450,
+   "z": 450,
+   "v": [
+    "3076",
+    "1031",
+    "1028"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 150,
+    "FlatArmorMod": 75
+   }
+  },
+  "3076": {
+   "n": "Dornenweste",
+   "en": "Bramble Vest",
+   "k": "",
+   "t": "30&nbsp;Rüstung Dornen Wenn du von einem Angriff getroffen wirst, fügst du dem Angreifer 0&nbsp;magischen Schaden zu und belegst ihn 3&nbsp;Sekunden lang mit 40&nbsp;% Wunden, wenn es sich um einen Champion handelt.",
+   "g": 800,
+   "z": 200,
+   "v": [
+    "1029",
+    "1029"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatArmorMod": 30
+   }
+  },
+  "3077": {
+   "n": "Tiamat",
+   "en": "Tiamat",
+   "k": "Nahkampfangriffe treffen Feinde in der Nähe",
+   "t": "25&nbsp;Angriffsschaden Durchschlag Angriffe fügen nahen Gegnern normalen Schaden zu. Sichelschlag Du fügst Gegnern um dich herum normalen Schaden zu.",
+   "g": 1200,
+   "z": 500,
+   "v": [
+    "1036",
+    "1036"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 25
+   }
+  },
+  "3078": {
+   "n": "Stärke der Dreieinigkeit",
+   "en": "Trinity Force",
+   "k": "Tonnenweise Schaden",
+   "t": "36&nbsp;Angriffsschaden 30&nbsp;% Angriffstempo 333&nbsp;Leben 15&nbsp;Fähigkeitstempo Zauberklinge Nach dem Einsatz einer Fähigkeit verursacht dein nächster Angriff zusätzlichen normalen Schaden bei Treffern. Zügig Angriffe gewähren 2&nbsp;Sekunden lang 20&nbsp;Lauftempo.",
+   "g": 3333,
+   "z": 133,
+   "v": [
+    "3057",
+    "3044",
+    "3051"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 333,
+    "FlatPhysicalDamageMod": 36,
+    "PercentAttackSpeedMod": 0.3
+   }
+  },
+  "3082": {
+   "n": "Rüstung des Beschützers",
+   "en": "Warden's Mail",
+   "k": "",
+   "t": "40&nbsp;Rüstung Felsenfest Verringert den eingehenden Schaden von Angriffen.",
+   "g": 1000,
+   "z": 400,
+   "v": [
+    "1029",
+    "1029"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatArmorMod": 40
+   }
+  },
+  "3083": {
+   "n": "Warmogs Rüstung",
+   "en": "Warmog's Armor",
+   "k": "Gewährt außerordentlich viel Leben und Lebensregeneration",
+   "t": "1000&nbsp;Leben 100&nbsp;% Grundwert für Lebensregeneration Warmogs Herz Wenn du über 2000&nbsp;zusätzliches Leben verfügst und innerhalb von 8&nbsp;Sekunden keinen Schaden erlitten hast, stellst du pro Sekunde 0 Leben wieder her. Warmogs Vitalität Du erhältst zusätzliches Leben in Höhe von 12&nbsp;% deines Gegenstandslebens (0).",
+   "g": 3100,
+   "z": 500,
+   "v": [
+    "1011",
+    "1011",
+    "3801"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 1000
+   }
+  },
+  "3084": {
+   "n": "Herzstahl",
+   "en": "Heartsteel",
+   "k": "Stellt bei einem Kill oder einer Unterstützung Leben wieder her.",
+   "t": "900&nbsp;Leben 100&nbsp;% Grundwert für Lebensregeneration Kolossale Aufzehrung (0&nbsp;Sek.) pro Ziel Wenn sich ein gegnerischer Champion einige Sekunden lang in der Nähe befindet, fügt ihm dein nächster Angriff 70 plus 6&nbsp;% deines maximalen Lebens als zusätzlichen normalen Schaden zu und gewährt dir 10&nbsp;% des Schadens als maximales Leben. Goliath Pro 1000&nbsp;maximalem Leben erhöht sich deine Größe um 3&nbsp;% (bis zu 30&nbsp;%).",
+   "g": 3000,
+   "z": 400,
+   "v": [
+    "1011",
+    "3801",
+    "1011"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 900
+   }
+  },
+  "3085": {
+   "n": "Runaans Wirbelsturm",
+   "en": "Runaan's Hurricane",
+   "k": "Fernkampfangriffe feuern zwei Bolzen auf Gegner in der Nähe ab",
+   "t": "40&nbsp;% Angriffstempo 25&nbsp;% Chance auf kritische Treffer 5&nbsp;% Lauftempo Zorn des Windes Angriffe schießen Geschosse auf 2&nbsp;weitere Gegner in der Nähe des Ziels. Jedes Geschoss verursacht normalen Schaden und löste Effekte bei Treffern aus.",
+   "g": 2650,
+   "z": 850,
+   "v": [
+    "3086",
+    "3144"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatCritChanceMod": 0.25,
+    "PercentAttackSpeedMod": 0.4,
+    "PercentMovementSpeedMod": 0.05
+   }
+  },
+  "3086": {
+   "n": "Eifer",
+   "en": "Zeal",
+   "k": "Geringe Boni auf Chance auf kritische Treffer, Lauf- und Angriffstempo",
+   "t": "15&nbsp;% Angriffstempo 15&nbsp;% Chance auf kritische Treffer 4&nbsp;% Lauftempo",
+   "g": 1200,
+   "z": 350,
+   "v": [
+    "1018",
+    "1042"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatCritChanceMod": 0.15,
+    "PercentAttackSpeedMod": 0.15,
+    "PercentMovementSpeedMod": 0.04
+   }
+  },
+  "3087": {
+   "n": "Statikks Stich",
+   "en": "Statikk Shiv",
+   "k": "Bewegung baut Ladungen auf, die bei einem normalen Angriff eine Kette von Blitzen freisetzen",
+   "t": "45&nbsp;Angriffsschaden 45&nbsp;Fähigkeitsstärke 30&nbsp;% Angriffstempo 4&nbsp;% Lauftempo Elektrofunken Deine aufgeladenen Angriffe entfesseln einen Kettenblitz, der Treffereffekte auslöst und Zielen in der Nähe magischen Schaden zufügt. Elektroschock Normale Angriffe gewähren zusätzliche Steigerungen von Aufgeladen.",
+   "g": 3000,
+   "z": 625,
+   "v": [
+    "3144",
+    "3113",
+    "1037"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 45,
+    "FlatPhysicalDamageMod": 45,
+    "PercentAttackSpeedMod": 0.3,
+    "PercentMovementSpeedMod": 0.04
+   }
+  },
+  "3089": {
+   "n": "Rabadons Todeshaube",
+   "en": "Rabadon's Deathcap",
+   "k": "Erhöht Fähigkeitsstärke außerordentlich",
+   "t": "130&nbsp;Fähigkeitsstärke Magisches Opus Erhöht deine gesamte Fähigkeitsstärke um 30&nbsp;%.",
+   "g": 3500,
+   "z": 1100,
+   "v": [
+    "1058",
+    "1058"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 130
+   }
+  },
+  "3091": {
+   "n": "Ende der Weisheit",
+   "en": "Wit's End",
+   "k": "Erleide weniger magischen Schaden und finde zurück ins Leben.",
+   "t": "50&nbsp;% Angriffstempo 45&nbsp;Magieresistenz 20&nbsp;% Zähigkeit Schlachtgetümmel Angriffe verursachen zusätzlichen magischen Schaden bei Treffern.",
+   "g": 2800,
+   "z": 550,
+   "v": [
+    "1043",
+    "1057",
+    "1043"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 45,
+    "PercentAttackSpeedMod": 0.5
+   }
+  },
+  "3094": {
+   "n": "Schnellfeuer-Geschütz",
+   "en": "Rapid Firecannon",
+   "k": "Bewegung baut Ladungen auf, die als Belagerungsfeuerangriff freigesetzt werden können",
+   "t": "35&nbsp;% Angriffstempo 25&nbsp;% Chance auf kritische Treffer 4&nbsp;% Lauftempo Scharfschütze Dein aufgeladener Angriff verursacht 40&nbsp;zusätzlichen magischen Schaden und erhält 35&nbsp;% zusätzliche Reichweite.",
+   "g": 2650,
+   "z": 850,
+   "v": [
+    "3086",
+    "3144"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatCritChanceMod": 0.25,
+    "PercentAttackSpeedMod": 0.35,
+    "PercentMovementSpeedMod": 0.04
+   }
+  },
+  "3095": {
+   "n": "Sturmschneide",
+   "en": "Stormrazor",
+   "k": "Verstärkt andere Aufladungseffekte enorm.",
+   "t": "50&nbsp;Angriffsschaden 25&nbsp;% Angriffstempo 25&nbsp;% Chance auf kritische Treffer Aufgeladen Bewegung und Angriffe generieren einen aufgeladenen Angriff. Blitz Dein aufgeladener Angriff verursacht 0&nbsp;zusätzlichen magischen Schaden und gewährt 1.5&nbsp;Sekunden lang 45&nbsp;% Lauftempo.",
+   "g": 3200,
+   "z": 700,
+   "v": [
+    "1038",
+    "1018",
+    "3144"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatCritChanceMod": 0.25,
+    "FlatPhysicalDamageMod": 50,
+    "PercentAttackSpeedMod": 0.25
+   }
+  },
+  "3100": {
+   "n": "Fluch des Lichs",
+   "en": "Lich Bane",
+   "k": "Gewährt nach Zaubern einen Bonus auf den nächsten Angriff",
+   "t": "100&nbsp;Fähigkeitsstärke 6&nbsp;% Lauftempo 10&nbsp;Fähigkeitstempo Zauberklinge Nachdem du eine Fähigkeit benutzt hast, verursacht dein nächster Angriff zusätzlichen magischen Schaden bei Treffern.",
+   "g": 2900,
+   "z": 250,
+   "v": [
+    "3057",
+    "3113",
+    "1026"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 100,
+    "PercentMovementSpeedMod": 0.06
+   }
+  },
+  "3102": {
+   "n": "Schleier der Todesfee",
+   "en": "Banshee's Veil",
+   "k": "Blockt regelmäßig gegnerische Fähigkeiten ab",
+   "t": "105&nbsp;Fähigkeitsstärke 40&nbsp;Magieresistenz Annullieren Gewährt einen Zauberschild, der die nächste gegnerische Fähigkeit abblockt.",
+   "g": 3000,
+   "z": 200,
+   "v": [
+    "1058",
+    "4632"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 40,
+    "FlatMagicDamageMod": 105
+   }
+  },
+  "3107": {
+   "n": "Befreiungsschlag",
+   "en": "Redemption",
+   "k": "Aktivieren, um in einem Bereich Verbündete zu heilen und Gegnern Schaden zuzufügen.",
+   "t": "30&nbsp;Fähigkeitsstärke 15&nbsp;Fähigkeitstempo 100&nbsp;% Grundwert für Manaregeneration 10&nbsp;% Heil- und Schildkraft Intervention Nach 2,5&nbsp;Sekunden werden verbündete Einheiten um 150–350&nbsp;Leben geheilt und gegnerische Champions erleiden absoluten Schaden in Höhe von 10&nbsp;% des maximalen Lebens.",
+   "g": 2300,
+   "z": 850,
+   "v": [
+    "3108",
+    "3114"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 30
+   }
+  },
+  "3108": {
+   "n": "Boshafter Kodex",
+   "en": "Fiendish Codex",
+   "k": "Erhöht Fähigkeitsstärke und verringert Abklingzeiten",
+   "t": "25&nbsp;Fähigkeitsstärke 10&nbsp;Fähigkeitstempo",
+   "g": 850,
+   "z": 200,
+   "v": [
+    "1052",
+    "2022"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 25
+   }
+  },
+  "3109": {
+   "n": "Ritterschwur",
+   "en": "Knight's Vow",
+   "k": "Schließe dich mit einem Verbündeten zusammen, um euch gegenseitig zu beschützten.",
+   "t": "200&nbsp;Leben 40&nbsp;Rüstung 10&nbsp;Fähigkeitstempo 100&nbsp;% Grundwert für Lebensregeneration Aufopferung Solange sich dein würdiger Verbündeter in der Nähe befindet, erleidest du 14&nbsp;% seines erlittenen Schadens und du wirst um 12&nbsp;% des Schadens geheilt, den er Champions zufügt.Schwur (0&nbsp;Sek.) Bestimme einen würdigen Verbündeten.",
+   "g": 2300,
+   "z": 400,
+   "v": [
+    "3067",
+    "1031",
+    "1006"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 200,
+    "FlatArmorMod": 40
+   }
+  },
+  "3110": {
+   "n": "Gefrorenes Herz",
+   "en": "Frozen Heart",
+   "k": "Erhöht Rüstung außerordentlich und verlangsamt gegnerische normale Angriffe",
+   "t": "75&nbsp;Rüstung 400&nbsp;Mana 20&nbsp;Fähigkeitstempo Liebkosung des Winters Verringert das Angriffstempo von Champions in der Nähe um 20&nbsp;%.",
+   "g": 2500,
+   "z": 600,
+   "v": [
+    "3082",
+    "3024"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMPPoolMod": 400,
+    "FlatArmorMod": 75
+   }
+  },
+  "3111": {
+   "n": "Merkurs Schuhe",
+   "en": "Mercury's Treads",
+   "k": "Erhöht das Lauftempo und verringert die Dauer von kampfunfähig machenden Effekten",
+   "t": "20&nbsp;Magieresistenz 45&nbsp;Lauftempo 30&nbsp;% Zähigkeit",
+   "g": 1250,
+   "z": 550,
+   "v": [
+    "1001",
+    "1033"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 20,
+    "FlatMovementSpeedMod": 45
+   }
+  },
+  "3112": {
+   "n": "Kugel des Beschützers",
+   "en": "Guardian's Orb",
+   "k": "Guter Start-Gegenstand für Magier.",
+   "t": "50&nbsp;Fähigkeitsstärke 150&nbsp;Leben Erholung: Stellt alle 5&nbsp;Sekunden 10&nbsp;Mana wieder her. Wenn du kein Mana erhalten kannst, stellst du stattdessen 15&nbsp;Leben wieder her.",
+   "g": 950,
+   "z": 950,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 150,
+    "FlatMagicDamageMod": 50
+   }
+  },
+  "3113": {
+   "n": "Ätherhauch",
+   "en": "Aether Wisp",
+   "k": "Erhöht Fähigkeitsstärke und Lauftempo",
+   "t": "30&nbsp;Fähigkeitsstärke 4&nbsp;% Lauftempo",
+   "g": 900,
+   "z": 500,
+   "v": [
+    "1052"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 30,
+    "PercentMovementSpeedMod": 0.04
+   }
+  },
+  "3114": {
+   "n": "Verbotener Götze",
+   "en": "Forbidden Idol",
+   "k": "Erhöht die Stärke von Heilungen und Schilden, Manaregeneration und Abklingzeitverringerung.",
+   "t": "50&nbsp;% Grundwert für Manaregeneration 8&nbsp;% Heil- und Schildkraft",
+   "g": 600,
+   "z": 400,
+   "v": [
+    "1004"
+   ],
+   "kaufbar": true,
+   "st": {}
+  },
+  "3115": {
+   "n": "Nashors Zahn",
+   "en": "Nashor's Tooth",
+   "k": "Erhöht Angriffstempo, Fähigkeitsstärke und Abklingzeitverringerung",
+   "t": "80&nbsp;Fähigkeitsstärke 50&nbsp;% Angriffstempo 15&nbsp;Fähigkeitstempo Icathianischer Biss Angriffe verursachen zusätzlichen magischen Schaden bei Treffern.",
+   "g": 2900,
+   "z": 500,
+   "v": [
+    "1043",
+    "1026",
+    "3108"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 80,
+    "PercentAttackSpeedMod": 0.5
+   }
+  },
+  "3116": {
+   "n": "Rylais Kristallzepter",
+   "en": "Rylai's Crystal Scepter",
+   "k": "Fähigkeiten verlangsamen Gegner",
+   "t": "65&nbsp;Fähigkeitsstärke 400&nbsp;Leben Raureif Schadensverursachende Fähigkeiten verlangsamen Gegner 1&nbsp;Sekunde lang um 30&nbsp;%.",
+   "g": 2600,
+   "z": 450,
+   "v": [
+    "1026",
+    "1011",
+    "1052"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 400,
+    "FlatMagicDamageMod": 65
+   }
+  },
+  "3117": {
+   "n": "Stiefel der Beweglichkeit",
+   "en": "Mobility Boots",
+   "k": "Verbessert das Lauftempo außerhalb von Kämpfen stark",
+   "t": "",
+   "g": 1000,
+   "z": 700,
+   "v": [
+    "1001"
+   ],
+   "kaufbar": false,
+   "st": {
+    "FlatMovementSpeedMod": 45
+   }
+  },
+  "3118": {
+   "n": "Bösartigkeit",
+   "en": "Malignance",
+   "k": "Schließe dich mit einem Verbündeten zusammen, um euch gegenseitig zu beschützen.",
+   "t": "90&nbsp;Fähigkeitsstärke 600&nbsp;Mana 15&nbsp;Fähigkeitstempo Hohn Du erhältst 20&nbsp;Fähigkeitstempo für deine ultimative Fähigkeit. Hassnebel Wenn du einem Champion mit deiner ultimativen Fähigkeit Schaden zufügst, brennt der Boden unter ihm 3&nbsp;Sek. lang, was magischen Schaden pro Sekunde verursacht und seine Magieresistenz verringert.",
+   "g": 2700,
+   "z": 650,
+   "v": [
+    "3802",
+    "1026"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMPPoolMod": 600,
+    "FlatMagicDamageMod": 90
+   }
+  },
+  "3119": {
+   "n": "Nahender Winter",
+   "en": "Winter's Approach",
+   "k": "",
+   "t": "550&nbsp;Leben 500&nbsp;Mana 15&nbsp;Fähigkeitstempo Ehrfurcht Du erhältst 0&nbsp;Leben. Manafluss (8&nbsp;Sek., maximal 4&nbsp;Aufladungen) Treffer mit Angriffen und Fähigkeiten gewähren 3&nbsp;maximales Mana (gegen Champions wird dieser Wert verdoppelt). Verwandelt sich bei 360&nbsp;maximalem Mana in Fimbulwinter.",
+   "g": 2400,
+   "z": 300,
+   "v": [
+    "3070",
+    "1011",
+    "3067"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMPPoolMod": 500,
+    "FlatHPPoolMod": 550
+   }
+  },
+  "3121": {
+   "n": "Fimbulwinter",
+   "en": "Fimbulwinter",
+   "k": "",
+   "t": "550&nbsp;Leben 1000&nbsp;Mana 15&nbsp;Fähigkeitstempo Ehrfurcht Du erhältst 0&nbsp;Leben. Immerwährend (0&nbsp;Sek.) Wenn du einen gegnerischen Champion bewegungsunfähig machst oder verlangsamst (nur Nahkämpfer), erhältst du 3&nbsp;Sekunden lang einen Schild. Befinden sich mehrere Gegner in der Nähe, wird der Schildwert um 80&nbsp;% erhöht.",
+   "g": 2400,
+   "z": 2400,
+   "v": [],
+   "kaufbar": false,
+   "st": {
+    "FlatMPPoolMod": 1000,
+    "FlatHPPoolMod": 550
+   }
+  },
+  "3123": {
+   "n": "Ruf des Henkers",
+   "en": "Executioner's Calling",
+   "k": "Überwältigt Gegner mit hohem Lebenszugewinn",
+   "t": "15&nbsp;Angriffsschaden Klaffende Wunden Normaler Schaden fügt Champions 3&nbsp;Sekunden lang 40&nbsp;% Wunden zu.",
+   "g": 800,
+   "z": 450,
+   "v": [
+    "1036"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 15
+   }
+  },
+  "3124": {
+   "n": "Guinsoos Wutklinge",
+   "en": "Guinsoo's Rageblade",
+   "k": "",
+   "t": "30&nbsp;Angriffsschaden 30&nbsp;Fähigkeitsstärke 25&nbsp;% Angriffstempo Zorn Angriffe verursachen 30&nbsp;zusätzlichen magischen Schaden bei Treffern. Siedender Schlag Angriffe gewähren 4&nbsp;Sekunden lang 8&nbsp;% Angriffstempo (kann bis zu 4-mal gesteigert werden). Bei vollen Steigerungen löst jeder dritte Angriff die Effekte bei Treffern doppelt aus.",
+   "g": 3000,
+   "z": 1025,
+   "v": [
+    "1052",
+    "1043",
+    "1037"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 30,
+    "FlatPhysicalDamageMod": 30,
+    "PercentAttackSpeedMod": 0.25
+   }
+  },
+  "3133": {
+   "n": "Caulfields Kriegshammer",
+   "en": "Caulfield's Warhammer",
+   "k": "Angriffsschaden und Abklingzeitverringerung",
+   "t": "20&nbsp;Angriffsschaden 10&nbsp;Fähigkeitstempo",
+   "g": 1050,
+   "z": 100,
+   "v": [
+    "1036",
+    "2022",
+    "1036"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 20
+   }
+  },
+  "3134": {
+   "n": "Gezackter Langdolch",
+   "en": "Serrated Dirk",
+   "k": "Erhöht Angriffsschaden und Tödlichkeitsfaktor.",
+   "t": "20&nbsp;Angriffsschaden 10&nbsp;Tödlichkeitsfaktor",
+   "g": 1000,
+   "z": 300,
+   "v": [
+    "1036",
+    "1036"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 20
+   }
+  },
+  "3135": {
+   "n": "Leerenstab",
+   "en": "Void Staff",
+   "k": "Erhöht magischen Schaden",
+   "t": "95&nbsp;Fähigkeitsstärke 40&nbsp;% Magiedurchdringung",
+   "g": 3000,
+   "z": 1050,
+   "v": [
+    "4630",
+    "1026"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 95
+   }
+  },
+  "3137": {
+   "n": "Kryptablume",
+   "en": "Cryptbloom",
+   "k": "Aktivieren, um alle Debuffs zu entfernen und außerordentlich hohes Lauftempo zu erhalten.",
+   "t": "75&nbsp;Fähigkeitsstärke 30&nbsp;% Magiedurchdringung 20&nbsp;Fähigkeitstempo Leben aus dem Tod Wenn ein Champion, dem du innerhalb der letzten 3&nbsp;Sekunden Schaden zugefügt hast, stirbt, steigt eine Nova aus der Leiche empor, die dich heilt.",
+   "g": 3000,
+   "z": 200,
+   "v": [
+    "4630",
+    "3108",
+    "3108"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 75
+   }
+  },
+  "3139": {
+   "n": "Flinker Krummsäbel",
+   "en": "Mercurial Scimitar",
+   "k": "Aktivieren, um alle Massenkontrolleffekte zu entfernen und außerordentlich hohes Lauftempo zu erhalten.",
+   "t": "50&nbsp;Angriffsschaden 35&nbsp;Magieresistenz 10&nbsp;% Lebensraub AKTIV Quecksilber Entfernt alle Massenkontrolleffekte (außer in der Luft) und gewährt Lauftempo.",
+   "g": 3200,
+   "z": 125,
+   "v": [
+    "3140",
+    "1037",
+    "1053"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 35,
+    "FlatPhysicalDamageMod": 50,
+    "PercentLifeStealMod": 0.1
+   }
+  },
+  "3140": {
+   "n": "Quecksilberschärpe",
+   "en": "Quicksilver Sash",
+   "k": "Aktivieren, um alle Massenkontrolleffekte zu entfernen.",
+   "t": "30&nbsp;Magieresistenz Quecksilber Entfernt alle Massenkontrolleffekte (außer in der Luft).",
+   "g": 1300,
+   "z": 900,
+   "v": [
+    "1033"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 30
+   }
+  },
+  "3142": {
+   "n": "Youmus Geistklinge",
+   "en": "Youmuu's Ghostblade",
+   "k": "Aktivieren, um Lauftempo stark zu erhöhen.",
+   "t": "55&nbsp;Angriffsschaden 18&nbsp;Tödlichkeitsfaktor 4&nbsp;% Lauftempo Heimsuchen Du erhältst 0&nbsp;Lauftempo außerhalb des Kampfes. Geisterschritt Erhalte 0&nbsp;Sekunden lang Lauftempo und Geist.",
+   "g": 2800,
+   "z": 675,
+   "v": [
+    "3134",
+    "6690",
+    "1036"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 55,
+    "PercentMovementSpeedMod": 0.04
+   }
+  },
+  "3143": {
+   "n": "Randuins Omen",
+   "en": "Randuin's Omen",
+   "k": "Erhöht Abwehr stark; aktivieren, um Gegner in der Nähe zu verlangsamen",
+   "t": "350&nbsp;Leben 75&nbsp;Rüstung Widerstandsfähigkeit Du erleidest 30&nbsp;% weniger Schaden durch kritische Treffer. Bescheidenheit Verlangsamt Gegner in der Nähe 2&nbsp;Sekunden lang um 70&nbsp;%.",
+   "g": 2700,
+   "z": 800,
+   "v": [
+    "3082",
+    "1011"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 350,
+    "FlatArmorMod": 75
+   }
+  },
+  "3144": {
+   "n": "Schleuder des Spähers",
+   "en": "Scout's Slingshot",
+   "k": "Aktivieren, um magischen Schaden zu verursachen und den anvisierten Champion zu verlangsamen",
+   "t": "20&nbsp;% Angriffstempo Volltreffer Wenn du einem Champion Schaden zufügst, erleidet er&nbsp;zusätzlichen magischen Schaden. Angrifffe verrignern die Abklingzeit um 1 Sekunde.",
+   "g": 600,
+   "z": 100,
+   "v": [
+    "1042",
+    "1042"
+   ],
+   "kaufbar": true,
+   "st": {
+    "PercentAttackSpeedMod": 0.2
+   }
+  },
+  "3145": {
+   "n": "Hextech-Generator",
+   "en": "Hextech Alternator",
+   "k": "Erhöht Fähigkeitsstärke. Verursacht regelmäßig zusätzlichen magischen Schaden bei Angriffen.",
+   "t": "45&nbsp;Fähigkeitsstärke Aufgedreht Wenn du einem Champion Schaden zufügst, erleidet er&nbsp;zusätzlichen magischen Schaden.",
+   "g": 1100,
+   "z": 300,
+   "v": [
+    "1052",
+    "1052"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 45
+   }
+  },
+  "3146": {
+   "n": "Hextech-Gunblade",
+   "en": "Hextech Gunblade",
+   "k": "Erhöht Angriffsschaden und Fähigkeitsstärke; aktivieren, um ein Ziel zu verlangsamen",
+   "t": "80&nbsp;Fähigkeitsstärke 40&nbsp;Angriffsschaden 10&nbsp;% Omnivampir AKTIV (0&nbsp;Sek.) Blitzschlag Versetze dem anvisierten gegnerischen Champion einen Schlag, um ihm 0&nbsp;magischen Schaden zuzufügen und ihn 1.5&nbsp;Sekunden lang um 25&nbsp;% zu verlangsamen.",
+   "g": 3000,
+   "z": 600,
+   "v": [
+    "1053",
+    "3145",
+    "1052"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 80,
+    "FlatPhysicalDamageMod": 40
+   }
+  },
+  "3147": {
+   "n": "Geisterhafte Erscheinung",
+   "en": "Haunting Guise",
+   "k": "Verursacht zusätzlichen normalen Schaden, wenn Gegner aus dem Hinterhalt heraus angegriffen werden.",
+   "t": "30&nbsp;Fähigkeitsstärke 200&nbsp;Leben Wahnsinn Du verursachst jede Sekunde, die du im Kampf mit gegnerischen Champions verbringst, 2&nbsp;% zusätzlichen Schaden (bis zu 6&nbsp;%).",
+   "g": 1300,
+   "z": 500,
+   "v": [
+    "1052",
+    "1028"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 200,
+    "FlatMagicDamageMod": 30
+   }
+  },
+  "3152": {
+   "n": "Hextech-Raketengürtel",
+   "en": "Hextech Rocketbelt",
+   "k": "Aktivieren, um vorwärts zu springen und eine feurige Explosion auszulösen",
+   "t": "60&nbsp;Fähigkeitsstärke 350&nbsp;Leben 10&nbsp;Fähigkeitstempo Überschall Du springst in Zielrichtung und feuerst Geschosse ab, die magischen Schaden verursachen.",
+   "g": 2650,
+   "z": 350,
+   "v": [
+    "3145",
+    "3067",
+    "1028"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 350,
+    "FlatMagicDamageMod": 60
+   }
+  },
+  "3153": {
+   "n": "Klinge des gestürzten Königs",
+   "en": "Blade of The Ruined King",
+   "k": "Verursacht Schaden abhängig vom Leben des Ziels, kann Lauftempo rauben.",
+   "t": "40&nbsp;Angriffsschaden 25&nbsp;% Angriffstempo 10&nbsp;% Lebensraub Klinge des Nebels Angriffe verursachen einen prozentuellen Anteil des aktuellen Lebens des Gegners als zusätzlichen normalen Schaden bei Treffern. Umklammernde Schatten Wenn du einen Champion 3-mal angreifst, wird er 1&nbsp;Sekunde lang um 30&nbsp;% verlangsamt.",
+   "g": 3200,
+   "z": 725,
+   "v": [
+    "1053",
+    "1043",
+    "1037"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 40,
+    "PercentAttackSpeedMod": 0.25,
+    "PercentLifeStealMod": 0.1
+   }
+  },
+  "3155": {
+   "n": "Hextrinker",
+   "en": "Hexdrinker",
+   "k": "Erhöht Angriffsschaden und Magieresistenz",
+   "t": "25&nbsp;Angriffsschaden 25&nbsp;Magieresistenz Rettungsanker Wenn du magischen Schaden erleidest, durch den dein Leben unter 30&nbsp;% fallen würde, erhältst du 2.5&nbsp;Sekunden lang einen Schild gegen magischen Schaden.",
+   "g": 1300,
+   "z": 200,
+   "v": [
+    "1036",
+    "1033",
+    "1036"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 25,
+    "FlatPhysicalDamageMod": 25
+   }
+  },
+  "3156": {
+   "n": "Schlund von Malmortius",
+   "en": "Maw of Malmortius",
+   "k": "Gewährt bei niedrigem Leben zusätzlichen Angriffsschaden",
+   "t": "60&nbsp;Angriffsschaden 15&nbsp;Fähigkeitstempo 40&nbsp;Magieresistenz Rettungsanker Wenn du magischen Schaden erleidest, durch den dein Leben unter 30&nbsp;% fallen würde, erhältst du 3&nbsp;Sekunden lang einen Schild gegen magischen Schaden und bis zum Ende des Kampfes 10&nbsp;% Omnivampir.",
+   "g": 3100,
+   "z": 750,
+   "v": [
+    "3155",
+    "3133"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 40,
+    "FlatPhysicalDamageMod": 60
+   }
+  },
+  "3157": {
+   "n": "Zhonyas Stundenglas",
+   "en": "Zhonya's Hourglass",
+   "k": "Aktivieren, um unverwundbar, aber handlungsunfähig zu werden",
+   "t": "105&nbsp;Fähigkeitsstärke 50&nbsp;Rüstung Zeit anhalten Du wirst 2.5&nbsp;Sekunden lang in Stase versetzt.",
+   "g": 3250,
+   "z": 450,
+   "v": [
+    "1058",
+    "2420"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 105,
+    "FlatArmorMod": 50
+   }
+  },
+  "3158": {
+   "n": "Ionische Stiefel der Deutlichkeit",
+   "en": "Ionian Boots of Lucidity",
+   "k": "Erhöht Lauftempo und Abklingzeitverringerung",
+   "t": "10&nbsp;Fähigkeitstempo 45&nbsp;Lauftempo Ionische Einsicht Du erhältst 10&nbsp;Tempo für Beschwörerzauber.",
+   "g": 900,
+   "z": 350,
+   "v": [
+    "1001",
+    "2022"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMovementSpeedMod": 45
+   }
+  },
+  "3161": {
+   "n": "Speer von Shojin",
+   "en": "Spear of Shojin",
+   "k": "Verringert den durch Champions erlittenen Schaden um einen gleichbleibenden Wert. Greife an, während sich mehrere gegnerische Champions in der Nähe befinden, um diesen Wert für kurze Zeit zu erhöhen.",
+   "t": "45&nbsp;Angriffsschaden 450&nbsp;Leben Drachenwucht Du erhältst 25&nbsp;Grundfähigkeitstempo. Fokussierter Wille Treffer mit Fähigkeiten erhöhen den Fähigkeitsschaden und den passiven Schaden deines Champions 6&nbsp;Sekunden lang um 3&nbsp;% (4-mal steigerbar).",
+   "g": 3100,
+   "z": 675,
+   "v": [
+    "1037",
+    "2021",
+    "1028"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 450,
+    "FlatPhysicalDamageMod": 45
+   }
+  },
+  "3165": {
+   "n": "Morellonomikon",
+   "en": "Morellonomicon",
+   "k": "Erhöht magischen Schaden.",
+   "t": "75&nbsp;Fähigkeitsstärke 350&nbsp;Leben 15&nbsp;Fähigkeitstempo Klaffende Wunden Magischer Schaden fügt Champions 3&nbsp;Sekunden lang 40&nbsp;% Wunden zu.",
+   "g": 2850,
+   "z": 400,
+   "v": [
+    "3916",
+    "1026",
+    "3067"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 350,
+    "FlatMagicDamageMod": 75
+   }
+  },
+  "3168": {
+   "n": "Unsterblicher Pfad",
+   "en": "Immortal Path",
+   "k": "",
+   "t": "45&nbsp;Lauftempo 4&nbsp;% Omnivampir Töten Du erhältst 0.6&nbsp;% Omnivampir bei Champion-Kill-Beteiligungen. Bis zu 10-mal steigerbar. Für immer und ewig Solange du über die Hälfte deines Lebens verfügst, verursachst du 4&nbsp;% erhöhten Schaden. Solange du weniger als die Hälfte deines Lebens hast, erhältst du 12&nbsp;% erhöhte Heilung, Schilde und Regeneration.",
+   "g": 1100,
+   "z": 0,
+   "v": [
+    "3008"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMovementSpeedMod": 45
+   }
+  },
+  "3170": {
+   "n": "Schnellmarsch",
+   "en": "Swiftmarch",
+   "k": "Verbessert die Abwehr und verringert die Dauer von kampfunfähig machenden Effekten",
+   "t": "65&nbsp;Lauftempo Leichtfüßig Verringert die Effektivität von Verlangsamungen um 25&nbsp;%. Noxianischer Eifer Erhalte 5&nbsp;% deines Lauftempos als adaptive Kraft.",
+   "g": 1000,
+   "z": 0,
+   "v": [
+    "3009"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMovementSpeedMod": 65
+   }
+  },
+  "3171": {
+   "n": "Blutrote Erkenntnis",
+   "en": "Crimson Lucidity",
+   "k": "",
+   "t": "20&nbsp;Fähigkeitstempo 45&nbsp;Lauftempo Ionische Einsicht Du erhältst 20&nbsp;Tempo für Beschwörerzauber. Noxianische Hast Wenn du Verbündete mit Fähigkeiten verstärkst oder schützt, gegnerischen Champions Schaden durch Fähigkeiten zufügst oder einen Beschwörerzauber einsetzt, erhältst du 4&nbsp;Sekunden lang 0&nbsp;Lauftempo. „Noxianische Hast“ kann nur einmal pro eingesetzter Fähigkeit ausgelöst werden.",
+   "g": 900,
+   "z": 0,
+   "v": [
+    "3158"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMovementSpeedMod": 45
+   }
+  },
+  "3172": {
+   "n": "Waffenmetall-Beinschienen",
+   "en": "Gunmetal Greaves",
+   "k": "Beweglichkeit und Zähigkeit",
+   "t": "45&nbsp;% Angriffstempo 45&nbsp;Lauftempo 5&nbsp;% Lebensraub",
+   "g": 1100,
+   "z": 0,
+   "v": [
+    "3006"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMovementSpeedMod": 45,
+    "PercentAttackSpeedMod": 0.45,
+    "PercentLifeStealMod": 0.05
+   }
+  },
+  "3173": {
+   "n": "Kettenbrecher",
+   "en": "Chainlaced Crushers",
+   "k": "Erhöht Lauftempo und Abklingzeitverringerung.",
+   "t": "25&nbsp;Magieresistenz 45&nbsp;Lauftempo 30&nbsp;% Zähigkeit Noxianische Beharrlichkeit (0&nbsp;Sek.) Nachdem du von einem Champion Schaden erlitten hast, erhältst du einen 0 magischen Schild für 5&nbsp;Sekunden.",
+   "g": 1250,
+   "z": 0,
+   "v": [
+    "3111"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 25,
+    "FlatMovementSpeedMod": 45
+   }
+  },
+  "3174": {
+   "n": "Gepanzerter Vormarsch",
+   "en": "Armored Advance",
+   "k": "Richte Schaden an, um deine Heilzauber und Schilde zu stärken",
+   "t": "35&nbsp;Rüstung 45&nbsp;Lauftempo Panzerung Verringert den eingehenden Schaden von Angriffen um 10&nbsp;%. Noxianische Kondition (0&nbsp;Sek.) Nachdem du durch einen Champion Schaden erlitten hast, erhältst du 5&nbsp;Sekunden lang 0 normalen Schild.",
+   "g": 1200,
+   "z": 0,
+   "v": [
+    "3047"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMovementSpeedMod": 45,
+    "FlatArmorMod": 35
+   }
+  },
+  "3175": {
+   "n": "Schuhe des Zauberkünstlers",
+   "en": "Spellslinger's Shoes",
+   "k": "",
+   "t": "20&nbsp;Magiedurchdringung 8&nbsp;% Magiedurchdringung 45&nbsp;Lauftempo",
+   "g": 1100,
+   "z": 0,
+   "v": [
+    "3020"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMovementSpeedMod": 45
+   }
+  },
+  "3176": {
+   "n": "Ewig weiter voran",
+   "en": "Forever Forward",
+   "k": "",
+   "t": "55&nbsp;Lauftempo Allgegenwärtig Du erhältst eine neue aktive Fähigkeit: Teleportation. Leerengeboren Du erhältst Verstärkter Rückruf. Noxianische Synchronie Du erhältst außerhalb des Kampfes 45 Lauftempo und 8&nbsp;% Lauftempo insgesamt.",
+   "g": 900,
+   "z": 0,
+   "v": [
+    "3013"
+   ],
+   "kaufbar": false,
+   "st": {
+    "FlatMovementSpeedMod": 55
+   }
+  },
+  "3177": {
+   "n": "Klinge des Beschützers",
+   "en": "Guardian's Blade",
+   "k": "Guter Startgegenstand für Angreifer.",
+   "t": "30&nbsp;Angriffsschaden 150&nbsp;Leben 15&nbsp;Fähigkeitstempo",
+   "g": 950,
+   "z": 950,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 150,
+    "FlatPhysicalDamageMod": 30
+   }
+  },
+  "3179": {
+   "n": "Schattengleve",
+   "en": "Umbral Glaive",
+   "k": "Deckt in bestimmten zeitlichen Abständen Fallen und Augen auf.",
+   "t": "60&nbsp;Angriffsschaden 18&nbsp;Tödlichkeitsfaktor 15&nbsp;Fähigkeitstempo Nachtwandler Nachdem du kurzzeitig für Gegner unsichtbar warst, verursacht dein nächster Angriff gegen einen Champion zusätzlich absoluten Schaden. Zappenduster Wenn du dich in der Nähe von gegnerischen getarnten Augen und Fallen befindest, deckst du sie kurzzeitig auf. Beim Aufdecken von Augen verursachen deine Angriffe zusätzlichen Schaden an ihnen.",
+   "g": 2800,
+   "z": 750,
+   "v": [
+    "3134",
+    "3133"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 60
+   }
+  },
+  "3181": {
+   "n": "Rumpfbrecher",
+   "en": "Hullbreaker",
+   "k": "",
+   "t": "40&nbsp;Angriffsschaden 500&nbsp;Leben 4&nbsp;% Lauftempo Kapitän Jeder fünfte Angriff gegen Champions und epische Monster verursacht zusätzlichen normalen Schaden (erhöht gegen Gebäude). Enterparty Belagerungs- und Supervasallen in der Nähe erhalten Rüstung und Magieresistenz.",
+   "g": 3000,
+   "z": 175,
+   "v": [
+    "2021",
+    "3066",
+    "1037"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 500,
+    "FlatPhysicalDamageMod": 40,
+    "PercentMovementSpeedMod": 0.04
+   }
+  },
+  "3184": {
+   "n": "Hammer des Beschützers",
+   "en": "Guardian's Hammer",
+   "k": "Guter Start-Gegenstand für Angreifer",
+   "t": "25&nbsp;Angriffsschaden 150&nbsp;Leben 5&nbsp;% Lebensraub",
+   "g": 950,
+   "z": 950,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 150,
+    "FlatPhysicalDamageMod": 25,
+    "PercentLifeStealMod": 0.05
+   }
+  },
+  "3190": {
+   "n": "Amulett der eisernen Solari",
+   "en": "Locket of the Iron Solari",
+   "k": "Aktivieren, um Verbündete in der Nähe vor Schaden abzuschirmen.",
+   "t": "200&nbsp;Leben 30&nbsp;Rüstung 30&nbsp;Magieresistenz 10&nbsp;Fähigkeitstempo Hingabe Gewährt Verbündeten in der Nähe einen Schild in Höhe von 290–360, der im Verlauf von 2.5&nbsp;Sekunden abfällt.",
+   "g": 2200,
+   "z": 700,
+   "v": [
+    "3067",
+    "1029",
+    "1033"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 30,
+    "FlatHPPoolMod": 200,
+    "FlatArmorMod": 30
+   }
+  },
+  "3211": {
+   "n": "Geisterkutte",
+   "en": "Spectre's Cowl",
+   "k": "Verbessert die Abwehr und gewährt beim Erleiden von Schaden Regeneration",
+   "t": "200&nbsp;Leben 35&nbsp;Magieresistenz 100&nbsp;% Grundwert für Lebensregeneration",
+   "g": 1250,
+   "z": 150,
+   "v": [
+    "1028",
+    "1033",
+    "1006"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 35,
+    "FlatHPPoolMod": 200
+   }
+  },
+  "3222": {
+   "n": "Mikaels Segen",
+   "en": "Mikael's Blessing",
+   "k": "Aktivieren, um alle kampfunfähig machenden Effekte von einem verbündeten Champion zu entfernen.",
+   "t": "250&nbsp;Leben 100&nbsp;% Grundwert für Manaregeneration 12&nbsp;% Heil- und Schildkraft 15&nbsp;Fähigkeitstempo Läutern Entfernt alle Massenkontrolleffekte (ausgenommen Hochschleudern und Unterdrückung) von einem verbündeten Champion und stellt 100–250&nbsp;Leben wieder her.",
+   "g": 2300,
+   "z": 900,
+   "v": [
+    "3067",
+    "3114"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 250
+   }
+  },
+  "3302": {
+   "n": "Terminus",
+   "en": "Terminus",
+   "k": "Töte regelmäßig Vasallen, um zu heilen und einem Verbündeten in der Nähe Gold zu gewähren",
+   "t": "30&nbsp;Angriffsschaden 35&nbsp;% Angriffstempo Schatten Angriffe verursachen 0&nbsp;zusätzlichen magischen Schaden bei Treffern. Kontrast Wechsle zwischen Licht- und Dunkelheit-Angriffen, wenn du Champions angreifst: Licht-Angriffe gewähren 5&nbsp;Sek. lang Rüstung und Magieresistenz .Dunkelheit-Angriffe gewähren 5&nbsp;Sekunden lang 10&nbsp;% Rüstungsdurchdringung und Magiedurchdringung.",
+   "g": 3000,
+   "z": 1100,
+   "v": [
+    "3051",
+    "1043"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 30,
+    "PercentAttackSpeedMod": 0.35
+   }
+  },
+  "3330": {
+   "n": "Abbild einer Vogelscheuche",
+   "en": "Scarecrow Effigy",
+   "k": "Platziert ein getarntes Auge",
+   "t": "Unverkäuflich Aktiv&nbsp;– Schmuck: Platziert ein Abbild, das 0&nbsp;Sekunden lang bestehen bleibt und für Gegner genauso aussieht wie Fiddlesticks. Speichert alle 0&nbsp;Sekunden eine Ladung, bis zu einem Maximum von 2&nbsp;Ladungen. Wenn sich gegnerische Champions einem Abbild nähern, wird dieses aktiviert und es ahmt eine zufällige Aktion nach. Danach fällt das Abbild in sich zusammen.",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "3340": {
+   "n": "Getarntes Auge",
+   "en": "Stealth Ward",
+   "k": "Platziert regelmäßig ein getarntes Auge",
+   "t": "Aktiv (210–90&nbsp;Sek., maximal 2&nbsp;Ladungen) Platziert ein unsichtbares getarntes Auge, das dir 90–120&nbsp;Sekunden lang Sicht gewährt.",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "3363": {
+   "n": "Weitsicht-Modifikation",
+   "en": "Farsight Alteration",
+   "k": "Gewährt erhöhte Reichweite und deckt das Zielgebiet auf.",
+   "t": "Aktiv (198–99&nbsp;Sek.) Enthüllt 2&nbsp;Sekunden lang einen entfernten Bereich und hinterlässt ein Auge, das abläuft, wenn ein gegnerischer Champion entdeckt wird.",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "3364": {
+   "n": "Linse des Orakels",
+   "en": "Oracle Lens",
+   "k": "Macht unsichtbare Augen und Fallen in der Nähe eine Zeit lang unwirksam.",
+   "t": "Aktiv (160–100&nbsp;Sek., maximal 2&nbsp;Ladungen) Enthüllt 8&nbsp;Sekunden lang gegnerische getarnte Augen und Fallen um dich herum.",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "3400": {
+   "n": "Dein Anteil",
+   "en": "Your Cut",
+   "k": "",
+   "t": "Aktiv&nbsp;– Konsumieren: Erhalte 0&nbsp;Gold. Zusätzliches Gold, das Verbündete erhalten, wenn Pyke einen gegnerischen Champion mit seiner ultimativen Fähigkeit hinrichtet. Wenn kein Verbündeter am Kill beteiligt war, behält Pyke den Anteil für sich!",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "3504": {
+   "n": "Thymiaterion",
+   "en": "Ardent Censer",
+   "k": "Schild- und Heileffekte auf andere Einheiten gewähren euch beiden Angriffstempo, und eure Angriffe verursachen zusätzlichen magischen Schaden bei einem Treffer.",
+   "t": "45&nbsp;Fähigkeitsstärke 10&nbsp;% Heil- und Schildkraft 125&nbsp;% Grundwert für Manaregeneration 4&nbsp;% Lauftempo Segnen Wenn du einen Verbündeten heilst oder mit einem Schild beschützt, werdet ihr beide 6&nbsp;Sekunden lang verstärkt. Ihr erhaltet 25&nbsp;% Angriffstempo und verursacht 20&nbsp;magischen Schaden bei Treffern.",
+   "g": 2200,
+   "z": 700,
+   "v": [
+    "3113",
+    "3114"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 45,
+    "PercentMovementSpeedMod": 0.04
+   }
+  },
+  "3508": {
+   "n": "Essenzräuber",
+   "en": "Essence Reaver",
+   "k": "",
+   "t": "50&nbsp;Angriffsschaden 20&nbsp;Fähigkeitstempo 25&nbsp;% Chance auf kritische Treffer Zauberklinge Nach dem Einsatz einer Fähigkeit verursacht dein nächster Angriff zusätzlichen normalen Schaden und gewährt dir Mana bei Treffern.",
+   "g": 3050,
+   "z": 500,
+   "v": [
+    "3057",
+    "3133",
+    "1018"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatCritChanceMod": 0.25,
+    "FlatPhysicalDamageMod": 50
+   }
+  },
+  "3599": {
+   "n": "Kalistas Schwarzer Speer",
+   "en": "Kalista's Black Spear",
+   "k": "Kalistas Speer, der einen Eidgeschworenen Verbündeten bindet.",
+   "t": "Aktiv&nbsp;– Konsumieren: Gehe für den Rest des Spiels mit einem Verbündeten einen Bund als Eidgeschworene ein. Dadurch werdet ihr beide stärker, wenn ihr zusammenbleibt.",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "3600": {
+   "n": "Kalistas Schwarzer Speer",
+   "en": "Kalista's Black Spear",
+   "k": "Kalistas Speer, der einen Verbündeten als Eidgeschworenen an sie bindet.",
+   "t": "Aktiv&nbsp;– Konsumieren: Gehe für den Rest des Spiels mit einem Verbündeten einen Bund als Eidgeschworene ein. Dadurch werdet ihr beide stärker, wenn ihr zusammenbleibt. Wird benötigt, um Kalistas ultimative Fähigkeit einzusetzen.",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "3742": {
+   "n": "Panzer des toten Mannes",
+   "en": "Dead Man's Plate",
+   "k": "Sammle Momentum, während du dich bewegst, und triff Gegner mit voller Wucht.",
+   "t": "350&nbsp;Leben 55&nbsp;Rüstung 4&nbsp;% Lauftempo Schiffe versenken Während du in Bewegung bist, baust du 20&nbsp;zusätzliches Lauftempo auf. Bei deinem nächsten Angriff wird das aufgebaute Lauftempo entladen und verursacht zusätzlichen normalen Schaden. Unsinkbar Verringert die Effektivität von Verlangsamungen um 15&nbsp;%.",
+   "g": 2900,
+   "z": 900,
+   "v": [
+    "3066",
+    "1028",
+    "1031"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 350,
+    "FlatArmorMod": 55,
+    "PercentMovementSpeedMod": 0.04
+   }
+  },
+  "3748": {
+   "n": "Titanische Hydra",
+   "en": "Titanic Hydra",
+   "k": "Verursacht Flächenschaden auf Grundlage des Lebens des Besitzers.",
+   "t": "40&nbsp;Angriffsschaden 600&nbsp;Leben Durchschlag Angriffe fügen &nbsp;normalen Schaden bei Treffern und an Gegnern hinter dem Ziel zu. Titanischer Sichelschlag Verstärkt deinen nächsten Durchschlag, um zusätzlichen normalen Schaden bei Treffern zu verursachen und Gegnern hinter dem Ziel zusätzlichen normalen Schaden zuzufügen.",
+   "g": 3300,
+   "z": 50,
+   "v": [
+    "3077",
+    "2021",
+    "1011"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 600,
+    "FlatPhysicalDamageMod": 40
+   }
+  },
+  "3801": {
+   "n": "Kristalliner Armschutz",
+   "en": "Crystalline Bracer",
+   "k": "Gewährt Leben und Lebensregeneration",
+   "t": "200&nbsp;Leben 100&nbsp;% Grundwert für Lebensregeneration",
+   "g": 800,
+   "z": 100,
+   "v": [
+    "1028",
+    "1006"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 200
+   }
+  },
+  "3802": {
+   "n": "Verlorenes Kapitel",
+   "en": "Lost Chapter",
+   "k": "Regeneriert beim Stufenaufstieg Mana.",
+   "t": "40&nbsp;Fähigkeitsstärke 300&nbsp;Mana 10&nbsp;Fähigkeitstempo Erleuchten Beim Stufenaufstieg werden im Verlauf von 3&nbsp;Sekunden 20&nbsp;% des maximalen Manas wiederhergestellt.",
+   "g": 1200,
+   "z": 250,
+   "v": [
+    "1052",
+    "1027",
+    "2022"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMPPoolMod": 300,
+    "FlatMagicDamageMod": 40
+   }
+  },
+  "3803": {
+   "n": "Katalysator der Äonen",
+   "en": "Catalyst of Aeons",
+   "k": "",
+   "t": "300&nbsp;Leben 375&nbsp;Mana Ewigkeit Stellt Mana in Höhe von 10&nbsp;% des durch Champions erlittenen Schadens wieder her. Wenn du eine Fähigkeit aktivierst, wirst du um 25&nbsp;% des verbrauchten Manas geheilt.",
+   "g": 1300,
+   "z": 200,
+   "v": [
+    "1028",
+    "1028",
+    "1027"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMPPoolMod": 375,
+    "FlatHPPoolMod": 300
+   }
+  },
+  "3814": {
+   "n": "Saum der Nacht",
+   "en": "Edge of Night",
+   "k": "Blockt regelmäßig gegnerische Fähigkeiten ab.",
+   "t": "50&nbsp;Angriffsschaden 15&nbsp;Tödlichkeitsfaktor 250&nbsp;Leben Annullieren Gewährt einen Zauberschild, der die nächste gegnerische Fähigkeit abblockt.",
+   "g": 3000,
+   "z": 850,
+   "v": [
+    "3134",
+    "2021"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 250,
+    "FlatPhysicalDamageMod": 50
+   }
+  },
+  "3865": {
+   "n": "Weltatlas",
+   "en": "World Atlas",
+   "k": "",
+   "t": "",
+   "g": 400,
+   "z": 400,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "3866": {
+   "n": "Runenkompass",
+   "en": "Runic Compass",
+   "k": "",
+   "t": "60&nbsp;Leben 75&nbsp;% Grundwert für Lebensregeneration 50&nbsp;% Grundwert für Manaregeneration 5&nbsp;Gold alle 10 Sekunden Supporter-Quest Verdiene mit diesem Gegenstand 0&nbsp;Gold, um ihn in Schatz der Welten zu verwandeln. Geteilte Reichtümer (0&nbsp;Sek., maximal 0&nbsp;Ladungen) Füge in der Nähe eines verbündeten Champions gegnerischen Champions Schaden zu oder töte Vasallen, um Gold zu erhalten.Aktiv (3&nbsp;Ladungen) Platziert ein unsichtbares getarntes Auge, das dir Sicht gewährt.",
+   "g": 400,
+   "z": 400,
+   "v": [],
+   "kaufbar": false,
+   "st": {
+    "FlatHPPoolMod": 60
+   }
+  },
+  "3867": {
+   "n": "Schatz der Welten",
+   "en": "Bounty of Worlds",
+   "k": "",
+   "t": "5&nbsp;Gold alle 10 Sekunden 75&nbsp;% Grundwert für Lebensregeneration 75&nbsp;% Grundwert für Manaregeneration 200&nbsp;Leben Aufwertung Dieser Gegenstand kann kostenlos zu Blutgesang, Himmlischer Widerstand, Traumweber, Zaz'Zaks Weltenstachel oder Sonnwendschlitten aufgewertet werden.Aktiv (4&nbsp;Ladungen) Platziert ein unsichtbares getarntes Auge, das dir Sicht gewährt.",
+   "g": 400,
+   "z": 400,
+   "v": [],
+   "kaufbar": false,
+   "st": {
+    "FlatHPPoolMod": 200
+   }
+  },
+  "3869": {
+   "n": "Himmlischer Widerstand",
+   "en": "Celestial Opposition",
+   "k": "",
+   "t": "200&nbsp;Leben 75&nbsp;% Grundwert für Lebensregeneration 75&nbsp;% Grundwert für Manaregeneration 9&nbsp;Gold alle 10 Sekunden Segen des Berges Du verringerst eingehenden Schaden von Champions. Dieser Effekt hält 2&nbsp;Sekunden an, nachdem du Schaden durch einen Champion erlitten hast. Wenn der Effekt endet, werden Gegner in der Nähe 1.5&nbsp;Sekunden lang um 50&nbsp;% verlangsamt. Aktiv (4&nbsp;Ladungen) Platziert ein unsichtbares getarntes Auge, das dir Sicht gewährt.",
+   "g": 400,
+   "z": 0,
+   "v": [
+    "3867"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 200
+   }
+  },
+  "3870": {
+   "n": "Traumweber",
+   "en": "Dream Maker",
+   "k": "",
+   "t": "200&nbsp;Leben 75&nbsp;% Grundwert für Lebensregeneration 75&nbsp;% Grundwert für Manaregeneration 9&nbsp;Gold alle 10 Sekunden Traumweber Wenn du einen anderen Verbündeten heilst oder schützt, werden 3&nbsp;Sekunden lang Traumblasen zu ihm geblasen. Der nächste Angriff dieses Verbündeten verursacht zusätzlichen magischen Schaden bei Treffern und der nächste Schaden, den er erleidet, wird verringert.Aktiv (4&nbsp;Ladungen) Platziert ein unsichtbares getarntes Auge, das dir Sicht gewährt.",
+   "g": 400,
+   "z": 0,
+   "v": [
+    "3867"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 200
+   }
+  },
+  "3871": {
+   "n": "Zaz'Zaks Weltenstachel",
+   "en": "Zaz'Zak's Realmspike",
+   "k": "",
+   "t": "200&nbsp;Leben 75&nbsp;% Grundwert für Lebensregeneration 75&nbsp;% Grundwert für Manaregeneration 9&nbsp;Gold alle 10 Sekunden Leerenexplosion Wenn du einem Champion Fähigkeitsschaden zufügst, wird eine Explosion ausgelöst, die magischen Schaden verursacht. Aktiv (4&nbsp;Ladungen) Platziert ein unsichtbares getarntes Auge, das dir Sicht gewährt.",
+   "g": 400,
+   "z": 0,
+   "v": [
+    "3867"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 200
+   }
+  },
+  "3876": {
+   "n": "Sonnwendschlitten",
+   "en": "Solstice Sleigh",
+   "k": "",
+   "t": "200&nbsp;Leben 75&nbsp;% Grundwert für Lebensregeneration 75&nbsp;% Grundwert für Manaregeneration 9&nbsp;Gold alle 10 Sekunden Schlittenfahrt Wenn du einen gegnerischen Champion in der Nähe von Verbündeten verlangsamst oder bewegungsunfähig machst, erhalten du und ein Verbündeter in der Nähe 2.5&nbsp;Sekunden lang Leben und 20&nbsp;% abfallendes Lauftempo. Aktiv (4&nbsp;Ladungen) Platziert ein unsichtbares getarntes Auge, das dir Sicht gewährt.",
+   "g": 400,
+   "z": 0,
+   "v": [
+    "3867"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 200
+   }
+  },
+  "3877": {
+   "n": "Blutgesang",
+   "en": "Bloodsong",
+   "k": "",
+   "t": "200&nbsp;Leben 75&nbsp;% Grundwert für Lebensregeneration 75&nbsp;% Grundwert für Manaregeneration 9&nbsp;Gold alle 10 Sekunden Zauberklinge Nach dem Einsatz einer Fähigkeit verursacht dein nächster Angriff zusätzlichen normalen Schaden bei Treffern. Ist das Ziel ein Champion, erleidet er 4&nbsp;Sekunden lang erhöhten Schaden.Aktiv (4&nbsp;Ladungen) Platziert ein unsichtbares getarntes Auge, das dir Sicht gewährt.",
+   "g": 400,
+   "z": 0,
+   "v": [
+    "3867"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 200
+   }
+  },
+  "3901": {
+   "n": "<rarityLegendary>Trommelfeuer!</rarityLegendary><br><subtitleLeft><silver>500&nbsp;Silberschlangen</silver></subtitleLeft>",
+   "en": "<rarityLegendary>Fire at Will</rarityLegendary><br><subtitleLeft><silver>500 Silver Serpents</silver></subtitleLeft>",
+   "k": "„Kanonensperrfeuer“ feuert mit der Zeit immer häufiger (zusätzlich 6&nbsp;Wellen während der Dauer).",
+   "t": "",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "3902": {
+   "n": "<rarityLegendary>Tochter des Todes</rarityLegendary><br><subtitleLeft><silver>500&nbsp;Silberschlangen</silver></subtitleLeft>",
+   "en": "<rarityLegendary>Death's Daughter</rarityLegendary><br><subtitleLeft><silver>500 Silver Serpents</silver></subtitleLeft>",
+   "k": "„Kanonensperrfeuer“ feuert zusätzlich eine Mega-Kanonenkugel in den Mittelpunkt des Sperrfeuers, die absoluten Schaden verursacht und Gegner verlangsamt.",
+   "t": "„Kanonensperrfeuer“ feuert zusätzlich eine Mega-Kanonenkugel in den Mittelpunkt des Sperrfeuers, die absoluten Schaden verursacht und Gegner verlangsamt.",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "3903": {
+   "n": "<rarityLegendary>Moral stärken</rarityLegendary><br><subtitleLeft><silver>500&nbsp;Silberschlangen</silver></subtitleLeft>",
+   "en": "<rarityLegendary>Raise Morale</rarityLegendary><br><subtitleLeft><silver>500 Silver Serpents</silver></subtitleLeft>",
+   "k": "Verbündete im Kanonensperrfeuer erhalten zusätzliches Lauftempo.",
+   "t": "Verbündete im Kanonensperrfeuer erhalten zusätzliches Lauftempo.",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "3916": {
+   "n": "Kugel des Untergangs",
+   "en": "Oblivion Orb",
+   "k": "Erhöht magischen Schaden.",
+   "t": "25&nbsp;Fähigkeitsstärke Klaffende Wunden Magischer Schaden fügt Champions 3&nbsp;Sekunden lang 40&nbsp;% Wunden zu.",
+   "g": 800,
+   "z": 400,
+   "v": [
+    "1052"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 25
+   }
+  },
+  "4005": {
+   "n": "Imperiale Verfügung",
+   "en": "Imperial Mandate",
+   "k": "Verschiebt erlittenen Schaden auf später.",
+   "t": "60&nbsp;Fähigkeitsstärke 15&nbsp;Fähigkeitstempo 150&nbsp;% Grundwert für Manaregeneration Kontrolle Du erhältst 20 Fähigkeitstempo für deine Fähigkeiten mit Effekten, die bewegungsunfähig machen. Befehl Wenn du einen gegnerischen Champion bewegungsunfähig machst, wird er 4&nbsp;Sekunden lang als 7&nbsp;% verwundbar markiert.",
+   "g": 2400,
+   "z": 700,
+   "v": [
+    "1052",
+    "4642",
+    "1052"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 60
+   }
+  },
+  "4401": {
+   "n": "Naturgewalt",
+   "en": "Force of Nature",
+   "k": "Lauftempo, Magieresistenz und maximale Lebensregeneration",
+   "t": "400&nbsp;Leben 55&nbsp;Magieresistenz 4&nbsp;% Lauftempo Unerschütterlich Du erhältst 70&nbsp;Magieresistenz und 6&nbsp;% zusätzliches Lauftempo, nachdem du 8-mal Schaden durch Champions erlitten hast.",
+   "g": 2800,
+   "z": 750,
+   "v": [
+    "1057",
+    "1028",
+    "3066"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 55,
+    "FlatHPPoolMod": 400,
+    "PercentMovementSpeedMod": 0.04
+   }
+  },
+  "4628": {
+   "n": "Horizontfokus",
+   "en": "Horizon Focus",
+   "k": "Wenn ein Champion bewegungsunfähig gemacht wird, wird er von einem Blitz getroffen.",
+   "t": "75&nbsp;Fähigkeitsstärke 25&nbsp;Fähigkeitstempo Hyperschuss Wenn du Champions mit Fähigkeiten aus mindestens 600&nbsp;Reichweite Schaden zufügst, werden sie 6&nbsp;Sekunden lang aufgedeckt. Fokus Wenn Hyperschuss ausgelöst wird, werden alle anderen gegnerischen Champions innerhalb von 1400&nbsp;Reichweite 3&nbsp;Sekunden lang aufgedeckt.",
+   "g": 2700,
+   "z": 600,
+   "v": [
+    "3108",
+    "3108",
+    "1052"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 75
+   }
+  },
+  "4629": {
+   "n": "Kosmischer Antrieb",
+   "en": "Cosmic Drive",
+   "k": "Unglaublich hohe Abklingzeitverringerung.",
+   "t": "70&nbsp;Fähigkeitsstärke 350&nbsp;Leben 25&nbsp;Fähigkeitstempo 4&nbsp;% Lauftempo Zaubertanz Wenn du magischen oder absoluten Schaden an Champions verursachst, erhältst du 4&nbsp;Sekunden lang &nbsp;Lauftempo.",
+   "g": 3000,
+   "z": 450,
+   "v": [
+    "3067",
+    "3113",
+    "3108"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 350,
+    "FlatMagicDamageMod": 70,
+    "PercentMovementSpeedMod": 0.04
+   }
+  },
+  "4630": {
+   "n": "Pestjuwel",
+   "en": "Blighting Jewel",
+   "k": "",
+   "t": "25&nbsp;Fähigkeitsstärke 13&nbsp;% Magiedurchdringung",
+   "g": 1100,
+   "z": 700,
+   "v": [
+    "1052"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 25
+   }
+  },
+  "4632": {
+   "n": "Tiefgrüne Barriere",
+   "en": "Verdant Barrier",
+   "k": "",
+   "t": "40&nbsp;Fähigkeitsstärke 25&nbsp;Magieresistenz Annullieren Gewährt einen Zauberschild, der die nächste gegnerische Fähigkeit abblockt.",
+   "g": 1600,
+   "z": 400,
+   "v": [
+    "1052",
+    "1033",
+    "1052"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 25,
+    "FlatMagicDamageMod": 40
+   }
+  },
+  "4633": {
+   "n": "Kluftformer",
+   "en": "Riftmaker",
+   "k": "",
+   "t": "70&nbsp;Fähigkeitsstärke 350&nbsp;Leben 15&nbsp;Fähigkeitstempo Leerenverderbnis Du verursachst jede Sekunde, die du im Kampf mit gegnerischen Champions verbringst, 2&nbsp;% zusätzlichen Schaden (bis zu 8&nbsp;%). Bei maximaler Stärke erhältst du Omnivampir. Leereninfusion Du erhältst 2&nbsp;% deines zusätzlichen Lebens als Fähigkeitsstärke.",
+   "g": 3100,
+   "z": 950,
+   "v": [
+    "3147",
+    "3108"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 350,
+    "FlatMagicDamageMod": 70
+   }
+  },
+  "4635": {
+   "n": "Todesblick",
+   "en": "Leeching Leer",
+   "k": "",
+   "t": "20&nbsp;Fähigkeitsstärke 250&nbsp;Leben 5&nbsp;% Omnivampir",
+   "g": 1265,
+   "z": 465,
+   "v": [
+    "1028",
+    "1052"
+   ],
+   "kaufbar": false,
+   "st": {
+    "FlatHPPoolMod": 250,
+    "FlatMagicDamageMod": 20
+   }
+  },
+  "4636": {
+   "n": "Nachternte",
+   "en": "Night Harvester",
+   "k": "",
+   "t": "90&nbsp;Fähigkeitsstärke 300&nbsp;Leben 25&nbsp;Fähigkeitstempo Seelenender: Wenn du einem Champion durch Angriffe oder Fähigkeiten Schaden zufügst, erleidet er zusätzlich 0&nbsp;magischen Schaden und du erhältst 1.5&nbsp;Sekunden lang 25&nbsp;% Lauftempo (30(0&nbsp;Sek.) pro Champion). MYTHISCH, Passiv: Gewährt allen anderen legendären Gegenständen 5&nbsp;Fähigkeitstempo. Wenn du einem neuen Champion Schaden zufügst, wird die Dauer des erhöhten Lauftempos verlängert.",
+   "g": 2765,
+   "z": 815,
+   "v": [
+    "3145",
+    "3108"
+   ],
+   "kaufbar": false,
+   "st": {
+    "FlatHPPoolMod": 300,
+    "FlatMagicDamageMod": 90
+   }
+  },
+  "4637": {
+   "n": "Dämonische Umarmung",
+   "en": "Demonic Embrace",
+   "k": "",
+   "t": "75&nbsp;Fähigkeitsstärke 350&nbsp;Leben Blick des Azakana: Wenn du einem Gegner mit einer Fähigkeit Schaden zufügst, erleidet er 4&nbsp;Sekunden lang jede Sekunde magischen Verbrennungsschaden in Höhe von {{ Item_Melee_Ranged_Split }} seines maximalen Lebens. Dunkler Pakt: Du erhältst Fähigkeitsstärke in Höhe von 2&nbsp;% deines zusätzlichen Lebens. Blick des Azakana verursacht maximal 40&nbsp;Schaden an Monstern.",
+   "g": 3000,
+   "z": 850,
+   "v": [
+    "1026",
+    "1011",
+    "1052"
+   ],
+   "kaufbar": false,
+   "st": {
+    "FlatHPPoolMod": 350,
+    "FlatMagicDamageMod": 75
+   }
+  },
+  "4642": {
+   "n": "Bandleglas-Spiegel",
+   "en": "Bandleglass Mirror",
+   "k": "",
+   "t": "20&nbsp;Fähigkeitsstärke 100&nbsp;% Grundwert für Manaregeneration 10&nbsp;Fähigkeitstempo",
+   "g": 900,
+   "z": 50,
+   "v": [
+    "1004",
+    "1052",
+    "2022"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 20
+   }
+  },
+  "4645": {
+   "n": "Schattenflamme",
+   "en": "Shadowflame",
+   "k": "",
+   "t": "110&nbsp;Fähigkeitsstärke 15&nbsp;Magiedurchdringung Aschenblüte Magischer und absoluter Schaden trifft Gegner mit weniger als 40 % Leben kritisch und verursacht 20 % erhöhten Schaden.",
+   "g": 3200,
+   "z": 900,
+   "v": [
+    "3145",
+    "1058"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 110
+   }
+  },
+  "4646": {
+   "n": "Sturmblitz",
+   "en": "Stormsurge",
+   "k": "",
+   "t": "90&nbsp;Fähigkeitsstärke 15&nbsp;Magiedurchdringung 6&nbsp;% Lauftempo Sturmjäger Wenn du einem Champion innerhalb von 2.5&nbsp;Sek. Schaden in Höhe von 25&nbsp;% des maximalen Lebens zufügst, wird er mit Sturmbö belegt. Sturmbö Nach 2&nbsp;Sek. verursachst du magischen Schaden. Wenn das Ziel stirbt, bevor Sturmbö ausgelöst wird, fügt es nahen Gegnern Schaden zu.",
+   "g": 2800,
+   "z": 800,
+   "v": [
+    "3145",
+    "3113"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 90,
+    "PercentMovementSpeedMod": 0.06
+   }
+  },
+  "6333": {
+   "n": "Tanz des Todes",
+   "en": "Death's Dance",
+   "k": "",
+   "t": "60&nbsp;Angriffsschaden 50&nbsp;Rüstung 15&nbsp;Fähigkeitstempo Schmerzgrenze Du erleidest einen prozentuellen Anteil des erlittenen Schadens über 3&nbsp;Sekunden verteilt. Trotz Wenn ein Champion stirbt, dem du innerhalb der letzten 3&nbsp;Sekunden Schaden zugefügt hast, wird der verbleibende Schaden von Schmerzgrenze absorbiert und du stellst über 2&nbsp;Sekunden hinweg Leben wieder her.",
+   "g": 3300,
+   "z": 275,
+   "v": [
+    "2019",
+    "1037",
+    "3133"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatArmorMod": 50,
+    "FlatPhysicalDamageMod": 60
+   }
+  },
+  "6609": {
+   "n": "Chempunk-Kettenschwert",
+   "en": "Chempunk Chainsword",
+   "k": "",
+   "t": "45&nbsp;Angriffsschaden 450&nbsp;Leben 15&nbsp;Fähigkeitstempo Zerhäckseln Normaler Schaden belegt gegnerische Champions 3&nbsp;Sekunden lang mit 40&nbsp;% Wunden.",
+   "g": 3000,
+   "z": 250,
+   "v": [
+    "3123",
+    "1011",
+    "3133"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 450,
+    "FlatPhysicalDamageMod": 45
+   }
+  },
+  "6610": {
+   "n": "Gespaltener Himmel",
+   "en": "Sundered Sky",
+   "k": "",
+   "t": "40&nbsp;Angriffsschaden 400&nbsp;Leben 10&nbsp;Fähigkeitstempo Lichtschild-Schlag Der erste Angriff gegen einen Champion trifft kritisch und stellt Leben wieder her.",
+   "g": 3100,
+   "z": 900,
+   "v": [
+    "2021",
+    "3133"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 400,
+    "FlatPhysicalDamageMod": 40
+   }
+  },
+  "6616": {
+   "n": "Stab des fließenden Wassers",
+   "en": "Staff of Flowing Water",
+   "k": "Deine Heilungen und Schilde verringern die Dauer von Massenkontrolleffekten und gewähren Lauftempo.",
+   "t": "35&nbsp;Fähigkeitsstärke 10&nbsp;% Heil- und Schildkraft 125&nbsp;% Grundwert für Manaregeneration 10&nbsp;Fähigkeitstempo Stromschnellen Wenn du einen Verbündeten heilst oder ihm einen Schild verleihst, erhaltet ihr beide 6&nbsp;Sekunden lang 40&nbsp;Fähigkeitsstärke und 15&nbsp;Fähigkeitstempo.",
+   "g": 2250,
+   "z": 800,
+   "v": [
+    "3108",
+    "3114"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 35
+   }
+  },
+  "6617": {
+   "n": "Mondstein-Erneuerer",
+   "en": "Moonstone Renewer",
+   "k": "Deine Heilungen und Schilde sind schneller wieder verfügbar und effektiver bei Verbündeten mit wenig Leben.",
+   "t": "25&nbsp;Fähigkeitsstärke 200&nbsp;Leben 20&nbsp;Fähigkeitstempo 125&nbsp;% Grundwert für Manaregeneration Gnade des Sternenlichts Wenn du einen Verbündeten heilst oder mit einem Schild beschützt, springt der Effekt auf den anderen Verbündeten (dich selbst ausgeschlossen) über. Dieser wird um 30&nbsp;% des ursprünglichen Betrags geheilt oder erhält einen Schild in Höhe von 35&nbsp;% des ursprünglichen Betrags.",
+   "g": 2200,
+   "z": 500,
+   "v": [
+    "3067",
+    "4642"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 200,
+    "FlatMagicDamageMod": 25
+   }
+  },
+  "6620": {
+   "n": "Echos von Helia",
+   "en": "Echoes of Helia",
+   "k": "Schaden gegen Gegner mit wenig Leben löst eine verfluchte Explosion aus, die Schaden verursacht und nahe Gegner verlangsamt.",
+   "t": "35&nbsp;Fähigkeitsstärke 200&nbsp;Leben 20&nbsp;Fähigkeitstempo 125&nbsp;% Grundwert für Manaregeneration Seelenabzug Du erhältst 30&nbsp;% des Vorabzugsschadens an Champions als Seelenladungen. Wenn du einen Verbündeten heilst oder mit einem Schild beschützt, werden alle Seelenladungen verbraucht, um Leben wiederherzustellen.",
+   "g": 2200,
+   "z": 500,
+   "v": [
+    "3067",
+    "4642"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 200,
+    "FlatMagicDamageMod": 35
+   }
+  },
+  "6621": {
+   "n": "Dämmerkern",
+   "en": "Dawncore",
+   "k": "",
+   "t": "45&nbsp;Fähigkeitsstärke 16&nbsp;% Heil- und Schildkraft 100&nbsp;% Grundwert für Manaregeneration Tagesanbruch Du erhältst 2&nbsp;% Heil- und Schildkraft und 15&nbsp;Fähigkeitsstärke pro 100&nbsp;% des Grundwerts für Manaregeneration.",
+   "g": 2500,
+   "z": 450,
+   "v": [
+    "1026",
+    "3114",
+    "3114"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 45
+   }
+  },
+  "6631": {
+   "n": "Schikane",
+   "en": "Stridebreaker",
+   "k": "",
+   "t": "40&nbsp;Angriffsschaden 25&nbsp;% Angriffstempo 450&nbsp;Leben Durchschlag Angriffe fügen nahen Gegnern normalen Schaden zu. Brechende Schockwelle Du verursachst normalen Schaden und verlangsamst nahe Gegner um 35&nbsp;%. Gewährt für jeden getroffenen Gegner 3&nbsp;Sekunden lang 35&nbsp;% abfallendes Lauftempo.",
+   "g": 3300,
+   "z": 750,
+   "v": [
+    "3077",
+    "3044",
+    "1042"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 450,
+    "FlatPhysicalDamageMod": 40,
+    "PercentAttackSpeedMod": 0.25
+   }
+  },
+  "6653": {
+   "n": "Liandrys Qual",
+   "en": "Liandry's Torment",
+   "k": "Im Kampf aufladen, um besonders gegen widerstandsfähige Gegner hohen Schaden über Zeit zu verursachen.",
+   "t": "60&nbsp;Fähigkeitsstärke 300&nbsp;Leben Qual Schadensverursachende Fähigkeiten verbrennen Gegner und verursachen 3&nbsp;Sekunden lang pro Sekunde magischen Schaden in Höhe von 2&nbsp;% deren maximalen Lebens. Leiden Für jede Sekunde im Kampf mit gegnerischen Champions verursachst du 2&nbsp;% erhöhten Schaden (maximal 6&nbsp;%).",
+   "g": 3000,
+   "z": 800,
+   "v": [
+    "3147",
+    "2508"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 300,
+    "FlatMagicDamageMod": 60
+   }
+  },
+  "6655": {
+   "n": "Ludens Echo",
+   "en": "Luden's Echo",
+   "k": "Hohe Schadensspitzen, gut gegen verletzliche Gegner.",
+   "t": "100&nbsp;Fähigkeitsstärke 600&nbsp;Mana 10&nbsp;Fähigkeitstempo Echo Schadensverursachende Fähigkeiten feuern 6&nbsp;Echos ab, die dem Ziel und Gegnern in der Nähe &nbsp;zusätzlichen magischen Schaden zufügen. Verbleibende Echos werden auf das Primärziel abgefeuert und verursachen 20&nbsp;% Schaden.",
+   "g": 2750,
+   "z": 450,
+   "v": [
+    "3802",
+    "3145"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMPPoolMod": 600,
+    "FlatMagicDamageMod": 100
+   }
+  },
+  "6657": {
+   "n": "Stab der Zeitalter",
+   "en": "Rod of Ages",
+   "k": "",
+   "t": "45&nbsp;Fähigkeitsstärke 350&nbsp;Leben 500&nbsp;Mana Zeitlos Dieser Gegenstand erhält bis zu 10-mal alle 60&nbsp;Sekunden 10&nbsp;Leben, 30&nbsp;Mana und 3&nbsp;Fähigkeitsstärke. Bei maximalen Steigerungen steigst du eine Stufe auf. Ewigkeit Wenn du Schaden durch Champions erleidest, wird Mana in Höhe von 10&nbsp;% des Schadens wiederhergestellt. Wenn du eine Fähigkeit aktivierst, wirst du um 25&nbsp;% des verbrauchten Manas geheilt.",
+   "g": 2600,
+   "z": 450,
+   "v": [
+    "1026",
+    "3803"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMPPoolMod": 500,
+    "FlatHPPoolMod": 350,
+    "FlatMagicDamageMod": 45
+   }
+  },
+  "6660": {
+   "n": "Bamis Glutstein",
+   "en": "Bami's Cinder",
+   "k": "",
+   "t": "150&nbsp;Leben 5&nbsp;Fähigkeitstempo Brennen Nachdem du Schaden verursacht oder erlitten hast, fügst du Gegnern in der Nähe 3&nbsp;Sekunden lang magischen Schaden zu.",
+   "g": 900,
+   "z": 250,
+   "v": [
+    "1028",
+    "2022"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 150
+   }
+  },
+  "6662": {
+   "n": "Eisgeborenen-Handschuh",
+   "en": "Iceborn Gauntlet",
+   "k": "Hohe Magieresistenz. Verlangsamt passiv nahe Gegner. Wenn in deiner Nähe Fähigkeiten gewirkt werden, wird eine Energiewelle freigesetzt, die Schaden verursacht und verlangsamt.",
+   "t": "300&nbsp;Leben 50&nbsp;Rüstung 20&nbsp;Fähigkeitstempo Zauberklinge Nach dem Einsatz einer Fähigkeit verursacht dein nächster Angriff zusätzlichen normalen Schaden bei Treffern und erzeugt 2&nbsp;Sekunden lang ein Frostfeld, das verlangsamt.",
+   "g": 2900,
+   "z": 800,
+   "v": [
+    "3057",
+    "1028",
+    "1031"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 300,
+    "FlatArmorMod": 50
+   }
+  },
+  "6664": {
+   "n": "Hohler Glanz",
+   "en": "Hollow Radiance",
+   "k": "Mache Gegner bewegungsunfähig, um einen Schild zu erhalten. Aktivieren, um dich schneller auf Gegner zuzubewegen.",
+   "t": "400&nbsp;Leben 40&nbsp;Magieresistenz 10&nbsp;Fähigkeitstempo 100&nbsp;% Grundwert für Lebensregeneration Brennen Nachdem du Schaden verursacht oder erlitten hast, fügst du Gegnern in der Nähe 3&nbsp;Sekunden lang jede Sekunde magischen Schaden zu. Trostlos Das Töten eines Gegners verursacht um ihn herum magischen Schaden.",
+   "g": 2800,
+   "z": 650,
+   "v": [
+    "6660",
+    "3211"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 40,
+    "FlatHPPoolMod": 400
+   }
+  },
+  "6665": {
+   "n": "Jak'Sho, der Proteaner",
+   "en": "Jak'Sho, The Protean",
+   "k": "",
+   "t": "350&nbsp;Leben 45&nbsp;Rüstung 45&nbsp;Magieresistenz Widerstandskraft der Leerengeborenen Nach 5&nbsp;Sekunden im Kampf mit Champions werden deine Rüstung und Magieresistenz bis zum Ende des Kampfs um 30&nbsp;% erhöht.",
+   "g": 3200,
+   "z": 650,
+   "v": [
+    "1011",
+    "1031",
+    "1057"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 45,
+    "FlatHPPoolMod": 350,
+    "FlatArmorMod": 45
+   }
+  },
+  "6670": {
+   "n": "Sonnenköcher",
+   "en": "Noonquiver",
+   "k": "",
+   "t": "15&nbsp;Angriffsschaden 20&nbsp;% Chance auf kritische Treffer",
+   "g": 1300,
+   "z": 350,
+   "v": [
+    "1036",
+    "1018"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatCritChanceMod": 0.2,
+    "FlatPhysicalDamageMod": 15
+   }
+  },
+  "6672": {
+   "n": "Krakenbezwinger",
+   "en": "Kraken Slayer",
+   "k": "",
+   "t": "45&nbsp;Angriffsschaden 40&nbsp;% Angriffstempo 4&nbsp;% Lauftempo Mit voller Kraft Jeder dritte Angriff verursacht zusätzlichen normalen Schaden bei Treffern, der auf dem fehlenden Leben basiert.",
+   "g": 3000,
+   "z": 325,
+   "v": [
+    "6690",
+    "3051",
+    "1043"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 45,
+    "PercentAttackSpeedMod": 0.4,
+    "PercentMovementSpeedMod": 0.04
+   }
+  },
+  "6673": {
+   "n": "Schildbogen der Unsterblichkeit",
+   "en": "Immortal Shieldbow",
+   "k": "",
+   "t": "55&nbsp;Angriffsschaden 25&nbsp;% Chance auf kritische Treffer Rettungsanker Wenn du Schaden erleidest, durch den dein Leben unter 30&nbsp;% fallen würde, erhältst du 3&nbsp;Sekunden lang einen Schild.",
+   "g": 3000,
+   "z": 825,
+   "v": [
+    "1037",
+    "6670"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatCritChanceMod": 0.25,
+    "FlatPhysicalDamageMod": 55
+   }
+  },
+  "6675": {
+   "n": "Flimmerklinge der Navori",
+   "en": "Navori Flickerblade",
+   "k": "",
+   "t": "40&nbsp;% Angriffstempo 25&nbsp;% Chance auf kritische Treffer 4&nbsp;% Lauftempo Transzendenz Angriffe verringern die Abklingzeiten von Grundfähigkeiten um 15&nbsp;% der verbleibenden Abklingzeit.",
+   "g": 2650,
+   "z": 950,
+   "v": [
+    "1042",
+    "3086",
+    "1042"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatCritChanceMod": 0.25,
+    "PercentAttackSpeedMod": 0.4,
+    "PercentMovementSpeedMod": 0.04
+   }
+  },
+  "6676": {
+   "n": "Der Sammler",
+   "en": "The Collector",
+   "k": "",
+   "t": "50&nbsp;Angriffsschaden 10&nbsp;Tödlichkeitsfaktor 25&nbsp;% Chance auf kritische Treffer Tod Dein Schaden exekutiert Champions mit weniger als 5&nbsp;% Leben. Steuern Champion-Kills gewähren 25&nbsp;zusätzliches Gold.",
+   "g": 3000,
+   "z": 525,
+   "v": [
+    "1037",
+    "3134",
+    "1018"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatCritChanceMod": 0.25,
+    "FlatPhysicalDamageMod": 50
+   }
+  },
+  "6690": {
+   "n": "Rektrix",
+   "en": "Rectrix",
+   "k": "",
+   "t": "15&nbsp;Angriffsschaden 4&nbsp;% Lauftempo",
+   "g": 775,
+   "z": 425,
+   "v": [
+    "1036"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 15,
+    "PercentMovementSpeedMod": 0.04
+   }
+  },
+  "6692": {
+   "n": "Eklipse",
+   "en": "Eclipse",
+   "k": "",
+   "t": "60&nbsp;Angriffsschaden 15&nbsp;Fähigkeitstempo Ewig aufgehender Mond Wenn du einen Champion innerhalb von 2&nbsp;Sekunden mit 2&nbsp;individuellen Angriffen oder Fähigkeiten triffst, erhältst du 2&nbsp;Sekunden lang einen Schild.",
+   "g": 2900,
+   "z": 625,
+   "v": [
+    "3133",
+    "1037",
+    "1036"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 60
+   }
+  },
+  "6693": {
+   "n": "Klaue des Meuchlers",
+   "en": "Prowler's Claw",
+   "k": "",
+   "t": "55&nbsp;Angriffsschaden 22&nbsp;Tödlichkeitsfaktor 15&nbsp;Fähigkeitstempo Lauerjäger: Nachdem du hohes Gras betreten hast, fügt dein nächster schadensverursachender Angriff oder deine nächste schadensverursachende Fähigkeit gegnerischen Champions über 4&nbsp;Sekunden hinweg Schaden in Höhe von 10&nbsp;% ihres aktuellen Lebens zu, deckt sie auf und verringert ihren Sichtradius für die Dauer. (5(0&nbsp;Sek.)).",
+   "g": 2850,
+   "z": 800,
+   "v": [
+    "3134",
+    "3133"
+   ],
+   "kaufbar": false,
+   "st": {
+    "FlatPhysicalDamageMod": 55
+   }
+  },
+  "6694": {
+   "n": "Seryldas Bitterkeit",
+   "en": "Serylda's Grudge",
+   "k": "",
+   "t": "45&nbsp;Angriffsschaden 35&nbsp;% Rüstungsdurchdringung 15&nbsp;Fähigkeitstempo Bitterkalt Schadensverursachende Fähigkeiten verlangsamen Gegner mit weniger als 50&nbsp;% Leben 1&nbsp;Sekunde lang um 30&nbsp;%.",
+   "g": 3000,
+   "z": 500,
+   "v": [
+    "3133",
+    "3035"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 45
+   }
+  },
+  "6695": {
+   "n": "Giftzahn der Schlange",
+   "en": "Serpent's Fang",
+   "k": "",
+   "t": "55&nbsp;Angriffsschaden 15&nbsp;Tödlichkeitsfaktor Schildräuber Wenn du einem gegnerischen Champion Schaden zufügst, werden die Schilde, die er erhält, 3&nbsp;Sekunden lang um 0&nbsp;% verringert. Wird der Champion nicht von Schildräuber beeinflusst, dann werden seine Schilde um 0&nbsp;% reduziert.",
+   "g": 2500,
+   "z": 625,
+   "v": [
+    "3134",
+    "1037"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 55
+   }
+  },
+  "6696": {
+   "n": "Axiombogen",
+   "en": "Axiom Arc",
+   "k": "",
+   "t": "55&nbsp;Angriffsschaden 18&nbsp;Tödlichkeitsfaktor 20&nbsp;Fähigkeitstempo Kaskade Stirbt ein Champion, dem du innerhalb von 3&nbsp;Sekunden Schaden zugefügt hast, wird ein Teil der Gesamtabklingzeit deiner ultimativen Fähigkeit zurückerstattet.",
+   "g": 2750,
+   "z": 363,
+   "v": [
+    "2020",
+    "3133"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 55
+   }
+  },
+  "6697": {
+   "n": "Überheblichkeit",
+   "en": "Hubris",
+   "k": "",
+   "t": "55&nbsp;Angriffsschaden 18&nbsp;Tödlichkeitsfaktor 10&nbsp;Fähigkeitstempo Eminenz Stirbt ein Champion, dem du innerhalb der letzten 3&nbsp;Sekunden Schaden zugefügt hast, erhältst du 90&nbsp;Sekunden lang 0&nbsp;Angriffsschaden plus 0 pro getötetem Champion.",
+   "g": 2800,
+   "z": 750,
+   "v": [
+    "3134",
+    "3133"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 55
+   }
+  },
+  "6698": {
+   "n": "Gottlose Hydra",
+   "en": "Profane Hydra",
+   "k": "",
+   "t": "55&nbsp;Angriffsschaden 18&nbsp;Tödlichkeitsfaktor 10&nbsp;Fähigkeitstempo Durchschlag Angriffe fügen nahen Gegnern normalen Schaden zu. Ketzerischer Durchschlag Du verursachst in deiner Umgebung &nbsp;normalen Schaden.",
+   "g": 2850,
+   "z": 313,
+   "v": [
+    "3077",
+    "2020"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 55
+   }
+  },
+  "6699": {
+   "n": "Voltaisches Zykloschwert",
+   "en": "Voltaic Cyclosword",
+   "k": "",
+   "t": "55&nbsp;Angriffsschaden 10&nbsp;Tödlichkeitsfaktor 10&nbsp;Fähigkeitstempo Dynamisieren Du löst Aufgeladen aus, wenn es bereit ist und du einem gegnerischen Champion mit einer Fähigkeit Schaden zufügst. Firmament Dein aufgeladener Angriff verursacht &nbsp;% des aktuellen Lebens des Ziels als zusätzlichen normalen Schaden und gewährt dir für 4&nbsp;Sekunden zusätzlichen Tödlichkeitsfaktor.",
+   "g": 3000,
+   "z": 963,
+   "v": [
+    "2020",
+    "1036",
+    "1036"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatPhysicalDamageMod": 55
+   }
+  },
+  "6701": {
+   "n": "Gelegenheit",
+   "en": "Opportunity",
+   "k": "",
+   "t": "55&nbsp;Angriffsschaden 18&nbsp;Tödlichkeitsfaktor Vorbereitung Nachdem du 8&nbsp;Sekunden lang nicht im Kampf gegen Champions warst, erhältst du Tödlichkeitsfaktor. Dieser Tödlichkeitsfaktor hält 3&nbsp;Sekunden an, nachdem du Champions Schaden zugefügt hast. Rettungsaktion Stirbt ein Champion, dem du innerhalb der letzten 3&nbsp;Sekunden Schaden zugefügt hast, erhältst du 1.5&nbsp;Sekunden lang 200&nbsp;abfallendes Lauftempo.",
+   "g": 2700,
+   "z": 475,
+   "v": [
+    "1037",
+    "3134",
+    "1036"
+   ],
+   "kaufbar": false,
+   "st": {
+    "FlatPhysicalDamageMod": 55
+   }
+  },
+  "7050": {
+   "n": "Gangplank Platzhalter",
+   "en": "Gangplank Placeholder",
+   "k": "Die neue Gangplank-Oberfläche kommt bald!",
+   "t": "",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  },
+  "8001": {
+   "n": "Ketten der Ächtung",
+   "en": "Anathema's Chains",
+   "k": "",
+   "t": "650&nbsp;Leben 20&nbsp;Fähigkeitstempo Vendetta Du baust mit der Zeit Vendetta-Steigerungen auf und erleidest pro Vendetta-Steigerung 1&nbsp;% weniger Schaden durch deinen Erzfeind. Rache Bei maximalen Steigerungen wird die Zähigkeit deines Erzfeinds verringert, wenn er in deiner Nähe ist. AKTIV (0&nbsp;Sek.) Schwur Wähle einen Erzfeind.",
+   "g": 2500,
+   "z": 800,
+   "v": [
+    "3067",
+    "1011"
+   ],
+   "kaufbar": false,
+   "st": {
+    "FlatHPPoolMod": 650
+   }
+  },
+  "8010": {
+   "n": "Fluch des Aderlassers",
+   "en": "Bloodletter's Curse",
+   "k": "",
+   "t": "65&nbsp;Fähigkeitsstärke 400&nbsp;Leben 15&nbsp;Fähigkeitstempo Übler Verfall Wenn du Champions magischen Schaden mit Fähigkeiten oder Passiven zufügst, verringert sich ihre Magieresistenz 6&nbsp;Sekunden lang um 7.5&nbsp;%. (4-mal steigerbar).",
+   "g": 2900,
+   "z": 750,
+   "v": [
+    "3147",
+    "3108"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 400,
+    "FlatMagicDamageMod": 65
+   }
+  },
+  "8020": {
+   "n": "Höllenmaske",
+   "en": "Abyssal Mask",
+   "k": "",
+   "t": "350&nbsp;Leben 45&nbsp;Magieresistenz 15&nbsp;Fähigkeitstempo Beseitigen Gegnerische Champions in der Nähe erleiden 12&nbsp;% mehr magischen Schaden.",
+   "g": 2650,
+   "z": 1000,
+   "v": [
+    "3067",
+    "1057"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 45,
+    "FlatHPPoolMod": 350
+   }
+  },
+  "322065": {
+   "n": "Shurelyas Kampfhymne",
+   "en": "Shurelya's Battlesong",
+   "k": "",
+   "t": "65&nbsp;Fähigkeitsstärke 15&nbsp;Fähigkeitstempo 6&nbsp;% Lauftempo 150&nbsp;% Grundwert für Manaregeneration Inspirierende Rede Gewährt Verbündeten in der Nähe 4&nbsp;Sekunden lang 30&nbsp;% Lauftempo.",
+   "g": 2600,
+   "z": 800,
+   "v": [
+    "3113",
+    "4642"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 65,
+    "PercentMovementSpeedMod": 0.06
+   }
+  },
+  "322526": {
+   "n": "Flüsterreif",
+   "en": "Whispering Circlet",
+   "k": "",
+   "t": "200&nbsp;Leben 8&nbsp;% Heil- und Schildkraft 75&nbsp;% Grundwert für Manaregeneration 300&nbsp;Mana Harmonie Du erhältst 0&nbsp;% Heil- und Schildkraft. Manafluss (8&nbsp;Sek., maximal 5&nbsp;Ladungen) Treffer mit Fähigkeiten gewähren 4&nbsp;maximales Mana (gegen Champions wird dieser Wert verdoppelt). Verwandelt sich bei 360&nbsp;maximalem Mana in Diadem der Lieder.",
+   "g": 2250,
+   "z": 850,
+   "v": [
+    "3114",
+    "1028",
+    "323070"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMPPoolMod": 300,
+    "FlatHPPoolMod": 200
+   }
+  },
+  "322530": {
+   "n": "Diadem der Lieder",
+   "en": "Diadem of Songs",
+   "k": "",
+   "t": "200&nbsp;Leben 8&nbsp;% Heil- und Schildkraft 1000&nbsp;Mana 100&nbsp;% Grundwert für Manaregeneration Harmonie Du erhältst 0&nbsp;% Heil- und Schildkraft. Gleichklang Während du oder ein Verbündeter, den du in den letzten 3&nbsp;Sekunden geheilt oder mit einem Schild beschützt hast, gegen Champions kämpft, heilst du jede Sekunde den verbündeten Champion mit dem niedrigsten Leben in der Nähe.",
+   "g": 2250,
+   "z": 2250,
+   "v": [],
+   "kaufbar": false,
+   "st": {
+    "FlatMPPoolMod": 1000,
+    "FlatHPPoolMod": 200
+   }
+  },
+  "323002": {
+   "n": "Pionier",
+   "en": "Trailblazer",
+   "k": "",
+   "t": "300&nbsp;Leben 45&nbsp;Rüstung 6&nbsp;% Lauftempo Den Kurs vorgeben Während du in Bewegung bist, baust du bis zu 20&nbsp;zusätzliches Lauftempo auf. Bei maximalem Tempo:Du erschaffst eine Spur, die das Lauftempo von verbündeten Champions um 15&nbsp;% deines eigenen Lauftempos erhöht. Wenn du ein Nahkämpfer bist, verlangsamt dein nächster Angriff das Ziel 1&nbsp;Sekunden lang um 50&nbsp;%.",
+   "g": 2600,
+   "z": 1000,
+   "v": [
+    "3066",
+    "1031"
+   ],
+   "kaufbar": false,
+   "st": {
+    "FlatHPPoolMod": 300,
+    "FlatArmorMod": 45,
+    "PercentMovementSpeedMod": 0.06
+   }
+  },
+  "323003": {
+   "n": "Stab des Erzengels",
+   "en": "Archangel's Staff",
+   "k": "",
+   "t": "70&nbsp;Fähigkeitsstärke 600&nbsp;Mana 25&nbsp;Fähigkeitstempo Ehrfurcht Du erhältst Fähigkeitsstärke in Höhe von 1&nbsp;% des zusätzlichen Manas. Manafluss (8&nbsp;Sek., maximal 5&nbsp;Aufladungen) Treffer mit Fähigkeiten gewähren 9.5&nbsp;maximales Mana (gegen Champions wird dieser Wert verdoppelt). Verwandelt sich bei 360&nbsp;maximalem Mana in Umarmung des Seraphen.",
+   "g": 2900,
+   "z": 450,
+   "v": [
+    "323070",
+    "3802",
+    "3108"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMPPoolMod": 600,
+    "FlatMagicDamageMod": 70
+   }
+  },
+  "323004": {
+   "n": "Manamune",
+   "en": "Manamune",
+   "k": "",
+   "t": "35&nbsp;Angriffsschaden 500&nbsp;Mana 15&nbsp;Fähigkeitstempo Ehrfurcht Du erhältst 0&nbsp;zusätzlichen Angriffsschaden. Manafluss (8&nbsp;Sek., maximal 4&nbsp;Aufladungen) Treffer mit Angriffen und Fähigkeiten gewähren 6.5&nbsp;maximales Mana (gegen Champions wird dieser Wert verdoppelt). Verwandelt sich bei 360&nbsp;maximalem Mana in Muramana.",
+   "g": 2900,
+   "z": 1100,
+   "v": [
+    "323070",
+    "3133",
+    "1036"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMPPoolMod": 500,
+    "FlatPhysicalDamageMod": 35
+   }
+  },
+  "323040": {
+   "n": "Umarmung des Seraphen",
+   "en": "Seraph's Embrace",
+   "k": "",
+   "t": "70&nbsp;Fähigkeitsstärke 1000&nbsp;Mana 25&nbsp;Fähigkeitstempo Ehrfurcht Du erhältst 0&nbsp;Fähigkeitsstärke. Rettungsanker (0&nbsp;Sek.) Wenn du Schaden erleidest, durch den dein Leben unter 30&nbsp;% fallen würde, erhältst du 3&nbsp;Sekunden lang einen Schild in Höhe von 0.",
+   "g": 2900,
+   "z": 2900,
+   "v": [],
+   "kaufbar": false,
+   "st": {
+    "FlatMPPoolMod": 1000,
+    "FlatMagicDamageMod": 70
+   }
+  },
+  "323042": {
+   "n": "Muramana",
+   "en": "Muramana",
+   "k": "",
+   "t": "35&nbsp;Angriffsschaden 1000&nbsp;Mana 15&nbsp;Fähigkeitstempo Ehrfurcht Du erhältst 2&nbsp;% max. Mana als Angriffsschaden. Schock Angriffe gegen Champions verursachen zusätzlich 1.2&nbsp;normalen Schadenbei Treffern. Schadensverursachende Fähigkeiten gegen Champions verursachen zusätzlichen normalen Schaden in Höhe von 3&nbsp;%–4&nbsp;% des maximalen Mana.",
+   "g": 2900,
+   "z": 2900,
+   "v": [],
+   "kaufbar": false,
+   "st": {
+    "FlatMPPoolMod": 1000,
+    "FlatPhysicalDamageMod": 35
+   }
+  },
+  "323050": {
+   "n": "Zekes Konvergenz",
+   "en": "Zeke's Convergence",
+   "k": "",
+   "t": "350&nbsp;Leben 30&nbsp;Rüstung 30&nbsp;Magieresistenz 10&nbsp;Fähigkeitstempo Frostfeuer-Orkan Wenn du deine Ult wirkst, erzeugst du 5&nbsp;Sekunden lang einen Sturm um dich herum. Der Sturm fügt gegnerischen Champions 30&nbsp;magischen Schaden pro Sekunde zu und verlangsamt sie um 30&nbsp;%.",
+   "g": 2300,
+   "z": 800,
+   "v": [
+    "1029",
+    "3067",
+    "1033"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 30,
+    "FlatHPPoolMod": 350,
+    "FlatArmorMod": 30
+   }
+  },
+  "323070": {
+   "n": "Träne der Göttin",
+   "en": "Tear of the Goddess",
+   "k": "",
+   "t": "240&nbsp;Mana Manafluss (8&nbsp;Sek., maximal 4&nbsp;Aufladungen) Treffer mit Fähigkeiten gewähren 6.5&nbsp;maximales Mana (gegen Champions wird dieser Wert verdoppelt), bis zu 360. Helfende Hand Angriffe fügen Vasallen zusätzlich 5&nbsp;normalen Schaden zu.",
+   "g": 400,
+   "z": 400,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatMPPoolMod": 240
+   }
+  },
+  "323075": {
+   "n": "Dornenpanzer",
+   "en": "Thornmail",
+   "k": "",
+   "t": "200&nbsp;Leben 85&nbsp;Rüstung Dornen Wenn du von einem Angriff getroffen wirst, fügst du dem Angreifer magischen Schaden zu und belegst ihn 3&nbsp;Sekunden lang mit 40&nbsp;% Wunden, wenn es sich um einen Champion handelt.",
+   "g": 2650,
+   "z": 650,
+   "v": [
+    "3076",
+    "1031",
+    "1028"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 200,
+    "FlatArmorMod": 85
+   }
+  },
+  "323107": {
+   "n": "Befreiungsschlag",
+   "en": "Redemption",
+   "k": "",
+   "t": "30&nbsp;Fähigkeitsstärke 15&nbsp;Fähigkeitstempo 100&nbsp;% Grundwert für Manaregeneration 10&nbsp;% Heil- und Schildkraft Intervention Nach 2,5&nbsp;Sekunden werden verbündete Einheiten um 150–350&nbsp;Leben geheilt und gegnerische Champions erleiden absoluten Schaden in Höhe von 10&nbsp;% des maximalen Lebens.",
+   "g": 2800,
+   "z": 1000,
+   "v": [
+    "3067",
+    "1028",
+    "3114"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 400,
+    "FlatMagicDamageMod": 30
+   }
+  },
+  "323109": {
+   "n": "Ritterschwur",
+   "en": "Knight's Vow",
+   "k": "",
+   "t": "300&nbsp;Leben 50&nbsp;Rüstung 10&nbsp;Fähigkeitstempo 150&nbsp;% Grundwert für Lebensregeneration Aufopferung Solange sich dein würdiger Verbündeter in der Nähe befindet, erleidest du 14&nbsp;% seines erlittenen Schadens und du wirst um 12&nbsp;% des Schadens geheilt, den er Champions zufügt.Schwur (0&nbsp;Sek.) Bestimme einen würdigen Verbündeten.",
+   "g": 2900,
+   "z": 1000,
+   "v": [
+    "3067",
+    "1031",
+    "1006"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 300,
+    "FlatArmorMod": 50
+   }
+  },
+  "323110": {
+   "n": "Gefrorenes Herz",
+   "en": "Frozen Heart",
+   "k": "",
+   "t": "75&nbsp;Rüstung 500&nbsp;Mana 25&nbsp;Fähigkeitstempo Liebkosung des Winters Verringert das Angriffstempo von Champions in der Nähe um 20&nbsp;%.",
+   "g": 2700,
+   "z": 800,
+   "v": [
+    "3082",
+    "3024"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMPPoolMod": 500,
+    "FlatArmorMod": 75
+   }
+  },
+  "323119": {
+   "n": "Nahender Winter",
+   "en": "Winter's Approach",
+   "k": "",
+   "t": "550&nbsp;Leben 500&nbsp;Mana 15&nbsp;Fähigkeitstempo Ehrfurcht Du erhältst 0&nbsp;Leben. Manafluss (8&nbsp;Sek., maximal 4&nbsp;Aufladungen) Treffer mit Angriffen und Fähigkeiten gewähren 6.5&nbsp;maximales Mana (gegen Champions wird dieser Wert verdoppelt). Verwandelt sich bei 360&nbsp;maximalem Mana in Fimbulwinter.",
+   "g": 2400,
+   "z": 300,
+   "v": [
+    "323070",
+    "1011",
+    "3067"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMPPoolMod": 500,
+    "FlatHPPoolMod": 550
+   }
+  },
+  "323121": {
+   "n": "Fimbulwinter",
+   "en": "Fimbulwinter",
+   "k": "",
+   "t": "550&nbsp;Leben 1000&nbsp;Mana 15&nbsp;Fähigkeitstempo Ehrfurcht Du erhältst 0&nbsp;Leben. Immerwährend (0&nbsp;Sek.) Wenn du einen gegnerischen Champion bewegungsunfähig machst oder verlangsamst (nur Nahkämpfer), erhältst du 3&nbsp;Sekunden lang einen Schild. Befinden sich mehrere Gegner in der Nähe, wird der Schildwert um 80&nbsp;% erhöht.",
+   "g": 2400,
+   "z": 2400,
+   "v": [],
+   "kaufbar": false,
+   "st": {
+    "FlatMPPoolMod": 1000,
+    "FlatHPPoolMod": 550
+   }
+  },
+  "323190": {
+   "n": "Amulett der eisernen Solari",
+   "en": "Locket of the Iron Solari",
+   "k": "",
+   "t": "250&nbsp;Leben 30&nbsp;Rüstung 30&nbsp;Magieresistenz 10&nbsp;Fähigkeitstempo Hingabe Gewährt Verbündeten in der Nähe einen Schild in Höhe von 290–360, der im Verlauf von 2.5&nbsp;Sekunden abfällt.",
+   "g": 2600,
+   "z": 1100,
+   "v": [
+    "3067",
+    "1029",
+    "1033"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 30,
+    "FlatHPPoolMod": 250,
+    "FlatArmorMod": 30
+   }
+  },
+  "323222": {
+   "n": "Mikaels Segen",
+   "en": "Mikael's Blessing",
+   "k": "",
+   "t": "400&nbsp;Leben 100&nbsp;% Grundwert für Manaregeneration 15&nbsp;% Heil- und Schildkraft 15&nbsp;Fähigkeitstempo Läutern Entfernt alle Massenkontrolleffekte (ausgenommen Hochschleudern und Unterdrückung) von einem verbündeten Champion und stellt 100–250&nbsp;Leben wieder her.",
+   "g": 2800,
+   "z": 1000,
+   "v": [
+    "3067",
+    "1028",
+    "3114"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 400
+   }
+  },
+  "323504": {
+   "n": "Thymiaterion",
+   "en": "Ardent Censer",
+   "k": "",
+   "t": "55&nbsp;Fähigkeitsstärke 10&nbsp;% Heil- und Schildkraft 150&nbsp;% Grundwert für Manaregeneration 6&nbsp;% Lauftempo Segnen Wenn du einen Verbündeten heilst oder mit einem Schild beschützt, werdet ihr beide 6&nbsp;Sekunden lang verstärkt. Ihr erhaltet 25&nbsp;% Angriffstempo und verursacht 20&nbsp;magischen Schaden bei Treffern.",
+   "g": 2600,
+   "z": 700,
+   "v": [
+    "3113",
+    "1052",
+    "3114"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 55,
+    "PercentMovementSpeedMod": 0.06
+   }
+  },
+  "324005": {
+   "n": "Imperiale Verfügung",
+   "en": "Imperial Mandate",
+   "k": "",
+   "t": "65&nbsp;Fähigkeitsstärke 15&nbsp;Fähigkeitstempo 150&nbsp;% Grundwert für Manaregeneration Kontrolle Du erhältst 20 Fähigkeitstempo für deine Fähigkeiten mit Effekten, die bewegungsunfähig machen. Befehl Wenn du einen gegnerischen Champion bewegungsunfähig machst, wird er 4&nbsp;Sekunden lang als 7&nbsp;% verwundbar markiert.",
+   "g": 2400,
+   "z": 650,
+   "v": [
+    "1026",
+    "4642"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 65
+   }
+  },
+  "326616": {
+   "n": "Stab des fließenden Wassers",
+   "en": "Staff of Flowing Water",
+   "k": "",
+   "t": "45&nbsp;Fähigkeitsstärke 10&nbsp;% Heil- und Schildkraft 150&nbsp;% Grundwert für Manaregeneration 10&nbsp;Fähigkeitstempo Stromschnellen Wenn du einen Verbündeten heilst oder ihm einen Schild verleihst, erhaltet ihr beide 6&nbsp;Sekunden lang 40&nbsp;Fähigkeitsstärke und 15&nbsp;Fähigkeitstempo.",
+   "g": 2600,
+   "z": 750,
+   "v": [
+    "3108",
+    "1052",
+    "3114"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 45
+   }
+  },
+  "326617": {
+   "n": "Mondstein-Erneuerer",
+   "en": "Moonstone Renewer",
+   "k": "",
+   "t": "35&nbsp;Fähigkeitsstärke 400&nbsp;Leben 20&nbsp;Fähigkeitstempo 150&nbsp;% Grundwert für Manaregeneration Gnade des Sternenlichts Wenn du einen Verbündeten heilst oder mit einem Schild beschützt, springt der Effekt auf den anderen Verbündeten (dich selbst ausgeschlossen) über. Dieser wird um 30&nbsp;% des ursprünglichen Betrags geheilt oder erhält einen Schild in Höhe von 35&nbsp;% des ursprünglichen Betrags.",
+   "g": 2900,
+   "z": 800,
+   "v": [
+    "3067",
+    "1028",
+    "4642"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 400,
+    "FlatMagicDamageMod": 35
+   }
+  },
+  "326620": {
+   "n": "Echos von Helia",
+   "en": "Echoes of Helia",
+   "k": "",
+   "t": "35&nbsp;Fähigkeitsstärke 250&nbsp;Leben 20&nbsp;Fähigkeitstempo 150&nbsp;% Grundwert für Manaregeneration Seelenabzug Du erhältst 30&nbsp;% des Vorabzugsschadens an Champions als Seelenladungen. Wenn du einen Verbündeten heilst oder mit einem Schild beschützt, werden alle Seelenladungen verbraucht, um Leben wiederherzustellen.",
+   "g": 2600,
+   "z": 900,
+   "v": [
+    "3067",
+    "4642"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 250,
+    "FlatMagicDamageMod": 35
+   }
+  },
+  "326621": {
+   "n": "Dämmerkern",
+   "en": "Dawncore",
+   "k": "",
+   "t": "50&nbsp;Fähigkeitsstärke 20&nbsp;% Heil- und Schildkraft 150&nbsp;% Grundwert für Manaregeneration Tagesanbruch Du erhältst 2&nbsp;% Heil- und Schildkraft und 15&nbsp;Fähigkeitsstärke pro 100&nbsp;% des Grundwerts für Manaregeneration.",
+   "g": 2900,
+   "z": 850,
+   "v": [
+    "1026",
+    "3114",
+    "3114"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 50
+   }
+  },
+  "326657": {
+   "n": "Stab der Zeitalter",
+   "en": "Rod of Ages",
+   "k": "",
+   "t": "45&nbsp;Fähigkeitsstärke 350&nbsp;Leben 500&nbsp;Mana Zeitlos Dieser Gegenstand erhält bis zu 10-mal alle 60&nbsp;Sekunden 10&nbsp;Leben, 30&nbsp;Mana und 3&nbsp;Fähigkeitsstärke. Bei maximalen Steigerungen steigst du eine Stufe auf. Ewigkeit Wenn du Schaden durch Champions erleidest, wird Mana in Höhe von 10&nbsp;% des Schadens wiederhergestellt. Wenn du eine Fähigkeit aktivierst, wirst du um 25&nbsp;% des verbrauchten Manas geheilt.",
+   "g": 2600,
+   "z": 450,
+   "v": [
+    "1026",
+    "3803"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatMPPoolMod": 500,
+    "FlatHPPoolMod": 350,
+    "FlatMagicDamageMod": 45
+   }
+  },
+  "328020": {
+   "n": "Höllenmaske",
+   "en": "Abyssal Mask",
+   "k": "",
+   "t": "350&nbsp;Leben 50&nbsp;Magieresistenz 15&nbsp;Fähigkeitstempo Beseitigen Gegnerische Champions in der Nähe erleiden 12&nbsp;% mehr magischen Schaden.",
+   "g": 2850,
+   "z": 1200,
+   "v": [
+    "3067",
+    "1057"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 50,
+    "FlatHPPoolMod": 350
+   }
+  },
+  "663039": {
+   "n": "Atmas Abrechnung",
+   "en": "Atma's Reckoning",
+   "k": "",
+   "t": "500&nbsp;Leben 20&nbsp;% Chance auf kritische Treffer Große Hände Du erhältst 0-30&nbsp;% Chance auf kritische Treffer, die mit deinem zusätzlichen Leben skaliert.",
+   "g": 2500,
+   "z": 2500,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 500,
+    "FlatCritChanceMod": 0.2
+   }
+  },
+  "663056": {
+   "n": "Krone des Dämonenkönigs",
+   "en": "Demon King's Crown",
+   "k": "",
+   "t": "Überlegenheit Erhöht Leben, Rüstung, Magieresistenz, Angriffsschaden, Fähigkeitsstärke, Angriffstempo und Fähigkeitstempo um 20 %. Wird nach dem Kauf dieses Gegenstands pro Kill-Beteiligung um 0 % und pro Tod um -3 % erhöht.",
+   "g": 2500,
+   "z": 2500,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "663058": {
+   "n": "Schild aus Vulkangestein",
+   "en": "Shield of Molten Stone",
+   "k": "",
+   "t": "250&nbsp;Leben 80&nbsp;Rüstung Unbeweglich wie die Erde Erhöht deine Rüstung um 20&nbsp;% und gewährt eine Block-Chance, die auf deiner Rüstung basiert.",
+   "g": 2500,
+   "z": 2500,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 250,
+    "FlatArmorMod": 80
+   }
+  },
+  "663059": {
+   "n": "Mantel der Sternennacht",
+   "en": "Cloak of Starry Night",
+   "k": "",
+   "t": "250&nbsp;Leben 60&nbsp;Magieresistenz Grenzenlos wie die Sterne Erhöht deine Magieresistenz um 10&nbsp;%. Verringert sämtlichen erlittenen Schaden, der dir durch andere Quellen als normale Angriffe zugefügt wird, um einen Prozentsatz, der mit deiner Magieresistenz skaliert (bis zu einer Obergrenze von 25&nbsp;%).",
+   "g": 2500,
+   "z": 2500,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 60,
+    "FlatHPPoolMod": 250
+   }
+  },
+  "663060": {
+   "n": "Schwert der Göttlichen",
+   "en": "Sword of the Divine",
+   "k": "",
+   "t": "90 adaptive Kraft 50&nbsp;% Chance auf kritische Treffer Kritikpunkt Jeder kritische Treffer verursacht zufällig zusätzlichen kritischen Trefferschaden, der auf bis zu 50&nbsp;% deiner Chance auf kritische Treffer skaliert.",
+   "g": 2500,
+   "z": 2500,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatCritChanceMod": 0.5
+   }
+  },
+  "663064": {
+   "n": "Veigars Amulett des Aufstiegs",
+   "en": "Veigar's Talisman of Ascension",
+   "k": "",
+   "t": "Erhalte 100&nbsp;% zusätzliche Erfahrung Bietet keine Werte und kann nicht verkauft werden&nbsp;… … aber lohnt sich, wenn du Stufe&nbsp;30 erreichst.",
+   "g": 900,
+   "z": 900,
+   "v": [],
+   "kaufbar": true,
+   "st": {}
+  },
+  "663146": {
+   "n": "Hextech-Gunblade",
+   "en": "Hextech Gunblade",
+   "k": "",
+   "t": "90&nbsp;Fähigkeitsstärke 45&nbsp;Angriffsschaden 15&nbsp;% Omnivampir AKTIV (0&nbsp;Sek.) Blitzschlag Versetze dem anvisierten gegnerischen Champion einen Schlag, um ihm 0&nbsp;magischen Schaden zuzufügen und ihn 2&nbsp;Sekunden lang um 40&nbsp;% zu verlangsamen.",
+   "g": 2500,
+   "z": 2500,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatMagicDamageMod": 90,
+    "FlatPhysicalDamageMod": 45
+   }
+  },
+  "663172": {
+   "n": "Zephir",
+   "en": "Zephyr",
+   "k": "",
+   "t": "40&nbsp;% Angriffstempo 8&nbsp;% Lauftempo 25&nbsp;Fähigkeitstempo 20&nbsp;% Zähigkeit Wie der Wind Du erhältst 6&nbsp;Sekunden lang 5&nbsp;% Lauftempobei Treffern (steigerbar auf bis zu 25&nbsp;% Lauftempo).",
+   "g": 2500,
+   "z": 2500,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "PercentAttackSpeedMod": 0.4,
+    "PercentMovementSpeedMod": 0.08
+   }
+  },
+  "663193": {
+   "n": "Steinpanzer des Wasserspeiers",
+   "en": "Gargoyle Stoneplate",
+   "k": "",
+   "t": "55&nbsp;Rüstung 55&nbsp;Magieresistenz 10&nbsp;Fähigkeitstempo 8&nbsp;% Lauftempo Aktiv&nbsp;– Unverwüstlich: Du erhältst einen Schild, der mit der Zeit abfällt und dich größer werden lässt.",
+   "g": 2500,
+   "z": 2500,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 55,
+    "FlatArmorMod": 55,
+    "PercentMovementSpeedMod": 0.08
+   }
+  },
+  "664011": {
+   "n": "Schwert des aufblühenden Morgens",
+   "en": "Sword of Blossoming Dawn",
+   "k": "",
+   "t": "35&nbsp;Fähigkeitsstärke 150&nbsp;Leben 10&nbsp;% Heil- und Schildkraft 10&nbsp;Fähigkeitstempo Aufbrausen Du erhältst +1&nbsp;% Angriffstempo für je 1&nbsp;% deiner Heil- und Schildkraft. Pfefferminze bei Treffern heilst du den verbündeten Champion mit dem niedrigsten Leben in deiner Nähe um 0. Verbündete mit weniger Leben werden priorisiert.",
+   "g": 2500,
+   "z": 2500,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 150,
+    "FlatMagicDamageMod": 35
+   }
+  },
+  "664403": {
+   "n": "Der Goldene Pfannenwender",
+   "en": "The Golden Spatula",
+   "k": "",
+   "t": "90&nbsp;Angriffsschaden 125&nbsp;Fähigkeitsstärke 30&nbsp;% Angriffstempo 25&nbsp;% Chance auf kritische Treffer 250&nbsp;Leben 10&nbsp;Rüstung 10&nbsp;Magieresistenz 250&nbsp;Mana 20&nbsp;Fähigkeitstempo 10&nbsp;% Lebensraub 100&nbsp;% Grundwert für Lebensregeneration 100&nbsp;% Grundwert für Manaregeneration „Er muss doch irgendwas bewirken&nbsp;… Nein, er bewirkt ALLES!“",
+   "g": 2500,
+   "z": 2500,
+   "v": [],
+   "kaufbar": false,
+   "st": {
+    "FlatSpellBlockMod": 10,
+    "FlatMPPoolMod": 250,
+    "FlatHPPoolMod": 250,
+    "FlatMagicDamageMod": 125,
+    "FlatArmorMod": 10,
+    "FlatCritChanceMod": 0.25,
+    "FlatPhysicalDamageMod": 90,
+    "PercentAttackSpeedMod": 0.3,
+    "PercentLifeStealMod": 0.1
+   }
+  },
+  "664644": {
+   "n": "Krone der gefallenen Königin",
+   "en": "Crown of the Shattered Queen",
+   "k": "",
+   "t": "65&nbsp;Fähigkeitsstärke 250&nbsp;Leben 600&nbsp;Mana 15&nbsp;Fähigkeitstempo Schutz Du wirst geschützt, wodurch der eingehende Schaden von Champions um 40&nbsp;% verringert wird. Der Schutz bleibt 3&nbsp;Sekunden lang bestehen, nachdem du Schaden durch Champions erlitten hast (0&nbsp;Sek.). Die Abklingzeit des Gegenstands beginnt von Neuem, wenn durch Champions Schaden erlitten wird.",
+   "g": 2500,
+   "z": 2500,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatMPPoolMod": 600,
+    "FlatHPPoolMod": 250,
+    "FlatMagicDamageMod": 65
+   }
+  },
+  "667101": {
+   "n": "Klinge des Glücksspielers",
+   "en": "Gambler's Blade",
+   "k": "",
+   "t": "55 adaptive Kraft 10&nbsp;Fähigkeitstempo 15&nbsp;Tödlichkeitsfaktor 15&nbsp;Magiedurchdringung 15&nbsp;% Lauftempo Spiel auf Zeit Beteiligungen an Champion-Kills mit „Klinge des Spielers“ im Besitz verzögern die Ankunft von Horror-Boss Veigar um zusätzliche 10&nbsp;Sekunden. Tode mit der Klinge im Besitz beschleunigen seine Ankunft um 10&nbsp;Sekunden. (Nach Minute 14:30 geht keine Zeit mehr verloren.) Doppelter Einsatz Beteiligungen an Champion-Kills gewähren eine Steigerung, durch die du bei einem Kill zusätzlich 10&nbsp;Gold erhältst. Außerdem wird der erlittene Schaden pro Steigerung um 5&nbsp;% erhöht. Wenn du stirbst, verlierst du alle Steigerungen.",
+   "g": 2500,
+   "z": 2500,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "PercentMovementSpeedMod": 0.15
+   }
+  },
+  "667109": {
+   "n": "Grausamkeit",
+   "en": "Cruelty",
+   "k": "",
+   "t": "60&nbsp;Fähigkeitsstärke 25&nbsp;Rüstung 25&nbsp;Magieresistenz Sieh sie fallen Wenn du einen gegnerischen Champion bewegungsunfähig machst oder ihn hemmst, beschwörst du einen Meteor über ihm. Der Meteor stürzt nach 1&nbsp;Sekunde herab und verursacht zusätzlich 0&nbsp;magischen Schaden im Bereich. Dieser Effekt hat pro Aktivierung eine Abklingzeit von 6&nbsp;Sekunden pro Ziel.",
+   "g": 2500,
+   "z": 2500,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatSpellBlockMod": 25,
+    "FlatMagicDamageMod": 60,
+    "FlatArmorMod": 25
+   }
+  },
+  "667112": {
+   "n": "Fleischfresser",
+   "en": "Flesheater",
+   "k": "",
+   "t": "55 adaptive Kraft 500&nbsp;Leben Hackfleisch Wenn du einem Gegner Schaden zufügst, werden seine Rüstung und Magieresistenz 5&nbsp;Sekunden lang um 3 verringert (bis zu 10&nbsp;Steigerungen). Das Anwenden von Steigerungen hat pro Fähigkeit eine Abklingzeit von 1&nbsp;Sek. Ausschlachten Du stiehlst bei der Vollstreckung eines Champions für den Rest der Runde 10&nbsp;% seiner Werte und Größe.",
+   "g": 2500,
+   "z": 2500,
+   "v": [],
+   "kaufbar": true,
+   "st": {
+    "FlatHPPoolMod": 500
+   }
+  },
+  "667666": {
+   "n": "Der Sammler",
+   "en": "The Collector",
+   "k": "",
+   "t": "50&nbsp;Angriffsschaden 10&nbsp;Tödlichkeitsfaktor 25&nbsp;% Chance auf kritische Treffer Tod Dein Schaden exekutiert Champions mit weniger als 5&nbsp;% Leben. Steuern Champion-Kills gewähren 25&nbsp;zusätzliches Gold.",
+   "g": 3000,
+   "z": 525,
+   "v": [
+    "1037",
+    "3134",
+    "1018"
+   ],
+   "kaufbar": true,
+   "st": {
+    "FlatCritChanceMod": 0.25,
+    "FlatPhysicalDamageMod": 50
+   }
+  },
+  "771500": {
+   "n": "Durchdringende Kugeln",
+   "en": "Penetrating Bullets",
+   "k": "",
+   "t": "",
+   "g": 0,
+   "z": 0,
+   "v": [],
+   "kaufbar": false,
+   "st": {}
+  }
+ }
+}

@@ -1,0 +1,489 @@
+{
+ "emotes": [
+  {
+   "id": 10112,
+   "datei": "10112.png",
+   "name": "Piercing Gaze",
+   "text": "",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/TFT/EM_10112_Prestige_Chibi_Morgana_StarNemesis_EsportsCollection_PiercingGaze_Inventory.png"
+  },
+  {
+   "id": 10120,
+   "datei": "10120.png",
+   "name": "Another Year? Seriously?",
+   "text": "",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/TFT/EM_10120_Chibi_Vex_CafeCuties_CakeForYou_Inventory.png"
+  },
+  {
+   "id": 10058,
+   "datei": "10058.png",
+   "name": "Best I Could Do",
+   "text": "",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/TFT/10058_EM_LL_Amumu_XXDCatFace_Inventory.png"
+  },
+  {
+   "id": 10082,
+   "datei": "10082.png",
+   "name": "Spatula Fanart",
+   "text": "",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/TFT/10082_EM_Chibi_Neeko_TFTEsportsFans_Inventory.png"
+  },
+  {
+   "id": 10071,
+   "datei": "10071.png",
+   "name": "YOU ROCK!",
+   "text": "",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/TFT/10071_EM_Chibi_Neeko_Superfan_OtakuFansCrying_Inventory.png"
+  },
+  {
+   "id": 10104,
+   "datei": "10104.png",
+   "name": "Star Nemesis Sparkle",
+   "text": "",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/TFT/10104_EM_Chibi_Morgana_Prestige_StarNemesis_ReadyToCrush_Inventory.png"
+  },
+  {
+   "id": 10121,
+   "datei": "10121.png",
+   "name": "Surprise… or Whatever.",
+   "text": "",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/TFT/EM_10121_Chibi_Vex_CafeCuties_WooCelebrationWoo_Inventory.png"
+  },
+  {
+   "id": 10143,
+   "datei": "10143.png",
+   "name": "Neeko is Scouting",
+   "text": "",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/TFT/EM_10143_Chibi_Neeko_LookingForSomeone_Inventory.TFT_Accessories_1804.png"
+  },
+  {
+   "id": 1443,
+   "datei": "1443.png",
+   "name": "Re-Gifted Amumu",
+   "text": "",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/Events/Snowdown/Event_Snowdown_Amumu_Sad_Inventory.png"
+  },
+  {
+   "id": 3208,
+   "datei": "3208.png",
+   "name": "I will destroy you",
+   "text": "Angry",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/Champions/Neeko/EM_Neeko_Angry_Inventory.png"
+  },
+  {
+   "id": 3207,
+   "datei": "3207.png",
+   "name": "OMG I love it",
+   "text": "Rainbow",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/Champions/Neeko/EM_Neeko_Rainbow_Inventory.png"
+  },
+  {
+   "id": 3210,
+   "datei": "3210.png",
+   "name": "Poro Ride",
+   "text": "Poro",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/Champions/Neeko/EM_Neeko_Poro_Inventory.png"
+  },
+  {
+   "id": 1467,
+   "datei": "1467.png",
+   "name": "Despair",
+   "text": "",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/Champions/Amumu/Amumu_Sad_Crying_Inventory.png"
+  },
+  {
+   "id": 3209,
+   "datei": "3209.png",
+   "name": "Haha you fell!",
+   "text": "Funny",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/Champions/Neeko/EM_Neeko_Funny_Inventory.png"
+  },
+  {
+   "id": 3213,
+   "datei": "3213.png",
+   "name": "OMG I love it",
+   "text": "Rainbow",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/Champions/Neeko/EM_Neeko_CN_Rainbow_Inventory.png"
+  },
+  {
+   "id": 3214,
+   "datei": "3214.png",
+   "name": "Poro Ride",
+   "text": "Poro",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/Champions/Neeko/EM_Neeko_CN_Poro_Inventory.png"
+  },
+  {
+   "id": 3773,
+   "datei": "3773.png",
+   "name": "2022 - Split 1 - Silver",
+   "text": "",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/Rewards/Ranked/2021/Split1/EM_VEX_SILVER_Inventory.png"
+  },
+  {
+   "id": 3775,
+   "datei": "3775.png",
+   "name": "2022 - Split 1 - Platinum",
+   "text": "",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/Rewards/Ranked/2021/Split1/EM_VEX_PLATINUM_Inventory.png"
+  },
+  {
+   "id": 3216,
+   "datei": "3216.png",
+   "name": "Haha you fell!",
+   "text": "Funny",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/Champions/Neeko/EM_Neeko_Funny_Inventory_CN_Inventory.png"
+  },
+  {
+   "id": 3771,
+   "datei": "3771.png",
+   "name": "2022 - Split 1 - Iron",
+   "text": "",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/Rewards/Ranked/2021/Split1/EM_VEX_IRON_Inventory.png"
+  },
+  {
+   "id": 3774,
+   "datei": "3774.png",
+   "name": "2022 - Split 1 - Gold",
+   "text": "",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/Rewards/Ranked/2021/Split1/EM_VEX_GOLD_Inventory.png"
+  },
+  {
+   "id": 3772,
+   "datei": "3772.png",
+   "name": "2022 - Split 1 - Bronze",
+   "text": "",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/Rewards/Ranked/2021/Split1/EM_VEX_BRONZE_Inventory.png"
+  },
+  {
+   "id": 3215,
+   "datei": "3215.png",
+   "name": "I will destroy you",
+   "text": "Angry",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/Champions/Neeko/EM_Neeko_CN_Angry_Inventory.png"
+  },
+  {
+   "id": 3776,
+   "datei": "3776.png",
+   "name": "2022 - Split 1 - Diamond",
+   "text": "",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/Rewards/Ranked/2021/Split1/EM_VEX_DIAMOND_Inventory.png"
+  },
+  {
+   "id": 4231,
+   "datei": "4231.png",
+   "name": "Oh Great, Another Vex Emote",
+   "text": "",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/Esports/TFT/TFT_Monsters_Attack_Championship_Oh_Great_Another_Vex_Emote_Inventory.png"
+  },
+  {
+   "id": 3943,
+   "datei": "3943.png",
+   "name": "You're Mine",
+   "text": "",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/Events/StarGuardian/3943_star_guardian_morgana_emote_Inventory.png"
+  },
+  {
+   "id": 5188,
+   "datei": "5188.png",
+   "name": "Neeko Is Best Choncc!",
+   "text": "",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/Events/Worlds2026/5188_Neeko_Is_Best_Choncc_Inventory.ACCESSORIES_16_20.png"
+  },
+  {
+   "id": 3778,
+   "datei": "3778.png",
+   "name": "2022 - Split 1 - Grand Master",
+   "text": "",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/Rewards/Ranked/2021/Split1/EM_VEX_GRANDMASTER_Inventory.png"
+  },
+  {
+   "id": 3779,
+   "datei": "3779.png",
+   "name": "2022 - Split 1 - Challenger",
+   "text": "",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/Rewards/Ranked/2021/Split1/EM_VEX_CHALLENGER_Inventory.png"
+  },
+  {
+   "id": 3777,
+   "datei": "3777.png",
+   "name": "2022 - Split 1 - Master",
+   "text": "",
+   "pfad": "/lol-game-data/assets/ASSETS/Loadouts/SummonerEmotes/Rewards/Ranked/2021/Split1/EM_VEX_MASTER_Inventory.png"
+  }
+ ],
+ "symbole": [
+  {
+   "id": 4362,
+   "datei": "4362.jpg",
+   "name": "Majestic Empress Morgana Chroma Icon",
+   "text": "This icon was acquired through Loot during the 2019 Worlds event.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/4362.jpg"
+  },
+  {
+   "id": 4409,
+   "datei": "4409.jpg",
+   "name": "Neeko Champie Icon",
+   "text": "This icon was released in the store for purchase in 2019.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/4409.jpg"
+  },
+  {
+   "id": 3156,
+   "datei": "3156.jpg",
+   "name": "Champie Morgana Icon",
+   "text": "This icon was released in the store for purchase during the Runes Reforged 2017 launch.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/3156.jpg"
+  },
+  {
+   "id": 4050,
+   "datei": "4050.jpg",
+   "name": "Sisters of Justice Icon",
+   "text": "Earned by playing a game with Kayle and Morgana on the same team, or by winning 5 games.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/4050.jpg"
+  },
+  {
+   "id": 3785,
+   "datei": "3785.jpg",
+   "name": "Infernal Amumu Icon",
+   "text": "This icon was released in the store for purchase during 2018.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/3785.jpg"
+  },
+  {
+   "id": 4360,
+   "datei": "4360.jpg",
+   "name": "Majestic Empress Morgana Border Icon",
+   "text": "This icon was acquired during the 2019 Worlds event.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/4360.jpg"
+  },
+  {
+   "id": 3846,
+   "datei": "3846.jpg",
+   "name": "Winter Wonder Neeko Icon",
+   "text": "Unlocked during the 2018 Snowdown event.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/3846.jpg"
+  },
+  {
+   "id": 1443,
+   "datei": "1443.jpg",
+   "name": "Re-Gifted Amumu Icon",
+   "text": "Earned through crafting during the 2016 Snowdown event.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/1443.jpg"
+  },
+  {
+   "id": 5073,
+   "datei": "5073.jpg",
+   "name": "Dawnbringer Vex Icon",
+   "text": "This icon was acquired during the Worlds 2021 event.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/5073.jpg"
+  },
+  {
+   "id": 5079,
+   "datei": "5079.jpg",
+   "name": "Dawnbringer Vex Chroma Icon",
+   "text": "This icon was acquired through Loot during the Worlds 2021 event.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/5079.jpg"
+  },
+  {
+   "id": 5122,
+   "datei": "5122.jpg",
+   "name": "Bewitching Morgana Prestige Edition Icon",
+   "text": "This icon was acquired by obtaining the Prestige Bewitching Morgana skin from the 2020 Prestige Point Shop.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/5122.jpg"
+  },
+  {
+   "id": 5078,
+   "datei": "5078.jpg",
+   "name": "Dawnbringer Morgana Chroma Icon",
+   "text": "This icon was acquired through Loot during the Worlds 2021 event.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/5078.jpg"
+  },
+  {
+   "id": 5055,
+   "datei": "5055.jpg",
+   "name": "Coven Morgana Chroma Icon",
+   "text": "This icon was acquired during the 2021 Coven event.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/5055.jpg"
+  },
+  {
+   "id": 5072,
+   "datei": "5072.jpg",
+   "name": "Dawnbringer Morgana Icon",
+   "text": "This icon was acquired during the Worlds 2021 event.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/5072.jpg"
+  },
+  {
+   "id": 4966,
+   "datei": "4966.jpg",
+   "name": "Amumu Champie Icon",
+   "text": "This icon was released in the store for purchase in 2021.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/4966.jpg"
+  },
+  {
+   "id": 4537,
+   "datei": "4537.jpg",
+   "name": "Coven Morgana Icon",
+   "text": "This icon was released as a bundle exclusive during the 2020 Coven event.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/4537.jpg"
+  },
+  {
+   "id": 5441,
+   "datei": "5441.jpg",
+   "name": "Star Nemesis Morgana Border Icon",
+   "text": "An icon that entitles the border for this champion.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/5441.jpg"
+  },
+  {
+   "id": 5249,
+   "datei": "5249.jpg",
+   "name": "Porcelain Amumu Chroma Icon",
+   "text": "This icon was acquired during the 2022 Lunar Revel event.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/5249.jpg"
+  },
+  {
+   "id": 5568,
+   "datei": "5568.jpg",
+   "name": "Bewitching Morgana Border Icon",
+   "text": "An icon that entitles the border for this champion.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/5568.jpg"
+  },
+  {
+   "id": 5434,
+   "datei": "5434.jpg",
+   "name": "Star Nemesis Morgana Icon",
+   "text": "This icon was acquired during the 2022 Star Guardian event.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/5434.jpg"
+  },
+  {
+   "id": 5244,
+   "datei": "5244.jpg",
+   "name": "Porcelain Amumu Icon",
+   "text": "This icon was available for purchase during the 2022 Lunar Revel event.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/5244.jpg"
+  },
+  {
+   "id": 5616,
+   "datei": "5616.jpg",
+   "name": "Empyrean Vex Border Icon",
+   "text": "An icon that entitles the border for this champion",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/5616.jpg"
+  },
+  {
+   "id": 5563,
+   "datei": "5563.jpg",
+   "name": "Bewitching Neeko Border Icon",
+   "text": "An icon that entitles the border for this champion.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/5563.jpg"
+  },
+  {
+   "id": 5446,
+   "datei": "5446.jpg",
+   "name": "Star Nemesis Morgana Chroma Icon",
+   "text": "An icon that comes with the Event Shop-exclusive chroma.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/5446.jpg"
+  },
+  {
+   "id": 5765,
+   "datei": "5765.jpg",
+   "name": "The Mageseeker - Morgana Icon",
+   "text": "This icon was available for a limited time in celebration of the release of The Mageseeker: A League of Legends Story",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/5765.jpg"
+  },
+  {
+   "id": 5997,
+   "datei": "5997.jpg",
+   "name": "Amumu Illustration Icon",
+   "text": "This icon was released in the store for purchase in 2023.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/5997.jpg"
+  },
+  {
+   "id": 5955,
+   "datei": "5955.jpg",
+   "name": "Vex Champie Icon",
+   "text": "This icon was released in the store for purchase in 2023.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/5955.jpg"
+  },
+  {
+   "id": 6072,
+   "datei": "6072.jpg",
+   "name": "Morgana Illustration Icon",
+   "text": "This icon was released in the store for purchase in 2023.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/6072.jpg"
+  },
+  {
+   "id": 6224,
+   "datei": "6224.jpg",
+   "name": "Vex Illustration Icon",
+   "text": "This icon was released in the store for purchase in 2023.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/6224.jpg"
+  },
+  {
+   "id": 6423,
+   "datei": "6423.jpg",
+   "name": "Morgana Champie Icon II",
+   "text": "This icon was released in the store for purchase in 2023.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/6423.jpg"
+  },
+  {
+   "id": 5624,
+   "datei": "5624.jpg",
+   "name": "Empyrean Vex Chroma Icon",
+   "text": "An icon that comes with the Event Shop-exclusive chroma",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/5624.jpg"
+  },
+  {
+   "id": 6077,
+   "datei": "6077.jpg",
+   "name": "Neeko Illustration Icon",
+   "text": "This icon was released in the store for purchase in 2023.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/6077.jpg"
+  },
+  {
+   "id": 7117,
+   "datei": "7117.jpg",
+   "name": "Surprise Party Vex Border Icon",
+   "text": "An icon that entitles the border for this champion.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/7117.jpg"
+  },
+  {
+   "id": 6553,
+   "datei": "6553.jpg",
+   "name": "Porcelain Morgana Border Icon",
+   "text": "An icon that entitles the border for this champion.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/6553.jpg"
+  },
+  {
+   "id": 6900,
+   "datei": "6900.jpg",
+   "name": "Spirit Blossom Morgana Icon",
+   "text": "An icon celebrating the release of Spirit Blossom Morgana.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/6900.jpg"
+  },
+  {
+   "id": 7064,
+   "datei": "7064.jpg",
+   "name": "Prestige Edition Veiled Lady Morgana Border Icon",
+   "text": "Prestige Veiled Lady Morgana Border Icon.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/7064.jpg"
+  },
+  {
+   "id": 7353,
+   "datei": "7353.jpg",
+   "name": "Cafe Cuties Neeko Icon",
+   "text": "An icon celebrating the release of Cafe Cuties Neeko.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/7353.jpg"
+  },
+  {
+   "id": 6554,
+   "datei": "6554.jpg",
+   "name": "Porcelain Morgana Chroma Icon",
+   "text": "An icon that comes with the Event Shop-exclusive chroma.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/6554.jpg"
+  },
+  {
+   "id": 7190,
+   "datei": "7190.jpg",
+   "name": "Morgana Classic Champion Icon",
+   "text": "Released during the League Classic launch.",
+   "pfad": "/lol-game-data/assets/v1/profile-icons/7190.jpg"
+  }
+ ]
+}

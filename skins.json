@@ -1,0 +1,978 @@
+{
+ "neeko": [
+  [
+   0,
+   "default"
+  ],
+  [
+   1,
+   "Winterwunder-Neeko"
+  ],
+  [
+   2,
+   "Winterwunder-Neeko (Rubin)"
+  ],
+  [
+   3,
+   "Winterwunder-Neeko (Katzenauge)"
+  ],
+  [
+   4,
+   "Winterwunder-Neeko (Smaragd)"
+  ],
+  [
+   5,
+   "Winterwunder-Neeko (Türkis)"
+  ],
+  [
+   6,
+   "Winterwunder-Neeko (Amethyst)"
+  ],
+  [
+   7,
+   "Winterwunder-Neeko (Rosenquarz)"
+  ],
+  [
+   8,
+   "Winterwunder-Neeko (Obsidian)"
+  ],
+  [
+   9,
+   "Winterwunder-Neeko (Regenbogen)"
+  ],
+  [
+   10,
+   "Sternenwächterin Neeko"
+  ],
+  [
+   11,
+   "Sternenwächterin Neeko (Prestige)"
+  ],
+  [
+   12,
+   "Shan Hai-Neeko"
+  ],
+  [
+   13,
+   "Shan Hai-Neeko (Rubin)"
+  ],
+  [
+   14,
+   "Shan Hai-Neeko (Katzenauge)"
+  ],
+  [
+   15,
+   "Shan Hai-Neeko (Rosenquarz)"
+  ],
+  [
+   16,
+   "Shan Hai-Neeko (Saphir)"
+  ],
+  [
+   17,
+   "Shan Hai-Neeko (Tansanit)"
+  ],
+  [
+   18,
+   "Shan Hai-Neeko (Perlmutt)"
+  ],
+  [
+   19,
+   "Shan Hai-Neeko (Obsidian)"
+  ],
+  [
+   20,
+   "Shan Hai-Neeko (Granit)"
+  ],
+  [
+   21,
+   "Sternenwächterin Neeko (Prestige 2022)"
+  ],
+  [
+   22,
+   "Hexerei-Neeko"
+  ],
+  [
+   23,
+   "Hexerei-Neeko (Rubin)"
+  ],
+  [
+   24,
+   "Hexerei-Neeko (Zitrin)"
+  ],
+  [
+   25,
+   "Hexerei-Neeko (Türkis)"
+  ],
+  [
+   26,
+   "Hexerei-Neeko (Saphir)"
+  ],
+  [
+   27,
+   "Hexerei-Neeko (Smaragd)"
+  ],
+  [
+   28,
+   "Hexerei-Neeko (Rosenquarz)"
+  ],
+  [
+   29,
+   "Hexerei-Neeko (Obsidian)"
+  ],
+  [
+   30,
+   "Hexerei-Neeko (Perlmutt)"
+  ],
+  [
+   31,
+   "Straßendämonen-Neeko"
+  ],
+  [
+   32,
+   "Straßendämonen-Neeko (Rubin)"
+  ],
+  [
+   33,
+   "Straßendämonen-Neeko (Smaragd)"
+  ],
+  [
+   34,
+   "Straßendämonen-Neeko (Türkis)"
+  ],
+  [
+   35,
+   "Straßendämonen-Neeko (Saphir)"
+  ],
+  [
+   36,
+   "Straßendämonen-Neeko (Rosenquarz)"
+  ],
+  [
+   37,
+   "Straßendämonen-Neeko (Amethyst)"
+  ],
+  [
+   38,
+   "Straßendämonen-Neeko (Obsidian)"
+  ],
+  [
+   39,
+   "Straßendämonen-Neeko (Perlmutt)"
+  ],
+  [
+   40,
+   "Cosplayerin Neeko"
+  ],
+  [
+   41,
+   "Cosplayerin Neeko (Rubin)"
+  ],
+  [
+   42,
+   "Cosplayerin Neeko (Katzenauge)"
+  ],
+  [
+   43,
+   "Cosplayerin Neeko (Saphir)"
+  ],
+  [
+   44,
+   "Cosplayerin Neeko (Smaragd)"
+  ],
+  [
+   45,
+   "Cosplayerin Neeko (Türkis)"
+  ],
+  [
+   46,
+   "Cosplayerin Neeko (Amethyst)"
+  ],
+  [
+   47,
+   "Cosplayerin Neeko (Obsidian)"
+  ],
+  [
+   48,
+   "Cosplayerin Neeko (Perlmutt)"
+  ],
+  [
+   49,
+   "Bieneeko"
+  ],
+  [
+   50,
+   "Konditorei-Neeko"
+  ],
+  [
+   51,
+   "Konditorei-Neeko (Rubin)"
+  ],
+  [
+   52,
+   "Konditorei-Neeko (Aquamarin)"
+  ],
+  [
+   53,
+   "Konditorei-Neeko (Obsidian)"
+  ],
+  [
+   54,
+   "Konditorei-Neeko (Perlmutt)"
+  ],
+  [
+   55,
+   "Konditorei-Neeko (Rosenquarz)"
+  ],
+  [
+   56,
+   "Konditorei-Neeko (Katzenauge)"
+  ],
+  [
+   57,
+   "Konditorei-Neeko (Jaspis)"
+  ],
+  [
+   58,
+   "Konditorei-Neeko (Peridot)"
+  ]
+ ],
+ "vex": [
+  [
+   0,
+   "default"
+  ],
+  [
+   1,
+   "Rächende Dämmerung Vex"
+  ],
+  [
+   2,
+   "Rächende Dämmerung Vex (Rubin)"
+  ],
+  [
+   3,
+   "Rächende Dämmerung Vex (Saphir)"
+  ],
+  [
+   4,
+   "Rächende Dämmerung Vex (Katzenauge)"
+  ],
+  [
+   5,
+   "Rächende Dämmerung Vex (Smaragd)"
+  ],
+  [
+   6,
+   "Rächende Dämmerung Vex (Rosenquarz)"
+  ],
+  [
+   7,
+   "Rächende Dämmerung Vex (Tansanit)"
+  ],
+  [
+   8,
+   "Rächende Dämmerung Vex (Meteorit)"
+  ],
+  [
+   9,
+   "Rächende Dämmerung Vex (Lebensbringer)"
+  ],
+  [
+   10,
+   "Elysische Vex"
+  ],
+  [
+   11,
+   "Elysische Vex (Rubin)"
+  ],
+  [
+   12,
+   "Elysische Vex (Katzenauge)"
+  ],
+  [
+   13,
+   "Elysische Vex (Saphir)"
+  ],
+  [
+   14,
+   "Elysische Vex (Smaragd)"
+  ],
+  [
+   15,
+   "Elysische Vex (Rosenquarz)"
+  ],
+  [
+   16,
+   "Elysische Vex (Tansanit)"
+  ],
+  [
+   17,
+   "Elysische Vex (Türkis)"
+  ],
+  [
+   18,
+   "Elysische Vex (Perlmutt)"
+  ],
+  [
+   19,
+   "Elysische Vex (Neonschein)"
+  ],
+  [
+   20,
+   "Sterndeuterin Vex"
+  ],
+  [
+   21,
+   "Sterndeuterin Vex (Rubin)"
+  ],
+  [
+   22,
+   "Sterndeuterin Vex (Obsidian)"
+  ],
+  [
+   23,
+   "Sterndeuterin Vex (Smaragd)"
+  ],
+  [
+   24,
+   "Sterndeuterin Vex (Perlmutt)"
+  ],
+  [
+   25,
+   "Sterndeuterin Vex (Katzenauge)"
+  ],
+  [
+   26,
+   "Sterndeuterin Vex (Rosenquarz)"
+  ],
+  [
+   27,
+   "Sterndeuterin Vex (Türkis)"
+  ],
+  [
+   28,
+   "Sterndeuterin Vex (Tansanit)"
+  ],
+  [
+   29,
+   "Überraschungsparty-Vex"
+  ],
+  [
+   30,
+   "Überraschungsparty-Vex (Rubin)"
+  ],
+  [
+   31,
+   "Überraschungsparty-Vex (Katzenauge)"
+  ],
+  [
+   32,
+   "Überraschungsparty-Vex (Smaragd)"
+  ],
+  [
+   33,
+   "Überraschungsparty-Vex (Türkis)"
+  ],
+  [
+   34,
+   "Überraschungsparty-Vex (Saphir)"
+  ],
+  [
+   35,
+   "Überraschungsparty-Vex (Rosenquarz)"
+  ],
+  [
+   36,
+   "Überraschungsparty-Vex (Perlmutt)"
+  ],
+  [
+   37,
+   "Überraschungsparty-Vex (Obsidian)"
+  ]
+ ],
+ "amumu": [
+  [
+   0,
+   "default"
+  ],
+  [
+   1,
+   "Pharao Amumu"
+  ],
+  [
+   2,
+   "Vancouver-Amumu"
+  ],
+  [
+   3,
+   "Emumu"
+  ],
+  [
+   4,
+   "Geschenk-Amumu"
+  ],
+  [
+   5,
+   "Beinahe-Ballkönig Amumu"
+  ],
+  [
+   6,
+   "Kleiner Ritter Amumu"
+  ],
+  [
+   7,
+   "Trauriger Roboter-Amumu"
+  ],
+  [
+   8,
+   "Überraschungsparty-Amumu"
+  ],
+  [
+   9,
+   "Überraschungsparty-Amumu (Perlmutt)"
+  ],
+  [
+   10,
+   "Überraschungsparty-Amumu (Zitrin)"
+  ],
+  [
+   11,
+   "Überraschungsparty-Amumu (Amethyst)"
+  ],
+  [
+   12,
+   "Überraschungsparty-Amumu (Saphir)"
+  ],
+  [
+   13,
+   "Überraschungsparty-Amumu (Regenbogen)"
+  ],
+  [
+   14,
+   "Überraschungsparty-Amumu (Katzenauge)"
+  ],
+  [
+   15,
+   "Überraschungsparty-Amumu (Aquamarin)"
+  ],
+  [
+   16,
+   "Überraschungsparty-Amumu (Rubin)"
+  ],
+  [
+   17,
+   "Infernalischer Amumu"
+  ],
+  [
+   18,
+   "Infernalischer Amumu (Rubin)"
+  ],
+  [
+   19,
+   "Infernalischer Amumu (Smaragd)"
+  ],
+  [
+   20,
+   "Infernalischer Amumu (Rosenquarz)"
+  ],
+  [
+   21,
+   "Infernalischer Amumu (Tansanit)"
+  ],
+  [
+   22,
+   "Infernalischer Amumu (Katzenauge)"
+  ],
+  [
+   23,
+   "Hextech-Amumu"
+  ],
+  [
+   24,
+   "Kürbisprinz Amumu"
+  ],
+  [
+   25,
+   "Kürbisprinz Amumu (Rubin)"
+  ],
+  [
+   26,
+   "Kürbisprinz Amumu (Rosenquarz)"
+  ],
+  [
+   27,
+   "Kürbisprinz Amumu (Katzenauge)"
+  ],
+  [
+   28,
+   "Kürbisprinz Amumu (Türkis)"
+  ],
+  [
+   29,
+   "Kürbisprinz Amumu (Obsidian)"
+  ],
+  [
+   30,
+   "Kürbisprinz Amumu (Perlmutt)"
+  ],
+  [
+   31,
+   "Kürbisprinz Amumu (Smaragd)"
+  ],
+  [
+   32,
+   "Kürbisprinz Amumu (Sandstein)"
+  ],
+  [
+   33,
+   "Kürbisprinz Amumu (Aquamarin)"
+  ],
+  [
+   34,
+   "Porzellan-Amumu"
+  ],
+  [
+   35,
+   "Porzellan-Amumu (Rubin)"
+  ],
+  [
+   36,
+   "Porzellan-Amumu (Rosenquarz)"
+  ],
+  [
+   37,
+   "Porzellan-Amumu (Tansanit)"
+  ],
+  [
+   38,
+   "Porzellan-Amumu (Smaragd)"
+  ],
+  [
+   39,
+   "Porzellan-Amumu (Aquamarin)"
+  ],
+  [
+   40,
+   "Porzellan-Amumu (Katzenauge)"
+  ],
+  [
+   41,
+   "Porzellan-Amumu (Perlmutt)"
+  ],
+  [
+   42,
+   "Porzellan-Amumu (Obsidian)"
+  ],
+  [
+   43,
+   "Porzellan-Amumu (Goldener Tiger)"
+  ],
+  [
+   44,
+   "Herzschmerz-Amumu"
+  ],
+  [
+   45,
+   "Herzschmerz-Amumu (Rubin)"
+  ],
+  [
+   46,
+   "Herzschmerz-Amumu (Rosenquarz)"
+  ],
+  [
+   47,
+   "Herzschmerz-Amumu (Smaragd)"
+  ],
+  [
+   48,
+   "Herzschmerz-Amumu (Amethyst)"
+  ],
+  [
+   49,
+   "Herzschmerz-Amumu (Katzenauge)"
+  ],
+  [
+   50,
+   "Herzschmerz-Amumu (Türkis)"
+  ],
+  [
+   51,
+   "Herzschmerz-Amumu (Perlmutt)"
+  ],
+  [
+   52,
+   "Herzschmerz-Amumu (Obsidian)"
+  ],
+  [
+   53,
+   "Teigtaschenschatz-Amumu"
+  ],
+  [
+   54,
+   "Teigtaschenschatz-Amumu (Rubin)"
+  ],
+  [
+   55,
+   "Teigtaschenschatz-Amumu (Katzenauge)"
+  ],
+  [
+   56,
+   "Teigtaschenschatz-Amumu (Saphir)"
+  ],
+  [
+   57,
+   "Teigtaschenschatz-Amumu (Smaragd)"
+  ],
+  [
+   58,
+   "Teigtaschenschatz-Amumu (Amethyst)"
+  ],
+  [
+   59,
+   "Teigtaschenschatz-Amumu (Türkis)"
+  ],
+  [
+   60,
+   "Teigtaschenschatz-Amumu (Rosenquarz)"
+  ],
+  [
+   61,
+   "Teigtaschenschatz-Amumu (Obsidian)"
+  ]
+ ],
+ "morgana": [
+  [
+   0,
+   "default"
+  ],
+  [
+   1,
+   "Verbannte Morgana"
+  ],
+  [
+   2,
+   "Sündige Nascherei Morgana"
+  ],
+  [
+   3,
+   "Klingenherrin Morgana"
+  ],
+  [
+   4,
+   "Schwarzdorn-Morgana"
+  ],
+  [
+   5,
+   "Geisterbraut-Morgana"
+  ],
+  [
+   6,
+   "Siegreiche Morgana"
+  ],
+  [
+   7,
+   "Morgana (Spuk/Giftig)"
+  ],
+  [
+   8,
+   "Morgana (Spuk/Blass)"
+  ],
+  [
+   9,
+   "Morgana (Spuk/Elfenbein)"
+  ],
+  [
+   10,
+   "Mondgeist Morgana"
+  ],
+  [
+   11,
+   "Hexerei-Morgana"
+  ],
+  [
+   12,
+   "Schwarzdorn-Morgana (Tansanit)"
+  ],
+  [
+   13,
+   "Schwarzdorn-Morgana (Aquamarin)"
+  ],
+  [
+   14,
+   "Schwarzdorn-Morgana (Zitrin)"
+  ],
+  [
+   15,
+   "Schwarzdorn-Morgana (Perlmutt)"
+  ],
+  [
+   16,
+   "Schwarzdorn-Morgana (Obsidian)"
+  ],
+  [
+   17,
+   "Majestätische Kaiserin Morgana"
+  ],
+  [
+   18,
+   "Majestätische Kaiserin Morgana (Rubin)"
+  ],
+  [
+   19,
+   "Majestätische Kaiserin Morgana (Katzenauge)"
+  ],
+  [
+   20,
+   "Majestätische Kaiserin Morgana (Saphir)"
+  ],
+  [
+   21,
+   "Majestätische Kaiserin Morgana (Türkis)"
+  ],
+  [
+   22,
+   "Majestätische Kaiserin Morgana (Tansanit)"
+  ],
+  [
+   23,
+   "Majestätische Kaiserin Morgana (Rosenquarz)"
+  ],
+  [
+   24,
+   "Majestätische Kaiserin Morgana (Himmlischer Kranich)"
+  ],
+  [
+   25,
+   "Majestätische Kaiserin Morgana (Meteorit)"
+  ],
+  [
+   26,
+   "Hexenzirkel-Morgana"
+  ],
+  [
+   27,
+   "Hexenzirkel-Morgana (Rubin)"
+  ],
+  [
+   28,
+   "Hexenzirkel-Morgana (Perlmutt)"
+  ],
+  [
+   29,
+   "Hexenzirkel-Morgana (Tansanit)"
+  ],
+  [
+   30,
+   "Hexenzirkel-Morgana (Obsidian)"
+  ],
+  [
+   31,
+   "Hexerei-Morgana (Rubin)"
+  ],
+  [
+   32,
+   "Hexerei-Morgana (Zitrin)"
+  ],
+  [
+   33,
+   "Hexerei-Morgana (Türkis)"
+  ],
+  [
+   34,
+   "Hexerei-Morgana (Saphir)"
+  ],
+  [
+   35,
+   "Hexerei-Morgana (Tansanit)"
+  ],
+  [
+   36,
+   "Hexerei-Morgana (Rosenquarz)"
+  ],
+  [
+   37,
+   "Hexerei-Morgana (Perlmutt)"
+  ],
+  [
+   38,
+   "Hexerei-Morgana (Meteorit)"
+  ],
+  [
+   39,
+   "Rächende Dämmerung Morgana"
+  ],
+  [
+   40,
+   "Hexenzirkel-Morgana (Dunkles Ritual)"
+  ],
+  [
+   41,
+   "Hexerei-Morgana (Prestige)"
+  ],
+  [
+   42,
+   "Rächende Dämmerung Morgana (Rubin)"
+  ],
+  [
+   43,
+   "Rächende Dämmerung Morgana (Katzenauge)"
+  ],
+  [
+   44,
+   "Rächende Dämmerung Morgana (Smaragd)"
+  ],
+  [
+   45,
+   "Rächende Dämmerung Morgana (Amethyst)"
+  ],
+  [
+   46,
+   "Rächende Dämmerung Morgana (Obsidian)"
+  ],
+  [
+   47,
+   "Rächende Dämmerung Morgana (Rosenquarz)"
+  ],
+  [
+   48,
+   "Rächende Dämmerung Morgana (Perlmutt)"
+  ],
+  [
+   49,
+   "Rächende Dämmerung Morgana (Lebensbringer)"
+  ],
+  [
+   50,
+   "Sternennemesis Morgana"
+  ],
+  [
+   51,
+   "Sternennemesis Morgana (Rubin)"
+  ],
+  [
+   52,
+   "Sternennemesis Morgana (Katzenauge)"
+  ],
+  [
+   53,
+   "Sternennemesis Morgana (Peridot)"
+  ],
+  [
+   54,
+   "Sternennemesis Morgana (Türkis)"
+  ],
+  [
+   55,
+   "Sternennemesis Morgana (Saphir)"
+  ],
+  [
+   56,
+   "Sternennemesis Morgana (Rosenquarz)"
+  ],
+  [
+   57,
+   "Sternennemesis Morgana (Smaragd)"
+  ],
+  [
+   58,
+   "Sternennemesis Morgana (Amethyst)"
+  ],
+  [
+   59,
+   "Sternennemesis Morgana (Ruchlos)"
+  ],
+  [
+   60,
+   "Schneemond-Morgana"
+  ],
+  [
+   61,
+   "Schneemond-Morgana (Rubin)"
+  ],
+  [
+   62,
+   "Schneemond-Morgana (Türkis)"
+  ],
+  [
+   63,
+   "Schneemond-Morgana (Rosenquarz)"
+  ],
+  [
+   64,
+   "Schneemond-Morgana (Smaragd)"
+  ],
+  [
+   65,
+   "Schneemond-Morgana (Tansanit)"
+  ],
+  [
+   66,
+   "Schneemond-Morgana (Zitrin)"
+  ],
+  [
+   67,
+   "Schneemond-Morgana (Regenbogen)"
+  ],
+  [
+   68,
+   "Schneemond-Morgana (Obsidian)"
+  ],
+  [
+   70,
+   "Porzellan-Morgana"
+  ],
+  [
+   71,
+   "Porzellan-Morgana (Rubin)"
+  ],
+  [
+   72,
+   "Porzellan-Morgana (Smaragd)"
+  ],
+  [
+   73,
+   "Porzellan-Morgana (Türkis)"
+  ],
+  [
+   74,
+   "Porzellan-Morgana (Tansanit)"
+  ],
+  [
+   75,
+   "Porzellan-Morgana (Rosenquarz)"
+  ],
+  [
+   76,
+   "Porzellan-Morgana (Obsidian)"
+  ],
+  [
+   77,
+   "Porzellan-Morgana (Perlmutt)"
+  ],
+  [
+   78,
+   "Porzellan-Morgana (Katzenauge)"
+  ],
+  [
+   79,
+   "Porzellan-Morgana (Opulent)"
+  ],
+  [
+   80,
+   "Seelenblumen-Morgana"
+  ],
+  [
+   81,
+   "Verschleierte Herrin Morgana (Prestige)"
+  ],
+  [
+   82,
+   "Verschleierte Herrin Morgana (Prestige) (Lebendig)"
+  ],
+  [
+   83,
+   "Hexenzirkel-Morgana (Makellos)"
+  ]
+ ]
+}
