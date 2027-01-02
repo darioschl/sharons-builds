@@ -1,0 +1,643 @@
+{
+ "tag": "2027-01-02",
+ "titel": "Mama hat Sofatag, Suchtrupp verschwindet in der Ritze",
+ "von": "James Charlie",
+ "preis": "1 Keks, leicht fusselig",
+ "bildtext": "Amumu zählt bis hundert. Berni hofft, dass er sich dabei Zeit lässt.",
+ "text": [
+  "Oink. Ich berichte aus der Sofaritze. Hier wohne ich seit gestern. Dario sucht nämlich ein Kopfkissen, und auf einem Sofa fällt eins mehr nicht auf. Der Plan war perfekt.",
+  "Gestern war Mama kein einziges Mal in der Kluft. Sofatag, völlig zu Recht. Dann fiel Berni ein Keks zwischen die Polster, und sie fing an zu graben. Herausgekommen sind ein Headset, ein Stiefel und ein Weihnachtsbaum. Den Baum hatten wir noch gar nicht vermisst.",
+  "Ganz unten saß Amumu. Er hatte sich im Herbst versteckt und niemandem gesagt, dass wir spielen. Er ist jetzt sehr glücklich. Ich suche eine neue Wohnung, gern mit Tür. Oink."
+ ],
+ "film": {
+  "kulisse": [
+   [
+    0,
+    "zimmer"
+   ]
+  ],
+  "dauer": 16,
+  "standbild": 9,
+  "figuren": [
+   {
+    "wer": "sharon",
+    "bild": "sitzt",
+    "x": 335,
+    "y": 1190,
+    "b": 320,
+    "zi": 10,
+    "posen": [
+     [
+      3.2,
+      "tisch",
+      330
+     ],
+     [
+      6.0,
+      "sofa",
+      340
+     ],
+     [
+      7.9,
+      "lehnt",
+      330
+     ],
+     [
+      13.0,
+      "sitzt",
+      320
+     ]
+    ]
+   },
+   {
+    "wer": "berni",
+    "x": 1060,
+    "y": 1205,
+    "b": 290,
+    "zi": 30,
+    "bis": 13.2,
+    "gesicht": [
+     [
+      0,
+      "froh|smile",
+      [
+       -0.6,
+       0
+      ]
+     ],
+     [
+      0.5,
+      "schock|o",
+      [
+       -0.8,
+       0.5
+      ]
+     ],
+     [
+      3.1,
+      "stern|zaehne",
+      [
+       -0.8,
+       0.5
+      ]
+     ],
+     [
+      5.2,
+      "schock|o",
+      [
+       -0.5,
+       -0.7
+      ]
+     ],
+     [
+      6.1,
+      "gross|strich",
+      [
+       -0.8,
+       0
+      ]
+     ],
+     [
+      7.7,
+      "gross|o",
+      [
+       -0.8,
+       0
+      ]
+     ],
+     [
+      9.5,
+      "gross|schief",
+      [
+       -0.8,
+       0
+      ]
+     ],
+     [
+      11.6,
+      "stern|lach",
+      [
+       -0.7,
+       0.4
+      ]
+     ]
+    ],
+    "weg": [
+     [
+      0
+     ],
+     [
+      3.05
+     ],
+     [
+      3.3,
+      {
+       "r": -12
+      }
+     ],
+     [
+      5.2
+     ],
+     [
+      5.4,
+      {
+       "r": 0
+      },
+      "p"
+     ],
+     [
+      12.5
+     ],
+     [
+      12.7,
+      {
+       "s": 0.95
+      },
+      "a"
+     ],
+     [
+      13.2,
+      {
+       "x": 1010,
+       "y": 760,
+       "r": 100,
+       "s": 1
+      },
+      "o"
+     ]
+    ],
+    "gesten": [
+     [
+      3.3,
+      5.1,
+      "strampel",
+      1
+     ],
+     [
+      9.6,
+      11.0,
+      "tipp",
+      0.6
+     ]
+    ]
+   },
+   {
+    "wer": "berni",
+    "name": "berni2",
+    "x": 1010,
+    "y": 760,
+    "b": 290,
+    "zi": 14,
+    "von": 13.2,
+    "auf": 0,
+    "schweb": true,
+    "gesicht": [
+     [
+      13.2,
+      "stern|lach"
+     ]
+    ],
+    "weg": [
+     [
+      13.2,
+      {
+       "r": 100
+      }
+     ],
+     [
+      13.6,
+      {
+       "x": 980,
+       "y": 965,
+       "r": 180
+      },
+      "i"
+     ]
+    ],
+    "gesten": [
+     [
+      13.7,
+      15.9,
+      "strampel",
+      1.2
+     ]
+    ]
+   },
+   {
+    "wer": "jamescharlie",
+    "x": 690,
+    "y": 1620,
+    "b": 290,
+    "zi": 13,
+    "von": 5.9,
+    "bis": 7.5,
+    "auf": 0,
+    "gesicht": [
+     [
+      5.9,
+      "halb|strich"
+     ],
+     [
+      6.8,
+      "wut|strich",
+      [
+       0.7,
+       0
+      ]
+     ]
+    ],
+    "weg": [
+     [
+      5.9
+     ],
+     [
+      6.2,
+      {
+       "y": 1210
+      },
+      "p"
+     ],
+     [
+      7.1
+     ],
+     [
+      7.45,
+      {
+       "y": 1620
+      },
+      "i"
+     ]
+    ]
+   },
+   {
+    "wer": "amumu",
+    "x": 690,
+    "y": 1720,
+    "b": 240,
+    "zi": 13,
+    "von": 7.5,
+    "auf": 0,
+    "gesicht": [
+     [
+      7.5,
+      "wein"
+     ],
+     [
+      9.5,
+      "traurig"
+     ],
+     [
+      11.2,
+      "gross"
+     ]
+    ],
+    "arme": "hoch",
+    "weg": [
+     [
+      7.5
+     ],
+     [
+      7.9,
+      {
+       "y": 1185
+      },
+      "p"
+     ]
+    ],
+    "gesten": [
+     [
+      11.8,
+      12.6,
+      "huepf",
+      0.4
+     ]
+    ]
+   }
+  ],
+  "dinge": [
+   {
+    "was": "svg",
+    "s": "<rect x=\"130\" y=\"800\" width=\"1140\" height=\"520\" rx=\"90\" fill=\"#3f9a92\" stroke=\"#1d1322\" stroke-width=\"10\"/><path d=\"M510 815 L510 1200 M890 815 L890 1200\" stroke=\"#2c746e\" stroke-width=\"9\"/><circle cx=\"320\" cy=\"960\" r=\"13\" fill=\"#2c746e\"/><circle cx=\"700\" cy=\"960\" r=\"13\" fill=\"#2c746e\"/><circle cx=\"1080\" cy=\"960\" r=\"13\" fill=\"#2c746e\"/><path d=\"M190 835 Q320 822 470 828\" stroke=\"#6fc4bb\" stroke-width=\"12\" stroke-linecap=\"round\" fill=\"none\"/>",
+    "bb": [
+     0,
+     0,
+     1400,
+     1600
+    ],
+    "x": 0,
+    "y": 0,
+    "zi": 4
+   },
+   {
+    "was": "svg",
+    "s": "<path d=\"M170 1455 L170 1400 M1230 1455 L1230 1400\" stroke=\"#1d1322\" stroke-width=\"46\" stroke-linecap=\"round\"/><path d=\"M170 1453 L170 1400 M1230 1453 L1230 1400\" stroke=\"#9a6236\" stroke-width=\"28\" stroke-linecap=\"round\"/><path d=\"M180 1130 L1220 1130 L1250 1235 L1250 1420 L150 1420 L150 1235Z\" fill=\"#49aca3\" stroke=\"#1d1322\" stroke-width=\"10\" stroke-linejoin=\"round\"/><path d=\"M150 1240 L1250 1240 L1250 1420 L150 1420Z\" fill=\"#3f9a92\"/><path d=\"M150 1240 L1250 1240\" stroke=\"#1d1322\" stroke-width=\"7\"/><path d=\"M522 1134 L508 1240 L508 1330 M878 1134 L892 1240 L892 1330\" stroke=\"#1d1322\" stroke-width=\"6\" fill=\"none\"/><path d=\"M150 1334 L1250 1334\" stroke=\"#2c746e\" stroke-width=\"8\"/><path d=\"M180 1130 L1220 1130\" stroke=\"#1d1322\" stroke-width=\"16\" stroke-linecap=\"round\"/><rect x=\"50\" y=\"1010\" width=\"130\" height=\"425\" rx=\"62\" fill=\"#49aca3\" stroke=\"#1d1322\" stroke-width=\"10\"/><rect x=\"1220\" y=\"1010\" width=\"130\" height=\"425\" rx=\"62\" fill=\"#49aca3\" stroke=\"#1d1322\" stroke-width=\"10\"/><path d=\"M85 1055 Q112 1030 140 1050 M1255 1055 Q1282 1030 1310 1050\" stroke=\"#8fdcd3\" stroke-width=\"10\" stroke-linecap=\"round\" fill=\"none\"/>",
+    "bb": [
+     0,
+     0,
+     1400,
+     1600
+    ],
+    "x": 0,
+    "y": 0,
+    "zi": 20
+   },
+   {
+    "was": "keks",
+    "x": 920,
+    "y": 1060,
+    "b": 100,
+    "zi": 15,
+    "bis": 1.2,
+    "weg": [
+     [
+      0
+     ],
+     [
+      0.3
+     ],
+     [
+      0.6,
+      {
+       "x": 800,
+       "y": 860,
+       "r": -160
+      },
+      "o"
+     ],
+     [
+      1.05,
+      {
+       "x": 700,
+       "y": 1230,
+       "r": -360
+      },
+      "i"
+     ]
+    ]
+   },
+   {
+    "was": "headset",
+    "x": 690,
+    "y": 1240,
+    "b": 170,
+    "zi": 12,
+    "von": 3.3,
+    "bis": 4.35,
+    "auf": 0,
+    "weg": [
+     [
+      3.3
+     ],
+     [
+      3.75,
+      {
+       "x": 330.0,
+       "y": 600,
+       "r": -150.0
+      },
+      "o"
+     ],
+     [
+      4.3,
+      {
+       "x": -110,
+       "y": 700,
+       "r": -300
+      },
+      "i"
+     ]
+    ]
+   },
+   {
+    "was": "stiefel",
+    "x": 690,
+    "y": 1240,
+    "b": 170,
+    "zi": 12,
+    "von": 3.95,
+    "bis": 5.0,
+    "auf": 0,
+    "weg": [
+     [
+      3.95
+     ],
+     [
+      4.4,
+      {
+       "x": 1050.0,
+       "y": 600,
+       "r": 200.0
+      },
+      "o"
+     ],
+     [
+      4.95,
+      {
+       "x": 1490,
+       "y": 700,
+       "r": 400
+      },
+      "i"
+     ]
+    ]
+   },
+   {
+    "was": "baum",
+    "x": 690,
+    "y": 1240,
+    "b": 400,
+    "zi": 12,
+    "von": 4.7,
+    "bis": 5.75,
+    "auf": 0,
+    "weg": [
+     [
+      4.7
+     ],
+     [
+      5.15,
+      {
+       "x": 708.0,
+       "y": 600,
+       "r": 100.0
+      },
+      "o"
+     ],
+     [
+      5.7,
+      {
+       "x": 730,
+       "y": 1780,
+       "r": 200
+      },
+      "i"
+     ]
+    ]
+   }
+  ],
+  "sagt": [
+   {
+    "von": 1.2,
+    "bis": 3.0,
+    "wer": "berni",
+    "text": "Mein Keks ist in der Ritze!"
+   },
+   {
+    "von": 6.1,
+    "bis": 7.2,
+    "wer": "jamescharlie",
+    "text": "Oink!"
+   },
+   {
+    "von": 7.8,
+    "bis": 9.4,
+    "wer": "amumu",
+    "text": "Ihr habt mich gefunden!",
+    "x": 790,
+    "y": 640
+   },
+   {
+    "von": 9.5,
+    "bis": 11.1,
+    "wer": "berni",
+    "text": "Ich suche nur den Keks."
+   },
+   {
+    "von": 11.2,
+    "bis": 12.9,
+    "wer": "amumu",
+    "text": "Jetzt versteckst du dich!",
+    "x": 830,
+    "y": 640
+   },
+   {
+    "von": 13.8,
+    "bis": 15.8,
+    "wer": "berni2",
+    "text": "Hier unten sind ja noch mehr!",
+    "x": 960,
+    "y": 620,
+    "zu": [
+     975,
+     930
+    ]
+   }
+  ],
+  "effekte": [
+   {
+    "art": "staub",
+    "bei": 3.3,
+    "x": 690,
+    "y": 1120
+   },
+   {
+    "art": "staub",
+    "bei": 4.7,
+    "x": 690,
+    "y": 1120
+   },
+   {
+    "art": "staub",
+    "bei": 13.55,
+    "x": 930,
+    "y": 1120
+   },
+   {
+    "art": "fetzen",
+    "bei": 14.2,
+    "x": 960,
+    "y": 1060,
+    "farben": [
+     "#d9a05b",
+     "#6b3a1e"
+    ],
+    "v": 380,
+    "n": 12
+   },
+   {
+    "art": "fetzen",
+    "bei": 15.0,
+    "x": 960,
+    "y": 1060,
+    "farben": [
+     "#d9a05b",
+     "#6b3a1e"
+    ],
+    "v": 380,
+    "n": 12
+   }
+  ],
+  "beben": [
+   [
+    4.7,
+    5.1,
+    0.6
+   ],
+   [
+    13.55,
+    13.9,
+    0.6
+   ]
+  ],
+  "ton": [
+   [
+    3.3,
+    "flutsch",
+    0.6
+   ],
+   [
+    3.95,
+    "flutsch",
+    0.6,
+    1.2
+   ],
+   [
+    4.7,
+    "boing",
+    0.6
+   ],
+   [
+    13.55,
+    "sofa",
+    0.8
+   ],
+   [
+    14.2,
+    "knusper",
+    0.7
+   ],
+   [
+    15.0,
+    "knusper",
+    0.7
+   ]
+  ]
+ },
+ "wetter": "Warm and soft, with crumbs in the lower areas. No wind between the cushions. I checked. I am staying.",
+ "polina": "Pau. Pau pau pau. Wer tief genug gräbt, findet immer sich selbst oder eine Büroklammer. Pau.",
+ "horoskop": {
+  "Amumu": "Heute wirst du gefunden. Erst aus Versehen, dann mit Absicht.",
+  "Morgana": "Jemand sitzt auf deinem Platz. Du wartest drei Sekunden. Länger hält es bei dir nie."
+ },
+ "koala": "Koalaberni erklärt das Sofa: ein Bett, das sich noch nicht traut.",
+ "brownie": "Wuff. (Hat auch etwas vergraben. Im selben Sofa. Es war die Fernbedienung.)",
+ "teddy": "lupe",
+ "anzeigen": [
+  [
+   "Gefunden:",
+   "zwölf Kekse, drei davon noch ganz. Werden nicht zurückgegeben. Berni"
+  ],
+  [
+   "WER HAT DAS SOFA SO LEISE GESTELLT?!",
+   "ICH HABE BIS ZEHN GESCHLAFEN!!! NIE WIEDER!!! Twi"
+  ],
+  [
+   "For rent:",
+   "left sofa corner. Already taken. By me. Forever. Pandoria"
+  ],
+  [
+   "Suche Mitspieler",
+   "für Verstecken. Diesmal sage ich vorher Bescheid. Amumu"
+  ]
+ ]
+}
